@@ -14,11 +14,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def include(name):
-    # Avoid upstream CI, account deployment tools and unrelated promotional pages.
+    # The racing client uses the shared sources and two site helpers. The
+    # original server and its admin/Cloudflare tooling are separate products.
     if name.startswith("src/app/"):
         return name.startswith(("src/app/fonts/", "src/app/play/")) or name.endswith(".css")
-    return (name.startswith(("src/", "scripts/", "public/"))
-            or name in {"postcss.config.mjs", "next-env.d.ts", "tailwind.config.ts", "next.config.ts",
+    if name.startswith(("public/world/", "public/tracks/", "public/cars/", "public/home/",
+                        "public/press/", "public/.well-known/")):
+        return False
+    return (name.startswith(("src/", "public/"))
+            or name in {"scripts/lib/dev-test-content.ts", "scripts/site/build-offline-manifest.mjs",
+                        "postcss.config.mjs", "next-env.d.ts", "tailwind.config.ts", "next.config.ts",
                         "LICENSE", "ADDITIONAL-TERMS.md", "TRADEMARK.md", "CREDITS.md", "THIRD_PARTY_NOTICES.md"})
 
 

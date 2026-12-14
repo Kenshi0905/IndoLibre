@@ -61,6 +61,18 @@ export async function createGoogleBackdrop(options: BackdropOptions): Promise<Go
     return null;
   const apiToken = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
   if (!apiToken) return null;
+  // Leave the conditional directly around the imports. Both Next and esbuild
+  // remove this optional renderer from keyless builds before module resolution.
+  const libraries = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+    ? Promise.all([
+        import('three'),
+        import('3d-tiles-renderer/three'),
+        import('3d-tiles-renderer/core'),
+        import('3d-tiles-renderer/three/plugins'),
+        import('three/addons/loaders/DRACOLoader.js'),
+      ])
+    : null;
+  if (!libraries) return null;
 
   const [
     { Matrix4, Plane, Vector3, PerspectiveCamera },
@@ -68,13 +80,7 @@ export async function createGoogleBackdrop(options: BackdropOptions): Promise<Go
     { LRUCache },
     { GLTFExtensionsPlugin, GoogleCloudAuthPlugin },
     { DRACOLoader },
-  ] = await Promise.all([
-    import('three'),
-    import('3d-tiles-renderer/three'),
-    import('3d-tiles-renderer/core'),
-    import('3d-tiles-renderer/three/plugins'),
-    import('three/addons/loaders/DRACOLoader.js'),
-  ]);
+  ] = await libraries;
   const tiles = new TilesRenderer();
   tiles.fetchOptions = { cache: 'no-store', credentials: 'omit' };
   tiles.loadSiblings = false;

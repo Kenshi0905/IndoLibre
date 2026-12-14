@@ -20,3 +20,4 @@ public/source.zip
 *.tgz
 .upstream/
 IndoLibre*.html
+/IndoLibre-Cuttack/

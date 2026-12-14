@@ -3,7 +3,7 @@ import { text as t } from "@/lib/text";
 import type { TireCompound, VehicleModelId } from "@/types/f1";
 import type { BuiltTrackData } from "@/lib/track-data";
 import type { SimulatorCar } from "@/lib/sim/simulator-car";
-import type { CarClassRule } from "@/lib/sim/multiplayer-sync";
+import type { CarClassRule } from "@/lib/net/wire";
 import { F1Physics2026 } from "@/lib/f1-physics-2026";
 import { F12026CarSim, F12026_SIM_PROFILE, type CarSimProfile } from "@/lib/sim/f12026-car/F12026CarSim";
 import { F12026_CAR_CONFIG, carCompoundSlots, type CarPhysicsConfig } from "@/lib/sim/f12026-car/F12026CarConfig";
@@ -64,7 +64,7 @@ import { VW_SCIROCCO_CONFIG } from "@/lib/sim/road/VwSciroccoConfig";
 import { KA100_KART_SIM_PROFILE, createKa100KartSim } from "@/lib/sim/kart/Ka100Sim";
 import { KA100_KART_CONFIG } from "@/lib/sim/kart/Ka100Config";
 import { LC26_ENGINE, LC26_TYRE_SETUP_RANGES } from "@/lib/sim/lc26-data";
-import type { CarClassId } from "./car-registry";
+import type { VehicleClassId as CarClassId } from "./vehicle-class";
 
 /** Cold pressure (psi) and static camber (deg) a model's tyre setup is clamped to */
 export interface TyreSetupRanges {

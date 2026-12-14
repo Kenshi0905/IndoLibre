@@ -46,11 +46,16 @@ function append(bucket: Bucket, a: Vector3, b: Vector3, c: Vector3, tag?: Tag) {
     }
     dst = layer.triangles;
   }
-  const p = poly[0];
+  // A sliver left by clipping at a corner can collapse when the worker's
+  // Float32Array rounds local positions. Test the exact transmitted geometry.
+  const local = poly.map((p) => new Vector3(Math.fround(p.x-x), Math.fround(p.y), Math.fround(p.z-z)));
+  const p = local[0];
   for (let i = 2; i < poly.length; i++) {
-    const q = poly[i - 1],
-      r = poly[i];
-    dst.push(p.x - x, p.y, p.z - z, q.x - x, q.y, q.z - z, r.x - x, r.y, r.z - z);
+    const q = local[i - 1], r = local[i];
+    // Roads need a nonzero XZ footprint. Vertical wall triangles need 3D area.
+    const normal = q.clone().sub(p).cross(r.clone().sub(p));
+    if (tag ? normal.y === 0 : normal.lengthSq() === 0) continue;
+    dst.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
   }
 }
 
@@ -128,7 +133,7 @@ export function circuitChunks(root: Object3D): ColliderTile[] {
     x: tile.x,
     z: tile.z,
     walls: Float32Array.from(tile.walls),
-    roads: Array.from(tile.roads.values(), (layer) => ({
+    roads: Array.from(tile.roads.values()).filter((layer) => layer.triangles.length).map((layer) => ({
       ...layer,
       triangles: Float32Array.from(layer.triangles),
     })),

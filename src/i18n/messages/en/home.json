@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "LibreCorsa's circuits and cars (including RISE Motordrome and the LC26 and LC25 Prototypes) are hosted exclusively on librecorsa.org and aren't bundled in the repository.",
+    "read": "Play at <site>librecorsa.org</site>. For local development, <code>npm run dev</code> fetches RISE Motordrome, the LC26, and the LC25 from there. See the README for details."
+  },
+  "notice": {
+    "back": "Back to home",
+    "notFound": {
+      "title": "Page not found",
+      "body": "There's nothing at this address. Check the URL or head back home."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "body": "This page ran into an error."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "Home",
+      "circuits": "Circuits",
+      "cars": "Cars",
+      "laps": "Lap times",
+      "whatsNew": "What''s new",
+      "download": "Download",
+      "about": "About"
+    },
+    "unread": "(unread updates)",
+    "sections": "Sections",
+    "skip": "Skip to content",
+    "heading": "LibreCorsa: Free open-source browser racing simulator",
+    "drive": "Drive",
+    "prompts": {
+      "move": "Move",
+      "select": "Select",
+      "back": "Back",
+      "switchSection": "Switch section",
+      "page": "Lap times page",
+      "drive": "Drive"
+    },
+    "length": "{distance} {unit}, {turns, plural, one {# turn} other {# turns}}",
+    "classYear": "{class}, {year}",
+    "footer": "{venue}, {car}",
+    "driveTile": {
+      "label": "Drive: {venue}, {layout}, in the {car}",
+      "title": "Drive",
+      "detail": "{venue}, {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "Change circuit: {venue}, {layout}",
+      "more": "Change circuit",
+      "map": "Map of {venue}, {layout}",
+      "onLine": "on the racing line"
+    },
+    "carTile": {
+      "label": "Change car: {car}",
+      "more": "Change car"
+    },
+    "includedWithPermission": "Included with the permission of {author}",
+    "press": {
+      "title": "Press & media",
+      "label": "Press & media: {count, plural, other {{n} articles and videos}}, and the press kit",
+      "count": "{count, plural, other {{n} articles & videos}}",
+      "onPlatform": "{outlet} on {platform}",
+      "more": "Coverage and press kit"
+    },
+    "careerTile": {
+      "title": "Career",
+      "hint": "Climb from club racing to Grand Prix",
+      "label": "Career: start career mode and climb from club racing to Grand Prix"
+    },
+    "donateTile": {
+      "title": "Donate",
+      "hint": "Keep LibreCorsa free and servers running",
+      "label": "Donate: support LibreCorsa via Buy Me a Coffee"
+    },
+    "whatsNew": {
+      "intro": "Patch notes and recent updates.",
+      "commitLog": "Commit log on GitHub",
+      "empty": "No patch notes yet.",
+      "commits": "{count, plural, one {# commit} other {# commits}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "Clear filters",
+    "venueFilters": {
+      "type": {
+        "label": "Type",
+        "all": "All types"
+      },
+      "country": {
+        "label": "Location",
+        "all": "All locations"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "All modders"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "Class",
+        "all": "All classes"
+      },
+      "physics": {
+        "label": "Physics",
+        "all": "Any physics"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "All modders"
+      }
+    },
+    "circuits": {
+      "filter": "Filter circuits",
+      "shown": "{shown} of {total} circuits",
+      "empty": "No circuit matches these filters.",
+      "personalBest": "Personal best",
+      "oldPhysics": "Old physics",
+      "carOldPhysics": "{car} · Old"
+    },
+    "cars": {
+      "filter": "Filter cars",
+      "shown": "{shown} of {total} cars",
+      "empty": "No car matches these filters."
+    },
+    "about": {
+      "lead": "Free, open-source browser racing simulator.",
+      "addMod": "Submit your mod",
+      "addModText": "Built a car or track mod you'd like in LibreCorsa? Email <mail>{email}</mail> with a link. Every modder is credited by name in-game.",
+      "modders": "The modders",
+      "moddersText": "Most circuits and cars are built by community modders. Credits note how each asset is included: by permission, under its release licence, or without a stated licence. Enjoyed a track or car? Thank its creator directly.",
+      "contributors": "Code contributors",
+      "contributorsText": "Thank you to everyone who has contributed code.",
+      "links": {
+        "download": "Download apps",
+        "press": "Press coverage & kit",
+        "stats": "Public stats",
+        "docs": "Docs",
+        "controls": "Controls",
+        "faq": "FAQ",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "support": "Donate"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "Physics",
+        "text": "500 Hz vehicle dynamics with tyre temperatures, active aero, and hybrid power"
+      },
+      "racing": {
+        "label": "Racing",
+        "text": "Hot laps, AI races, multiplayer lobbies, and online leaderboards"
+      },
+      "controls": {
+        "label": "Controls",
+        "text": "Keyboard, gamepad, touch, or force-feedback wheel"
+      },
+      "platforms": {
+        "label": "Platforms",
+        "text": "Any modern browser on desktop, phone, or tablet"
+      },
+      "conditions": {
+        "label": "Conditions",
+        "text": "Custom weather and time of day"
+      },
+      "price": {
+        "label": "Price",
+        "text": "Free, ad-free, no account required; optional tips unlock nothing"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "Loading lap times…",
+    "offline": "Lap times are offline right now.",
+    "unreachable": "Leaderboard unreachable. Retrying…"
+  },
+  "boards": {
+    "board": "Board",
+    "allLaps": "All laps",
+    "challenge": "Weekly challenge",
+    "timeTrials": "Time trials",
+    "hallOfFame": "Hall of Fame",
+    "lapTimesTitle": "Lap times",
+    "challengeTitle": "Weekly challenge",
+    "timeTrialsTitle": "Time trials",
+    "week": "Week",
+    "trialPicker": "Time trial",
+    "thisWeek": "This week · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "{timeLeft} left",
+    "permanent": "Fixed setup",
+    "ran": "Ran {dates}",
+    "rules": "Rules",
+    "emptyThisWeek": "No times set yet this week.",
+    "emptyPermanent": "No times set yet.",
+    "emptyPastWeek": "No times recorded for this week."
+  },
+  "layoutPicker": {
+    "chosen": "{venue} layout: {layout} ({index} of {count})",
+    "closed": "{venue}: {count, plural, one {# layout} other {# layouts}}",
+    "count": "{count, plural, one {# layout} other {# layouts}}",
+    "list": "{venue} layouts"
+  },
+  "liveryPicker": {
+    "custom": "Custom Paint",
+    "chosen": "{car} livery: {livery} ({index} of {count})",
+    "chosenCustom": "{car} livery: Custom Paint ({count, plural, one {# preset} other {# presets}})",
+    "closed": "{car}: {count, plural, one {# livery} other {# liveries}}",
+    "count": "{count, plural, one {# livery} other {# liveries}}",
+    "list": "{car} liveries"
+  },
+  "downloads": {
+    "introApps": "Download the desktop app (Windows, macOS, Linux) for offline play and mod support, or the Android app for fullscreen racing. When online, both run the live game so updates arrive automatically.",
+    "directLink": "Direct link",
+    "platforms": "Platforms",
+    "installed": "Installed",
+    "comingSoon": "Coming soon",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}, {size})",
+    "detailSized": "{detail}, {size}",
+    "installCommand": "{platform} install command",
+    "allReleases": "All releases on GitHub",
+    "signingPolicy": "Code signing policy",
+    "appGuide": "App guide"
+  }
+}

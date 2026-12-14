@@ -1,5 +1,13 @@
-import type { MessageKey } from "@/i18n/types";
+import type englishCatalogue from "@/i18n/messages/en";
 import game from "@/i18n/messages/en/game.json";
+
+// The worker needs valid catalogue keys without the UI's React/intl module
+// augmentation. Derive the same dotted paths directly from the JSON schema.
+type CataloguePaths<T> = T extends object
+  ? { [K in keyof T & string]: K | `${K}.${CataloguePaths<T[K]>}` }[keyof T & string]
+  : never;
+export type Messages = typeof englishCatalogue;
+export type MessageKey = CataloguePaths<Messages>;
 
 /**
  * The words the game's own code shows (labels in shared tables, banners, statuses), as code outside React reads them:

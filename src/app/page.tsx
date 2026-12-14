@@ -9,7 +9,7 @@ import { asset, packed } from '../lib/world/bundled';
 import './indolibre.css';
 
 const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
-const lite = process.env.NEXT_PUBLIC_PORTABLE === '1';
+const lite = process.env.NEXT_PUBLIC_PORTABLE === '1' || process.env.NEXT_PUBLIC_CITY_ONLY === '1';
 const time = (ms: number | null) =>
   ms === null ? '—' : Math.floor(ms / 60000) + ':' + ((ms % 60000) / 1000).toFixed(3).padStart(6, '0');
 const initial: Options = {
@@ -23,9 +23,22 @@ const initial: Options = {
   tilt: false,
   assist: 'casual',
   muted: false,
+  timeOfDay: 'noon',
 };
-type World = { id: string; name: string; synthetic: boolean; estimated: boolean };
-type Course = { id: string; name: string; lengthM: number; turns: number; type: string };
+const DAYLIGHT = [
+  ['morning', 'Morning'], ['noon', 'Noon'], ['golden', 'Golden Hour'], ['night', 'Night'],
+] as const;
+type World = { id: string; name: string; synthetic: boolean; estimated: boolean;
+  starts?: { key: string; name: string }[] };
+type Course = {
+  id: string;
+  name: string;
+  lengthM: number;
+  turns: number;
+  type: string;
+  synthetic?: boolean;
+  estimated?: boolean;
+};
 type Status = 'garage' | 'loading' | 'drive' | 'pause';
 type Panel = 'options' | 'route' | 'about' | null;
 const arrow = (
@@ -66,8 +79,9 @@ export default function Home() {
   const garage = status === 'garage',
     roam = cfg.mode === 'roam',
     gt = cfg.car === 'gt3';
-  const estimated = roam ? world?.estimated : track?.id === 'cuttack_city';
-  const synthetic = roam ? world?.synthetic : track?.id === 'cuttack_ring';
+  // Older portable exports identified their source in the course title.
+  const estimated = roam ? world?.estimated : track?.estimated ?? /estimated/i.test(track?.name ?? '');
+  const synthetic = roam ? world?.synthetic : track?.synthetic ?? /synthetic/i.test(track?.name ?? '');
   useEffect(() => {
     let gone = false;
     const stop = new AbortController();
@@ -90,8 +104,9 @@ export default function Home() {
         courses(available);
         set((old) => ({
           ...old,
-          region: list[0].id,
-          track: available.find((t) => t.id !== 'cuttack_ring')?.id ?? available[0].id,
+          region: list.find((w: World) => w.id === 'cuttack' && !w.estimated && !w.synthetic)?.id ?? list[0].id,
+          track: available.find((t) => t.id === 'cuttack_city')?.id ??
+            available.find((t) => t.id !== 'cuttack_ring')?.id ?? available[0].id,
         }));
         const app = (drive.current = loaded.createDrive(stage.current!, map.current!, credit.current!, {
           status: change,
@@ -158,6 +173,36 @@ export default function Home() {
   }
   const prefs = (
     <div className="il-prefs">
+      <fieldset className="il-daylight">
+        <legend>Time of day</legend>
+        <div>
+          {DAYLIGHT.map(([value, label]) => (
+            <button
+              key={value}
+              data-daylight={value}
+              aria-pressed={cfg.timeOfDay === value}
+              onClick={() => {
+                set({ ...cfg, timeOfDay: value });
+                api?.setTimeOfDay(value);
+              }}
+            >
+              <span aria-hidden />
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      {garage && roam && world?.starts?.length ? (
+        <label>
+          Starting point
+          <select
+            value={cfg.startAt || world.starts[0].key}
+            onChange={(e) => set({ ...cfg, startAt: e.target.value })}
+          >
+            {world.starts.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+          </select>
+        </label>
+      ) : null}
       {garage && (
         <label>
           Assists
@@ -264,7 +309,7 @@ export default function Home() {
                 <select
                   aria-label="Drive area"
                   value={cfg.region}
-                  onChange={(e) => set({ ...cfg, region: e.target.value })}
+                  onChange={(e) => set({ ...cfg, region: e.target.value, startAt: undefined })}
                 >
                   {worlds.map((w) => (
                     <option key={w.id} value={w.id}>
@@ -372,15 +417,25 @@ export default function Home() {
               {hud.reference && <small>AI ghost {time(hud.reference)}</small>}
             </div>
           )}
-          <div className="il-dial">
+          <div className="il-dial" data-car={gt ? 'lc-gt3' : 'liana'}>
             <b>{hud?.p.gear === -1 ? 'R' : hud?.p.gear || 'N'}</b>
             <strong>{Math.round(hud?.p.speedKmh || 0)}</strong> km/h
-            <div>
+            <div
+              role="meter"
+              aria-label="Engine RPM"
+              aria-valuemin={0}
+              aria-valuemax={gt ? 7900 : 6800}
+              aria-valuenow={Math.round(hud?.p.rpm ?? 0)}
+            >
               <i style={{ width: Math.min(100, (hud?.p.rpm || 0) / (gt ? 79 : 68)) + '%' }} />
             </div>
           </div>
           <div className="il-help">
-            WASD / Arrows　 Drive　　 Space　 Handbrake　　 R　 Reset　　 C　 Camera　　 Esc　 Pause
+            <span>WASD / Arrows · Drive</span>
+            <span>Space · Handbrake</span>
+            <span>R · Reset</span>
+            <span>C · Camera</span>
+            <span>Esc · Pause</span>
           </div>
           <div className="il-touch">
             <button
@@ -406,9 +461,15 @@ export default function Home() {
         </>
       )}
       {!synthetic && world && (
-        <a className="il-osm" href="https://www.openstreetmap.org/copyright">
-          © OpenStreetMap contributors
-        </a>
+        <div className="il-osm">
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+          {!estimated && (
+            <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
+              DEM · Mapzen Terrain Tiles · USGS · NOAA
+            </a>
+          )}
+        </div>
       )}
       <div className="il-credit" ref={credit} />
       {err && (
@@ -463,11 +524,24 @@ export default function Home() {
                       <a href="https://librecorsa.org">Powered by LibreCorsa</a> by Alp Yalay and contributors.
                     </p>
                     <p>
-                      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>.
-                      The Barabati preview uses a historical road export from{' '}
-                      <a href="https://github.com/Almas0596/FLOOD-GIS">FLOOD-GIS</a>. Heights and surrounding
-                      buildings are estimates. The test loop is fictional.
+                      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+                      {' · '}<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.
+                      {estimated && <> Historical previews use a road export from{' '}
+                        <a href="https://github.com/Almas0596/FLOOD-GIS">FLOOD-GIS</a>. Heights and surrounding
+                        buildings are estimates.</>}
+                      {synthetic && ' The selected course is fictional.'}
                     </p>
+                      {!synthetic && !estimated && !packed() && (
+                        <p>
+                          The derived map database is available under ODbL 1.0.{' '}
+                          <a href={base + '/world/' + (roam ? world?.id : 'cuttack') + '/road_graph.json'} download>
+                            Download roads, landmarks and terrain
+                          </a>
+                          {worlds.some(w => w.id === 'cuttack' && !w.estimated) && (
+                            <> · <a href={base + '/world/NOTICE.txt'}>Map sources and changes</a></>
+                          )}
+                        </p>
+                      )}
                     <p>
                       Generated vehicle bodies and engine tones by IndoLibre, CC0. Source code under
                       AGPL-3.0-or-later. DEM builds use Mapzen Terrain Tiles, USGS SRTM and GMTED2010, and NOAA

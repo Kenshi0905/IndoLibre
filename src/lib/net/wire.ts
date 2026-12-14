@@ -18,7 +18,7 @@ import {
 } from '../sim/weather';
 import type { RulePresetId, TrackLimitsChoice } from '../sim/race-rules';
 import type { DamageLevel } from '../sim/car-damage';
-import type { CarClassId } from '../cars/car-registry';
+import type { VehicleClassId as CarClassId } from '../cars/vehicle-class';
 import { isRaceMinutes, TIMED_RACE_MAX_LAPS } from '../sim/race-length';
 import { entryFields } from './entry-list';
 

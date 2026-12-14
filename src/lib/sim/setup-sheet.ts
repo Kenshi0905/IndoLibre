@@ -20,7 +20,7 @@
  */
 
 import { text as tx } from "@/lib/text";
-import type { Messages } from "@/i18n/types";
+import type { Messages } from "@/lib/text";
 import type { AssistPreset, TyreSetup, VehicleModelId } from "@/types/f1";
 import {
   ARB_DETACHED_PCT,

@@ -52,6 +52,12 @@ export interface DriveState extends Spawn {
   steer: number;
   wheelSpin: number;
   tick: number;
+  /** Contact requires both a terrain probe hit and positive tyre load. */
+  groundedWheels: number;
+  /** Cumulative fixed steps since init/reset, including steps between IPC samples. */
+  lostContactTicks: number;
+  /** Fixed steps with at least one tyre over a non-road surface, e.g. terrain. */
+  nonRoadTicks: number;
   /** The simulation is held until the car's footprint has collider coverage. */
   waiting: boolean;
 }

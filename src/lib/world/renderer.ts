@@ -1,30 +1,31 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { base, dispose, glb, prepareCar } from './scene-assets';
+import { base, dispose, glb, prepareCar, setPropDensity, updateNightSurfaces } from './scene-assets';
+import { CitySky, sunlight, sunAt, type TimeOfDay } from './city-sky';
+import { finishCar, StreetLighting } from './vehicle-lighting';
 import type { DriveState } from './drive-protocol';
 import type { WorldPlan } from './quality';
 import { FloatingOrigin } from './geo-projection';
 
-function skyDome() {
+function garageSky() {
   return new T.Mesh(
     new T.SphereGeometry(2800, 48, 32),
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,
-      uniforms: { garage: { value: 1 } },
       vertexShader: `varying vec3 ray;
     void main(){ray=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec3 ray; uniform float garage;
+      fragmentShader: `varying vec3 ray;
     void main(){
       vec3 v=normalize(ray);
       float h=max(v.y,0.);
-      vec3 horizon=mix(vec3(1.,.82,.62),vec3(.96,.39,.15),garage);
-      vec3 blue=mix(vec3(.09,.33,.63),vec3(.03,.095,.15),garage);
+      vec3 horizon=vec3(.96,.39,.15);
+      vec3 blue=vec3(.03,.095,.15);
       vec3 col=mix(horizon,blue,1.-exp(-h*6.5));
-      vec3 sun=normalize(mix(vec3(.35,.42,-.8),vec3(.22,.115,-1.),garage));
+      vec3 sun=normalize(vec3(.22,.115,-1.));
       float d=length(v-sun);
-      float size=mix(.02,.075,garage);
+      float size=.075;
       col+=vec3(1.,.58,.24)*(.27/(.3+5.*d)+3.*(1.-smoothstep(size,size+.001,d)));
       gl_FragColor=vec4(col,1.);
       #include <tonemapping_fragment>
@@ -80,7 +81,14 @@ export class WorldRenderer {
   readonly origin = new FloatingOrigin();
   readonly props = new Map<T.Object3D, number>();
   private studio = garageSet();
-  private sky = skyDome();
+  private sky = garageSky();
+  private atmosphere: CitySky;
+  private clock: TimeOfDay = 'noon';
+  private preset: WorldPlan['quality'] = 'medium';
+  private keyDirection = new T.Vector3(-19, 27, 12);
+  private ambient = new T.HemisphereLight(0xe2f6ff, 0xeab995, 1.3);
+  private streets = new StreetLighting(this.scene);
+  private finish?: ReturnType<typeof finishCar>;
   private rig = new T.Group();
   private light = new T.DirectionalLight(0xffdfb7, 2.6);
   private env: T.WebGLRenderTarget;
@@ -108,6 +116,7 @@ export class WorldRenderer {
     }));
     r.toneMapping = T.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.03;
+    r.info.autoReset = false;
     r.shadowMap.type = T.PCFShadowMap;
     const pm = new T.PMREMGenerator(r);
     const room = new RoomEnvironment();
@@ -122,7 +131,7 @@ export class WorldRenderer {
       this.world,
       this.studio,
       this.sky,
-      new T.HemisphereLight(0xe2f6ff, 0xeab995, 1.3),
+      this.ambient,
       this.light,
       this.light.target,
     );
@@ -131,27 +140,14 @@ export class WorldRenderer {
     this.light.shadow.normalBias = 0.022;
     Object.assign(this.light.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 0.5, far: 95 });
     this.light.shadow.camera.updateProjectionMatrix();
-    // Small contact patch remains on lower graphics presets.
-    const mat = new T.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -3,
-      vertexShader:
-        'varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:
-        'varying vec2 v;void main(){vec2 p=abs(v*2.-1.);gl_FragColor=vec4(.009,.012,.014,.78*(1.-smoothstep(.4,1.,pow(p.x,4.)+pow(p.y,4.))));}',
-    });
-    const shadow = new T.Mesh(new T.PlaneGeometry(2.45, 5.12), mat);
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = 0.03;
-    this.rig.add(shadow);
+    this.atmosphere = new CitySky(this.scene, this.camera, r);
   }
   async setCar(id: 'liana' | 'lc-gt3') {
     this.modelAbort?.abort();
     this.modelAbort = new AbortController();
     const model = await glb(base + '/cars/' + id + '/model/' + id + '.glb', this.modelAbort.signal);
     this.spin = prepareCar(model);
+    this.finish = finishCar(model, id);
     if (this.car) dispose(this.car);
     this.car = model;
     this.rig.add(model);
@@ -160,7 +156,7 @@ export class WorldRenderer {
     this.driving = drive;
     this.studio.visible = !drive;
     this.world.visible = drive;
-    this.sky.material.uniforms.garage.value = drive ? 0 : 1;
+    this.sky.visible = !drive;
     this.scene.fog = drive ? this.fog : null;
     this.snap = true;
     this.rig.position.set(0, 0.015, 0);
@@ -168,6 +164,55 @@ export class WorldRenderer {
     this.world.position.set(0, 0, 0);
     this.spin?.(0, 0);
     this.density = -1;
+    this.setTimeOfDay(this.clock);
+  }
+  setTimeOfDay(time: TimeOfDay) {
+    this.clock = time;
+    const day = sunlight[time], night = this.driving && time === 'night';
+    this.atmosphere.setTime(time);
+    this.light.color.setHex(this.driving ? day.sun : 0xffdfb7);
+    this.light.intensity = this.driving ? day.energy : 2.6;
+    this.ambient.color.setHex(this.driving ? day.sky : 0xe2f6ff);
+    this.ambient.groundColor.setHex(this.driving ? day.bounce : 0xeab995);
+    this.ambient.intensity = this.driving ? day.fill : 1.3;
+    this.scene.environmentIntensity = this.driving ? day.ibl : 0.55;
+    this.renderer.toneMappingExposure = this.driving ? day.exposure : 1.03;
+    this.fog.color.setHex(day.fog);
+    this.fog.density = day.haze;
+    this.keyDirection.set(-19, 27, 12);
+    if (this.driving && !night) this.keyDirection.copy(sunAt(time)).multiplyScalar(38);
+    updateNightSurfaces(this.world, night);
+    this.finish?.update(night, 0);
+    this.streets.update(night, this.props, this.rig.position);
+  }
+  lightingReport() {
+    let windows = 0, lamps = 0;
+    if (this.clock === 'night') this.world.traverseVisible((obj) => {
+      if (!(obj instanceof T.Mesh)) return;
+      for (const m of [obj.material].flat()) {
+        if (!m.userData.nightEmissive || !(m.emissiveIntensity > 0)) continue;
+        if (/^Facade_/.test(obj.name)) windows++;
+        if (/^Prop_\d_Light/.test(obj.name)) lamps++;
+      }
+    });
+    return { timeOfDay: this.clock, sunElevation: sunlight[this.clock].elevation,
+      physical: this.atmosphere.physical, preset: this.preset, clouds: this.atmosphere.clouds,
+      headlights: !!this.finish?.headlights, windows, lamps };
+  }
+  /** Shift exactly once, before traffic, ghost and camera read the new frame.
+   * Translate the smoothed camera too so a tile change cannot cause a snap. */
+  rebase(pose: DriveState) {
+    const old = this.origin.offset;
+    if (!this.origin.update(pose)) return;
+    this.camera.position.x += old.x - this.origin.offset.x;
+    this.camera.position.z += old.z - this.origin.offset.z;
+  }
+  placement(pose: DriveState) {
+    const o = this.origin.offset;
+    return { x: o.x, z: o.z, errorM: Math.max(
+      Math.hypot(this.rig.position.x + o.x - pose.x, this.rig.position.z + o.z - pose.z),
+      Math.hypot(this.world.position.x + o.x, this.world.position.z + o.z),
+    ) };
   }
   frame(t: number, plan: Readonly<WorldPlan>, pose: DriveState | undefined, view: number) {
     const r = this.renderer,
@@ -179,6 +224,7 @@ export class WorldRenderer {
     if (w !== this.w || h !== this.h || plan.pixelRatio !== r.getPixelRatio()) {
       r.setPixelRatio(plan.pixelRatio);
       r.setSize(w, h, false);
+      this.atmosphere.resize(w, h);
       c.aspect = w / h;
       this.w = w;
       this.h = h;
@@ -194,12 +240,12 @@ export class WorldRenderer {
     this.previous = t;
     if (this.driving) {
       if (!pose) return;
-      if (this.origin.update(pose)) this.snap = true;
       const o = this.origin.offset;
       this.world.position.set(-o.x, 0, -o.z);
       rig.position.set(pose.x - o.x, pose.y + 0.012, pose.z - o.z);
       rig.quaternion.fromArray(pose.quaternion);
       this.spin?.(pose.steer, pose.wheelSpin, this.brake);
+      this.finish?.update(this.clock === 'night', this.brake);
       const dx = Math.sin(pose.heading),
         dz = -Math.cos(pose.heading);
       const range = view === 1 ? -2.2 : view === 2 ? 11 : 6.7;
@@ -216,8 +262,9 @@ export class WorldRenderer {
       if (this.density !== plan.propDensity || this.priorCount !== this.props.size) {
         this.density = plan.propDensity;
         this.priorCount = this.props.size;
-        for (const [prop, threshold] of this.props) prop.visible = this.density >= threshold;
+        setPropDensity(this.props, this.density);
       }
+      this.streets.update(this.clock === 'night', this.props, rig.position);
     } else {
       const tall = w / h < 1.12;
       // Fixed horizon and a slow yaw reveal the front and one flank.
@@ -231,11 +278,14 @@ export class WorldRenderer {
     c.updateProjectionMatrix();
     this.sky.position.copy(c.position);
     this.light.target.position.copy(rig.position);
-    this.light.position.set(-19, 27, 12).add(rig.position);
-    r.render(this.scene, c);
+    this.light.position.copy(this.keyDirection).add(rig.position);
+    this.preset = plan.quality;
+    r.info.reset();
+    this.atmosphere.render(this.driving, this.preset, t * 0.001, dt);
   }
   dispose() {
     this.modelAbort?.abort();
+    this.atmosphere.dispose();
     dispose(this.scene);
     this.env.dispose();
     this.light.shadow.dispose();

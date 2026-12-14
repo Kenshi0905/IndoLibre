@@ -1,0 +1,4 @@
+/releases/cuttack/*.zip.* binary
+*.glb binary
+*.png binary
+*.bin binary

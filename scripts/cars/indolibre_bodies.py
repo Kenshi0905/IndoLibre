@@ -133,12 +133,82 @@ def wheels(glb, root, car, extras):
         disc.emit(glb, node, name+"_DISC", "Brake_Disc", (.064,.074,.084), .64)
 
 
+def rear_fascia(parts, gt, width, tail, belt, bottom, hem, inner):
+    """A central valance with open returns behind the two rear tyres."""
+    trim, paint = parts["Carbon_trim"], parts["Carpaint"]
+    alloy, lens = parts["Rim_Alloy"], parts["Taillight"]
+    lamp = belt-.18
+    # The diffuser and number plate sit between the tyres. Keep the outside
+    # corners clear so the contact patches are visible from the chase camera.
+    shoulder = hem - (.083 if gt else .072)
+    trim.box((0,(bottom+shoulder)*.5,tail+.017), (2*inner,shoulder-bottom,.056))
+    for side in (-1,1):
+        end = width-(.146 if gt else .175)
+        corner = (side*(end-.05),hem-.041,tail-.01)
+        edge = (side*inner,shoulder,tail-.017)
+        lip = (side*inner,bottom,tail-.011)
+        paint.face((0,0,-1), (0,hem,tail), (side*end,hem,tail), corner, edge, (0,shoulder,tail-.017))
+        trim.face((0,0,-1), corner, edge, lip)
+        trim.face((side,-1,0), (side*end,hem,tail), corner, lip, (side*inner,hem,tail))
+        # A stepped smoked lens with two separate light guides. Their optical
+        # centres stay aligned with the existing runtime brake-light haloes.
+        def lens_band(part, points, dz):
+            part.face((0,0,-1), *((side*width*u,lamp+v,tail-dz) for u,v in points))
+        if gt:
+            lens_band(trim, ((.273,.064),(.812,.064),(.766,-.081),(.352,-.081)),.012)
+            lens_band(lens, ((.311,.039),(.781,.039),(.771,.011),(.331,.011)),.024)
+            lens_band(lens, ((.738,.011),(.771,.011),(.746,-.058),(.712,-.058)),.024)
+            lens_band(lens, ((.388,-.019),(.69,-.019),(.679,-.046),(.403,-.046)),.024)
+            parts["Livery"].box((side*.356,1.359,-2.044),(.705,.016,.006))
+        else:
+            lens_band(trim, ((.327,.078),(.769,.078),(.789,-.097),(.361,-.097)),.012)
+            lens_band(lens, ((.35,.057),(.749,.057),(.754,.012),(.361,.012)),.024)
+            lens_band(lens, ((.371,-.021),(.606,-.021),(.608,-.071),(.38,-.071)),.024)
+            lens_band(alloy, ((.63,-.021),(.757,-.021),(.762,-.071),(.632,-.071)),.024)
+
+        # Metallic exhaust sleeves with a recessed, dark bore.
+        x, y = side*(.433 if gt else .36), bottom+(.093 if gt else .05)
+        radius = .058 if gt else .041
+        def rim(i, scale, z):
+            angle = tau*i/16
+            return x+radius*scale*cos(angle), y+radius*scale*sin(angle), z
+        for i in range(16):
+            z = tail-.0825
+            outward = (cos(tau*(i+.5)/16),sin(tau*(i+.5)/16),0)
+            parts["Exhaust"].face(outward, rim(i,1,z),rim(i+1,1,z),rim(i+1,1,tail),rim(i,1,tail))
+            parts["Exhaust"].face((-outward[0],-outward[1],0),rim(i,.78,z),rim(i+1,.78,z),
+                                  rim(i+1,.78,z+.012),rim(i,.78,z+.012))
+            alloy.face((0,0,-1),rim(i,1,z),rim(i+1,1,z),rim(i+1,.78,z),rim(i,.78,z))
+            trim.face((0,0,-1),(x,y,z+.012),rim(i,.78,z+.012),rim(i+1,.78,z+.012))
+    if gt:
+        # The fins follow the ramp up from the original 64 mm skid clearance.
+        pitch = -.245
+        fin_y = .064 + .067*cos(pitch) - .31*sin(pitch)
+        for i in range(-2,3):
+            trim.box((i*.148,fin_y,tail+.266),(.022,.134,.62),pitch)
+        lens.box((0,shoulder-.048,tail-.03),(.115,.037,.018))
+        trim.box((0,lamp-.017,tail-.008),(.626,.045,.022))
+        alloy.box((0,lamp-.017,tail-.022),(.126,.028,.009))
+        parts["Livery"].box((0,shoulder+.017,tail-.02),(2*inner,.017,.012))
+    else:
+        trim.box((0,lamp-.047,tail-.007),(.529,.16,.022))
+        alloy.box((0,lamp+.038,tail-.024),(.447,.018,.015))
+        paint.box((0,shoulder-.014,tail-.016),(2*inner,.028,.056))
+        parts["Plate"].box((0,lamp-.05,tail-.022),(.417,.105,.008))
+
+
 def body(parts, car):
     gt = car.gt
     half = car.wheelbase/2
     width, floor = (1.024,.079) if gt else (.851,.156)
     nose, tail = (2.17,-2.07) if gt else (2.10,-2.22)
     belt, roof = (.784,1.231) if gt else (.925,1.51)
+    hem, tail_inner = (.473,.56) if gt else (.588,.456)
+    tail_floor = .208 if gt else .366
+    tub_inner = width-(.37 if gt else .24)
+    def sill(z):
+        f = max(0., (-half-z)/(-half-tail))
+        return tub_inner+(tail_inner-tub_inner)*f, floor+(tail_floor-floor)*f
     # Hood, boot and lower corners, including real openings above all four tyres.
     paint, trim, glass = parts["Carpaint"], parts["Carbon_trim"], parts["Window_Glass"]
     radii = car.tyre_radius
@@ -152,6 +222,8 @@ def body(parts, car):
         r = radii[int(z<0)]
         dz, gap = abs(abs(z)-half), r+.044
         arch = r+sqrt(max(0, gap*gap-dz*dz)) if dz < gap+1e-5 else floor
+        if z < -half-gap:
+            arch = max(arch, hem-.46*(z-tail))
         tip = max(0., (z-nose+.43)/.43, (tail+.37-z)/.37)
         w = width - tip*tip*(.146 if gt else .175)
         h = belt - max(0.,z-1.63)*(.43 if gt else .36) - max(0.,-1.68-z)*.12
@@ -170,11 +242,15 @@ def body(parts, car):
                 paint.face(v, first[k],first[k+1],second[k+1],second[k])
             # Black wheel tubs, with an inset floor to leave room for tyre travel.
             a,b = first[0],second[0]
-            inner = side*(width-(.37 if gt else .24))
-            trim.face((0,-1,0), a,b,(inner,b[1],zb),(inner,a[1],za))
-            trim.face((side,0,0), (inner,b[1],zb),(inner,a[1],za),(inner,floor,za),(inner,floor,zb))
+            wa, fa = sill(za)
+            wb, fb = sill(zb)
+            ia, ib = side*wa, side*wb
+            trim.face((0,-1,0), a,b,(ib,b[1],zb),(ia,a[1],za))
+            trim.face((side,0,0), (ib,b[1],zb),(ia,a[1],za),(ia,fa,za),(ib,fb,zb))
+            if za < -half:
+                trim.face((0,-1,0), (0,fa,za),(ia,fa,za),(ib,fb,zb),(0,fb,zb))
         for z,n in ((nose,1),(tail,-1)):
-            paint.face((0,0,n), (0,floor,z), *outline(z,side))
+            paint.face((0,0,n), (0,floor if n==1 else hem,z), *outline(z,side))
         # Side skirts, mirror stalks and integrated light signatures.
         trim.box((side*width, floor+.026,0), (.035,.055,1.76))
         trim.box((side*(width-.086),belt+.087,.525), (.298,.036,.074))
@@ -184,9 +260,6 @@ def body(parts, car):
         trim.box((side*width*.609,lamp_y,nose+.004), (width*.35,.106,.027))
         parts["Headlight"].box((side*width*.609,lamp_y+.018,nose+.021), (width*.31,.026,.012))
         parts["Headlight"].box((side*width*.748,lamp_y-.011,nose+.021), (.029,.058,.012))
-        trim.box((side*width*.549,belt-.193,tail-.002), (width*.459,.111,.028))
-        parts["Taillight"].box((side*width*.549,belt-.18,tail-.024), (width*.4,.044,.025))
-        parts["Exhaust"].box((side*.49,floor+.071,tail-.034), (.135,.065,.097))
         if gt:
             # Side flash, split racing stripes and endplates.
             for k in range(3):
@@ -201,15 +274,12 @@ def body(parts, car):
                 trim.box((side*(width+.009),belt-.153,z),(.024,.033,.16))
             trim.box((side*(width+.003),floor+.224,0),(.006,.014,1.754))
             trim.box((side*(width+.002),belt-.38,-.39),(.005,.666,.009))
-    trim.box((0,floor+.036,(nose+tail)/2), (2*(width-(.37 if gt else .24)),.072,nose-tail))
+    trim.box((0,floor+.036,(nose-half)/2), (2*tub_inner,.072,nose+half))
     trim.box((0,floor+.163,nose+.007), (width*1.19,.21,.052))
-    trim.box((0,floor+.174,tail-.011), (width*1.55,.171,.034))
-    parts["Rim_Alloy"].box((0,belt-.217,tail-.034), (.348,.036,.027))
+    rear_fascia(parts, gt, width, tail, belt, tail_floor, hem, tail_inner)
     if gt:
         trim.box((0,1.354,-1.899),(1.87,.05,.285),-.093)
         trim.box((0,floor+.012,nose-.104),(1.92,.035,.337))
-        for i in range(-3,4):
-            trim.box((i*.167,floor+.083,tail+.13),(.024,.179,.375),.046)
         for i in range(4):
             trim.box((0,belt+.029,1.027+.094*i),(.62,.018,.045))
         for i in range(-2,3):
@@ -227,8 +297,17 @@ def body(parts, car):
     top, bottom = width*.635, width*.89
     back, front = (-1.493,.894) if gt else (-1.59,.96)
     rear_top, front_top = (-.762,.055) if gt else (-1.078,.239)
-    for z,zt,n in ((back,rear_top,-1),(front,front_top,1)):
-        glass.face((0,1,n),(-bottom,belt,z),(bottom,belt,z),(top,roof,zt),(-top,roof,zt))
+    # A dark parcel shelf shields the painted deck under the rear glass.
+    parts["Interior"].box((0,belt+.032,(back-.65)*.5),(bottom*1.86,.017,-back-.71))
+    def pane(u, v):
+        return (u*(bottom+(top-bottom)*v), belt+(roof-belt)*v, back+(rear_top-back)*v)
+    for v0,v1 in ((0,.082),(.945,1)):
+        trim.face((0,1,-1),pane(-1,v0),pane(1,v0),pane(1,v1),pane(-1,v1))
+    for side in (-1,1):
+        trim.face((0,1,-1),pane(side,.082),pane(side*.94,.082),
+                  pane(side*.94,.945),pane(side,.945))
+    glass.face((0,1,-1),pane(-.94,.082),pane(.94,.082),pane(.94,.945),pane(-.94,.945))
+    glass.face((0,1,1),(-bottom,belt,front),(bottom,belt,front),(top,roof,front_top),(-top,roof,front_top))
     paint.face((0,1,0),(-top,roof,rear_top),(top,roof,rear_top),(top,roof,front_top),(-top,roof,front_top))
     for side in (-1,1):
         x, xt = side*bottom, side*top
@@ -255,7 +334,8 @@ def make_glb(car):
     palette = {
         "Carpaint": ((.82,.858,.90) if car.gt else (.382,.514,.734),.0,.29),
         "Livery": ((.0,.30,.298),.0,.31),
-        "Window_Glass": ((.034,.067,.106,.58),.0,.14),
+        "Window_Glass": ((.019,.041,.066,.90),.0,.14),
+        "Plate": ((.68,.68,.63),.12,.48),
         "Carbon_trim": ((.016,.021,.029),.0,.49),
         "Rim_Alloy": ((.27,.29,.33),.85,.26),
         "Exhaust": ((.084,.088,.093),.8,.34),

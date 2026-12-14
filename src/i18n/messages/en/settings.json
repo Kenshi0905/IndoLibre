@@ -1,0 +1,1614 @@
+{
+  "screen": {
+    "title": "Settings",
+    "dialogLabel": "Settings",
+    "detailLabel": "Settings detail level",
+    "simple": "Simple",
+    "advanced": "Advanced",
+    "close": "Close",
+    "categoriesLabel": "Settings categories",
+    "sectionsLabel": "{category} sections",
+    "paneLabel": "{category}: {tab}",
+    "noAdvancedHere": "No advanced settings on this page",
+    "moreInAdvanced": "More settings in Advanced",
+    "steeringInAdvanced": "Steering help is in Advanced",
+    "categories": {
+      "driving": "Driving",
+      "controls": "Controls",
+      "ffb": "Force feedback",
+      "display": "Display",
+      "audio": "Audio",
+      "profile": "Profile and data"
+    },
+    "tabs": {
+      "driving": {
+        "assists": "Assists",
+        "steering": "Steering help"
+      },
+      "controls": {
+        "device": "Device",
+        "keyboard": "Keyboard",
+        "controller": "Controller",
+        "wheel": "Wheel",
+        "touch": "Touch"
+      },
+      "ffb": {
+        "main": "Force feedback"
+      },
+      "display": {
+        "graphics": "Graphics",
+        "hud": "HUD",
+        "camera": "Camera",
+        "interface": "Interface",
+        "screens": "Screens"
+      },
+      "audio": {
+        "main": "Audio"
+      },
+      "profile": {
+        "driver": "Driver",
+        "account": "Account",
+        "data": "Data"
+      }
+    },
+    "prompts": {
+      "move": "Move",
+      "change": "Change",
+      "tabs": "Tabs",
+      "resetRow": "Reset row",
+      "showAdvanced": "Show advanced",
+      "showSimple": "Show simple",
+      "back": "Back"
+    }
+  },
+  "field": {
+    "resetRow": "Reset {setting} to default",
+    "reset": "Reset",
+    "resetTitle": "Reset {card}?",
+    "resetConfirm": "Reset",
+    "resetBody": "Resets {what} to defaults.",
+    "resetBodyDefault": "Resets these settings to defaults.",
+    "showAdvanced": "Show advanced"
+  },
+  "values": {
+    "off": "Off",
+    "linear": "Linear",
+    "progressive": "Progressive {value}",
+    "aggressive": "Aggressive {value}",
+    "raw": "Raw",
+    "fullLock": "{value}, full lock"
+  },
+  "off": {
+    "triggerPedals": "Requires trigger pedals",
+    "touchScreen": "Requires a touch screen",
+    "mouseSteer": "Requires Mouse steering",
+    "mousePedals": "Requires Mouse pedals"
+  },
+  "rows": {
+    "assistLevel": {
+      "label": "Assist level",
+      "options": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "sim": "Sim"
+      },
+      "details": {
+        "beginner": "Full TC & ABS, racing line, steering assist",
+        "intermediate": "TC & ABS, racing line",
+        "sim": "No racing line; TC and ABS where fitted"
+      }
+    },
+    "assistPreset": {
+      "label": "Traction control & ABS",
+      "options": {
+        "pro": "Car’s own",
+        "semi_pro": "TC + ABS",
+        "assisted": "Full"
+      }
+    },
+    "racingLine": {
+      "label": "Racing line",
+      "hint": "Key {key}",
+      "roomHeld": {
+        "off": "Off for everyone (set by the room host)",
+        "zones": "Braking zones only (set by the room host)"
+      }
+    },
+    "racingLineShows": {
+      "label": "Line shows",
+      "hint": "Braking zones only shows lift and braking points with a short lead-in",
+      "options": {
+        "full": "Whole line",
+        "zones": "Braking zones"
+      }
+    },
+    "racingLineFollowsGrip": {
+      "label": "Braking points follow grip",
+      "hint": "Adjusts the line, target speed and braking cue to current grip: earlier in the wet, with more fuel, or on cold or worn tyres. Does not affect the car or AI."
+    },
+    "racingLineLength": {
+      "label": "Length ahead",
+      "hint": "Shorter lines are lighter to render",
+      "options": {
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long",
+        "lap": "Whole lap"
+      }
+    },
+    "racingLineOpacity": {
+      "label": "Opacity"
+    },
+    "racingLineColour": {
+      "label": "Colour",
+      "hint": "One colour: brighter where you lift and brake",
+      "options": {
+        "braking": "Green, amber, red",
+        "single": "One colour"
+      }
+    },
+    "racingLineShape": {
+      "label": "Shape",
+      "options": {
+        "dashes": "Dashes",
+        "chevrons": "Chevrons",
+        "ribbon": "Ribbon"
+      }
+    },
+    "racingLineWarning": {
+      "label": "Braking warning",
+      "hint": "How early the line turns amber before a braking point; the braking point itself does not move",
+      "options": {
+        "early": "Early",
+        "normal": "Normal",
+        "late": "Late"
+      }
+    },
+    "trackEdges": {
+      "label": "Track-edge lines",
+      "hint": "Thin lines marking both edges of the track ahead. Shown in the pit lane only when Pit guide is on."
+    },
+    "trackEdgeColour": {
+      "label": "Edge line colour",
+      "options": {
+        "white": "White",
+        "braking": "Braking colour"
+      }
+    },
+    "pitGuide": {
+      "label": "Pit guide",
+      "hint": "Draws a guide line from the racing line into your pit box after you call Box this lap on the Pit page."
+    },
+    "autoGearbox": {
+      "label": "Automatic gearbox",
+      "hint": "Manual keys: {up} / {down}"
+    },
+    "autoOvertake": {
+      "label": "Automatic Overtake",
+      "hint": "2026 F1: automatically deploys an earned Overtake on straights at lower power than pressing {key}."
+    },
+    "autoClutch": {
+      "label": "Auto clutch",
+      "hint": "Operates the clutch automatically to prevent stalling. Off uses a manual clutch; older cars with a foot clutch will stall if you stop in gear.",
+      "off": {
+        "gearbox": "Requires manual gearbox",
+        "wheel": "Bind clutch under Controls > Wheel",
+        "controller": "Bind clutch under Controls > Controller",
+        "touch": "Unavailable with touch controls",
+        "keyboard": "Bind clutch under Controls > Keyboard"
+      },
+      "overridden": {
+        "gearbox": "Temporarily overridden (requires manual gearbox). Turn on to restore default.",
+        "wheel": "Temporarily overridden (bind clutch under Controls > Wheel). Turn on to restore default.",
+        "controller": "Temporarily overridden (bind clutch under Controls > Controller). Turn on to restore default.",
+        "touch": "Temporarily overridden (unavailable with touch controls). Turn on to restore default.",
+        "keyboard": "Temporarily overridden (bind clutch under Controls > Keyboard). Turn on to restore default."
+      }
+    },
+    "gamepadAssist": {
+      "label": "Controller steering assist",
+      "hint": "Limits lock to front tyre grip and catches slides"
+    },
+    "exitAssist": {
+      "label": "Throttle help",
+      "hint": "Modulates throttle on rear slip (keyboard, TC off)"
+    },
+    "brakeAssist": {
+      "label": "Brake help",
+      "hint": "Modulates brake on lock-up (keyboard, ABS off)"
+    },
+    "realism": {
+      "label": "Simulation realism"
+    },
+    "launch": {
+      "label": "Launch"
+    },
+    "ghost": {
+      "label": "Best-lap ghost"
+    },
+    "steeringPreset": {
+      "label": "Preset",
+      "custom": "Custom",
+      "options": {
+        "custom": "Custom"
+      }
+    },
+    "pedalAssistStrength": {
+      "label": "Pedal help strength",
+      "hint": "How early and how much Throttle help and Brake help back off key input"
+    },
+    "mouseSteer": {
+      "label": "Mouse steering",
+      "hint": "Key {key}"
+    },
+    "mouseSteerTravel": {
+      "label": "Steering travel",
+      "hint": "Mouse distance from centre for full lock. Lower values are more sensitive."
+    },
+    "mousePedals": {
+      "label": "Mouse pedals",
+      "hint": "Move up from screen centre for throttle, down for brake",
+      "buttonsHint": "Left button for throttle, right button for brake",
+      "options": {
+        "height": "Mouse height",
+        "buttons": "Buttons"
+      }
+    },
+    "mouseButtonShift": {
+      "label": "Mouse buttons shift",
+      "hint": "Left button shifts down, right button shifts up"
+    },
+    "mousePedalTravel": {
+      "label": "Pedal travel",
+      "hint": "Mouse distance from centre for full throttle or brake"
+    },
+    "mousePedalDeadzone": {
+      "label": "Centre dead zone",
+      "hint": "Vertical zone around screen centre with no pedal input"
+    },
+    "mousePedalInvert": {
+      "label": "Invert pedals",
+      "hint": "Down for throttle, up for brake"
+    },
+    "throttleRiseS": {
+      "label": "Throttle rise"
+    },
+    "brakeRiseS": {
+      "label": "Brake rise"
+    },
+    "steerRiseS": {
+      "label": "Steering smoothing",
+      "hint": "Lower is sharper"
+    },
+    "steerReturnS": {
+      "label": "Steering return"
+    },
+    "steerSensitivity": {
+      "label": "Steering sensitivity",
+      "hint": "Lower turns in more gently on a key tap"
+    },
+    "halfThrottle": {
+      "label": "Half throttle"
+    },
+    "halfBrake": {
+      "label": "Half brake"
+    },
+    "rumble": {
+      "label": "Vibration"
+    },
+    "steeringRate": {
+      "label": "Steering speed"
+    },
+    "deadzone": {
+      "label": "Inner dead zone"
+    },
+    "outerDeadzone": {
+      "label": "Outer dead zone"
+    },
+    "linearity": {
+      "label": "Stick linearity",
+      "hint": "Above 1 softens centre"
+    },
+    "throttleGamma": {
+      "label": "Throttle curve",
+      "hint": "Above 1 softens low input"
+    },
+    "brakeGamma": {
+      "label": "Brake curve",
+      "hint": "Above 1 softens light braking"
+    },
+    "stickPedalDeadzone": {
+      "label": "Pedal stick dead zone",
+      "off": "Requires stick pedals"
+    },
+    "triggerRumble": {
+      "label": "Trigger rumble",
+      "hint": "Slip, ABS and wheelspin feedback in triggers"
+    },
+    "triggerSlipAlwaysOn": {
+      "label": "Trigger slip with ABS/TC on",
+      "off": "Requires Trigger rumble"
+    },
+    "freeLook": {
+      "label": "Look with right stick",
+      "hint": "Turns your head in in-car views; release to look ahead",
+      "offStickPedals": "Right stick is mapped to pedals",
+      "offSteerStick": "Right stick is mapped to steering"
+    },
+    "freeLookRange": {
+      "label": "Look range",
+      "off": "Requires Look with right stick"
+    },
+    "freeLookInvertY": {
+      "label": "Invert look up and down"
+    },
+    "steerStick": {
+      "label": "Steer with",
+      "hintRight": "Right-stick look is disabled while it steers",
+      "hintRightPedals": "Stick pedals move to the left stick, and right-stick look is disabled while it steers",
+      "hintPhoneTilt": "Phone tilt is active; both sticks are free for pedals",
+      "options": {
+        "left": "Left stick",
+        "right": "Right stick"
+      }
+    },
+    "steerDeadzone": {
+      "label": "Centre dead zone"
+    },
+    "steerSmoothingS": {
+      "label": "Input filter"
+    },
+    "wheelBrakeGamma": {
+      "label": "Brake curve",
+      "hint": "1.0 for load cell · 1.3 to 1.6 for potentiometers"
+    },
+    "touchMode": {
+      "label": "Touch controls",
+      "options": {
+        "auto": "Auto",
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "touchLayout": {
+      "label": "Touch style",
+      "hint": "Analogue drag sliders, on-screen steering wheel, or digital buttons",
+      "off": "Touch controls are off",
+      "options": {
+        "sliders": "Sliders",
+        "wheel": "Wheel",
+        "buttons": "Buttons"
+      }
+    },
+    "touchPreset": {
+      "label": "Control style",
+      "options": {
+        "tiltAuto": "Tilt, auto pedals",
+        "tilt": "Tilt and pedals",
+        "sliders": "Sliders",
+        "wheel": "Wheel",
+        "buttons": "Buttons"
+      },
+      "details": {
+        "tiltAuto": "Tilt to steer with automatic throttle and corner braking; tap brake to slow more",
+        "tilt": "Tilt to steer with brake and throttle pedals",
+        "sliders": "Drag to steer with brake and throttle pedals",
+        "wheel": "On-screen steering wheel with brake and throttle pedals",
+        "buttons": "Steering, brake and throttle buttons with steering assist"
+      }
+    },
+    "touchAutoThrottle": {
+      "label": "Auto accelerate",
+      "hint": "Accelerates automatically; braking lifts the throttle"
+    },
+    "touchAutoBrake": {
+      "label": "Auto brake",
+      "hint": "Brakes automatically for corners. Low brakes lightly and late; High applies full braking.",
+      "options": {
+        "off": "Off",
+        "low": "Low",
+        "high": "High"
+      }
+    },
+    "tiltSteer": {
+      "label": "Tilt to steer"
+    },
+    "tiltRangeDeg": {
+      "label": "Tilt range",
+      "hint": "Tilt angle each way for full lock",
+      "off": "Requires Tilt to steer"
+    },
+    "tiltLinearity": {
+      "label": "Tilt curve",
+      "hint": "Higher values give finer control near centre while keeping full lock at your tilt range"
+    },
+    "tiltDeadZoneDeg": {
+      "label": "Tilt dead zone",
+      "hint": "Minimum tilt before steering responds. Lower this if small tilts don't register."
+    },
+    "tiltInvert": {
+      "label": "Invert tilt",
+      "hint": "Swaps left and right"
+    },
+    "phoneTilt": {
+      "label": "Steer with phone tilt",
+      "hint": "For clip-on phone controllers (such as Razer Kishi or Backbone): tilt to steer while keeping pedals and buttons on the controller. Disables left-stick steering."
+    },
+    "touchSteerSensitivity": {
+      "label": "Steering sensitivity",
+      "hint": "Higher values reach full lock with less thumb movement on the slider or wheel",
+      "offTilt": "Turn off Tilt to steer to adjust touch steering",
+      "offButtons": "Applies to Sliders or Wheel style"
+    },
+    "touchSize": {
+      "label": "Size",
+      "hint": "Scales pedals, steering and driving buttons together"
+    },
+    "touchInset": {
+      "label": "Distance from edge",
+      "hint": "Moves controls inward from the screen edges"
+    },
+    "touchLift": {
+      "label": "Height",
+      "hint": "Moves controls higher up the screen"
+    },
+    "touchOpacity": {
+      "label": "Opacity",
+      "hint": "Lower values make controls more transparent without changing how they respond."
+    },
+    "ffbEnabled": {
+      "label": "Force feedback"
+    },
+    "ffbGain": {
+      "label": "Strength",
+      "hintPerCar": "Overridden by per-car gain ({gain}) below",
+      "hintOwn": "Editing per-car strength for {car} (set from the force meter). Global strength is {global}."
+    },
+    "ffbDamping": {
+      "label": "Damping"
+    },
+    "ffbKerb": {
+      "label": "Kerb vibration"
+    },
+    "ffbAbs": {
+      "label": "ABS vibration"
+    },
+    "ffbSlip": {
+      "label": "Slip vibration",
+      "hint": "Browser connection only"
+    },
+    "ffbShift": {
+      "label": "Shift warning",
+      "hint": "Browser connection only"
+    },
+    "ffbCurve": {
+      "label": "Force curve",
+      "hint": "+ boosts light forces for more weight around centre; − keeps them light to preserve headroom for peak loads"
+    },
+    "ffbMinForce": {
+      "label": "Minimum force",
+      "hint": "Eliminates centre dead zone",
+      "hintPerCar": "Overridden by per-car minimum force",
+      "hintOwn": "Editing per-car minimum force for {car}. Global minimum force is {global}."
+    },
+    "ffbFilterS": {
+      "label": "Smoothing"
+    },
+    "ffbDownforceComp": {
+      "label": "Downforce compensation",
+      "hint": "Reduces high-speed aero clipping"
+    },
+    "ffbFriction": {
+      "label": "Friction",
+      "hint": "Hardware wheel effect"
+    },
+    "ffbInertia": {
+      "label": "Inertia",
+      "hint": "Hardware wheel effect"
+    },
+    "ffbCollisionGuard": {
+      "label": "Collision protection",
+      "hint": "Caps impact force spikes"
+    },
+    "revLeds": {
+      "label": "Rev lights"
+    },
+    "quality": {
+      "label": "Quality",
+      "options": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "ultra": "Ultra (beta)"
+      },
+      "details": {
+        "low": "No shadows or bloom, lower resolution",
+        "medium": "Shadows, no bloom",
+        "mediumTouch": "Shadows, no bloom or MSAA",
+        "high": "Full effects",
+        "highTouch": "Full effects except MSAA",
+        "ultra": "Full effects on WebGPU"
+      },
+      "weakHigh": "High may run slowly on this GPU; Low is recommended.",
+      "weakUltra": "Ultra may run slowly on this GPU; Low is recommended.",
+      "softwareSlow": "Hardware acceleration is off, so performance will be slow; Low is recommended."
+    },
+    "sharpLow": {
+      "label": "Sharp Low",
+      "hint": "Renders Low preset at Medium resolution",
+      "hintAuto": "Renders Low preset at Medium resolution; Automatic quality may turn it off",
+      "off": "Requires Quality set to Low"
+    },
+    "upscale": {
+      "label": "Upscaling",
+      "hint": "Renders at a lower resolution and reconstructs detail across frames",
+      "options": {
+        "native": "Native",
+        "quality": "Quality",
+        "balanced": "Balanced",
+        "performance": "Performance"
+      }
+    },
+    "renderScale": {
+      "label": "Render resolution"
+    },
+    "sharpen": {
+      "label": "Sharpen",
+      "hint": "Sharpens edges and track surface detail after scaling"
+    },
+    "fpsCap": {
+      "label": "Frame rate",
+      "hint": "No limit matches your display's refresh rate. A lower cap reduces heat and steadies frame pacing.",
+      "options": {
+        "full": "No limit",
+        "fps": "{fps} fps"
+      }
+    },
+    "autoQuality": {
+      "label": "Automatic quality",
+      "hint": "Steps down graphics during frame drops, never above your chosen preset",
+      "hintLowered": "Scaled down: {what}"
+    },
+    "autoQualityMinScale": {
+      "label": "Lowest resolution",
+      "hint": "Automatic quality will not lower Render resolution below this",
+      "hintLow": "Resolution stays fixed; Low has no effects left to reduce",
+      "hintEffects": "Resolution stays fixed; only effects step down",
+      "off": "Requires Automatic quality"
+    },
+    "driverBody": {
+      "label": "Driver body",
+      "hint": "Applies to in-car views only. The driver is always shown in exterior, replay and Trackside TV views."
+    },
+    "carMirrors": {
+      "label": "Car mirrors (3D)",
+      "hint": "The mirrors on the car itself: wing mirrors, the interior mirror, a rear-view screen. Off, their glass is dark and the game saves a render pass, which helps most on phones. The rear-view strip at the top of the screen is a separate setting: Virtual mirror (HUD), under Display > HUD."
+    },
+    "hudScale": {
+      "label": "Size"
+    },
+    "deltaBar": {
+      "label": "Delta bar"
+    },
+    "lapSummary": {
+      "label": "Lap summary"
+    },
+    "virtualMirror": {
+      "label": "Virtual mirror (HUD)",
+      "hint": "The rear-view strip at the top of the screen. Auto shows it when other cars are on track (races and online rooms), in views where the car's mirrors aren't visible, and in chase views during a race. The mirrors on the car itself are a separate setting: Car mirrors (3D), under Display > Graphics.",
+      "options": {
+        "auto": "Auto",
+        "always": "Always",
+        "off": "Off"
+      }
+    },
+    "radar": {
+      "label": "Proximity radar"
+    },
+    "showPlayerNames": {
+      "label": "Player nameplates"
+    },
+    "preRaceShow": {
+      "label": "Career pre-race show",
+      "hint": "Pre-race intro before each career round showing the circuit, weather, tyres and grid. Press Space to skip or Enter to start."
+    },
+    "fullPodium": {
+      "label": "Full-screen podium",
+      "hint": "Shows the top three on the podium, top ten and fastest lap after an AI race. Press any key to close."
+    },
+    "raceEventCards": {
+      "label": "Race event cards",
+      "hint": "Shows driver cards in AI races for wins, lead changes, fastest laps, pit stops and retirements, plus battle forecast banners."
+    },
+    "noticeSize": {
+      "label": "Race notices",
+      "hint": "Compact shows track-limit, flag and penalty notices as one slim line, without the detail line.",
+      "options": {
+        "full": "Full",
+        "compact": "Compact"
+      }
+    },
+    "raceMessages": {
+      "label": "Race messages",
+      "hint": "Penalties only hides yellow and green flag notices, \"Track clear\" and the off-track notice. Penalties, warnings, blue flags and disqualifications always show.",
+      "options": {
+        "all": "All",
+        "penalties": "Penalties only"
+      }
+    },
+    "boardWidget": {
+      "label": "Lap board",
+      "options": {
+        "lapEnd": "At lap end",
+        "open": "Open",
+        "closed": "Closed"
+      }
+    },
+    "engineeringTelemetry": {
+      "label": "Suspension & aero telemetry",
+      "hint": "Live wheel grip, bumpstop travel, ride height, aero balance and diff lock"
+    },
+    "inputTrace": {
+      "label": "Input trace"
+    },
+    "towerGaps": {
+      "label": "Timing tower gaps",
+      "options": {
+        "interval": "Interval",
+        "leader": "To leader"
+      }
+    },
+    "mapMode": {
+      "label": "Map mode",
+      "options": {
+        "full": "Full lap",
+        "local": "Zoomed"
+      }
+    },
+    "splitGaps": {
+      "label": "Split gaps"
+    },
+    "mfdAutoCollapse": {
+      "label": "MFD auto-fold"
+    },
+    "camera": {
+      "label": "Default view",
+      "hint": "Key {key}"
+    },
+    "cockpitFovDeg": {
+      "label": "Field of view",
+      "hintCarOwn": "Using each car's default",
+      "hintCarDefault": "Car default: {degrees}°",
+      "valueCar": "{value}° (car)",
+      "offTrueFov": "Set by True field of view in Screens"
+    },
+    "headMovement": {
+      "label": "Head movement",
+      "options": {
+        "natural": "Natural",
+        "static": "Locked"
+      }
+    },
+    "wheelScreen": {
+      "label": "Wheel screen",
+      "hint": "Display page on the LC26 and LC25 steering wheel",
+      "options": {
+        "standard": "Standard",
+        "blue": "Blue"
+      },
+      "offCar": "LC26 and LC25 only",
+      "offCopy": "Only on librecorsa.org and in the app"
+    },
+    "helmetCam": {
+      "label": "Helmet cam",
+      "hint": "Moves the view with braking, cornering and bumps; open cockpits also shake at speed. May cause motion sickness.",
+      "offLocked": "Requires Natural head movement"
+    },
+    "helmetCamStrength": {
+      "label": "Helmet cam strength",
+      "off": "Requires Helmet cam"
+    },
+    "language": {
+      "label": "Language",
+      "options": {
+        "auto": "Automatic"
+      },
+      "details": {
+        "auto": "Your browser's language"
+      }
+    },
+    "speedUnit": {
+      "label": "Speed"
+    },
+    "temperatureUnit": {
+      "label": "Temperature"
+    },
+    "pressureUnit": {
+      "label": "Tyre pressure"
+    },
+    "uiScale": {
+      "label": "Interface size"
+    },
+    "palette": {
+      "label": "Colour-blind palette",
+      "options": {
+        "standard": "Standard",
+        "protan": "Red-weak",
+        "deutan": "Green-weak",
+        "tritan": "Blue-weak"
+      },
+      "details": {
+        "protan": "Protanopia and protanomaly",
+        "deutan": "Deuteranopia and deuteranomaly",
+        "tritan": "Tritanopia and tritanomaly"
+      }
+    },
+    "volume": {
+      "label": "Master volume"
+    },
+    "kerbs": {
+      "label": "Kerbs"
+    },
+    "muted": {
+      "label": "Mute",
+      "hint": "Key {key}"
+    },
+    "drsBeep": {
+      "label": "DRS beeps"
+    },
+    "drsCloseBeep": {
+      "label": "DRS close cue"
+    },
+    "shiftBeep": {
+      "label": "Shift beep"
+    },
+    "spotter": {
+      "label": "Spotter",
+      "hint": "Calls out nearby cars alongside you (car left, car right, three wide, clear)",
+      "off": "Spotter is off"
+    },
+    "spotterVolume": {
+      "label": "Spotter volume"
+    },
+    "spotterVoice": {
+      "label": "Spotter voice"
+    },
+    "spotterRadio": {
+      "label": "Radio sound",
+      "hint": "Filters spotter audio like team radio, with a click before each call"
+    },
+    "musicOn": {
+      "label": "Music"
+    },
+    "menuMusic": {
+      "label": "Menu music"
+    },
+    "raceMusicOn": {
+      "label": "Music while driving"
+    },
+    "raceMusic": {
+      "label": "Race music",
+      "hint": "Skip track: {key}",
+      "off": "Music while driving is off"
+    },
+    "replayMusic": {
+      "label": "Results & replay music"
+    },
+    "uiSound": {
+      "label": "Interface sound",
+      "hint": "Soft sounds as you move through the menus. Never while driving.",
+      "off": "Interface sound is off"
+    },
+    "uiSoundSet": {
+      "label": "Sound set",
+      "options": {
+        "felt": "Felt piano",
+        "desk": "Desk",
+        "marimba": "Marimba",
+        "synth": "Synth"
+      },
+      "details": {
+        "felt": "A real upright piano, played softly",
+        "desk": "Taps, clicks and switches, no notes",
+        "marimba": "A real marimba with soft mallets",
+        "synth": "Soft glass bells, made by the game itself"
+      }
+    },
+    "uiSoundVolume": {
+      "label": "Interface volume"
+    },
+    "autoUpload": {
+      "label": "Auto-upload best laps"
+    },
+    "anonymousUsage": {
+      "label": "Share anonymous usage stats",
+      "hint": "Sends aggregate counts of circuits, cars, drive time and open tabs. No name, account or ID is sent."
+    },
+    "telemetryOut": {
+      "label": "UDP telemetry",
+      "hint": "Sends live telemetry to a local bridge for dashboards and bass shakers"
+    },
+    "practiceDamage": {
+      "label": "Practice damage",
+      "hints": {
+        "off": "No damage in practice or time trial",
+        "reduced": "Half damage; a wrecked car resets to a flying lap, repaired",
+        "full": "Full race damage; a wrecked car resets to a flying lap, repaired"
+      }
+    },
+    "screensMode": {
+      "label": "Screens",
+      "hint": "Renders a separate view on each of three monitors, with menus and HUD on the centre screen. Span the game across all three with NVIDIA Surround or AMD Eyefinity.",
+      "options": {
+        "single": "One",
+        "triple": "Three"
+      }
+    },
+    "screenSize": {
+      "label": "Screen size",
+      "hint": "Diagonal display size of a single screen (spec size)",
+      "value": "{value} in"
+    },
+    "screenDistance": {
+      "label": "Distance to screen",
+      "hint": "Straight-line distance from your eyes to the centre screen"
+    },
+    "screenBezel": {
+      "label": "Bezel",
+      "hint": "Width of one side bezel. Set to 0 if Surround or Eyefinity already compensates for bezels, or negative when using bezel-free kits."
+    },
+    "sideAngle": {
+      "label": "Side screen angle",
+      "hint": "Angle of the side screens relative to the centre screen. At {degrees}°, their centres face you directly.",
+      "valueFacing": "{value}° (facing you)"
+    },
+    "eyeHeight": {
+      "label": "Eye height",
+      "hint": "Eye height above (+) or below (−) the vertical centre of the screen"
+    },
+    "trueFov": {
+      "label": "True field of view",
+      "hint": "Matches in-car views to the exact field of view framed by your screens. When off, uses Field of view in Camera."
+    },
+    "sideScale": {
+      "label": "Side screen resolution",
+      "hint": "Lowers resolution on the side screens to improve frame rate where peripheral detail matters less"
+    },
+    "screens": {
+      "tripleOnly": "Only with three screens"
+    },
+    "speedFov": {
+      "label": "Speed field of view",
+      "hint": "Widens field of view with speed, adding up to {degrees}° at top speed."
+    },
+    "speedVignette": {
+      "label": "Speed vignette",
+      "hint": "Darkens screen corners at high speed."
+    },
+    "radialBlur": {
+      "label": "Radial blur",
+      "hint": "Adds outward radial blur around the screen edges at high speed."
+    },
+    "cameraShake": {
+      "label": "Camera shake",
+      "hint": "Adds shake from speed, kerbs and bumps on top of car movement."
+    },
+    "cameraFeelOutside": {
+      "label": "Chase cameras too",
+      "hint": "Applies these effects to chase cameras as well as onboard views."
+    },
+    "roadDetailBlur": {
+      "label": "Road detail blur",
+      "hint": "Motion-blurs fine road texture at speed to prevent strobing or backwards-sliding artefacts."
+    },
+    "displayTimePose": {
+      "label": "Predict display time",
+      "hint": "Predicts car positions at display time to reduce perceived latency. Visual only: does not affect physics or lap times."
+    },
+    "lowLatencyCanvas": {
+      "label": "Low-latency display",
+      "hint": "Presents frames sooner in Chrome for lower latency; may cause screen tearing. Applies on the next circuit load.",
+      "offUltra": "Not available on Ultra"
+    },
+    "maxVisibleCars": {
+      "label": "Max visible cars",
+      "hint": "Limits how many cars are rendered, prioritising those nearest you while the rest keep racing. Lower values help slower devices in large grids.",
+      "options": {
+        "autoAll": "Auto (all)",
+        "autoCount": "Auto ({count})",
+        "all": "All",
+        "count": "{count} cars"
+      }
+    },
+    "gamepadEvents": {
+      "label": "Controller input events",
+      "hint": "Uses Chrome's newer controller event API when available for potentially lower input latency."
+    },
+    "showFps": {
+      "label": "Frame rate counter",
+      "hint": "Shows frames per second in the top-right corner while driving"
+    },
+    "gtLike": {
+      "order": {
+        "label": "Running order",
+        "hint": "Shows your position and nearby cars with gaps, gap bars and trend arrows, plus connection quality online."
+      },
+      "timer": {
+        "label": "Lap timer"
+      },
+      "chimes": {
+        "label": "Fastest-sector chimes",
+        "hint": "Plays a chime on personal-best sectors or laps, and a brighter tone for session bests."
+      },
+      "map": {
+        "label": "Circuit map"
+      },
+      "lapList": {
+        "label": "Lap list"
+      },
+      "cluster": {
+        "label": "Speed and revs"
+      },
+      "revCounter": {
+        "label": "Rev counter",
+        "hint": "Auto uses an analogue dial for road and classic cars, and a digital bar for race cars.",
+        "options": {
+          "auto": "Auto",
+          "digital": "Digital",
+          "analog": "Analogue"
+        }
+      },
+      "pedals": {
+        "label": "Pedal bars"
+      },
+      "tyres": {
+        "label": "Tyres",
+        "hint": "Inner, middle and outer temperature and wear for each tyre."
+      },
+      "tyrePressure": {
+        "label": "Tyre pressures"
+      },
+      "damage": {
+        "label": "Damage",
+        "options": {
+          "auto": "When damaged",
+          "always": "Always",
+          "off": "Off"
+        }
+      },
+      "aids": {
+        "label": "Aid lamps",
+        "hint": "ABS, TC, steering assist, pit limiter, lights and warnings: dim when off, lit when enabled, bright when active."
+      },
+      "blindSpot": {
+        "label": "Blind-spot arcs",
+        "hint": "Side-edge arc that fills as an adjacent car overlaps yours. When off, shows the proximity radar instead."
+      },
+      "mfdRadar": {
+        "label": "Radar page in the MFD"
+      },
+      "overtake": {
+        "label": "Overtake card",
+        "hint": "Briefly shows the car, model and driver after an overtake in a race."
+      },
+      "startCamera": {
+        "label": "Start camera",
+        "hint": "Orbits your car on the grid before an offline standing start, returning to your driving view before the lights."
+      },
+      "countdown": {
+        "label": "Start countdown"
+      },
+      "countdownBeeps": {
+        "label": "Countdown beeps"
+      },
+      "pitPanel": {
+        "label": "Pit-lane panel",
+        "hint": "Shows pit limiter status, speed vs limit, distance to your box and planned stop in the pit lane."
+      },
+      "session": {
+        "label": "Session info",
+        "hint": "Session clock, time of day and weather."
+      },
+      "brakeCue": {
+        "label": "Braking cue",
+        "hint": "Flashes \"Brake\" ahead of each braking point."
+      }
+    },
+    "gtSim": {
+      "timing": {
+        "label": "Timing plate",
+        "hint": "Position, current lap and delta, plus best, last and predicted lap times."
+      },
+      "session": {
+        "label": "Session bar",
+        "hint": "Laps or time remaining, session type and time of day."
+      },
+      "banner": {
+        "label": "Race messages",
+        "hint": "Displays flags, penalties, track limits and pit calls below the session bar. When off, uses the standard notifications and pit display."
+      },
+      "relative": {
+        "label": "Relative list",
+        "hint": "Races only."
+      },
+      "list": {
+        "label": "List shows",
+        "hint": "Relative shows nearby cars on track; Standings shows the leader and positions around you.",
+        "keyHint": "Press {key} to switch while driving.",
+        "options": {
+          "relative": "Relative",
+          "standings": "Standings"
+        }
+      },
+      "radar": {
+        "label": "Radar",
+        "hint": "Also requires Proximity radar to be enabled."
+      },
+      "radarSize": {
+        "label": "Radar size",
+        "hint": "Also scales with HUD size; capped on small screens to avoid overlapping other panels.",
+        "options": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        }
+      },
+      "cluster": {
+        "label": "Instrument cluster",
+        "hint": "Gear, revs, speed, fuel, pedals, driver aids and battery."
+      },
+      "tyres": {
+        "label": "Tyres",
+        "hint": "Tread temperatures, brakes, pressures and wear."
+      },
+      "damage": {
+        "label": "Damage",
+        "hint": "Shown only when damaged."
+      },
+      "pit": {
+        "label": "Pit lane panel",
+        "hint": "Shown in the pit lane only."
+      }
+    },
+    "tinyPedal": {
+      "list": {
+        "label": "Race list",
+        "hint": "Show cars around you on track (Relative), the race order (Standings), both stacked, or neither.",
+        "options": {
+          "relative": "Relative",
+          "standings": "Standings",
+          "both": "Both",
+          "off": "Off"
+        }
+      },
+      "radarSize": {
+        "label": "Radar size",
+        "hint": "Diameter of TinyPedal's concentric proximity radar in the centre of the screen.",
+        "options": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        }
+      },
+      "session": {
+        "label": "Session bar",
+        "hint": "Session mode, clock, lap count, position and track-limit strikes."
+      },
+      "timing": {
+        "label": "Practice timing & sectors",
+        "hint": "Session, best, last and current lap times, sector splits and lap history."
+      },
+      "deltabest": {
+        "label": "Deltabest bar",
+        "hint": "Live delta bar and estimated lap time."
+      },
+      "flag": {
+        "label": "Flag bar",
+        "hint": "Pit limiter, flags, VSC, low fuel and finish alerts."
+      },
+      "gear": {
+        "label": "Gear, speed & RPM bar",
+        "hint": "Gear, speed, shift warning, RPM and battery bar."
+      },
+      "rpmLed": {
+        "label": "RPM shift LEDs",
+        "hint": "Shift light strip above the gear and pedals."
+      },
+      "trailing": {
+        "label": "Trailing telemetry graph",
+        "hint": "Live 5-second trace of pedals, FFB, wheel lock and slip."
+      },
+      "pedal": {
+        "label": "Pedal & FFB bars",
+        "hint": "FFB, clutch, brake and throttle bars with raw and filtered levels."
+      },
+      "steeringWheel": {
+        "label": "Steering wheel",
+        "hint": "Rotating steering wheel beside the pedals."
+      },
+      "onboard": {
+        "label": "Onboard electronics",
+        "hint": "TC, ABS, brake bias, migration, engine map, ERS and active aero."
+      },
+      "fuel": {
+        "label": "Fuel calculator",
+        "hint": "Fuel remaining, use per lap, estimated laps and pit margin."
+      },
+      "tyreTemp": {
+        "label": "Tyre temperatures (I/M/O)",
+        "hint": "Inner, middle and outer tyre temperatures with compound."
+      },
+      "tyreWear": {
+        "label": "Tyre wear",
+        "hint": "Remaining tyre tread for each corner."
+      },
+      "brakeTemp": {
+        "label": "Brake temperatures",
+        "hint": "Brake disc temperatures for each corner."
+      },
+      "trackMap": {
+        "label": "Track map",
+        "hint": "Circuit map with start line, your car, the leader and lapped cars."
+      },
+      "weather": {
+        "label": "Weather strip",
+        "hint": "Air and track temperatures, rain, wetness, clock and headlights."
+      },
+      "radar": {
+        "label": "Proximity radar",
+        "hint": "Nearby cars and side-by-side overlap warnings."
+      },
+      "damage": {
+        "label": "Car damage diagram",
+        "hint": "Bodywork, suspension and puncture state (shown when damaged)."
+      },
+      "frictionCircle": {
+        "label": "Friction circle & G-force",
+        "hint": "G-force plot with peak grip and live lateral and longitudinal G."
+      },
+      "tyrePressure": {
+        "label": "Tyre pressures",
+        "hint": "Live tyre pressures and deviation from target."
+      },
+      "brakePressure": {
+        "label": "Brake pressure",
+        "hint": "Per-wheel brake pressure with ABS release."
+      },
+      "electricMotor": {
+        "label": "Electric motor & battery",
+        "hint": "Battery charge, motor deploy and regen, total power and ERS mode."
+      },
+      "steeringMeter": {
+        "label": "Steering angle meter",
+        "hint": "Steering bar with front-wheel angle in degrees."
+      },
+      "wheelTelemetry": {
+        "label": "Wheel load & slip",
+        "hint": "Vertical load share and slip angle for each wheel."
+      },
+      "suspension": {
+        "label": "Ride height & rake",
+        "hint": "Ride height in millimetres and aerodynamic rake."
+      },
+      "pitEstimate": {
+        "label": "Pit stop estimate",
+        "hint": "Box call, estimated pit stop time and next tyre compound."
+      },
+      "navigation": {
+        "label": "Corner navigation",
+        "hint": "Current sector, corner number and name, and road gradient."
+      }
+    }
+  },
+  "driving": {
+    "drivingAids": "Driving aids",
+    "lineOptions": "Racing line options",
+    "lineOptionsHide": "Hide racing line options",
+    "pedalHelp": "Pedal help",
+    "onTrack": "On track",
+    "keyboardSteering": "Keyboard steering",
+    "controllerSteering": "Controller steering"
+  },
+  "controls": {
+    "activeDevice": "Active device",
+    "quickSetup": "Quick setup",
+    "runSetupWizard": "Run setup wizard",
+    "runSetup": "Run setup",
+    "touch": "Touch",
+    "tilt": {
+      "title": "Tilt steering",
+      "resetWhat": "tilt steering",
+      "meter": "Steering",
+      "straight": "Straight ahead",
+      "hintAuto": "Hold your device in your driving position, then tap Re-centre. Otherwise, straight ahead is set when each drive starts.",
+      "hintSaved": "Saved on this device. Hold your device in your driving position, then tap Re-centre to update.",
+      "recentre": "Re-centre",
+      "allowMotion": "Tap Re-centre to allow motion",
+      "blocked": "Motion access is blocked. Allow it for this site in your browser settings.",
+      "noSensor": "No tilt sensor"
+    },
+    "touchPlacement": {
+      "title": "Size and position",
+      "resetWhat": "the touch controls' size and position",
+      "preview": "Touch controls preview",
+      "fits": "Maximum size on this screen: {size}",
+      "placed": "Controls positioned in the layout editor stay fixed; Size, Distance from edge and Height adjust the rest.",
+      "edit": "Move and resize",
+      "editHint": "Drag the pedals, steering and driving buttons anywhere on the live screen.",
+      "editButton": "Edit layout"
+    },
+    "drivingHelp": {
+      "title": "Driving help",
+      "resetWhat": "the driving help"
+    }
+  },
+  "display": {
+    "layout": {
+      "title": "Layout",
+      "resetWhat": "the HUD layout"
+    },
+    "placement": {
+      "title": "Size and position",
+      "resetWhat": "the HUD size and this layout's panel positions",
+      "edit": "Panel positions",
+      "editHint": "Move and resize this layout's panels on the live HUD.",
+      "editButton": "Edit layout"
+    },
+    "graphics": {
+      "title": "Graphics",
+      "vr": "VR",
+      "vrOff": "Requires WebXR headset",
+      "experimental": "Experimental",
+      "inVr": "In VR",
+      "enterVr": "Enter VR",
+      "vrUltra": "VR requires High quality or lower (not Ultra)",
+      "ultraWaiting": "Waiting to switch to Ultra",
+      "ultraWaitingHint": "Using the standard renderer. Select Switch now to restart this drive on Ultra.",
+      "ultraWaitingLater": "Using the standard renderer. Ultra activates when you leave the car.",
+      "ultraLeaving": "Still using Ultra",
+      "ultraLeavingHint": "Select Switch now to restart this drive on the standard renderer.",
+      "ultraLeavingLater": "The new preset activates when you leave the car.",
+      "switchNow": "Switch now",
+      "ultraOnWebGL": "Ultra is running as High",
+      "ultraOnWebGLHint": "WebGPU recently failed in this browser, so the standard renderer is active.",
+      "tryAgain": "Try again"
+    },
+    "hud": {
+      "title": "What the HUD shows",
+      "gtLikeTitle": "GT-Like layout",
+      "gtLikeDescription": "Choose which parts of the GT-Like layout appear on track."
+    },
+    "camera": {
+      "title": "Camera",
+      "freeCamera": "Free camera",
+      "freeCameraHint": "Drag look · WASD fly · Q/E height · Scroll speed · R reset",
+      "freeCameraUnbound": "Unbound",
+      "tvCamera": "Trackside TV",
+      "tvCameraUnbound": "Unbound",
+      "adjustSeat": "Adjust seat",
+      "adjustSeatHint": "Hold {key} or {button} on track",
+      "adjustSeatOff": "Available while driving (hold {key} or {button})",
+      "adjust": "Adjust",
+      "resetSeats": "Reset seat positions",
+      "resetSeatsOff": "Already at default",
+      "resetSeatsButton": "Reset",
+      "resetSeatsTitle": "Reset seat positions?",
+      "resetSeatsConfirm": "Reset all",
+      "resetSeatsBody": "Resets cockpit and dash seat offsets for all cars.",
+      "speedTitle": "At speed",
+      "speedDescription": "Camera effects for onboard views. Disabled at 0, in VR, and on three screens.",
+      "speedOffTriple": "Off on three screens"
+    },
+    "interface": {
+      "language": "Language",
+      "units": "Units",
+      "sizeColour": "Size and colour"
+    },
+    "screens": {
+      "title": "Screens",
+      "viewTitle": "View",
+      "diagramTitle": "Seen from above",
+      "diagramLabel": "Top-down diagram of your screens and what each displays",
+      "picture": "One screen: {width} × {height} cm",
+      "trueFov": "True field of view: {degrees}°",
+      "total": "Across three screens: {degrees}°",
+      "useFov": "Use {degrees}°",
+      "useFovHint": "Sets Field of view to match your screen size and viewing distance",
+      "fovNow": "Field of view now: {degrees}°",
+      "notWide": "This window is not wide enough for three screens. Span the game across all three with NVIDIA Surround or AMD Eyefinity, then enter full screen.",
+      "looksTriple": "This window appears to span three monitors. Select Three to render a separate view on each screen."
+    },
+    "gtSim": {
+      "title": "ACC-Like elements"
+    },
+    "tinyPedal": {
+      "title": "TinyPedal widgets",
+      "description": "Toggle each core TinyPedal bar independently, or pick how the race list and radar display.",
+      "extraTitle": "TinyPedal · Telemetry & chassis",
+      "extraDescription": "Optional engineering widgets for G-force, tyre pressures, wheel load, suspension, hybrid power and pit stops."
+    }
+  },
+  "audio": {
+    "sound": "Sound",
+    "interfaceSound": "Interface sound",
+    "music": "Music",
+    "musicSource": "All music consists of public-domain classical recordings (CC0 or US government works) and is safe for streams and videos, though automated copyright filters may still misidentify a piece as another recording.",
+    "menuTracks": "Menu tracks",
+    "raceTracks": "Race tracks",
+    "resultsTracks": "Results and replay tracks",
+    "cockpitCues": "Cockpit cues"
+  },
+  "profile": {
+    "driver": {
+      "title": "Driver",
+      "name": "Name",
+      "code": "Code",
+      "colour": "Colour",
+      "colourGroup": "Colour",
+      "otherColour": "Other colour",
+      "colours": {
+        "red": "Red",
+        "teal": "Teal",
+        "orange": "Orange",
+        "blue": "Blue",
+        "racingGreen": "Racing green",
+        "navy": "Navy",
+        "silver": "Silver",
+        "lime": "Lime"
+      }
+    },
+    "stats": {
+      "title": "Your stats",
+      "note": "Combined totals across all sessions. Visible only to you.",
+      "timeDriven": "Time driven",
+      "distance": "Distance",
+      "races": "Races",
+      "wins": "Wins",
+      "podiums": "Podiums",
+      "fastestLaps": "Fastest laps",
+      "averageFinish": "Average finish",
+      "retirements": "Retirements",
+      "mostDrivenCar": "Most driven car",
+      "mostDrivenCircuit": "Most driven circuit",
+      "none": "None yet",
+      "hoursMinutes": "{hours} h {minutes} min",
+      "minutes": "{minutes} min",
+      "km": "{km} km"
+    },
+    "data": {
+      "driverKey": "Driver key",
+      "identityKey": "Identity key",
+      "identityKeyHint": "Signs your online laps. Back it up to use on another browser.",
+      "save": "Save",
+      "load": "Load",
+      "privacy": "Privacy",
+      "telemetry": "Telemetry",
+      "udpPort": "UDP port",
+      "udpPortField": "UDP port",
+      "portConflict": "Port {port} conflicts with {app} (default {defaultPort})",
+      "portOff": "Requires UDP telemetry",
+      "reset": "Reset",
+      "resetAll": "Reset all settings",
+      "resetAllHint": "Restores default controls, assists, display and audio",
+      "resetAllButton": "Reset",
+      "resetAllTitle": "Reset all settings?",
+      "resetAllConfirm": "Reset all",
+      "resetAllBody": "Resets all settings, bindings and calibration to defaults. Profile, setups and lap times stay.",
+      "clear": "Clear saved data",
+      "clearHint": "Deletes local settings, driver key, laps, ghosts and setups",
+      "clearButton": "Clear",
+      "clearTitle": "Clear saved data?",
+      "clearConfirm": "Clear everything",
+      "clearBody": "Permanently deletes all local settings, your driver key, laps, ghosts and setups from this browser, then reloads. If signed in, this device is signed out first; your account and cloud save are not affected.",
+      "steam": "Steam",
+      "steamLibrary": "Steam library",
+      "steamHint": "Adds LibreCorsa to your Steam library as a non-Steam game, with its cover, background, logo and icon.",
+      "steamAdd": "Add to Steam",
+      "steamInLibrary": "LibreCorsa is already in your Steam library. Use Update art to restore its cover, background, logo and icon.",
+      "steamUpdateArt": "Update art",
+      "steamOtherCopy": "Steam currently points to LibreCorsa in another folder. Select Update in Steam to point it here and update its artwork.",
+      "steamUpdateEntry": "Update in Steam",
+      "steamAdded": "Added. Open Steam to find LibreCorsa in your library.",
+      "steamUpdated": "Updated in Steam along with its artwork.",
+      "steamRunning": "Quit Steam first, then try again: Steam overwrites its library file on exit.",
+      "steamFailed": "Couldn't add LibreCorsa to Steam: {error}",
+      "steamMoveApp": "Move LibreCorsa to Applications first; otherwise macOS runs it from a temporary location.",
+      "identityKeyHintApp": "Signs your online laps. If you drove on librecorsa.org, use Save all under Data there, then Load the file here.",
+      "saveAllLabel": "Settings and progress",
+      "saveAllHint": "Exports settings, setups, liveries, careers, race history and your driver key to a single file for the desktop app or another browser.",
+      "saveAll": "Save all",
+      "loadAllTitle": "Load this save?",
+      "loadAllConfirm": "Load and restart",
+      "loadAllBody": "Replaces local settings, setups, liveries, careers, race history and your driver key with those from the file, then restarts the game. Existing laps and ghosts are kept.",
+      "dataFolder": "Data folder",
+      "dataFolderLabel": "Storage location",
+      "dataFolderHint": "{dir} ({size}). Stores your saves, settings, and downloaded circuits and cars.",
+      "dataFolderOpen": "Open",
+      "dataFolderChange": "Change",
+      "dataFolderFixed": "{dir}. Set via the --data launch flag; change it where LibreCorsa is started.",
+      "dataFolderLastError": "Previous folder change failed: {error}",
+      "dataFolderFailed": "Couldn't change folder: {error}",
+      "dataFolderRestarting": "LibreCorsa will now close, update the folder and relaunch. Moving large amounts of data may take a few minutes.",
+      "dataFolderProfileHint": "Browser saves are stored separately in {dir} and do not move with the data folder.",
+      "dataFolderPath": "Folder",
+      "dataFolderPathHint": "Enter a full folder path, such as D:\\Games. A LibreCorsa subfolder will be created inside it.",
+      "dataFolderCheck": "Check",
+      "dataFolderNew": "New data folder",
+      "dataFolderMoveHint": "Copies {size} to the new folder, then removes the originals from {dir}. Converter tools will re-download the next time you convert.",
+      "dataFolderMove": "Move data",
+      "dataFolderFresh": "Start fresh there",
+      "dataFolderUseThere": "Use existing data",
+      "dataFolderCancel": "Cancel",
+      "dataProblemNotAbsolute": "Enter a full folder path, such as D:\\Games.",
+      "dataProblemSame": "Your data is already in this folder.",
+      "dataProblemNested": "Choose a folder outside your current data folder ({dir}).",
+      "dataProblemLauncher": "That folder is reserved by LibreCorsa or the system. Choose another.",
+      "dataProblemNotFolder": "A file already exists at that path. Choose another folder.",
+      "dataProblemNotWritable": "Cannot write to that folder. Choose another or check its permissions.",
+      "dataProblemHasData": "That folder already contains LibreCorsa data. Use the existing data, or choose an empty folder to move yours.",
+      "dataProblemNotEmpty": "That folder isn't empty. Moving data requires a new or empty folder, though you can start fresh there.",
+      "dataProblemNoSpace": "Not enough space: {free} free on that drive, {need} required."
+    }
+  },
+  "hudPicker": {
+    "label": "HUD layout",
+    "thirdParty": "Third-party",
+    "thirdPartyNote": "Recreated from other open-source HUD projects, credited to their authors.",
+    "touchNote": "Phones always use Touch HUD.",
+    "description": "{detail}. By {author}",
+    "descriptionSite": "{detail}. By {author} · {site}",
+    "sourceLink": "{layout} source, by {author} (opens in a new tab)",
+    "siteLink": "{site}, {author}'s site (opens in a new tab)"
+  },
+  "account": {
+    "checking": "Checking your account",
+    "unavailable": "Accounts are unavailable right now. Try again later.",
+    "deleted": "Account deleted.",
+    "deletedLaps": "Account and laps deleted.",
+    "page": {
+      "intro": "Accounts are optional and collect no email. Sign in to sync your driver names and saves across devices, review your account data, or delete your account.",
+      "privacy": "See the <link>privacy page</link> for what an account stores."
+    },
+    "signedOut": {
+      "titlePage": "Sign in",
+      "title": "Account",
+      "description": "Sign in to sync your driver names and saves across devices. No email is collected.",
+      "codeLabel": "Use a code from another device",
+      "codeHint": "On a signed-in device, select Show a code, then enter it here",
+      "enterCode": "Enter a code",
+      "signInWith": "Sign in with",
+      "oauthHint": "Opens the provider's sign-in page, then returns here",
+      "passkeyHint": "Use a passkey on this device, a phone or a security key",
+      "passkey": "Passkey",
+      "createLabel": "Create an account with a passkey",
+      "createHint": "No other sign-in needed",
+      "create": "Create",
+      "needsBrowserCode": "{providers} sign-in requires a browser. Sign in at librecorsa.org/account, select Show a code, and enter it here.",
+      "needsBrowser": "{providers} sign-in requires a browser."
+    },
+    "signedIn": {
+      "yourAccount": "Your account",
+      "signedInWith": "Signed in with {ways}",
+      "combineLabel": "Saves to combine",
+      "combineHint": "Both this device and your account have saved data",
+      "choose": "Choose",
+      "save": "Save",
+      "syncing": "Syncing now",
+      "synced": "Synced {ago}",
+      "cloudWritten": "Cloud save updated {ago}",
+      "notSynced": "Not synced yet",
+      "syncNow": "Sync now",
+      "signOut": "Sign out",
+      "signOutHint": "Local saves stay on this device. Sign back in to post laps under your driver names.",
+      "lastWay": "You can’t remove your only sign-in method. Delete the account instead."
+    },
+    "names": {
+      "title": "Driver names",
+      "description": "Any device signed in to this account can post laps under these names, and they remain reserved while the account exists.",
+      "lastLap": "Last lap {ago}",
+      "noLaps": "No laps yet",
+      "none": "No driver names yet. The name used for your first posted lap will be added automatically.",
+      "elsewhere": "{count, plural, one {{names} is on another account.} other {{names} are on another account.}} To combine the two, add that account’s sign-in below."
+    },
+    "ways": {
+      "title": "Sign-in methods",
+      "description": "Only your account ID with each provider is stored: no email, username or profile picture.",
+      "added": "Added {date}",
+      "addedUsed": "Added {date}, used {ago}",
+      "notAdded": "Not added",
+      "remove": "Remove",
+      "add": "Add",
+      "passkeyName": "Passkey added {date}",
+      "used": "Used {ago}",
+      "addPasskey": "Add a passkey",
+      "addPasskeyHint": "Sign in with this device’s screen lock, a phone or a security key",
+      "combinePasskey": "Combine with a passkey account",
+      "combinePasskeyHint": "Combines its driver names, devices and save into this account",
+      "usePasskey": "Use passkey",
+      "desktopOthers": "Add other sign-in methods at librecorsa.org/account in a browser."
+    },
+    "devices": {
+      "title": "Devices",
+      "description": "Browsers and apps signed in to this account.",
+      "thisBrowser": "This browser",
+      "notJoined": "Device not yet linked",
+      "thisDevice": "This device",
+      "seen": "Signed in {date}, last seen {ago}",
+      "signOut": "Sign out"
+    },
+    "keys": {
+      "title": "Driver keys",
+      "description": "Each device signs laps with its own driver key. Any listed key can post under this account’s driver names.",
+      "fallback": "Driver key {id}",
+      "added": "Added {date}",
+      "addedLap": "Added {date}, last lap {ago}",
+      "none": "No driver keys yet. A device adds its key when it joins this account."
+    },
+    "remove": {
+      "identityTitle": "Remove {provider} sign-in?",
+      "identityBody": "You will no longer be able to sign in with {provider}. You can add it back later.",
+      "passkeyTitle": "Remove this passkey?",
+      "passkeyBody": "This passkey will no longer sign in to this account. You can also remove it from your device or password manager.",
+      "keyTitle": "Remove this driver key?",
+      "keyBody": "Laps from {label} will no longer post under this account’s driver names. Existing leaderboard laps remain.",
+      "confirm": "Remove"
+    },
+    "delete": {
+      "title": "Delete account",
+      "label": "Delete this account",
+      "hint": "Deletes sign-in methods and cloud save. You can choose whether to keep your laps.",
+      "button": "Delete",
+      "question": "Delete this account?",
+      "confirm": "Delete account",
+      "body": "Deletes this account, its sign-in methods and its cloud save. Local data on this device is kept.",
+      "lapsGo": "Removes your driver names, laps, race results and badges from the leaderboards, freeing those names for anyone to use.",
+      "lapsStay": "Your driver names and laps remain on the leaderboards. Without an account, an inactive name expires after six months.",
+      "tick": "Also remove my laps and race results from the leaderboards"
+    },
+    "join": {
+      "notNow": "Not now",
+      "join": "Join",
+      "joining": "Joining… Syncing this device’s save with your account. This may take a moment.",
+      "body": "Adds this device’s driver names and save to the account. Selecting Not now signs this device out.",
+      "codeBody": "Adds this device’s driver names and save to the account."
+    },
+    "firstSync": {
+      "title": "Combine saves?",
+      "combine": "Combine",
+      "useCloud": "Use the cloud save",
+      "keepLocal": "Keep this device’s save",
+      "notNow": "Not now",
+      "intro": "Both this device and your account have saved data.",
+      "thisDevice": "This device",
+      "cloud": "Cloud save",
+      "bestLaps": "{count, plural, one {<n>#</n> best lap} other {<n>#</n> best laps}}",
+      "setups": "{count, plural, one {<n>#</n> saved setup} other {<n>#</n> saved setups}}",
+      "races": "{count, plural, one {<n>#</n> race} other {<n>#</n> races}}",
+      "savedAgoOn": "Saved {ago} on {device}",
+      "savedAgo": "Saved {ago}",
+      "savedOn": "Saved on {device}",
+      "combineExplain": "<b>Combine.</b> Keeps both; where both changed the same setting, the newer change wins.",
+      "cloudExplain": "<b>Use the cloud save.</b> Replaces this device’s settings, setups and race history with the account’s.",
+      "localExplain": "<b>Keep this device’s save.</b> Replaces the account’s settings, setups and race history with this device’s. Other devices sync on next launch.",
+      "bestLapsKept": "Best laps from both are always kept."
+    },
+    "code": {
+      "title": "Use a code from another device",
+      "how": "On a signed-in device, open Settings > Profile and data > Account and select Show a code.",
+      "label": "Code",
+      "continue": "Continue",
+      "format": "8 letters and numbers, e.g. ABCD-EFGH"
+    },
+    "showCode": {
+      "label": "Show a code for another device",
+      "hint": "Sign in another device, such as the desktop app, to this account",
+      "hide": "Hide",
+      "new": "New code",
+      "show": "Show a code",
+      "aria": "Code {code}",
+      "left": "{minutes, plural, =0 {Expires in under a minute. Single use.} one {Expires in # minute. Single use.} other {Expires in # minutes. Single use.}}",
+      "expired": "This code has expired. Select New code to generate another.",
+      "how": "On the other device, open Settings > Profile and data > Account, select Use a code from another device, and enter this code."
+    }
+  }
+}

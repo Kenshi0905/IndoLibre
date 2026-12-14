@@ -32,7 +32,7 @@ const hostedListed = (id: string): boolean => HOSTED_LISTED && (HOSTED_ALLOW ===
 export const REPO_CAR_IDS: ReadonlySet<string> = new Set(["liana", "lc-gt3"]);
 
 /** Locally generated IndoLibre circuits, registered by scripts/circuits/generate_street_circuit.py. */
-export const REPO_TRACK_IDS: ReadonlySet<string> = new Set(["cuttack_ring", "cuttack_city"]);
+export const REPO_TRACK_IDS: ReadonlySet<string> = new Set(["cuttack_ring", "cuttack_city", "barabati_gp"]);
 
 /**
  * What `npm run dev` lists beyond the repository's own: RISE Motordrome, the LC26 and the LC25, so a contributor can

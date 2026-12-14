@@ -19,7 +19,7 @@ def paths():
                     and path.suffix not in {".pyc",".log",".tsbuildinfo"}):
                 yield path
     # Needed when building the optional Next client.
-    for folder in ("basis", "fonts", "branding"):
+    for folder in ("basis", "fonts", "branding", "sky"):
         for path in sorted((ROOT/"public"/folder).rglob("*")):
             if path.is_file() and not path.is_symlink():
                 yield path

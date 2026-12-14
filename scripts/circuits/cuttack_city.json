@@ -1,9 +1,14 @@
 {
   "id": "cuttack_city",
-  "name": "Cuttack City (estimated elevation)",
-  "waypoints": [[20.4689427, 85.9064103], [20.49525595, 85.91357112]],
-  "minWidthM": 8.5,
+  "name": "Cuttack City",
+  "requireReal": true,
+  "waypoints": [
+    [20.47119, 85.90723],
+    [20.467319, 85.887871]
+  ],
+  "lengthRangeM": [7500, 8500],
+  "minWidthM": 6,
+  "preferWidthM": 7,
   "lineMarginM": 3.25,
-  "estimatedScenery": true,
-  "corridorM": 150
+  "corridorM": 180
 }

@@ -2,18 +2,38 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { Scene } from 'three';
 import { createRival, type RivalLap } from '../src/lib/world/rival';
 import { TimeTrial } from '../src/lib/world/time-trial';
 
-for (const id of ['cuttack_city', 'cuttack_ring']) {
+for (const id of ['cuttack_city', 'barabati_gp', 'cuttack_ring']) {
   const folder = '/tracks/' + id + '/';
   test(id + ' recorded opponents cross every gate and follow the rebased scene clock', async t => {
-    if (!existsSync('public' + folder + 'rivals.json')) return t.skip('Run scripts/circuits/build-rivals.ts first');
+    const real = id !== 'cuttack_ring' && (process.env.INDOLIBRE_WORLD_TEST === 'cuttack' ||
+      existsSync('public/world/cuttack/world_manifest.json'));
+    if (!real && !existsSync('public' + folder + 'rivals.json')) return t.skip('Run scripts/circuits/build-rivals.ts first');
     const read = (name:string) => JSON.parse(readFileSync('public' + folder + name,'utf8'));
     const raw = read('track_data.json'), data = read('rivals.json');
     assert.equal(data.track,id);
     assert.equal(data.source,'LibreCorsa aiAutopilot');
+    if (real || data.trackSha256) {
+      assert.equal(data.trackSha256, createHash('sha256').update(readFileSync('public'+folder+'track_data.json')).digest('hex'));
+    }
+    if (real) {
+      const geo = raw.metadata.geodata;
+      assert.equal(raw.metadata.synthetic, false);
+      assert.equal(raw.metadata.indoLibre.draft, false);
+      for (const key of ['estimatedScenery','estimatedNodeIds','estimatedElevation']) assert.equal(geo[key], false);
+      const graph = JSON.parse(readFileSync('public/world/cuttack/road_graph.json', 'utf8'));
+      assert.deepEqual(geo.sha256, graph.sha256);
+      assert.equal(geo.demAudit.sha256, graph.sha256.dem);
+      assert.equal(geo.demAudit.emptyNeighborhoods, 0);
+      const ways = new Set(graph.edges.map((edge: { way: string }) => edge.way));
+      assert.ok(geo.osmWays.length > 0 && geo.osmWays.every((way: string) => ways.has(way)));
+      assert.ok(geo.corridorFeatures.building > 0);
+      if (id === 'barabati_gp') assert.ok(raw.metadata.lengthMeters >= 4000 && raw.metadata.lengthMeters <= 5000);
+    }
     const previous = globalThis.fetch;
     globalThis.fetch = async path => {
       const url = String(path);

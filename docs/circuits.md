@@ -2,7 +2,22 @@
 
 The browser can download a route request as JSON. The compiler runs locally because a static host cannot write the catalogue or start LibreCorsa's headless physics tools. Once compiled, the assets are static. Rebuild the site after changing the catalogue.
 
-## Reproduce the two examples
+## Phase 1 circuits
+
+Use the full [Cuttack graph](geodata.md) for both routes. The two requests set `requireReal` to reject synthetic or estimated inputs. Run the commands in order so each catalogue update finishes before the next one starts.
+
+```sh
+python scripts/circuits/generate_street_circuit.py --graph public/world/cuttack/road_graph.json --request scripts/circuits/cuttack_city.json --light
+python scripts/circuits/generate_street_circuit.py --graph public/world/cuttack/road_graph.json --request scripts/circuits/barabati_gp.json --light
+node --import tsx scripts/tracks/verify-tracks.ts cuttack_city,barabati_gp
+npm run rivals -- cuttack_city barabati_gp
+```
+
+Cuttack City follows an 8.021 km loop through Jobra, Ranihat and Bajrakabati. The historical anchors produced an illegal reversal on the updated network, so the current request uses two new GPS anchors. Barabati Grand Prix covers 4.629 km in the Cantonment area and on Mahanadi Ring Road. The eleven waypoints and enclosure check keep Barabati Stadium inside the loop. The extract lacks street names on some approaches, so the exact Cantonment Road label is unconfirmed.
+
+All six native laps and four rival recordings completed without spins or wall contacts. The [validation record](cuttack-architecture.md) gives individual times and the replay digests. In time trial, append `?colliders=1` to the app URL to inspect the cyan road and pink wall meshes.
+
+## Historical and fictional examples
 
 Install the project's Node dependencies first. The Python compiler uses the standard library and can run with `uv run --python 3.14` in place of `python`. Run these commands from the repository root.
 
@@ -13,11 +28,11 @@ python scripts/circuits/generate_street_circuit.py --graph data/fixture/road_gra
 
 This is a fictional 4.490 km test loop with invented road names, four bends and a 12 m carriageway. No part of it should be presented as a survey of Barabati.
 
-For the real road alignment, follow the road archive instructions in [Geodata](geodata.md) and compile the entire Cuttack region. The smaller Barabati crop omits the route.
+To revisit the historical alignment, follow the archive instructions in [Geodata](geodata.md). Use a separate output ID to preserve the current city circuit.
 
 ```sh
 python scripts/world/road_graph.py --osm data/cuttack-roads.geojson --region cuttack --flat-preview --out data/cuttack/road_graph.json
-python scripts/circuits/generate_street_circuit.py --graph data/cuttack/road_graph.json --request scripts/circuits/cuttack_city.json --light
+python scripts/circuits/generate_street_circuit.py --graph data/cuttack/road_graph.json --request scripts/circuits/cuttack_legacy.json --id cuttack_legacy --light
 ```
 
 The local preview uses road polylines in the [FLOOD-GIS Cuttack export](https://github.com/Almas0596/FLOOD-GIS/blob/4cefa2a6e42a0ba9352267ae1b8cf4e28db41c30/data/roads_3.js). Its two GPS anchors snap onto an 8.231 km clockwise loop in eastern Cuttack with 19 turns and three DRS zones. Widths and some junctions are inferred. Ground starts at 36 m with approximate grade-separated decks. Buildings and trees are procedural. The virtual pit apron and barriers are temporary race geometry. Keep this archive build for local tests. The exported layer has no separate licence statement. For distribution, use a current OSM extract, measured DEM and applicable attributions as described in [Geodata](geodata.md). Recheck the route on the new data. A changed road network can produce a different loop or no valid loop.
@@ -26,7 +41,7 @@ The local preview uses road polylines in the [FLOOD-GIS Cuttack export](https://
 
 ```json
 {
-  "id": "cuttack_city",
+  "id": "cuttack_legacy",
   "name": "Cuttack City (estimated elevation)",
   "waypoints": [[20.4689427, 85.9064103], [20.49525595, 85.91357112]],
   "minWidthM": 8.5,
@@ -56,7 +71,7 @@ The compiler samples the smoothed centreline at approximately 5 m. `track_data.j
 
 ```sh
 python scripts/circuits/test_circuits.py
-node --import tsx scripts/tracks/verify-tracks.ts cuttack_ring,cuttack_city
+node --import tsx scripts/tracks/verify-tracks.ts cuttack_city,barabati_gp
 ```
 
 The Node invocation uses the local tsx loader, equivalent to `npx tsx scripts/tracks/verify-tracks.ts cuttack_city`. A successful headless lap is evidence for the simulated drivers at the tested pace. It does not test every race, pit strategy, input device or browser.

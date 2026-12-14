@@ -1,9 +1,13 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import type { NextConfig } from "next";
-import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
-import { maskContentKeys } from "./src/lib/content-key-mask";
-import { devTestContentRewrites } from "./scripts/lib/dev-test-content";
+
+// Resolve the shared TypeScript helpers from the project when Node's native
+// TypeScript loader reads this config, before Next has a TS alias resolver.
+const projectRequire = createRequire(path.join(process.cwd(), "package.json"));
+const { PHASE_DEVELOPMENT_SERVER } = projectRequire("next/constants") as typeof import("next/constants");
+const { maskContentKeys } = projectRequire("./src/lib/content-key-mask.ts") as typeof import("./src/lib/content-key-mask");
+const { devTestContentRewrites } = projectRequire("./scripts/lib/dev-test-content.ts") as typeof import("./scripts/lib/dev-test-content");
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 
@@ -55,7 +59,7 @@ const contentSeal = maskContentKeys(process.env.LIBRECORSA_CONTENT_KEY);
 // gives the libraries' `three` (takram, postprocessing) a second copy, and their `instanceof WebGLRenderer` fails on the
 // game's renderer (the physical sky stopped with "reading 'hasFeature'"). Every `three` request goes to the package
 // Node finds from here.
-const threeDir = path.dirname(path.dirname(createRequire(path.join(process.cwd(), "package.json")).resolve("three")));
+const threeDir = path.dirname(path.dirname(projectRequire.resolve("three")));
 const oneThree: Record<string, string> = {
   three$: path.join(threeDir, "build/three.module.js"),
   "three/webgpu$": path.join(threeDir, "build/three.webgpu.js"),
@@ -71,7 +75,10 @@ const nextConfig = (phase: string): NextConfig => ({
   turbopack: turbopackRoot ? { root: turbopackRoot } : {},
   ...(devOrigins.length ? { allowedDevOrigins: devOrigins } : {}),
   output: "export",
-  env: { LC_CONTENT_SEAL: contentSeal },
+  env: {
+    LC_CONTENT_SEAL: contentSeal,
+    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() || "",
+  },
   webpack: (config: { resolve: { alias: Record<string, unknown> } }) => {
     config.resolve.alias = { ...config.resolve.alias, ...oneThree };
     return config;

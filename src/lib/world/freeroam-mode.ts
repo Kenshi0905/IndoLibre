@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { Frustum, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
 import type { DriveCommand, DriveEvent, DriveState, Assist, Spawn } from './drive-protocol';
 import { base, json, glb, surfaces, loadTile, sendTile, dispose } from './scene-assets';
 import { TileStreamer, type Manifest } from './tile-streamer';
 import { circuitChunks } from './circuit-chunks';
+import { showCircuitColliders } from './collider-debug';
 import { WorldQuality } from './quality';
 import { WorldRenderer } from './renderer';
+import type { TimeOfDay } from './city-sky';
 import { TimeTrial, type TrialState } from './time-trial';
 import { NavigatorMap, type Graph } from './navigation';
 import { createTraffic } from './traffic';
@@ -23,9 +26,11 @@ export interface Options {
   traffic: boolean;
   google: boolean;
   region: string;
+  startAt?: string;
   track: string;
   tilt: boolean;
   muted: boolean;
+  timeOfDay: TimeOfDay;
 }
 type Track = ConstructorParameters<typeof TimeTrial>[0] & {
   spawnGrid: { position: number[]; forward: number[] }[];
@@ -41,6 +46,47 @@ export interface UiEvents {
 const keyCar = (c: Car) => (c === 'road' ? 'liana' : 'lc-gt3');
 const abort = (e: unknown) => e instanceof Error && e.name === 'AbortError';
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** A screenshot probe, requested once per view. Check nearby geometry in the
+ * camera frustum, rather than counting all the tiles behind the driver too.
+ * This is a geometric test, so it does not infer occlusion from vertex counts. */
+function inspectCity(view: WorldRenderer) {
+  const camera = view.camera;
+  const matrix = new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  const frustum = new Frustum().setFromProjectionMatrix(matrix);
+  const point = new Vector3();
+  const inView = () => point.distanceToSquared(camera.position) < 180 ** 2 && frustum.containsPoint(point);
+  const result = { trees: 0, shrubs: 0, facades: 0, greenSurfaces: 0, lamps: 0 };
+  const greenKinds = new Set<string>();
+  view.world.traverseVisible((obj) => {
+    if (!(obj instanceof Mesh)) return;
+    if (obj instanceof InstancedMesh && obj.userData.vegetationKind) {
+      const key = obj.userData.vegetationKind === 'shrub' ? 'shrubs' : 'trees';
+      for (let i = 0; i < obj.count; ++i) {
+        obj.getMatrixAt(i, matrix);
+        point.setFromMatrixPosition(matrix).applyMatrix4(obj.matrixWorld);
+        if (inView()) result[key]++;
+      }
+      return;
+    }
+    const key = /^Facade_/.test(obj.name) ? 'facades'
+      : /^Prop_\d+_Light/.test(obj.name) ? 'lamps'
+      : /^(Green_|Park)/.test(obj.name) ? 'greenSurfaces'
+      : null;
+    if (!key || !frustum.intersectsObject(obj)) return;
+    const vertices = obj.geometry.getAttribute('position');
+    for (let i = 0; i < vertices.count; ++i) {
+      point.fromBufferAttribute(vertices, i).applyMatrix4(obj.matrixWorld);
+      if (inView()) {
+        result[key]++;
+        if (key === 'greenSurfaces') greenKinds.add(obj.name);
+        break;
+      }
+    }
+  });
+  return { ...result, greenKinds: [...greenKinds] };
+}
+
 function newWorker() {
   if (process.env.NEXT_PUBLIC_PORTABLE === '1')
     return embeddedDriver() ?? new Worker(base + '/_next/static/drive.js', { type: 'module' });
@@ -54,6 +100,10 @@ export function createDrive(
   ui: UiEvents,
 ) {
   const touch = matchMedia('(pointer:coarse)').matches;
+  const query = new URLSearchParams(location.search);
+  const diagnostics = query.get('diagnostics') === '1';
+  const landmark = diagnostics && query.get('landmark');
+  let overlay: ReturnType<typeof showCircuitColliders> | undefined;
   const view = new WorldRenderer(canvas, touch);
   const audio = new EngineAudio();
   const quality = new WorldQuality({ touch, gl: view.renderer.getContext(), capFps: 60, effects: ['shadows'] });
@@ -123,6 +173,7 @@ export function createDrive(
     view.mode(false);
     pose = undefined;
     trial = undefined;
+    overlay = undefined;
     lap = undefined;
     navigation = undefined;
     ui.notice('');
@@ -158,6 +209,7 @@ export function createDrive(
     const token = (pending = new AbortController()),
       signal = token.signal;
     options = { ...config };
+    view.setTimeOfDay(options.timeOfDay);
     camera = 0;
     quality.setCap(options.cap);
     ui.error('');
@@ -202,11 +254,17 @@ export function createDrive(
       if (config.mode === 'roam') {
         const folder = base + '/world/' + config.region + '/';
         const [manifest, graph] = await Promise.all([
-          json<Manifest>(folder + 'world_manifest.json', signal),
+          json<Manifest & { landmarks?: Record<string, Spawn> }>(folder + 'world_manifest.json', signal),
           json<Graph>(folder + 'road_graph.json', signal),
         ]);
         signal.throwIfAborted();
         spawn = manifest.spawn;
+        const startAt = landmark || config.startAt;
+        if (startAt) {
+          if (!manifest.landmarks || !Object.hasOwn(manifest.landmarks, startAt))
+            throw Error('Unknown starting point: ' + startAt);
+          spawn = manifest.landmarks[startAt];
+        }
         if (config.google && !manifest.synthetic) {
           const layer = await createGoogleBackdrop({
             enabled: true,
@@ -247,8 +305,10 @@ export function createDrive(
         const recorded = await createRival(view.scene, folder, options.car, signal).catch(() => undefined);
         signal.throwIfAborted();
         rival = recorded;
-        for (const tile of circuitChunks(root)) sendTile(w, tile);
+        const chunks = circuitChunks(root);
         surfaces(root);
+        if (query.get('colliders') === '1') overlay = showCircuitColliders(root, chunks);
+        for (const tile of chunks) sendTile(w, tile);
         const {
           position: [x, y, z],
           forward: f,
@@ -322,7 +382,7 @@ export function createDrive(
     previous = t;
     const startMs = performance.now();
     if (status === 'drive' && pose) {
-      view.origin.update(pose);
+      view.rebase(pose);
       traffic?.update(pose.tick * 2, pose, view.origin.offset, options.traffic ? trafficDensity : 0);
       backdrop?.update(view.origin.offset);
       rival?.update(lap?.status === 'running' ? lap.elapsedMs : 0, view.origin.offset);
@@ -334,6 +394,20 @@ export function createDrive(
     }
     view.frame(t, quality.plan, pose, camera);
     quality.reportWork(t, performance.now() - startMs);
+    // Synchronous readback is possible before WebGL discards its back buffer.
+    // The verifier observes rendered frames, never controls or advances physics.
+    if (diagnostics && status === 'drive' && pose) {
+      canvas.dispatchEvent(new CustomEvent('indolibre:frame', { detail: {
+        pose: { ...pose }, car: keyCar(options.car),
+        area: options.mode === 'roam' ? options.region : options.track,
+        inspectCity: landmark && options.mode === 'roam' ? () => inspectCity(view) : undefined,
+        quality: { ...quality.plan }, draws: view.renderer.info.render.calls, origin: view.placement(pose),
+        lighting: view.lightingReport(),
+        tiles: cityStream?.mounted(), overlay: overlay && {
+          road: { ...overlay.road }, wall: { ...overlay.wall },
+        },
+      }}));
+    }
   }
   window.addEventListener(
     'keydown',
@@ -432,6 +506,12 @@ export function createDrive(
     },
     setCap(n: number) {
       quality.setCap(n);
+    },
+    setTimeOfDay(time: TimeOfDay) {
+      if (options) options.timeOfDay = time;
+      view.setTimeOfDay(time);
+      // Refresh once behind the pause menu. The worker stays paused.
+      if (!unavailable && status === 'pause' && pose) view.frame(performance.now(), quality.plan, pose, camera);
     },
     mute(on: boolean) {
       if (options) options.muted = on;

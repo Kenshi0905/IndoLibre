@@ -384,7 +384,11 @@ const PAINT_GLSL = /* glsl */ `#include <clearcoat_normal_fragment_maps>
 	}`;
 
 /** The flake's glint, in each direct light's own (shadowed) colour */
-const FLAKE_DIRECT_ANCHOR = "reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;";
+// IndoLibre: Three r170 and newer releases use different direct-light sums.
+const FLAKE_DIRECT_ANCHOR = [
+  "reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;",
+  "reflectedLight.directSpecular += irradiance * BRDF_GGX( directLight.direction, geometryViewDir, geometryNormal, material );",
+].find((anchor) => THREE.ShaderChunk.lights_physical_pars_fragment.includes(anchor));
 const FLAKE_DIRECT_GLSL = /* glsl */ `${FLAKE_DIRECT_ANCHOR}
 	if ( lcFlakeAmt > 0.0 ) {
 		vec3 lcHalf = normalize( directLight.direction + geometryViewDir );
@@ -434,15 +438,16 @@ function patchShaders(shader: THREE.WebGLProgramParametersWithUniforms, kind: Ki
     ["#include <lights_physical_fragment>", DIRT_COAT_GLSL],
   ];
   if (kind === "paint") {
+    // Paint calls lcSurfPerturb even when the optional direct-light hook is absent.
+    fragPatches[0] = ["#include <common>", FRAGMENT_COMMON + PERTURB_GLSL];
     fragPatches.push(["#include <clearcoat_normal_fragment_maps>", PAINT_GLSL]);
     // The direct light's sum: inside three's chunk, unless another patch has already spelled the chunk out
     const chunk = THREE.ShaderChunk.lights_physical_pars_fragment;
-    if (shader.fragmentShader.includes("#include <lights_physical_pars_fragment>")) {
+    if (FLAKE_DIRECT_ANCHOR && shader.fragmentShader.includes("#include <lights_physical_pars_fragment>")) {
       const own = patchAll(chunk, [[FLAKE_DIRECT_ANCHOR, FLAKE_DIRECT_GLSL]]);
-      if (own) fragPatches.push(["#include <lights_physical_pars_fragment>", PERTURB_GLSL + own]);
-    } else {
+      if (own) fragPatches.push(["#include <lights_physical_pars_fragment>", own]);
+    } else if (FLAKE_DIRECT_ANCHOR) {
       fragPatches.push([FLAKE_DIRECT_ANCHOR, FLAKE_DIRECT_GLSL]);
-      fragPatches[0] = ["#include <common>", FRAGMENT_COMMON + PERTURB_GLSL];
     }
   }
   const vert = patchAll(shader.vertexShader, VERTEX);

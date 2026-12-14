@@ -12,9 +12,9 @@
  * No three.js and no DOM: the worker and the race server can import this file.
  */
 import { text as t } from "@/lib/text";
-import type { CarClassId } from "@/lib/cars/car-registry";
+import type { VehicleClassId as CarClassId } from "@/lib/cars/vehicle-class";
 import type { TireCompound } from "@/types/f1";
-import type { RaceStartKind } from "./race-setup";
+import type { MpStartType as RaceStartKind } from "@/lib/net/wire";
 
 export type RulePresetId = "auto" | "open_wheel" | "endurance_sprint";
 /** How track-limit excursions are scored in a race. `legacy`: the strike ladder of before (every third strike +3 s, then +5 s) */

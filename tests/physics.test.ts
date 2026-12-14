@@ -119,3 +119,29 @@ test('stopped car can reverse; reset selects the intended deck below a bridge', 
   s.advance(20);
   assert.ok(Math.abs(s.snapshot()!.y - 7)<0.5);
 });
+
+test('contact counters distinguish terrain fallback and a missed bridge deck between IPC samples', () => {
+  const s = new DriveSession();
+  const spawn = { x: 200, y: 0, z: 250, heading: Math.PI / 2 };
+  s.command({ type: 'tile', ...tile() });
+  s.command({ type: 'init', car: 'road', spawn });
+  s.advance(20);
+  const grass = tile();
+  grass.roads[0].surface = 'grass';
+  s.command({ type: 'tile', ...grass });
+  s.advance(4);
+  // A ray can still hit a road 15 m below the car, but the tyre has no load.
+  s.command({ type: 'tile', ...tile(0, 0, -15) });
+  s.advance(6);
+  const state = s.snapshot()!;
+  assert.equal(state.nonRoadTicks, 2);
+  assert.equal(state.lostContactTicks, 3);
+  assert.equal(state.groundedWheels, 0);
+  s.command({ type: 'tile', ...tile() });
+  s.command({ type: 'reset', spawn });
+  s.advance(20);
+  const reset = s.snapshot()!;
+  assert.equal(reset.groundedWheels, 4);
+  assert.equal(reset.nonRoadTicks, 0);
+  assert.equal(reset.lostContactTicks, 0);
+});

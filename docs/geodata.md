@@ -20,7 +20,66 @@ uv run --python 3.14 --with osmium scripts/world/road_graph.py --osm data/odisha
 
 The regional origin is fixed at latitude 20.4625°, longitude 85.8830°, altitude 36 m. Cuttack spans 20.420–20.515° N and 85.800–85.945° E. To compile the southern extent independently, add `--region bhubaneswar` to both the OSM fetch and the graph build, use `--osm data/bhubaneswar.osm.json` and point `--out` at `public/world/bhubaneswar/road_graph.json`. Both use the same N20E085 elevation tile and WGS84 tangent plane. Clip points have local identifiers. Joining the two routing graphs in a future release will require merging common boundary points on the same OSM way.
 
-## Local road preview near Barabati Stadium
+## Verified inputs for 14 December 2026
+
+The city uses the [Geofabrik Eastern Zone extract](https://download.geofabrik.de/asia/india/eastern-zone.html) dated 13 December at 21:20:59 UTC. The Barabati region uses a separate crop of that same file. The elevation file is the decompressed [Mapzen Skadi N20E085 tile](https://s3.amazonaws.com/elevation-tiles-prod/skadi/N20/N20E085.hgt.gz). These are hashes of the actual input bytes. A later live download can differ.
+
+| Input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `N20E085.hgt` | 25,934,402 | `17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59` |
+| `barabati.osm.json` | 481,954 | `2c39d94e03aab5be6ca64cfbd3d85ccdbbfb003069106a4ea6100cc8c03816a4` |
+| `eastern-zone-261213.osm.pbf` | 248,196,791 | `a44d8e757222ceffa4304604604974118ac200e03efa010204bd0eb525aaabef` |
+| `cuttack.osm.json` | 2,982,168 | `1a5b93d0c68a994f64a307b097a266ef384a91ebad9f16021d52e9e4d7887d9b` |
+
+The build host had CPython 3.11.9 and Pyosmium 4.4.0. Direct shell downloads and uv were unavailable. The source files were transferred through the browser. The importer cropped the regional PBF locally. The project archive includes the two bounded JSON extracts and HGT file. Reproduction from those files starts at the DEM verification step. For a new download or a new crop, use the following commands first.
+
+```sh
+python scripts/world/fetch_dem.py
+python scripts/world/fetch_osm_cuttack.py --region barabati --pbf data/eastern-zone-261213.osm.pbf --source-url https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf
+python scripts/world/fetch_osm_cuttack.py --region cuttack --pbf data/eastern-zone-261213.osm.pbf --source-url https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf
+```
+
+```sh
+python scripts/world/fetch_dem.py --verify --region cuttack
+python scripts/world/fetch_dem.py --verify --region barabati
+python scripts/world/road_graph.py --osm data/barabati.osm.json --dem data/N20E085.hgt --region barabati --out public/world/barabati_real/road_graph.json
+python scripts/world/build_city_tiles.py --graph public/world/barabati_real/road_graph.json --out public/world/barabati_real
+node scripts/world/audit_tiles.mjs public/world/barabati_real --real --json data/barabati.tiles.json
+python scripts/world/road_graph.py --osm data/cuttack.osm.json --dem data/N20E085.hgt --region cuttack --out public/world/cuttack/road_graph.json
+python scripts/world/build_city_tiles.py --graph public/world/cuttack/road_graph.json --out public/world/cuttack
+node scripts/world/audit_tiles.mjs public/world/cuttack --real --json data/cuttack.tiles.json
+```
+
+| Region | DEM neighbourhoods | Empty | Void support pixels | Raw support range | Graph nodes | Directed edges | Buildings | Water | Parks and leisure |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Barabati | 8,343 | 0 | 0 | 17 to 37 m | 10,608 | 10,818 | 195 | 39 | 20 |
+| Cuttack | 179,389 | 0 | 0 | −34 to 92 m | 100,262 | 102,312 | 1,084 | 250 | 56 |
+
+The elevation audit covered all 4 × 4 interpolation supports in the requested box. Raw grid extrema include water and surface returns. Road surfaces use the graded profiles described below. The city crop contains 5,665 ways, 19 relations and 131 tagged nodes. Mapped coverage determines the scenery. There is no generated building infill. The launch list includes Barabati Stadium, Mahanadi Ring Road and Badambadi.
+
+Eight river polygons retain 33 interior rings. The crop preserves concave building edges and turns clipped islands into bank indentations where necessary. The river line for about 1.385 km of Kathajodi at 20.433–20.445° N, 85.886–85.896° E lacks bank polygons. That reach follows the OSM line and uses a 12 m width where no width is tagged. A metre in the simulation represents a metre in the local projection. Missing widths, roof heights and bridge clearances remain estimates.
+
+| Area | 500 m tiles | GLBs | Compressed GLB bytes | Total bytes with graph and manifest |
+| --- | ---: | ---: | ---: | ---: |
+| Barabati | 42 | 126 | 15,660,128 | 19,190,847 |
+| Cuttack | 682 | 2,046 | 176,945,100 | 211,010,113 |
+
+The [geometry audit](tiles.md) lists the output SHA-256 digests. Both worlds passed the decoded mesh, seam, launch and grade checks. The exports include `world/NOTICE.txt` and machine-readable graphs for both regions. The Credits panel links the graphs and the source code for the transformations.
+
+### Coverage and provenance
+
+| Region | Drivable ways | Building ways | Building relations | Tree points | Tree rows | Green polygons | Woodland |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Barabati | 477 | 195 | 0 | 0 | 0 | 20 | 0 |
+| Cuttack | 4,237 | 1,080 | 4 | 0 | 0 | 56 | 2 |
+
+The 56 Cuttack polygons include 24 parks, two woods, 17 pitches, seven recreation grounds, two grass plots, three areas of grassland and one stadium. An independent count of individual tree nodes in the regional PBF confirmed zero within the city bounds. The default build scatters vegetation within mapped park and woodland boundaries. The coordinates of these individual plants are generated. A mapped tree or row takes precedence over generated vegetation. All placements must pass the same road clearance checks.
+
+Both import paths handle building relations, outer shells and courtyards. The city has five courtyard rings. Seventy buildings have level counts, converted at 3.2 m per level. No explicit heights were present. The other 1,014 use building-type defaults. Names, original tags, roof forms and height provenance remain available in the graph. The landmark outline and the buildings inside it have separate identities. For example, the graph contains 21 building centres within Ravenshaw University and only two within the SCB Medical campus.
+
+The importer preserves divided carriageways, link roads, motor access, roundabout direction, reversed one-way geometry, lane counts, surface type, bridge, layer, sidewalk and embankment tags. Inferred width and untagged sidewalk dimensions are simulation parameters. The importer retains eight urban landuse polygons and 60 exclusion zones for optional visual infill.
+
+## Historical road preview near Barabati Stadium
 
 Use `--region barabati` on the Overpass fetch and graph commands for a smaller extract between 20.465–20.487° N and 85.854–85.882° E. For a reproducible test without a live Overpass query, the following commands fetch a pinned historical road export, reconstruct junctions and explicitly opt into an estimated flat elevation preview.
 
@@ -54,13 +113,13 @@ The deterministic test circuit is fictional. The names exercise prompt matching.
 | `terrain` | A row-major grid. At column i, row j the position is `(x + i * step, heights[j * cols + i], z + j * step)`. |
 | `sources, attribution, sha256, bounds` | Provenance for real builds. Bounds are in Overpass order, south, west, north, east. |
 
-The graph compiler excludes private and non-motor roads and normalizes reversed one-way streets. It preserves topological junctions by matching OSM node IDs. Crossings at different heights stay disconnected unless the source ways share a node. Road width uses an explicit measurement first, then lane count times 3.25 m, then a road-class estimate. A lane estimate, default grip or estimated deck height needs local inspection before certifying a racing route. Turn restrictions and multipolygon holes are currently omitted. Roof shapes, landmark names and other tags remain available to downstream builders.
+The graph compiler excludes private and non-motor roads and normalizes reversed one-way streets. It preserves topological junctions by matching OSM node IDs. Crossings at different heights stay disconnected unless the source ways share a node. Road width uses an explicit measurement first, then lane count times 3.25 m, then a road-class estimate. A lane estimate, default grip or estimated deck height needs local inspection before certifying a racing route. The compiler preserves multipolygon holes, including river islands and courtyards. It does not interpret turn-restriction relations. Roof shapes, landmark names and other tags remain available to downstream builders.
 
 ## Elevation and limits
 
 The [Mapzen terrain grid](https://www.mapzen.com/blog/terrain-tile-service/) is a north-first Skadi HGT file with 3,601 samples per axis at one arc-second spacing. SRTM-style orthometric heights are treated as regional game altitudes with no geoid conversion. This approximation affects absolute heights. The WGS84 ECEF to tangent plane conversion itself includes curvature. A cubic B-spline samples valid DEM pixels and skips voids. Empty neighbourhoods fail the build.
 
-Long road segments receive samples every 12 m or less. Grade envelopes smooth high and low outliers along connected roads. A positive layer adds 5.5 m per level and a tagged bridge uses at least one level. A 6.5% grade envelope spreads the estimated clearance into approach ramps, keeping shared junctions continuous. The estimates can overstate clearance where the source grid already represents the deck. Review bridge spans and tunnels against local survey data, especially at complex interchanges.
+Long road segments receive samples every 12 m or less. Grade envelopes smooth high and low outliers along connected roads. A positive layer adds 5.5 m per level and a tagged bridge uses at least one level. A 6% grade envelope spreads the estimated clearance into approach ramps, keeping shared junctions continuous. The estimates can overstate clearance where the source grid already represents the deck. Review bridge spans and tunnels against local survey data, especially at complex interchanges.
 
 ## Distribution
 

@@ -188,6 +188,7 @@ class FakeStorage {
 const clock = { now: Date.UTC(2026, 10, 15) };
 
 interface Worker {
+  navigator: { onLine: boolean };
   fire(type: string, event: object): void;
   get(p: string, opts?: { client?: string; init?: RequestInit; origin?: string; navigate?: boolean; destination?: string }): Promise<{ intercepted: boolean; res?: Response; body?: Uint8Array }>;
   /** A page's message to the worker; resolves when the work it started is done */
@@ -202,7 +203,7 @@ function startWorker(site: Site, storage: FakeStorage, at = ORIGIN): Worker {
     skipWaiting: async () => {},
     clients: { claim: async () => {} },
   };
-  const navigator = { storage: { estimate: async () => ({ quota: storage.quota, usage: storage.used() }) } };
+  const navigator = { onLine: true, storage: { estimate: async () => ({ quota: storage.quota, usage: storage.used() }) } };
   const fakeDate = { now: () => clock.now };
   // The check's timeout, shortened
   const fastTimeout = (fn: () => void, ms: number) => setTimeout(fn, Math.min(ms, 30));
@@ -210,6 +211,7 @@ function startWorker(site: Site, storage: FakeStorage, at = ORIGIN): Worker {
   const fire = (type: string, event: object) => (listeners.get(type) ?? []).forEach((fn) => fn(event));
   return {
     fire,
+    navigator,
     async message(data) {
       const work: Promise<unknown>[] = [];
       fire("message", { data, waitUntil: (w: Promise<unknown>) => work.push(w) });
@@ -254,6 +256,22 @@ async function main() {
     world.mode = "up";
   }
   const google = { origin: "https://tile.googleapis.com" };
+  const worldPath = "/world/cuttack/world_manifest.json";
+  world.put(worldPath, 8 * KB, 2);
+  const reload = await stream.get(worldPath, { client: "world", init: { cache: "reload" } });
+  check("An explicit reload bypasses even a previously checked map", same(reload.body, world.files.get(worldPath)!.body));
+  world.mode = "offline";
+  const refreshed = await stream.get(worldPath, { client: "afterReload" });
+  check("A reloaded map updates the offline copy", same(refreshed.body, world.files.get(worldPath)!.body));
+  world.mode = "up";
+  const beforeDisconnect = world.log.length;
+  stream.navigator.onLine = false;
+  const disconnected = await stream.get(worldPath, { client: "resumed" });
+  check("Known offline: no revalidation from a fresh page",
+    same(disconnected.body, world.files.get(worldPath)!.body) && world.since(beforeDisconnect).requests === 0);
+  stream.navigator.onLine = true;
+  await stream.get(worldPath, { client: "resumed" });
+  check("Reconnect: the same page checks its cached asset", world.since(beforeDisconnect).statuses.join() === "304");
   check("A Google Maps response is never intercepted", !(await stream.get("/v1/3dtiles/root.json", google)).intercepted);
   check("A matching world URL on another origin is left alone", !(await stream.get("/world/cuttack/world_manifest.json", google)).intercepted);
 

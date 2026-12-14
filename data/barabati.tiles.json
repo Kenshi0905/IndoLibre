@@ -1,0 +1,236 @@
+{
+  "synthetic": false,
+  "estimatedElevation": false,
+  "estimatedScenery": false,
+  "sources": {
+    "osm": "2c39d94e03aab5be6ca64cfbd3d85ccdbbfb003069106a4ea6100cc8c03816a4",
+    "dem": "17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59"
+  },
+  "osmSource": {
+    "file": "eastern-zone-261213.osm.pbf",
+    "sha256": "a44d8e757222ceffa4304604604974118ac200e03efa010204bd0eb525aaabef",
+    "bounds": [
+      20.465,
+      85.854,
+      20.487,
+      85.882
+    ],
+    "generator": "osmium/1.16.0",
+    "timestamp": "2026-12-13T21:20:59Z",
+    "sequence": "1888",
+    "url": "https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf",
+    "reader": "IndoLibre pyosmium crop"
+  },
+  "graphSha256": "d52a356019b0e8708ba4a0ac91895ef2e804a1a91c29bd197155a6695012c284",
+  "manifestSha256": "86a56d0ac0c031e1a57b2aafdb1795347934f4f0b688034305cb3145b7302560",
+  "glbsSha256": "fa6ed6288498fc89fe4156938b07030b7a9f4fb42e5a42ebb384293f7ad510ff",
+  "tiles": 42,
+  "glbs": 126,
+  "glbBytes": 15660128,
+  "totalBytes": 19190847,
+  "diskBytes": 19190847,
+  "extraGlbs": 0,
+  "maxGlbBytes": 555620,
+  "stats": {
+    "lod0": {
+      "bytes": 11764356,
+      "maxBytes": 555620,
+      "maxFile": "tile_-4_-5/visual_lod0.glb",
+      "triangles": 394460,
+      "decodedBytes": 23387824,
+      "maxDecodedBytes": 1101680
+    },
+    "lod1": {
+      "bytes": 1842612,
+      "maxBytes": 144124,
+      "maxFile": "tile_-4_-5/visual_lod1.glb",
+      "triangles": 46399,
+      "decodedBytes": 2661034,
+      "maxDecodedBytes": 202220
+    },
+    "collider": {
+      "bytes": 2053160,
+      "maxBytes": 97156,
+      "maxFile": "tile_-6_-5/collider.glb",
+      "triangles": 141646,
+      "decodedBytes": 3320964,
+      "maxDecodedBytes": 161892
+    }
+  },
+  "budgets": {
+    "lod0": 2097152,
+    "lod1": 262144,
+    "collider": 1048576
+  },
+  "exceeded": [],
+  "peakDecodedPayload": [
+    {
+      "radius": 1,
+      "bias": 1,
+      "bytes": 2670844,
+      "center": "tile_-2_-3"
+    },
+    {
+      "radius": 2,
+      "bias": 1,
+      "bytes": 3669472,
+      "center": "tile_-3_-3"
+    },
+    {
+      "radius": 2,
+      "bias": 0,
+      "bytes": 9357182,
+      "center": "tile_-3_-3"
+    },
+    {
+      "radius": 3,
+      "bias": 0,
+      "bytes": 10047966,
+      "center": "tile_-3_-3"
+    }
+  ],
+  "seamPairs": 71,
+  "checkedProbes": {
+    "starts": 20,
+    "roadMidpoints": 10798,
+    "bridgeMidpoints": 20,
+    "seamSides": 476
+  },
+  "grades": {
+    "junctions": 568,
+    "offPlaneApproaches": 0,
+    "overLimit": 0,
+    "maxSlope": 0.06001533639320619,
+    "maxBridgeSlope": 0.0599997891680615
+  },
+  "geometry": {
+    "invalidPolygons": 0,
+    "rejectedIds": [],
+    "simplifiedTiles": 0
+  },
+  "osmCounts": {
+    "roadWays": 477,
+    "buildingWays": 195,
+    "buildingRelations": 0,
+    "buildingFootprints": 195,
+    "treeNodes": 0,
+    "treeRows": 0,
+    "greenPolygons": 20,
+    "parkPolygons": 20,
+    "woodPolygons": 0,
+    "greenByType": {
+      "pitch": 9,
+      "park": 6,
+      "recreation_ground": 4,
+      "stadium": 1
+    }
+  },
+  "propPlacement": {
+    "streetlights": 1808,
+    "rejectedLamps": 25,
+    "treeNodes": 0,
+    "treeRows": 0,
+    "rejectedTreeNodes": 0,
+    "rejectedRowSamples": 0,
+    "polygonTrees": 2111,
+    "shrubs": 579,
+    "totalVegetation": 2690,
+    "smartBuildings": 0
+  },
+  "scenery": {
+    "buildings": {
+      "checked": 195,
+      "verifiedLayers": [
+        "lod0",
+        "lod1",
+        "collider"
+      ]
+    },
+    "greenAreasM2": {
+      "pitch": {
+        "polygons": 9,
+        "area": 59936.77054749837,
+        "lod0": 59936.77012093018,
+        "lod1": 59936.770187211485
+      },
+      "park": {
+        "polygons": 6,
+        "area": 269160.94692149834,
+        "lod0": 269160.9485390516,
+        "lod1": 269160.94923556474
+      },
+      "recreation_ground": {
+        "polygons": 4,
+        "area": 234485.55972400005,
+        "lod0": 234485.56148584886,
+        "lod1": 234485.56260690853
+      },
+      "stadium": {
+        "polygons": 1,
+        "area": 54200.299645500025,
+        "lod0": 54200.300146141824,
+        "lod1": 54200.300083975584
+      }
+    },
+    "vegetation": {
+      "lod0": {
+        "treeNodes": 0,
+        "treeRows": 0,
+        "polygonTrees": 2111,
+        "shrubs": 579,
+        "totalVegetation": 2690
+      },
+      "lod1": {
+        "treeNodes": 0,
+        "treeRows": 0,
+        "polygonTrees": 1071,
+        "shrubs": 275,
+        "totalVegetation": 1346
+      }
+    },
+    "clearance": {
+      "shoulderM": 1.5,
+      "roadTriangles": 23190,
+      "junctions": 568,
+      "propVertices": 79620,
+      "crowns": 4036,
+      "lamps": 1808,
+      "intersections": 0
+    }
+  },
+  "lod0TileCounts": {
+    "Terrain": 42,
+    "Track_Surface_Road_100": 41,
+    "Roadbed": 41,
+    "Track_Surface_Kerb": 41,
+    "Kerb_Face": 41,
+    "Sidewalk": 41,
+    "Prop_0_Steel": 41,
+    "Prop_0_Light": 41,
+    "Edge_Stripe": 37,
+    "Lane_Dashes": 41,
+    "Prop_1_Steel": 39,
+    "Prop_1_Light": 39,
+    "Prop_2_Steel": 38,
+    "Prop_2_Light": 38,
+    "Prop_3_Steel": 38,
+    "Prop_3_Light": 38,
+    "Water": 26,
+    "Bridge_Parapet": 8,
+    "Bridge_Deck": 8,
+    "Facade_2": 15,
+    "Building_Plinth": 25,
+    "Building_Cornice": 25,
+    "Roof_Slab": 25,
+    "Facade_1": 14,
+    "Facade_3": 11,
+    "Facade_4": 15,
+    "Facade_0": 12,
+    "Track_Surface_Gravel_73": 2,
+    "Track_Surface_Road_96": 2,
+    "Green_pitch": 6,
+    "Green_recreation_ground": 8,
+    "Green_park": 9,
+    "Green_stadium": 4
+  }
+}

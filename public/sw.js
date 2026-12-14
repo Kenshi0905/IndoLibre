@@ -115,7 +115,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(serveStatic(req));
     return;
   }
-  if (req.headers.has("range") || req.cache === "no-store" || req.cache === "reload") return;
+  if (req.headers.has("range") || req.cache === "no-store") return;
   // A query string asks past the edge copy: that request is left to the network as it is
   if (url.search || !(ASSET_PATH.test(url.pathname) || TRANSCODER_PATH.test(url.pathname))) return;
   // The work after the answer (keeping a download, noting a use, the clean-up) is collected while serving it
@@ -145,6 +145,25 @@ async function serve(event, key, later) {
   const immutable = IMMUTABLE_ASSET.test(key);
   const files = await caches.open(FILES);
   const kept = await files.match(key);
+  // A fresh page can use an earlier drive's files without issuing a failed
+  // conditional request. Leave them unchecked so reconnecting verifies them.
+  if (kept && navigator.onLine === false) {
+    later.push(touch(key));
+    return kept;
+  }
+  // A reload must reach the server even for a previously checked URL. Refresh
+  // its offline copy too, otherwise a new map can revert to stale tiles offline.
+  if (event.request.cache === "reload") {
+    const fresh = await fetch(event.request, { cache: "no-store" });
+    if (fresh.status === 404 || fresh.status === 410) later.push(drop(key));
+    if (fresh.status !== 200) return fresh;
+    if (kept && keepable(fresh, immutable) && sameVersion(fresh, kept)) {
+      remember(seen);
+      later.push(touch(key));
+      return fresh;
+    }
+    return keep(later, files, key, fresh, !!kept, seen, immutable);
+  }
   // Downloaded past the browser's own cache: a copy from there would keep the headers of when it was stored (an older
   // server's, without X-File-Size for the loading bar), and the file would sit on disk twice
   if (!kept || (!immutable && !validator(kept))) return keep(later, files, key, await fetch(event.request, { cache: "no-store" }), !!kept, seen, immutable);

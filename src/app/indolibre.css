@@ -321,6 +321,37 @@ body {
   right: 12px;
   bottom: 12px;
 }
+.il-osm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 12px;
+  max-width: calc(100% - var(--pad) * 2);
+  background: #061719db;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.il-osm a {
+  text-underline-offset: 2px;
+}
+.il-garage:has(~ .il-osm) {
+  padding-bottom: max(4.5vh, 24px);
+}
+@media (max-width: 610px) {
+  .il-garage:has(~ .il-osm) {
+    padding-bottom: 39px;
+  }
+  .il-osm {
+    left: 10px;
+    max-width: calc(100% - 20px);
+  }
+  .il-touch:has(~ .il-osm) {
+    bottom: 38px;
+  }
+  .il-dial:has(~ .il-osm),
+  .il-map:has(~ .il-osm) {
+    bottom: 116px;
+  }
+}
 .il-overlay {
   display: grid;
   place-items: center;
@@ -391,6 +422,60 @@ body {
 }
 .il-prefs select {
   padding: 8px 12px;
+}
+.il-daylight {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.il-daylight legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-size: 14px;
+  color: #ccdad7;
+}
+.il-daylight > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.il-daylight button[data-daylight] {
+  padding: 4px 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.il-daylight button[aria-pressed='true'] {
+  border-color: var(--hi);
+  background: #263129;
+  color: var(--hi);
+}
+.il-daylight span {
+  display: block;
+  height: 29px;
+  margin-bottom: 7px;
+  border-radius: 2px;
+  background: radial-gradient(circle at 33% 70%, #fffbe5 3px, #ffe49a80 4px, transparent 22%),
+    linear-gradient(#7598b1, #ffdbaf);
+}
+.il-daylight [data-daylight='noon'] span {
+  background: radial-gradient(circle at 50% 32%, white 3px, #e4ffffa3 4px, transparent 20%),
+    linear-gradient(#3284c7, #b5e7ff);
+}
+.il-daylight [data-daylight='golden'] span {
+  background: radial-gradient(circle at 67% 88%, #fff2c3 4px, #ffb03290 5px, transparent 27%),
+    linear-gradient(#866e90, #fd8a44 72%, #fec173);
+}
+.il-daylight [data-daylight='night'] span {
+  background: radial-gradient(circle at 78% 35%, #e6ebff 3px, #94c4ff40 4px, transparent 15%),
+    radial-gradient(circle at 33% 42%, white 0.6px, transparent 1px),
+    radial-gradient(circle at 17% 62%, white 0.6px, transparent 1px),
+    linear-gradient(#0b1333, #344671);
+}
+@media (max-width: 425px) {
+  .il-daylight > div {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .il input[type='checkbox'] {
   accent-color: var(--hi);
@@ -496,9 +581,16 @@ body {
   bottom: 5vh;
   left: 50%;
   transform: translateX(-50%);
+  max-width: calc(94vw - 468px);
+  text-wrap: balance;
   font-size: 11px;
   text-align: center;
   padding: 9px 14px;
+}
+.il-help span {
+  display: inline-block;
+  margin: 0 8px;
+  white-space: nowrap;
 }
 .il-timer {
   right: 3vw;

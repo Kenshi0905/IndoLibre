@@ -68,3 +68,15 @@ test('surface metadata on a multi-primitive parent survives nested transforms', 
   assert.equal(layer.surface, 'kerb');
   assert.deepEqual([...layer.triangles], [100,1,100, 101,1,100, 100,1,101]);
 });
+
+test('clipping drops faces that collapse at tile-local Float32 precision, preserving vertical walls', () => {
+  const root = new Group();
+  // These x values remain distinct in the GLB but round to the same
+  // coordinate at x = 499 after subtracting the negative tile corner.
+  root.add(mesh([-1,0,10, -1,0,12, -1.000001,0,10], 'Track_Collider_Road'));
+  root.add(mesh([-1,0,10, -1,1,10, -1.000001,0,10], 'Track_Collider_Wall_Left'));
+  root.add(mesh([-1,0,10, -1,1,10, -1,0,11], 'Track_Collider_Wall_Right'));
+  const tile = circuitChunks(root).find((t) => t.id === 'tile_-1_0')!;
+  assert.equal(tile.roads.length, 0);
+  assert.deepEqual([...tile.walls], [499,0,10, 499,1,10, 499,0,11]);
+});

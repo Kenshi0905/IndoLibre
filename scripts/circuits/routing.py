@@ -38,7 +38,7 @@ class Streets:
         if len(active) < 2:
             raise ValueError(f"No paved routes with road width >= {width:g} m")
 
-    def snap(self, wp, max_distance=250):
+    def snap(self, wp, max_distance=250, towards=None):
         if isinstance(wp, (int, str)):
             if str(wp) not in self.active:
                 raise ValueError(f"Unknown or inaccessible node {wp}")
@@ -53,10 +53,62 @@ class Streets:
             p = self.nodes[k]
             return 111320 * hypot(p["lat"] - lat, (p["lon"] - lon) * cos(radians(lat)))
 
-        best = min(self.active, key=distance)
+        def score(k):
+            d = distance(k)
+            if not towards or d > max_distance:
+                return d if not towards else inf
+            # Opposing carriageways can be a few metres apart. Prefer the
+            # nearer one unless its traffic runs away from the next waypoint.
+            p = self.nodes[k]
+            dx = (towards[1] - lon) * cos(radians(lat))
+            dz = lat - towards[0]
+            if hypot(dx,dz) < 1e-9:
+                return d
+            def alignment(key):
+                q = self.nodes[key]
+                x, z = q["x"] - p["x"], q["z"] - p["z"]
+                return (dx*x + dz*z) / max(1e-12, hypot(dx,dz) * hypot(x,z))
+            forward = max((alignment(t) for t in self.edges.get(k, {})), default=-1)
+            return d + 22 * max(0, -forward)
+        best = min(self.active, key=score)
         if distance(best) > max_distance:
             raise ValueError(f"No eligible road node within {max_distance} m of {wp}")
         return best
+
+    def loops(self, waypoints):
+        """GPS circuits can still close after OSM splits, reversals and new one-ways."""
+        seen = set()
+        reason = "No directed loop through the requested waypoints"
+        for controls in (waypoints, waypoints[::-1]):
+            for directed in (False, True):
+                stops = [self.snap(p, 80, controls[(i+1) % len(controls)] if directed else None)
+                         for i,p in enumerate(controls)]
+                # Greedily taking the shortest first section may use the only
+                # bridge back. Try starting the cycle at other controls too.
+                for _ in range(len(stops)):
+                    try:
+                        path = self.through(stops, False)
+                    except ValueError as exc:
+                        reason = str(exc)
+                    else:
+                        signature = frozenset(zip(path, path[1:]))
+                        if signature not in seen:
+                            seen.add(signature)
+                            yield path
+                    stops = stops[1:] + stops[:1]
+        if not seen:
+            raise ValueError(reason)
+
+    def encloses(self, path, coordinate):
+        lat, lon = coordinate
+        inside = False
+        for a,b in zip(path, path[1:]):
+            p, q = self.nodes[a], self.nodes[b]
+            if (p["lat"] > lat) != (q["lat"] > lat):
+                east = p["lon"] + (lat - p["lat"]) * (q["lon"] - p["lon"]) / (q["lat"] - p["lat"])
+                if lon < east:
+                    inside = not inside
+        return inside
 
     def shortest(self, a, b, forbidden, blocked=None, budget=inf):
         frontier = [(0, a)]

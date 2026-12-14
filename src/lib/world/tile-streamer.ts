@@ -68,6 +68,12 @@ export class TileStreamer {
     this.onError = onError;
     this.max = max;
   }
+  /** Mounted GLBs only. Fetches in flight and decoded but superseded jobs don't count. */
+  mounted() {
+    const result: string[] = [];
+    for (const [key, entry] of this.entries) if (entry.loaded) result.push(key);
+    return result;
+  }
   update(p: XYZ, radius = 3, bias = 0) {
     if (this.closed) return;
     const sig = [tileIndex(p.x), tileIndex(p.z), radius, bias].join('/');

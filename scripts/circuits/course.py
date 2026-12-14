@@ -45,7 +45,7 @@ def ranges(flags, wrap):
             count = 0
 
 
-def sample(points, widths, grips, closed):
+def sample(points, widths, grips, closed, *, vertex_data=False):
     """Reparameterize by arc length. A circuit includes its repeated endpoint on input only."""
     lengths = [0.]
     for a, b in zip(points, points[1:]):
@@ -59,13 +59,60 @@ def sample(points, widths, grips, closed):
         j = bisect_right(lengths, i * ds) - 1
         fraction = (i * ds - lengths[j]) / (lengths[j+1] - lengths[j])
         p.append(mix(points[j], points[j+1], fraction))
-        w.append(widths[j])
-        g.append(grips[j])
+        if vertex_data:
+            nxt = (j+1) % len(widths)
+            w.append(widths[j] + fraction * (widths[nxt]-widths[j]))
+            g.append(grips[j if fraction < .5 else nxt])
+        else:
+            w.append(widths[j])
+            g.append(grips[j])
     if not closed:
         p.append(points[-1])
         w.append(widths[-1])
         g.append(grips[-1])
     return p, w, g, ds
+
+
+def ease_junctions(p, w, g, closed, ds):
+    """Round pinched junctions after sampling by distance, then smooth the deck.
+
+    Smoothing an OSM corner also shortens it. This can leave a 7 m apex and
+    double a bridge approach's grade. Work at equal spacing, leaving ordinary
+    bends and straights untouched. Crossfalls are deliberately absent here.
+    """
+    for _ in range(5):
+        bend = curvature(p, closed)
+        if max(map(abs, bend)) < ds / 21:
+            break
+        result = list(p)
+        for i in range(0 if closed else 1, len(p) if closed else len(p)-1):
+            # Blend over a local 25 m neighbourhood to avoid creating a
+            # second corner where a full-strength pass stops.
+            peak = max(abs(bend[(i+j) % len(p)]) for j in range(-2, 3)
+                       if closed or 0 <= i+j < len(p))
+            factor = min(.5, max(0, 12 * (peak/ds - 1/40)))
+            if factor:
+                result[i] = mix(p[i], mix(p[i-1], p[(i+1) % len(p)], .5), factor)
+        p, w, g, ds = sample(result + result[:int(closed)], w, g, closed, vertex_data=True)
+    # Reapply a grade envelope after shortening the corner. Taking the mean
+    # of upper and lower envelopes avoids preferentially cutting high decks.
+    h = [v[1] for v in p]
+    steps = [hypot(b[0]-a[0], b[2]-a[2])*.065 for a,b in zip(p,p[1:]+p[:1])]
+    def envelope(sign):
+        heights = [sign*y for y in h]
+        for _ in range(2 if closed else 1):
+            for i in range(len(p) if closed else len(p)-1):
+                j = (i+1) % len(p)
+                heights[j] = min(heights[j], heights[i] + steps[i])
+            for i in range(len(p)-1 if closed else len(p)-2, -1, -1):
+                heights[i] = min(heights[i], heights[(i+1) % len(p)] + steps[i])
+        return heights
+    h = [(a-b)*.5 for a,b in zip(envelope(1), envelope(-1))]
+    for _ in range(10):
+        h = [(h[i-1] + 2*y + h[(i+1) % len(h)])*.25
+             if closed or 0 < i < len(h)-1 else y for i,y in enumerate(h)]
+    p = [[x, h[i], z] for i,(x,_,z) in enumerate(p)]
+    return sample(p + p[:int(closed)], w, g, closed, vertex_data=True)
 
 
 def centerline(graph, path, closed):
@@ -88,6 +135,7 @@ def centerline(graph, path, closed):
             widths[i] = (w[i-1] + w[j] + 2*w[i]) / 4
         p, w = new, widths
     p, w, g, ds = sample(p + p[:int(closed)], w, g, closed)
+    p, w, g, ds = ease_junctions(p, w, g, closed, ds)
     # Reject self-crossing ribbons and pinched hairpins. A flyover is valid
     # where the two centreline samples are vertically separated.
     cell = max(w) + 5

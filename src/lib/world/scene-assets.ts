@@ -6,6 +6,8 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { cleanPortedCarMaterial } from '../render/ported-car-materials';
 import type { ColliderTile, DriveCommand, RoadLayer } from './drive-protocol';
 import type { Job, Loaded } from './tile-streamer';
+import { detailSurface, isSurfaceTexture } from './surface-detail';
+import { plantVegetation } from './vegetation';
 
 export const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 export const city = base + '/world/cuttack/';
@@ -32,19 +34,36 @@ export function dispose(root: T.Object3D) {
   const seen = new Set<T.Material | T.Texture | T.BufferGeometry>();
   root.traverse((obj) => {
     if (!(obj instanceof T.Mesh || obj instanceof T.Line || obj instanceof T.Points)) return;
+    if (obj instanceof T.InstancedMesh) {
+      obj.dispose();
+      // Vegetation batches keep shared CPU/GPU assets until the last user.
+      if (obj.userData.vegetationKind) return;
+    }
     seen.add(obj.geometry);
     for (const m of [obj.material].flat()) {
       seen.add(m);
-      for (const value of Object.values(m)) if (value instanceof T.Texture) seen.add(value);
+      for (const value of Object.values(m))
+        if (value instanceof T.Texture && !isSurfaceTexture(value)) seen.add(value);
     }
   });
   for (const part of seen) part.dispose();
 }
-export function surfaces(root: T.Object3D, timeOfDay: 'day' | 'night' = 'day') {
+function setEmission(mat: T.Material, time: 'day' | 'night') {
+  const intensity = mat.userData.nightEmissive?.[time];
+  if (Number.isFinite(intensity) && 'emissiveIntensity' in mat) mat.emissiveIntensity = intensity;
+}
+export function updateNightSurfaces(root: T.Object3D, night: boolean) {
+  root.userData.night = night;
+  root.traverse((node) => {
+    if (node instanceof T.Mesh)
+      for (const mat of [node.material].flat()) setEmission(mat, night ? 'night' : 'day');
+  });
+}
+export function surfaces(root: T.Object3D, timeOfDay: 'day' | 'night' = 'day', far = false) {
   root.traverse((node) => {
     if (node.userData.hidden || node.userData.collider) node.visible = false;
     const mesh = node as T.Mesh;
-    if (!mesh.isMesh) return;
+    if (!mesh.isMesh || node.userData.vegetationKind) return;
     node.receiveShadow = true;
     node.castShadow = /Building|Facade_|Roof_|Barrier|Prop_|Tree|Bridge_Parapet/.test(node.name);
     for (const mat of [mesh.material].flat()) {
@@ -53,10 +72,26 @@ export function surfaces(root: T.Object3D, timeOfDay: 'day' | 'night' = 'day') {
         mat.polygonOffset = true;
         mat.polygonOffsetFactor = mat.polygonOffsetUnits = offset;
       }
-      const intensity = mat.userData.nightEmissive?.[timeOfDay];
-      if (Number.isFinite(intensity) && 'emissiveIntensity' in mat) mat.emissiveIntensity = intensity;
+      detailSurface(mesh, mat);
+      setEmission(mat, timeOfDay);
     }
   });
+  plantVegetation(root, far);
+}
+
+type PropMap = Map<T.Object3D, number>;
+const densities = new WeakMap<PropMap, number>();
+function showProp(prop: T.Object3D, threshold: number, density: number) {
+  if (prop instanceof T.InstancedMesh && prop.userData.vegetationKind) {
+    const { vegetationCount, pinnedCount } = prop.userData;
+    prop.count = pinnedCount + Math.ceil((vegetationCount - pinnedCount) * density);
+    prop.visible = prop.count > 0;
+  } else prop.visible = density >= threshold;
+}
+export function setPropDensity(props: PropMap, fraction: number) {
+  const density = T.MathUtils.clamp(fraction, 0, 1);
+  densities.set(props, density);
+  for (const [prop, threshold] of props) showProp(prop, threshold, density);
 }
 export function prepareCar(model: T.Group) {
   model.rotation.y = Math.PI;
@@ -153,14 +188,18 @@ export function loadTile(worker: Worker, world: T.Group, props: Map<T.Object3D, 
       };
     }
     root.position.set(x, 0, z);
-    surfaces(root);
+    surfaces(root, 'day', kind === 'lod1');
     const parts: T.Object3D[] = [];
     return {
       mount() {
+        updateNightSurfaces(root, !!world.userData.night);
+        const density = densities.get(props) ?? 1;
         root.traverse((obj) => {
           const match = /^Prop_(\d)_/.exec(obj.name);
-          if (match) {
-            props.set(obj, (Number(match[1]) + 0.5) / 4);
+          if (match || obj.userData.vegetationKind) {
+            const threshold = match ? (Number(match[1]) + 0.5) / 4 : 0;
+            props.set(obj, threshold);
+            showProp(obj, threshold, density);
             parts.push(obj);
           }
         });

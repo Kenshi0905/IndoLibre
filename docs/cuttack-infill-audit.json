@@ -1,0 +1,141 @@
+{
+  "graphSha256": "a026c8427a673a29e75118cfef4faabe83002a868d8699da4ce607434e40ac34",
+  "smartBuildings": 136,
+  "ids": 136,
+  "invalidPolygons": 0,
+  "vegetation": 6956,
+  "issues": {
+    "outsideUrban": 0,
+    "overlap": 0,
+    "unmarkedEstimates": 0,
+    "duplicateIds": 0,
+    "noEmptyMappedLot": 0,
+    "mostSpecificLotOccupied": 0,
+    "overlapsSmallerOccupiedLot": 0,
+    "building": 0,
+    "water": 0,
+    "park": 0,
+    "reserved": 0,
+    "vegetation": 0,
+    "road": 0,
+    "collider": 0,
+    "junction": 0,
+    "omittedHighwayLine": 0,
+    "omittedHighwayBuffer": 0
+  },
+  "audit": "Independent Shapely 2.1.2 footprint checks on smart_blocks output, with vegetation placed first",
+  "placementSha256": "4b8627a33cfc11ff0c19b51324698a1e43593d7c4fa75fab46b7ddf102eafdea",
+  "inputOsmSha256": "1a5b93d0c68a994f64a307b097a266ef384a91ebad9f16021d52e9e4d7887d9b",
+  "defaultManifestUsesInfill": false,
+  "parcels": {
+    "488420991": {
+      "landuse": "residential",
+      "areaM2": 40007250.7,
+      "mappedBuildingsTouching": 884,
+      "nestedWithin": [],
+      "proxiesAssignedToLot": 0
+    },
+    "489003730": {
+      "landuse": "commercial",
+      "areaM2": 167911.05,
+      "mappedBuildingsTouching": 0,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 124
+    },
+    "489273969": {
+      "landuse": "residential",
+      "areaM2": 11669.42,
+      "mappedBuildingsTouching": 0,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 11
+    },
+    "749341533": {
+      "landuse": "commercial",
+      "areaM2": 4372.42,
+      "mappedBuildingsTouching": 0,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 1
+    },
+    "749341536": {
+      "landuse": "commercial",
+      "areaM2": 30214.62,
+      "mappedBuildingsTouching": 3,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 0
+    },
+    "990225553": {
+      "landuse": "residential",
+      "areaM2": 219.25,
+      "mappedBuildingsTouching": 0,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 0
+    },
+    "990225554": {
+      "landuse": "residential",
+      "areaM2": 187.23,
+      "mappedBuildingsTouching": 0,
+      "nestedWithin": [
+        "488420991"
+      ],
+      "proxiesAssignedToLot": 0
+    },
+    "r13911264-0": {
+      "landuse": "residential",
+      "areaM2": 880635.44,
+      "mappedBuildingsTouching": 99,
+      "nestedWithin": [],
+      "proxiesAssignedToLot": 0
+    }
+  },
+  "countsChecked": {
+    "building": 1084,
+    "water": 250,
+    "park": 56,
+    "reserved": 60,
+    "vegetation": 6956,
+    "road": 106674,
+    "collider": 106674,
+    "junction": 18459,
+    "omittedHighwayLine": 140,
+    "omittedHighwayBuffer": 140
+  },
+  "minDistance_building": 129.396,
+  "minDistance_water": 1.667,
+  "minDistance_park": 103.037,
+  "minDistance_reserved": 23.356,
+  "minDistance_vegetation": 299.589,
+  "minDistance_road": 4.264,
+  "minDistance_collider": 2.664,
+  "minDistance_junction": 3.924,
+  "minDistance_omittedHighwayLine": 184.911,
+  "minDistance_omittedHighwayBuffer": 183.162,
+  "omittedHighwayClasses": {
+    "service": 65,
+    "pedestrian": 2,
+    "residential": 35,
+    "footway": 7,
+    "construction": 2,
+    "path": 19,
+    "secondary_link": 1,
+    "living_street": 4,
+    "busway": 5
+  },
+  "thresholdsM": {
+    "building": 120,
+    "road": 1.5,
+    "omittedHighwayBuffer": 1.5,
+    "other": 0
+  },
+  "omittedHighwayBufferMethod": "OSM way path buffered by half the compiled width as if car access were permitted, with 3.5 m full width for unknown classes. Compares to a further 1.5 m shoulder.",
+  "passed": true
+}

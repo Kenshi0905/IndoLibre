@@ -32,6 +32,8 @@ interface LapResult {
   timeS: number;
   maxSlipDeg: number;
   spins: number;
+  wallTouches: number;
+  falls: number;
   maxBeyondEdgeM: number;
   notes: string[];
 }
@@ -93,7 +95,9 @@ function driveLap(track: BuiltTrackData, root: THREE.Object3D, car: VerifyCar, p
   const maxLock: number = c.maxSteerAngleRad ?? 0.34;
   let steerLimit = 1, thr = 0, brakeCap = 1, yawI = 0, yawF = 0;
   let eRate = 0, prevE = c.lateralOffsetM - lineAt(c.sMeters), prevS = c.sMeters, dist = 0, t = 0;
-  let maxSlip = 0, maxOff = 0, spins = 0, inSpin = false;
+  let maxSlip = 0, maxOff = 0, spins = 0, inSpin = false, falls = 0, aborted = false;
+  const contactReading = () => car === 'lc26' ? c.wallContactCount : c.telemetry.f12026?.wallContactS ?? 0;
+  let lastContact = contactReading(), wallTouches = 0, inContact = false;
   const notes: string[] = [];
   // DIAG: rolling 2 s history, dumped with the track data under the car at the first incident
   const hist: string[] = [];
@@ -162,17 +166,35 @@ function driveLap(track: BuiltTrackData, root: THREE.Object3D, car: VerifyCar, p
     try {
       c.step(DT, e >= 0 ? { throttle: thr, analogSteer: steer } : { brake, analogSteer: steer });
     } catch (err) {
+      aborted = true;
       notes.push(`threw at t ${t.toFixed(2)} s ${s.toFixed(0)} v ${(v * 3.6).toFixed(0)} km/h lat ${c.lateralOffsetM?.toFixed?.(1)}: ${String(err).slice(0, 80)}`);
       break;
     }
     t += DT;
+    // The LC26 uses a separate planar resolver. Other cars aggregate each
+    // substep's contact flag in the rigid-body telemetry for this step.
+    const reading = contactReading();
+    const contact = reading > lastContact || !!c.vehicle?.telemetry.wallContact;
+    lastContact = reading;
+    if (contact && !inContact) {
+      wallTouches++;
+      if (wallTouches <= 3) notes.push(`wall contact at s ${s.toFixed(1)} m`);
+      dump('wall');
+    }
+    inContact = contact;
     let ds = c.sMeters - prevS;
     if (ds < -L / 2) ds += L;
     if (ds > L / 2) ds -= L;
     dist += ds;
     prevS = c.sMeters;
-    if (!Number.isFinite(c.sMeters) || !Number.isFinite(c.vxMs)) {
+    if (![c.sMeters, c.vxMs, c.vyMs, c.lateralOffsetM, c.worldPosition.x, c.worldPosition.y, c.worldPosition.z].every(Number.isFinite)) {
+      aborted = true;
       notes.push(`NaN state at t ${t.toFixed(1)}`);
+      break;
+    }
+    if (c.worldPosition.y < track.getSampleAtDistance(wrap(c.sMeters)).position.y - 2) {
+      falls++;
+      notes.push(`below the road at s ${s.toFixed(1)} m`);
       break;
     }
     if (process.env.TRACE && Math.abs(wrap(s) - Number(process.env.TRACE)) < 150 && Math.round(t * 120) % 12 === 0) {
@@ -198,7 +220,7 @@ function driveLap(track: BuiltTrackData, root: THREE.Object3D, car: VerifyCar, p
     if (off > 1) dump('off');
     if (off > 1 && notes.filter((n) => n.startsWith('off')).length < 3) notes.push(`off at s ${s.toFixed(0)} (${(v * 3.6).toFixed(0)} km/h)`);
   }
-  return { finished: dist >= L, timeS: t, maxSlipDeg: maxSlip, spins, maxBeyondEdgeM: Math.max(0, maxOff), notes };
+  return { finished: dist >= L && !aborted, timeS: t, maxSlipDeg: maxSlip, spins, wallTouches, falls, maxBeyondEdgeM: Math.max(0, maxOff), notes };
 }
 
 // RISE Motordrome comes first in the index: the baseline the thresholds are judged against
@@ -220,6 +242,50 @@ const fail = (msg: string) => {
   console.log(`FAIL  ${msg}`);
 };
 
+/** The IndoLibre sweep preserves vertex order, including the duplicated seam.
+ * Check decoded GLB vertices, independently of the driver's fitted centreline. */
+function verifyStreetSweep(id: string, root: THREE.Object3D, raw: RawTrackJson) {
+  const n = raw.samples.length;
+  for (const name of ['Track_Collider_Road', 'Track_Collider_Wall_Left', 'Track_Collider_Wall_Right',
+                       'Barrier_Left', 'Barrier_Right']) {
+    const mesh = root.getObjectByName(name);
+    if (!(mesh instanceof THREE.Mesh)) {
+      fail(`${id}: missing street mesh ${name}`);
+      continue;
+    }
+    const pos = mesh.geometry.getAttribute('position');
+    const idx = mesh.geometry.index;
+    if (pos.count !== 2 * (n + 1) || idx?.count !== 6 * n) {
+      fail(`${id}: unexpected vertex/index count on ${name}`);
+      continue;
+    }
+    const road = name === 'Track_Collider_Road';
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let k = 0; k < idx.count; k += 3) {
+      a.fromBufferAttribute(pos, idx.getX(k));
+      b.fromBufferAttribute(pos, idx.getX(k+1));
+      c.fromBufferAttribute(pos, idx.getX(k+2));
+      const normal = b.sub(a).cross(c.sub(a));
+      if (!(normal.lengthSq() > 1e-10) || (road && normal.y <= 0)) {
+        fail(`${id}: degenerate or inverted ${name} triangle ${k/3}`);
+        break;
+      }
+    }
+    let worst = 0;
+    for (let i = 0; i <= n; i++) {
+      const {p, t, wL, wR} = raw.samples[i % n];
+      for (const col of [0,1]) {
+        const left = road ? col === 0 : name.endsWith('Left');
+        const scale = (left ? -wL : wR) / Math.hypot(t[0], t[2]);
+        const j = 2*i + col;
+        worst = Math.max(worst, Math.hypot(pos.getX(j) - (p[0] - t[2]*scale),
+          pos.getZ(j) - (p[2] + t[0]*scale), road ? pos.getY(j) - p[1] : 0));
+      }
+    }
+    if (!(worst <= .002)) fail(`${id}: ${name} alignment error ${worst} m`);
+  }
+}
+
 for (const entry of entries) {
   // TRACK_JSON_DIR=<dir> reads <dir>/<id>.json instead (e.g. saved copies, to compare against a baseline)
   const raw = process.env.TRACK_JSON_DIR
@@ -236,7 +302,7 @@ for (const entry of entries) {
   let est = 0;
   for (const s of track.samples) est += (L / track.samples.length) / Math.max(5, s.optimalSpeedKmh / 3.6);
   console.log(`      speed-profile lap ${est.toFixed(1)} s, v ${Math.min(...track.samples.map((s) => s.optimalSpeedKmh)).toFixed(0)}..${Math.max(...track.samples.map((s) => s.optimalSpeedKmh)).toFixed(0)} km/h`);
-  for (const slot of track.spawnGrid.slice(0, 4)) {
+  for (const slot of track.spawnGrid) {
     const p = track.projectWorldToTrack(slot.position[0], slot.position[2], slot.s);
     if (Math.abs(p.lateralOffset) > p.sample.width / 2) fail(`${entry.id}: grid slot ${slot.slot} off the road (${p.lateralOffset.toFixed(1)} m)`);
   }
@@ -246,6 +312,17 @@ for (const entry of entries) {
   const root = loadGlbGeometry(files.path, files.shared);
   const names = new Set<string>();
   root.traverse((o) => names.add(o.name));
+  const road = root.getObjectByName('Track_Collider_Road');
+  if (road && 'indoLibre' in raw.metadata) {
+    if (!('pointToPoint' in raw.metadata)) verifyStreetSweep(entry.id, root, raw);
+    const probe = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 1);
+    for (const slot of track.spawnGrid) {
+      const [x,y,z] = slot.position;
+      probe.ray.origin.set(x,y+0.4,z);
+      if (!probe.intersectObject(road, true).some(hit => Math.abs(hit.point.y - (y-0.11)) < 0.15))
+        fail(`${entry.id}: no road collider at grid slot ${slot.slot}`);
+    }
+  }
   for (const n of ['Track_Collider_Road', 'Track_Collider_Wall_Left', 'Track_Collider_Wall_Right', 'Track_Surface_Road']) {
     if (!names.has(n) && !entry.id.startsWith('rwanda_official')) fail(`${entry.id}: GLB has no ${n}`);
   }
@@ -253,12 +330,12 @@ for (const entry of entries) {
   const cars: VerifyCar[] = KART_CIRCUITS.has(entry.id) ? ['ka100'] : ['lc26', 'f12026', 'gt3'];
   for (const car of cars) {
     const r = driveLap(track, root, car, pace);
-    const ok = r.finished && r.spins === 0 && r.maxBeyondEdgeM <= 1.0;
+    const ok = r.finished && r.spins === 0 && r.wallTouches === 0 && r.falls === 0 && r.maxBeyondEdgeM <= 1.0;
     if (!ok) failed++;
     console.log(
       `${ok ? 'PASS' : 'FAIL'}  ${CAR_LABEL[car]} pace ${pace}: ` +
         `${r.finished ? `lap ${r.timeS.toFixed(2)} s` : 'did not finish'}, max body slip ${r.maxSlipDeg.toFixed(1)}°, ` +
-        `${r.spins} spins, centre ${r.maxBeyondEdgeM.toFixed(1)} m past the edge ${r.notes.slice(0, 3).join('; ')}`
+        `${r.spins} spins, ${r.wallTouches} wall contacts, ${r.falls} falls, centre ${r.maxBeyondEdgeM.toFixed(1)} m past the edge ${r.notes.slice(0, 3).join('; ')}`
     );
   }
 }

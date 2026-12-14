@@ -1,0 +1,718 @@
+{
+  "mode": "real",
+  "transport": "HTTP/1.1 over in-process streams via Playwright",
+  "localResponses": 268,
+  "world": "cuttack",
+  "courses": [
+    "cuttack_city",
+    "barabati_gp"
+  ],
+  "runs": [
+    {
+      "area": "cuttack",
+      "car": "liana",
+      "hud": {
+        "rpm": 1415,
+        "speedKmh": 6
+      },
+      "origin": {
+        "x": -4500,
+        "z": -1500,
+        "errorM": 0
+      },
+      "speedKmh": 43.34644189990596,
+      "rpm": 3142,
+      "idle": 1024,
+      "tick": 6206,
+      "groundedWheels": 4,
+      "lostContactTicks": 0,
+      "nonRoadTicks": 0,
+      "mounted": 58,
+      "tileRadius": 3,
+      "draws": 245,
+      "pacing": {
+        "intervals": 180,
+        "durationMs": 3004.3,
+        "fps": 59.91,
+        "p50Ms": 16.7,
+        "p95Ms": 18.5,
+        "p99Ms": 19,
+        "maxMs": 19.8,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "distanceM": 39.96342038377516,
+        "ticks": 1501,
+        "waiting": 0,
+        "plans": [
+          {
+            "atMs": 0,
+            "tileRadius": 3,
+            "lodBias": 0,
+            "propDensity": 1,
+            "shadows": "full",
+            "pixelRatio": 1,
+            "draws": 257
+          }
+        ],
+        "hardware": true,
+        "pacingPass": true
+      },
+      "before": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          134.37493055555555,
+          152.6929861111111,
+          150.50618055555555
+        ],
+        "luminance": 148.64068013888888,
+        "upperBandLuminance": 151.1464266666662,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 5443,
+        "hash": 1485360913,
+        "cyan": 831,
+        "pink": 0
+      },
+      "after": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          148.68625,
+          158.92388888888888,
+          148.68493055555555
+        ],
+        "luminance": 156.00811406944442,
+        "upperBandLuminance": 162.86091083333238,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 5573,
+        "hash": 1709682877,
+        "cyan": 0,
+        "pink": 0
+      },
+      "attribution": "© OpenStreetMap contributors\nODbL 1.0\nDEM · Mapzen Terrain Tiles · USGS · NOAA"
+    },
+    {
+      "area": "cuttack",
+      "car": "lc-gt3",
+      "hud": {
+        "rpm": 2527,
+        "speedKmh": 13
+      },
+      "origin": {
+        "x": -4500,
+        "z": -1500,
+        "errorM": 0
+      },
+      "speedKmh": 9.547458093187823,
+      "rpm": 2047,
+      "idle": 2047,
+      "tick": 2414,
+      "groundedWheels": 4,
+      "lostContactTicks": 0,
+      "nonRoadTicks": 0,
+      "mounted": 58,
+      "tileRadius": 3,
+      "draws": 280,
+      "pacing": {
+        "intervals": 180,
+        "durationMs": 3003.2,
+        "fps": 59.94,
+        "p50Ms": 16.7,
+        "p95Ms": 18.6,
+        "p99Ms": 19.4,
+        "maxMs": 19.6,
+        "over50Ms": 0,
+        "over100Ms": 0,
+        "distanceM": 8.98244124641456,
+        "ticks": 1506,
+        "waiting": 0,
+        "plans": [
+          {
+            "atMs": 0,
+            "tileRadius": 3,
+            "lodBias": 0,
+            "propDensity": 1,
+            "shadows": "full",
+            "pixelRatio": 1,
+            "draws": 286
+          }
+        ],
+        "hardware": true,
+        "pacingPass": true
+      },
+      "before": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          145.83430555555555,
+          156.8123611111111,
+          150.36263888888888
+        ],
+        "luminance": 154.01275655555554,
+        "upperBandLuminance": 167.17641736110988,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 5167,
+        "hash": -874134400,
+        "cyan": 4,
+        "pink": 0
+      },
+      "after": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          147.47048611111111,
+          157.74958333333333,
+          151.40006944444445
+        ],
+        "luminance": 155.1058123611111,
+        "upperBandLuminance": 167.8521367361097,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 5130,
+        "hash": 1492393505,
+        "cyan": 30,
+        "pink": 0
+      },
+      "attribution": "© OpenStreetMap contributors\nODbL 1.0\nDEM · Mapzen Terrain Tiles · USGS · NOAA"
+    },
+    {
+      "area": "cuttack_city",
+      "car": "lc-gt3",
+      "hud": {
+        "rpm": 2527,
+        "speedKmh": 13
+      },
+      "origin": {
+        "x": 0,
+        "z": 0,
+        "errorM": 0
+      },
+      "speedKmh": 13.93201018775974,
+      "rpm": 3227,
+      "idle": 2047,
+      "tick": 646,
+      "groundedWheels": 4,
+      "lostContactTicks": 0,
+      "nonRoadTicks": 0,
+      "tileRadius": 3,
+      "overlay": {
+        "road": {
+          "triangles": 3492,
+          "draws": 477,
+          "samples": 107,
+          "maxErrorM": 0.0036609419751064388
+        },
+        "wall": {
+          "triangles": 6816,
+          "draws": 477,
+          "samples": 177,
+          "maxErrorM": 0.000011410113200013026
+        }
+      },
+      "draws": 136,
+      "before": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          172.52513888888888,
+          190.33263888888888,
+          202.93506944444445
+        ],
+        "luminance": 187.45665987499999,
+        "upperBandLuminance": 183.34542131944448,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 3382,
+        "hash": 979473329,
+        "cyan": 4867,
+        "pink": 715
+      },
+      "after": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          173.30743055555556,
+          190.4336111111111,
+          202.98458333333335
+        ],
+        "luminance": 187.69876531944442,
+        "upperBandLuminance": 183.96251194444403,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 3198,
+        "hash": 1522949000,
+        "cyan": 4948,
+        "pink": 752
+      },
+      "attribution": "© OpenStreetMap contributors\nODbL 1.0\nDEM · Mapzen Terrain Tiles · USGS · NOAA"
+    },
+    {
+      "area": "barabati_gp",
+      "car": "liana",
+      "hud": {
+        "rpm": 1415,
+        "speedKmh": 9
+      },
+      "origin": {
+        "x": -2000,
+        "z": -2500,
+        "errorM": 0
+      },
+      "speedKmh": 9.149638737343695,
+      "rpm": 1236,
+      "idle": 1024,
+      "tick": 713,
+      "groundedWheels": 4,
+      "lostContactTicks": 0,
+      "nonRoadTicks": 0,
+      "tileRadius": 3,
+      "overlay": {
+        "road": {
+          "triangles": 1976,
+          "draws": 284,
+          "samples": 64,
+          "maxErrorM": 0.002368223305887051
+        },
+        "wall": {
+          "triangles": 3912,
+          "draws": 284,
+          "samples": 182,
+          "maxErrorM": 0.000002699563239544776
+        }
+      },
+      "draws": 114,
+      "before": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          167.24722222222223,
+          188.08083333333335,
+          201.86930555555554
+        ],
+        "luminance": 184.64713530555554,
+        "upperBandLuminance": 173.11771895833263,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 2847,
+        "hash": 175045880,
+        "cyan": 4985,
+        "pink": 614
+      },
+      "after": {
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "meanRGB": [
+          167.8254861111111,
+          187.77284722222223,
+          201.40194444444444
+        ],
+        "luminance": 184.51605906944445,
+        "upperBandLuminance": 174.4149661805541,
+        "width": 960,
+        "height": 600,
+        "webgl2": true,
+        "glError": 0,
+        "colors": 2753,
+        "hash": -271971174,
+        "cyan": 4997,
+        "pink": 633
+      },
+      "attribution": "© OpenStreetMap contributors\nODbL 1.0\nDEM · Mapzen Terrain Tiles · USGS · NOAA"
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "osm": "1a5b93d0c68a994f64a307b097a266ef384a91ebad9f16021d52e9e4d7887d9b",
+    "dem": "17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59"
+  },
+  "chromium": "158.0.8127.108",
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "streetscape": {
+    "landmark": "green_corridor",
+    "spawn": {
+      "x": -4359.601000000001,
+      "y": -7.74434,
+      "z": -1583.99,
+      "heading": 0.4335037271347121,
+      "lat": 20.47680245,
+      "lon": 85.8412129,
+      "way": "462049948",
+      "road": "",
+      "straightM": 85.75,
+      "selectionGrade": 0.02744,
+      "name": "Park approach"
+    },
+    "route": "/?diagnostics=1&landmark=green_corridor",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "shots": {
+      "morning": {
+        "file": "cuttack-morning.png",
+        "image": {
+          "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "meanRGB": [
+            134.0245138888889,
+            141.40673611111112,
+            133.79180555555556
+          ],
+          "luminance": 139.28747768055553,
+          "upperBandLuminance": 164.79003250000017,
+          "width": 1440,
+          "height": 900,
+          "webgl2": true,
+          "glError": 0,
+          "colors": 5958,
+          "hash": -176115026,
+          "cyan": 4,
+          "pink": 0
+        },
+        "car": "lc-gt3",
+        "lighting": {
+          "timeOfDay": "morning",
+          "sunElevation": 17,
+          "physical": true,
+          "preset": "medium",
+          "clouds": true,
+          "headlights": false,
+          "windows": 0,
+          "lamps": 0
+        },
+        "geometry": {
+          "trees": 122,
+          "shrubs": 44,
+          "facades": 1,
+          "greenSurfaces": 1,
+          "lamps": 4,
+          "greenKinds": [
+            "Green_park"
+          ]
+        },
+        "pacing": {
+          "intervals": 180,
+          "durationMs": 3004.1,
+          "fps": 59.92,
+          "p50Ms": 16.6,
+          "p95Ms": 17.8,
+          "p99Ms": 18.2,
+          "maxMs": 18.2,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "distanceM": 2.5005002415923153e-8,
+          "ticks": 1505,
+          "waiting": 0,
+          "plans": [
+            {
+              "atMs": 0,
+              "tileRadius": 3,
+              "lodBias": 0,
+              "propDensity": 1,
+              "shadows": "full",
+              "pixelRatio": 1,
+              "draws": 281
+            }
+          ],
+          "hardware": true,
+          "pacingPass": true
+        },
+        "position": {
+          "x": -4359.573466135522,
+          "y": -7.745895546773692,
+          "z": -1584.049486442308
+        },
+        "tick": 2568,
+        "groundedWheels": 4,
+        "lostContactTicks": 0,
+        "nonRoadTicks": 0,
+        "rebaseErrorM": 0
+      },
+      "noon": {
+        "file": "cuttack-noon.png",
+        "image": {
+          "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "meanRGB": [
+            146.09,
+            156.60486111111112,
+            149.70506944444443
+          ],
+          "luminance": 153.87123668055554,
+          "upperBandLuminance": 168.6071674305542,
+          "width": 1440,
+          "height": 900,
+          "webgl2": true,
+          "glError": 0,
+          "colors": 4780,
+          "hash": -881941093,
+          "cyan": 4,
+          "pink": 0
+        },
+        "car": "lc-gt3",
+        "lighting": {
+          "timeOfDay": "noon",
+          "sunElevation": 53,
+          "physical": true,
+          "preset": "medium",
+          "clouds": true,
+          "headlights": false,
+          "windows": 0,
+          "lamps": 0
+        },
+        "geometry": {
+          "trees": 122,
+          "shrubs": 44,
+          "facades": 1,
+          "greenSurfaces": 1,
+          "lamps": 4,
+          "greenKinds": [
+            "Green_park"
+          ]
+        },
+        "pacing": {
+          "intervals": 180,
+          "durationMs": 3002.7,
+          "fps": 59.95,
+          "p50Ms": 16.7,
+          "p95Ms": 17.8,
+          "p99Ms": 18.8,
+          "maxMs": 20.2,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "distanceM": 1.338651862807414e-8,
+          "ticks": 1500,
+          "waiting": 0,
+          "plans": [
+            {
+              "atMs": 0,
+              "tileRadius": 3,
+              "lodBias": 0,
+              "propDensity": 1,
+              "shadows": "full",
+              "pixelRatio": 1,
+              "draws": 290
+            }
+          ],
+          "hardware": true,
+          "pacingPass": true
+        },
+        "position": {
+          "x": -4359.573466135533,
+          "y": -7.7458955480724905,
+          "z": -1584.0494864423051
+        },
+        "tick": 4584,
+        "groundedWheels": 4,
+        "lostContactTicks": 0,
+        "nonRoadTicks": 0,
+        "rebaseErrorM": 0
+      },
+      "golden": {
+        "file": "cuttack-golden-hour.png",
+        "image": {
+          "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "meanRGB": [
+            109.77090277777778,
+            105.92708333333333,
+            95.15763888888888
+          ],
+          "luminance": 105.96672545833331,
+          "upperBandLuminance": 131.68095048611147,
+          "width": 1440,
+          "height": 900,
+          "webgl2": true,
+          "glError": 0,
+          "colors": 6140,
+          "hash": 757999816,
+          "cyan": 4,
+          "pink": 0
+        },
+        "car": "lc-gt3",
+        "lighting": {
+          "timeOfDay": "golden",
+          "sunElevation": 5.8,
+          "physical": true,
+          "preset": "medium",
+          "clouds": true,
+          "headlights": false,
+          "windows": 0,
+          "lamps": 0
+        },
+        "geometry": {
+          "trees": 122,
+          "shrubs": 44,
+          "facades": 1,
+          "greenSurfaces": 1,
+          "lamps": 4,
+          "greenKinds": [
+            "Green_park"
+          ]
+        },
+        "pacing": {
+          "intervals": 180,
+          "durationMs": 3002.5,
+          "fps": 59.95,
+          "p50Ms": 16.6,
+          "p95Ms": 17.6,
+          "p99Ms": 17.9,
+          "maxMs": 18.2,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "distanceM": 9.72920009004314e-9,
+          "ticks": 1500,
+          "waiting": 0,
+          "plans": [
+            {
+              "atMs": 0,
+              "tileRadius": 3,
+              "lodBias": 0,
+              "propDensity": 1,
+              "shadows": "full",
+              "pixelRatio": 1,
+              "draws": 287
+            }
+          ],
+          "hardware": true,
+          "pacingPass": true
+        },
+        "position": {
+          "x": -4359.573466135531,
+          "y": -7.745895547886786,
+          "z": -1584.0494864423054
+        },
+        "tick": 6585,
+        "groundedWheels": 4,
+        "lostContactTicks": 0,
+        "nonRoadTicks": 0,
+        "rebaseErrorM": 0
+      },
+      "night": {
+        "file": "cuttack-night.png",
+        "image": {
+          "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "meanRGB": [
+            63.85284722222222,
+            61.13715277777778,
+            54.147013888888885
+          ],
+          "luminance": 61.20982138888889,
+          "upperBandLuminance": 37.0142143749987,
+          "width": 1440,
+          "height": 900,
+          "webgl2": true,
+          "glError": 0,
+          "colors": 6212,
+          "hash": 1246454203,
+          "cyan": 0,
+          "pink": 0
+        },
+        "car": "lc-gt3",
+        "lighting": {
+          "timeOfDay": "night",
+          "sunElevation": -21,
+          "physical": true,
+          "preset": "medium",
+          "clouds": true,
+          "headlights": true,
+          "windows": 20,
+          "lamps": 36
+        },
+        "geometry": {
+          "trees": 122,
+          "shrubs": 44,
+          "facades": 1,
+          "greenSurfaces": 1,
+          "lamps": 4,
+          "greenKinds": [
+            "Green_park"
+          ]
+        },
+        "pacing": {
+          "intervals": 180,
+          "durationMs": 3002.6,
+          "fps": 59.95,
+          "p50Ms": 16.7,
+          "p95Ms": 17.8,
+          "p99Ms": 18.2,
+          "maxMs": 19,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "distanceM": 9.731017380439427e-9,
+          "ticks": 1502,
+          "waiting": 0,
+          "plans": [
+            {
+              "atMs": 0,
+              "tileRadius": 3,
+              "lodBias": 0,
+              "propDensity": 1,
+              "shadows": "full",
+              "pixelRatio": 1,
+              "draws": 310
+            }
+          ],
+          "hardware": true,
+          "pacingPass": true
+        },
+        "position": {
+          "x": -4359.573466135534,
+          "y": -7.745895548258252,
+          "z": -1584.0494864423047
+        },
+        "tick": 8581,
+        "groundedWheels": 4,
+        "lostContactTicks": 0,
+        "nonRoadTicks": 0,
+        "rebaseErrorM": 0
+      }
+    },
+    "attribution": "© OpenStreetMap contributors\nODbL 1.0\nDEM · Mapzen Terrain Tiles · USGS · NOAA"
+  },
+  "qualityReplay": {
+    "initial": 3,
+    "overloaded": 1,
+    "recovered": 3
+  },
+  "offline": [
+    {
+      "path": "/world/cuttack/world_manifest.json",
+      "ok": true,
+      "sha256": "709d8351d24c0230ad761b55dde35617c00e07b044afe79933d14957843c65b8"
+    },
+    {
+      "path": "/world/cuttack/tile_-9_-4/collider.glb",
+      "ok": true,
+      "sha256": "f9e8be1d340d457bea59eb7ed39990531eafe609c13744355dd801e7358f28ae"
+    },
+    {
+      "path": "/cars/liana/model/liana.glb",
+      "ok": true,
+      "sha256": "b3903ecb2b0fc9aacd2da99c1c5cf7050c497947dc45c2100addc286f36c837a"
+    },
+    {
+      "path": "/cars/lc-gt3/model/lc-gt3.glb",
+      "ok": true,
+      "sha256": "3018447ea5f1bab1fde508e328dfb8778923ea42050785149a4fc93ba53e12a0"
+    },
+    {
+      "path": "/tracks/cuttack_city/rivals.json",
+      "ok": true,
+      "sha256": "53a1b60e4de90eacf7032875473a8280608b093689bc8b75ef22493ad9b412b2"
+    },
+    {
+      "path": "/tracks/barabati_gp/rivals.json",
+      "ok": true,
+      "sha256": "3d7ca8d26630f517498a8eea3038e33bd0ab1973d1572a233c0dcced0452070e"
+    }
+  ],
+  "timedHardwareWindows": 6,
+  "passed": true
+}

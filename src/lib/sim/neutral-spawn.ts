@@ -8,13 +8,13 @@
  * Assisted players (automatic gearbox, or the automatic clutch with an assisted launch), flying and rolling starts and
  * the AI keep first gear. No three.js, no DOM.
  */
-import type { PlayerSettings } from "@/lib/settings/player-settings";
+import type { RaceStartMode } from "./race-start";
 
 /** Below this speed (m/s) a placement is a standing one */
 export const STANDING_SPAWN_MS = 0.1;
 
 /** Whether the player's car stands in Neutral when put down at rest: a manual clutch or a manual launch, gears by hand */
-export function restsInNeutral(s: Pick<PlayerSettings, "autoGearbox" | "autoClutch"> & { race: Pick<PlayerSettings["race"], "launch"> }): boolean {
+export function restsInNeutral(s: { autoGearbox: boolean; autoClutch: boolean; race: { launch: RaceStartMode } }): boolean {
   return !s.autoGearbox && (!s.autoClutch || s.race.launch === "manual");
 }
 

@@ -1,6 +1,6 @@
 """Sweep road, pit apron, barriers and markings along the exact samples used by the simulation."""
-from collections import defaultdict
-from math import atan2, sin, cos
+from collections import Counter, defaultdict
+from math import atan2, sin, cos, floor
 from course import offset
 from glb import GLB
 
@@ -36,6 +36,30 @@ def drivable_rows(data):
     return rows + rows[:1]
 
 
+def intersects_course(feature, samples, step, margin):
+    """Test full footprint edges, including long walls straddling the road."""
+    pts = feature["points"]
+    if not pts:
+        return False
+    minx, maxx = min(p[0] for p in pts), max(p[0] for p in pts)
+    minz, maxz = min(p[2] for p in pts), max(p[2] for p in pts)
+    for i in range(floor((minx-margin)/step), floor((maxx+margin)/step)+1):
+        for j in range(floor((minz-margin)/step), floor((maxz+margin)/step)+1):
+            for x, z, radius in samples.get((i,j), ()):
+                inside = False
+                for k, (u, _, v) in enumerate(pts):
+                    a, _, b = pts[k-1]
+                    dx, dz = u-a, v-b
+                    t = min(1, max(0, ((x-a)*dx + (z-b)*dz) / max(1e-10, dx*dx + dz*dz)))
+                    if (a + dx*t - x)**2 + (b + dz*t - z)**2 <= radius**2:
+                        return True
+                    if (v > z) != (b > z) and x < a + (z-b)*dx/dz:
+                        inside = not inside
+                if inside:
+                    return True
+    return False
+
+
 def backdrop(g, graph, rows, radius, estimated):
     """Generate visual-only DEM, side roads, and optional infill around the course."""
     from build_city_tiles import Batch, Segment, dem, infill, scenery
@@ -44,7 +68,7 @@ def backdrop(g, graph, rows, radius, estimated):
     for s in rows:
         x, y, z = s["p"]
         u, v = int(x // step), int(z // step)
-        keep_clear[u, v].append((x, z, s["wR"]))
+        keep_clear[u, v].append((x, z, max(s["wL"],s["wR"]) + 2))
         for i in range(u-1, u+3):
             for j in range(v-1, v+3):
                 limits[i,j] = min(limits.get((i,j), y), y)
@@ -54,13 +78,6 @@ def backdrop(g, graph, rows, radius, estimated):
             for j in range(-n,n+1):
                 if i*i + j*j <= n*n:
                     cells.add((u+i,v+j))
-    def clear(p):
-        x, _, z = p
-        u, v = int(x // step), int(z // step)
-        return all((x-a)**2 + (z-b)**2 > (wall + 2)**2
-                   for i in range(u-2,u+3) for j in range(v-2,v+3)
-                   for a, b, wall in keep_clear.get((i,j), ()))
-
     ground = Batch()
     if graph.get("terrain"):
         def vertex(i,j):
@@ -87,9 +104,12 @@ def backdrop(g, graph, rows, radius, estimated):
     features = graph.get("features", [])
     if estimated and not features:
         features = infill({"nodes":graph["nodes"], "edges":nearby})
+    clearance = max(p[2] for group in keep_clear.values() for p in group)
     objects = [f for f in corridor(features, rows, radius)
-               if f["kind"] not in ("building","tree") or all(map(clear, f["points"]))]
+               if f["kind"] not in ("building","tree","embankment")
+               or not intersects_course(f, keep_clear, step, clearance)]
     scenery(g, objects, origin=(0,0,0))
+    return dict(Counter(f["kind"] for f in objects))
 
 
 def build_glb(data, graph, radius, estimated=False):
@@ -107,7 +127,14 @@ def build_glb(data, graph, radius, estimated=False):
                     uv.append([j * data["metadata"]["sampleSpacingM"] / 5, column])
                 if j < steps and (select is None or select(j, r)):
                     k = base + 2*j
-                    faces.extend([k, k+1, k+2, k+1, k+3, k+2])
+                    if name == "Track_Surface_Pitlane":
+                        # The first and last apron spans taper to zero width.
+                        if r["wR"] - r["w"]/2 > 1.601:
+                            faces.extend([k, k+1, k+2])
+                        if rows[j+1]["wR"] - rows[j+1]["w"]/2 > 1.601:
+                            faces.extend([k+1, k+3, k+2])
+                    else:
+                        faces.extend([k, k+1, k+2, k+1, k+3, k+2])
         if faces:
             g.mesh(name, vertices, faces, color, uvs=uv, **kw)
 
@@ -184,5 +211,6 @@ def build_glb(data, graph, radius, estimated=False):
         p[1] -= .11
         line_paint("Grid_" + str(slot["slot"]), p, slot["forward"], 2.3, .17)
     if radius > 0:
-        backdrop(g, graph, rows, radius, estimated)
+        counts = backdrop(g, graph, rows, radius, estimated)
+        data["metadata"].setdefault("geodata", {})["corridorFeatures"] = counts
     return g

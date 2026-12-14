@@ -10,7 +10,7 @@
  * removed or edited once it has shipped, or the boards it closed can't be found again. Pure data: the Worker imports
  * this file.
  */
-import type { MessageKey } from "@/i18n/types";
+import type { MessageKey } from "@/lib/text";
 
 export interface CircuitBoardReset {
   /** The PHYSICS_VERSION the restart was made under */

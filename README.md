@@ -4,9 +4,24 @@ Drive a compact sedan or a V8 GT3 in Cuttack, Odisha. The portable client runs n
 
 **[Powered by LibreCorsa](https://librecorsa.org)** · [Pinned upstream source](https://github.com/librecorsa/librecorsa/tree/0bdfa57556955762ab7c17e377fd7f44c5199a3a) · [Architecture](docs/cuttack-architecture.md)
 
-## Start the local preview
+## Play the verified build from GitHub
 
-If you downloaded **IndoLibre-Local.html**, open that file directly in a current WebGL2 browser. It contains the Barabati area, the synthetic district, both cars, both circuits and the source offer. The full historical road network is in **IndoLibre-Project.zip**.
+The [Cuttack release](releases/cuttack/manifest.json) includes both cars, both street circuits and their rivals, all city and Barabati tiles, the source, map inputs and browser evidence. GitHub stores this 165 MB ZIP in numbered parts. From a clone or extracted GitHub source download, use Python 3.11 or newer to verify, join and extract them.
+
+```sh
+python scripts/site/unpack_release.py --extract
+python -m http.server 4173 --bind 127.0.0.1 --directory IndoLibre-Cuttack/dist
+```
+
+Open [the game](http://127.0.0.1:4173/). The extracted project is self-contained for play. The archive SHA-256 is `414b4c60d5b30aa327f8adf1d44d4441499a54a935bbf67927186beb3e039db1`. The verification results cover both the [portable](data/verification/dist.json) and [Next.js](data/verification/out.json) exports. See the [city geometry audit](data/cuttack.tiles.json) for coverage and clearance results.
+
+[Morning](data/verification/dist/cuttack-morning.png) · [Noon](data/verification/dist/cuttack-noon.png) · [Golden hour](data/verification/dist/cuttack-golden-hour.png) · [Night](data/verification/dist/cuttack-night.png)
+
+![Cuttack free roam at golden hour](data/verification/dist/cuttack-golden-hour.png)
+
+## Drive Cuttack
+
+The December 2026 build covers 682 city tiles plus a separate 42-tile Barabati area. The city starts on a tree-lined park approach. Choose a different starting point in garage **Settings** or select **Morning**, **Noon**, **Golden Hour** or **Night** in Settings or Pause. Choose **Free roam → Cuttack city** for the full map or **Time trial** for Cuttack City (8.021 km) and Barabati Grand Prix (4.629 km). Both cars have a recorded opponent on each circuit. The earlier standalone HTML and project archive contain Phase 0 previews.
 
 Extract the project archive before running it. From the extracted directory, use Python 3 to serve the prebuilt site.
 
@@ -14,7 +29,7 @@ Extract the project archive before running it. From the extracted directory, use
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Open [127.0.0.1:4173](http://127.0.0.1:4173/). On Windows, `py -3` also works in place of `python`. No Node installation or API key is needed to drive the prebuilt site. Use **Free roam → Cuttack · historical roads** for the larger map. Click **Time trial** for an 8.231 km city loop or a 4.490 km synthetic course. Cross the line to start the clock. The turquoise car replays an AI driver's lap.
+Open [127.0.0.1:4173](http://127.0.0.1:4173/) in a WebGL2 browser. On Windows, `py -3` also works in place of `python`. No Node installation or API key is needed to drive the prebuilt site. Cross the start line to start the clock. Append `?colliders=1` to inspect circuit road and wall collision geometry.
 
 | Action | Controls |
 | --- | --- |
@@ -26,17 +41,17 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). On Windows, `py -3` also works in
 | Plan a route | Click or tap a destination on the free-roam map |
 | Pause, export telemetry or leave | Esc or Pause |
 
-## Scope of the preview
+## Map coverage
 
-The [historical road layer](https://github.com/Almas0596/FLOOD-GIS/blob/4cefa2a6e42a0ba9352267ae1b8cf4e28db41c30/data/roads_3.js) gives the streets their geographic alignment. Its junctions, road widths, elevations, bridge profiles and surroundings include estimates. The full historical region has 682 tiles, including terrain-only cells. The smaller Barabati crop has 42. The 16-tile test district is entirely fictional. This is a development build, unsuitable for navigation.
+Distances use a WGS84 local frame in metres. The full city and Barabati use two crops of the 13 December 2026 Geofabrik Eastern Zone snapshot. Both use the N20E085 elevation grid. The road and feature databases are available from Credits under ODbL 1.0. See [Geodata](docs/geodata.md) for source hashes and coverage limits, [Tiles](docs/tiles.md) for memory estimates and [Architecture](docs/cuttack-architecture.md) for test evidence.
 
-The archive has OSM identifiers and no separate license statement for its exported layer. **Keep the historical builds for local evaluation.** For public deployment, start from a clean source directory, supply current OpenStreetMap data and elevation, and check the resulting map and attribution. Do not upload the bundled historical site as a public release.
+Building outlines and water coverage depend on OpenStreetMap. Roof heights, unspecified road widths and bridge decks are modelled. A 1.385 km stretch of Kathajodi has a mapped river line but lacks mapped banks. No building infill is used. The city has 1,084 mapped building footprints. Its 5,421 trees and 1,535 shrubs are placed inside mapped green polygons because the extract has no individual tree nodes or rows within the city. This is a driving simulation and is unsuitable for navigation.
 
-The portable client has a non-contact AI ghost. The upstream interactive race UI, live AI field, wheel feedback, alternate renderer and broader settings are part of the optional Next.js integration. That client and the Google backdrop have not been exercised here.
+The portable client has a non-contact AI ghost. The full Next.js export also builds the upstream race client under `/play`. Live racing, wheel hardware and Google imagery are separate from the city checks.
 
 ## Build from source
 
-Use Node 24, npm and Python 3.14 via uv. Python 3.11 also runs the standard-library tools. The tested portable build used Node 24.7, Python 3.11.9, Three.js 0.170.0, React 19.3.1 and meshoptimizer 1.3.0 from the available packages. The full upstream dependency set in `package.json` targets Three.js 0.187.0. No lockfile was generated offline.
+Use Node 24, npm and Python 3.11 or newer. The verified toolchain uses Node 24.7, Python 3.11.9, Three.js 0.187.0 and meshoptimizer 1.3.0. Install Pyosmium with `python -m pip install osmium` for PBF imports and PBF tests. The JSON path uses Python's standard library. Browser checks use a local Chrome, Edge or Chromium installation. Set `CHROME_PATH` to the executable if it is outside the default locations.
 
 ```sh
 npm install
@@ -45,12 +60,13 @@ python scripts/site/restore.py
 npm run dev
 ```
 
-For a fresh source-only checkout, replace the restore step with `npm run fixture`. The fixture task builds the cars, the fictional district and the street circuit. It runs the native optimizers and verification laps, which can take several minutes. To regenerate the historical previews locally, run `npm run legacy`. For the real OSM + DEM pipeline, run `npm run city` and follow [Geodata](docs/geodata.md). The city task reuses supplied `data/cuttack.osm.json` and `data/N20E085.hgt` when present. Build or select a closed course separately.
+For a fresh checkout run `npm install`, then `npm run phase1`. This builds Barabati before Cuttack, generates and verifies both circuits, and checks the portable and Next.js exports in Chromium. Reuse existing generated assets with `npm run phase1 -- --verify-only`. Add `--local-files` on hosts where Chromium cannot connect to loopback TCP. Use `npm run fixture` for the isolated fictional test course. Historical roads are kept for local regression work only.
 
 | Command | Result |
 | --- | --- |
 | `npm run build` | Static portable client and generated assets in `dist/` |
 | `npm run single` | Single-file HTML containing only the fictional course, after `npm run fixture` |
+| `python scripts/site/project.py` | Package the real portable build, inputs, source and available verification results in `IndoLibre-Cuttack.zip` |
 | `npm run upstream` | Add missing Next.js race client sources from the pinned commit, preserving existing files |
 | `npm run dev:next` | Start the combined Next.js app, including the native race client under `/play` |
 | `npm run build:next` | Full Next.js static export to `out/` |
@@ -68,7 +84,7 @@ npm run rivals -- my_circuit
 npm run build
 ```
 
-The procedural planner accepts distance, road names, route cues, ordered IDs or GPS waypoints. It is deterministic and requires no model account. Specify `--graph` to force a particular graph. Requests may legitimately fail width, straight length, connectivity or lap checks. The compiler restores a previous circuit on failure. See [Circuits](docs/circuits.md) for the exact route used in the preview and how to verify an export.
+The procedural planner accepts distance, road names, route cues, ordered IDs or GPS waypoints. It is deterministic and requires no model account. Specify `--graph` to force a particular graph. Requests may fail width, straight length, connectivity or lap checks. The compiler restores a previous circuit on failure. See [Circuits](docs/circuits.md) for the two real routes and how to verify an export. The Phase 1 release catalogue includes only the two verified circuits. Preview additional layouts from the local development catalogue.
 
 ## Credits and release
 

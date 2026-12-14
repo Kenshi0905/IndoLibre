@@ -2,6 +2,16 @@
 
 LibreCorsa's circuit path retains its own graphics settings, WebGL and WebGPU renderers, and shader pipelines. The separate free-roam WebGL view feeds the same frame pacer, quality governor, pressure monitor, GPU classification and preset functions from `src/lib/render/`. It draws the visual tiles and car directly. A quality plan alone does not implement the circuit renderer's postprocessing effects.
 
+## Light and surfaces
+
+Garage Settings and Pause share four lighting presets. Morning, Noon and Golden Hour use distinct sun elevations and azimuths. Night lights up the window masks, streetlights, headlights and tail lamps. The Cuttack-aligned LibreCorsa atmosphere handles directional sunlight, horizon haze and clouds on capable hardware. A less expensive analytic sky covers startup and constrained WebGL2 contexts. The four presets are representative lighting conditions, independent of the local clock.
+
+Road UVs carry the lateral lane coordinate and distance along the source way. The surface shader uses both to place wheel wear and vary roughness. Asphalt grain, soil, grass, concrete and water use shared repeatable textures. Water reflects light through a rippled normal map. The base texture set takes 576 KiB, or about 768 KiB with mipmaps. Vegetation instances use the source positions in the scene extras, with a separate tint and scale per plant. The scene releases shared resources when the last user unloads.
+
+The vehicle finish adds clearcoat, shaded wheel arches and a ground shadow with four tyre contact patches. The rear shelf, window surrounds, lower bumpers and light housings were adjusted without moving the wheel centres. These are visual changes.
+
+Run `node scripts/verify/browser.mjs --dist dist --local-files --report data/verification/dist.json --screenshots data/verification/dist` after the portable build. For the Next.js export substitute `out` for `dist`. The four captures use the same camera and mapped park approach. Reports distinguish real hardware cadence from a replay of slow and fast frame samples through the governor. Timing on one computer does not establish mobile performance.
+
 ## Frame budget
 
 Poll inputs and service the collider ring independently of drawing. Call `WorldQuality.frame(nowMs, driving)` on every animation frame. Its return value controls only the draw. Apply `plan.pixelRatio` to the renderer when it changes and pass the visual budget below to the streamer. To help distinguish CPU from GPU bottlenecks, record drawn-frame CPU work with `reportWork(nowMs, workMs)`. An optional third argument to `frame` accepts a GPU timing measurement in milliseconds.

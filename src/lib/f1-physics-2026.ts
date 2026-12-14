@@ -403,6 +403,8 @@ export class F1Physics2026 {
   })();
   /** Barrier walls from the track GLB (`Track_Collider_Wall_*`); without them, the track data's per-sample barrier lines */
   private walls?: WallQuery;
+  /** Physics substeps in which the barrier resolver moved this car, including glancing contacts. */
+  public wallContactCount = 0;
   /** 3D surface colliders from the track GLB (`Track_Surface_Kerb`, etc.) */
   private ground?: GroundQuery;
   /**
@@ -3078,6 +3080,7 @@ export class F1Physics2026 {
     const carY = 0.5 * (roadY + groundY) + WALL_CAR_Y_M;
     const ySlack = WALL_Y_SLACK_M + 0.5 * Math.abs(groundY - roadY);
     if (this.walls ? this.applyWallSegments(prevX, prevZ, prevYaw, carY, ySlack, dtS) : this.applyWallLines(projected)) {
+      this.wallContactCount++;
       projected = this.track.projectWorldToTrack(this.worldX, this.worldZ, prevS);
     }
     const nextSample = projected.sample;

@@ -36,7 +36,7 @@ function reference(spawn: Spawn): BuiltTrackData {
     p.tangent.set(fx, 0, fz);
     p.binormal.set(-fz, 0, fx);
     p.position.set(spawn.x + fx * p.s, spawn.y, spawn.z + fz * p.s);
-    p.racingLinePos.copy(p.position);
+    (p.racingLinePos ??= new Vector3()).copy(p.position);
     p.optimalSpeedKmh = p.brakeLimitKmh = 100;
     return p;
   });
@@ -85,6 +85,9 @@ export class DriveSession {
   private paused = false;
   private waiting = true;
   private ticks = 0;
+  private groundedWheels = 0;
+  private lostContactTicks = 0;
+  private nonRoadTicks = 0;
   private budgetMs = 0;
   private reverseHold = 0;
 
@@ -130,6 +133,7 @@ export class DriveSession {
     this.sim = undefined;
     this.track = undefined;
     this.waiting = true;
+    this.groundedWheels = this.lostContactTicks = this.nonRoadTicks = 0;
     this.budgetMs = this.reverseHold = 0;
     this.controls = RELEASED;
   }
@@ -181,6 +185,16 @@ export class DriveSession {
       analogSteer: source === 'wheel' ? steer : undefined,
       steerRim: source === 'wheel',
     });
+    // Probe hits alone can include terrain below a deck or an unloaded tyre.
+    // Count every 2 ms integration step, even if no pose is published this step.
+    let contacts = 0, nonRoad = false;
+    for (const wheel of sim.vehicle.wheels) {
+      if (wheel.grounded && wheel.fz > 0) contacts++;
+      if (wheel.grounded && wheel.ground.surface !== 'road') nonRoad = true;
+    }
+    this.groundedWheels = contacts;
+    if (contacts < 4) this.lostContactTicks++;
+    if (nonRoad) this.nonRoadTicks++;
     this.ticks++;
   }
 
@@ -210,6 +224,9 @@ export class DriveSession {
         type: 'state',
         ...spawn,
         tick: this.ticks,
+        groundedWheels: this.groundedWheels,
+        lostContactTicks: this.lostContactTicks,
+        nonRoadTicks: this.nonRoadTicks,
         speedKmh: 0,
         rpm: 0,
         gear: 1,
@@ -238,6 +255,9 @@ export class DriveSession {
       steer: sim.steerAngleNorm,
       wheelSpin: sim.wheelRotationRad,
       tick: this.ticks,
+      groundedWheels: this.groundedWheels,
+      lostContactTicks: this.lostContactTicks,
+      nonRoadTicks: this.nonRoadTicks,
       waiting: this.waiting,
     };
   }

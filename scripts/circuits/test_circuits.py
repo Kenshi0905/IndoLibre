@@ -1,14 +1,17 @@
 """Offline contract and rejection tests. Run with python scripts/circuits/test_circuits.py."""
 import json
+from math import hypot
 import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from generate_street_circuit import compile_route, export, validate
+from generate_street_circuit import compile_route, export, validate, entry, require_survey
+from course import ease_junctions
+from fetch_osm_cuttack import ARCHIVE_DIGEST
 from road_graph import fixture
 from routing import Streets
-from track_mesh import drivable_rows
+from track_mesh import drivable_rows, intersects_course
 
 
 REQUEST = {"id": "cuttack_ring", "prompt": "4.5 km high-speed Barabati Stadium Mahanadi Ring Road"}
@@ -70,6 +73,51 @@ class CircuitTests(unittest.TestCase):
         self.assertIn("2", graph.edges["1"])
         self.assertNotIn("1", graph.edges["2"])
 
+    def test_surveyed_requests_cannot_use_previews(self):
+        directory = Path(__file__).parent
+        for track in ("barabati_gp", "cuttack_city"):
+            req = json.loads((directory / (track+".json")).read_text())
+            validate(req)
+            self.assertTrue(req["requireReal"])
+            with self.assertRaisesRegex(ValueError, "OSM"):
+                compile_route(self.graph, req)
+            with self.assertRaisesRegex(ValueError, "scenery"):
+                validate(dict(req, estimatedScenery=True))
+        candidate = dict(synthetic=False, estimatedElevation=False, estimatedNodeIds=False,
+                         terrain={"cols": 2}, features=[{"kind":"building"}],
+                         sha256={"osm": ARCHIVE_DIGEST, "dem": "0"*64})
+        with self.assertRaises(ValueError):
+            require_survey(candidate)
+        self.assertTrue(entry(self.course)["synthetic"])
+
+    def test_gps_loop_landmark_and_length(self):
+        roads = Streets(self.graph, 8.5)
+        controls = [[self.graph["nodes"][k][axis] for axis in ("lat","lon")] for k in ("1","60","120")]
+        path = next(roads.loops(controls))
+        self.assertEqual(path[0], path[-1])
+        self.assertEqual(len(set(path)), len(path)-1)
+        self.assertTrue(roads.encloses(path,[20.458,85.883]))
+        self.assertFalse(roads.encloses(path,[20.48,85.883]))
+        with self.assertRaisesRegex(ValueError, "length"):
+            compile_route(self.graph, dict(REQUEST, lengthRangeM=[2000,3000]))
+        with self.assertRaisesRegex(ValueError, "landmark"):
+            compile_route(self.graph, dict(REQUEST, enclose=[20.48,85.883]))
+
+    def test_eased_ramps_have_no_vertical_steps(self):
+        points = [[i*5, 0 if i < 32 else 7, 0] for i in range(65)]
+        samples, _, _, _ = ease_junctions(points, [8]*65, [1]*65, False, 5)
+        self.assertGreater(samples[-1][1]-samples[0][1], 6.9)
+        for a,b in zip(samples,samples[1:]):
+            self.assertLessEqual(abs(a[1]-b[1]), .065*hypot(a[0]-b[0], a[2]-b[2]) + 1e-6)
+
+    def test_clearance_includes_full_building_walls(self):
+        cells = {(0,0):[(0,0,6)]}
+        def blocked(points):
+            return intersects_course({"points":[(x,0,z) for x,z in points]},cells,20,6)
+        self.assertTrue(blocked([(-40,3),(40,3),(40,30),(-40,30)]))
+        self.assertTrue(blocked([(-40,-40),(40,-40),(40,40),(-40,40)]))
+        self.assertFalse(blocked([(-40,7),(40,7),(40,30),(-40,30)]))
+
     def test_write(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -82,6 +130,7 @@ class CircuitTests(unittest.TestCase):
             entries = json.loads((root / "public/tracks/index.json").read_text())
             self.assertEqual(len(entries), 1)
             self.assertEqual(entries[0]["type"], "street")
+            self.assertTrue(entries[0]["synthetic"])
             model = (root / "public/tracks/cuttack_ring/cuttack_ring.glb").read_bytes()
             magic, version, total, size = struct.unpack_from("<4sIII", model)
             self.assertEqual((magic,version,total), (b"glTF",2,len(model)))
