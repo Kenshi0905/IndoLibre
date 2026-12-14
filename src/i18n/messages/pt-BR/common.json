@@ -1,0 +1,181 @@
+{
+  "newTab": "(abre em uma nova aba)",
+  "confirm": {
+    "cancel": "Cancelar",
+    "busy": "Aguarde a conclusão"
+  },
+  "toggle": {
+    "on": "Ligado",
+    "off": "Desligado"
+  },
+  "disclosure": {
+    "more": "Mais",
+    "less": "Menos"
+  },
+  "select": {
+    "placeholder": "Escolher",
+    "labelValue": "{label}: {value}"
+  },
+  "settingRow": {
+    "changed": "Diferente do padrão",
+    "resetNamed": "Redefinir {setting} para o padrão",
+    "resetThis": "Redefinir esta configuração para o padrão",
+    "reset": "Redefinir para o padrão"
+  },
+  "mediaTile": {
+    "chosen": "Escolhido"
+  },
+  "keys": {
+    "up": "Seta para cima",
+    "down": "Seta para baixo",
+    "left": "Seta para a esquerda",
+    "right": "Seta para a direita",
+    "wheelButton": "Bt {button}"
+  },
+  "pad": {
+    "namedButton": "Botão {name}",
+    "shapeButton": "{shape, select, cross {Botão X} circle {Botão Círculo} square {Botão Quadrado} other {Botão Triângulo}}",
+    "faceButton": "{position, select, bottom {Botão frontal inferior} right {Botão frontal direito} left {Botão frontal esquerdo} other {Botão frontal superior}}",
+    "dpad": "D-pad",
+    "dpadDirection": "{direction, select, up {D-pad para cima} down {D-pad para baixo} left {D-pad para a esquerda} right {D-pad para a direita} horizontal {D-pad para a esquerda e a direita} other {D-pad para cima e para baixo}}",
+    "shoulder": "{button, select, lb {Botão superior esquerdo} rb {Botão superior direito} lt {Gatilho esquerdo} other {Gatilho direito}} ({name})",
+    "touchpad": "Touchpad",
+    "stick": "{side, select, left {Analógico esquerdo} other {Analógico direito}}",
+    "stickPress": "{side, select, left {Clique do analógico esquerdo} other {Clique do analógico direito}} ({name})",
+    "stickDirection": "{side, select, left {Analógico esquerdo} other {Analógico direito}} {direction, select, up {para cima} down {para baixo} left {para a esquerda} right {para a direita} horizontal {para a esquerda e a direita} other {para cima e para baixo}}"
+  },
+  "badges": {
+    "you": "Você",
+    "ai": "IA",
+    "position": "Posição {position}",
+    "qualityDescription": ": {description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, one {# posição ganha} other {# posições ganhas}}",
+    "placesLost": "{places, plural, one {# posição perdida} other {# posições perdidas}}",
+    "placesHeld": "Sem mudança",
+    "medal": "{place, select, 1 {Medalha de ouro} 2 {Medalha de prata} other {Medalha de bronze}}",
+    "locked": "Bloqueado",
+    "medalLocked": "{place, select, 1 {Medalha de ouro, bloqueada} 2 {Medalha de prata, bloqueada} other {Medalha de bronze, bloqueada}}",
+    "achievementLocked": "<title></title><sr>, bloqueada</sr>",
+    "fastestLap": "Volta mais rápida",
+    "streakHistory": "{kept} dos últimos {total} sem quebrar a sequência",
+    "progress": "{done} de {total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {Igual} faster {{seconds} segundos mais rápido} other {{seconds} segundos mais lento}}{best, select, yes {, melhor} other {}}",
+    "best": "Melhor"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "Drive-through",
+    "warning": "Aviso",
+    "trackLimits": "Limites de pista {strikes}/{of}",
+    "disqualified": "Desqualificado"
+  },
+  "flags": {
+    "green": "Bandeira verde",
+    "yellow": "Bandeira amarela",
+    "doubleYellow": "Amarela dupla",
+    "blue": "Bandeira azul",
+    "red": "Bandeira vermelha",
+    "white": "Bandeira branca",
+    "black": "Bandeira preta",
+    "blackWhite": "Preta e branca",
+    "chequered": "Bandeira quadriculada"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "Supermacio",
+      "soft": "Macio",
+      "medium": "Médio",
+      "hard": "Duro",
+      "intermediate": "Intermediário",
+      "wet": "Chuva"
+    },
+    "short": {
+      "supersoft": "S.Macio",
+      "soft": "Macio",
+      "medium": "Méd",
+      "hard": "Duro",
+      "intermediate": "Inter",
+      "wet": "Chuva"
+    },
+    "long": {
+      "supersoft": "Pneus supermacios",
+      "soft": "Pneus macios",
+      "medium": "Pneus médios",
+      "hard": "Pneus duros",
+      "intermediate": "Pneus intermediários (pista molhada)",
+      "wet": "Pneus de chuva (água acumulada)"
+    },
+    "tyres": {
+      "supersoft": "Pneus supermacios",
+      "soft": "Pneus macios",
+      "medium": "Pneus médios",
+      "hard": "Pneus duros",
+      "intermediate": "Pneus intermediários",
+      "wet": "Pneus de chuva"
+    }
+  },
+  "carClass": {
+    "openWheel": "Monopostos",
+    "gt3": "GT",
+    "hypercar": "Hypercar",
+    "proto": "Protótipo",
+    "stock": "Stock Car",
+    "classic": "Clássico",
+    "road": "Rua",
+    "formulaStudent": "Formula Student"
+  },
+  "session": {
+    "practice": "Treino livre",
+    "race": "Corrida",
+    "timeAttack": "Contra o relógio",
+    "hillClimb": "Subida de montanha",
+    "online": "Online",
+    "offline": "Offline",
+    "host": "Anfitrião"
+  },
+  "state": {
+    "new": "Novo",
+    "beta": "Beta",
+    "wip": "Em dev.",
+    "experimental": "Experimental",
+    "downloaded": "Baixado",
+    "downloading": "Baixando",
+    "updateAvailable": "Atualização disponível",
+    "inUse": "Em uso"
+  },
+  "surface": {
+    "dry": "Seca",
+    "damp": "Úmida",
+    "wet": "Molhada",
+    "flooded": "Alagada"
+  },
+  "dialog": {
+    "close": "Fechar"
+  },
+  "tooltip": {
+    "about": "Sobre {label}"
+  },
+  "modderWork": {
+    "physics": "{title} (física)",
+    "tyres": "{title} (pneus)",
+    "engineSound": "{title} (som do motor)",
+    "sound": "{title} (som)"
+  },
+  "notifications": {
+    "region": "Notificações",
+    "promptsRegion": "Sugestões",
+    "screenRegion": "Mensagens desta tela",
+    "dismiss": "Dispensar",
+    "notNow": "Agora não",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, one {# vez} other {# vezes}}"
+  },
+  "hold": {
+    "again": "Pressione de novo para confirmar",
+    "spoken": "Segure para confirmar ou pressione duas vezes."
+  }
+}

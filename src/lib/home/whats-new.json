@@ -1,0 +1,479 @@
+[
+  {
+    "date": "2026-12-14",
+    "title": "UI polish and fixes: smoother menus and notifications, optional interface sound, faster loading, keyboard layouts with rebindable MFD keys, physics fixes and a long list of playtest fixes",
+    "items": [
+      "Polished every menu outside the driving HUD: panels, tabs, Settings categories and wizard steps now move in and out instead of snapping, dialogs and dropdowns share one look and one behaviour, text sizes and spacing are consistent, cut-off names show a tooltip, and disabled controls say why they are disabled.",
+      "Added a notification centre: toasts, tips and prompts now queue in one place with priorities instead of covering each other, a repeated message replaces itself instead of stacking, and the low frame rate notice shows at most once a minute and offers \"Cap to 30 fps\" at the pause or the title.",
+      "Added optional interface sound for the menus (Settings > Audio > Interface sound, off by default) with four sets, Felt piano, Marimba, Desk and Synth, and its own volume. It never plays while you drive.",
+      "Reworked the loading screen: it no longer jumps between the first screen and the loader, keeps moving during the load, never reads 100% early and fades into the session. The circuit now starts loading during the first-run setup and its download starts earlier, so getting from Drive to the track is shorter.",
+      "Race results reveal your finishing place with a count-up and mark your row, and career, leaderboards, multiplayer, mods and account screens use the same components, loading placeholders and transitions as the rest of the menus.",
+      "Added two keyboard layouts in Settings > Controls > Keyboard and in the first-run setup (#561): WASD (drive on WASD, MFD on the arrow keys) and Arrows (drive on the arrow keys, MFD on WASD). The MFD keys can now be rebound like any other key, and the MFD hints on the HUD show the keys you chose.",
+      "Fixed the pit lane not recognising a car that turned in late on a long pit entry road (#567): at the Norisring, Okayama, Chang, Oschersleben and others you could drive the lane and get no limiter, no pit box and no crew. You now count as in the pit lane anywhere up to the pit entry line.",
+      "Physics: the engine holds on the rev limiter instead of cutting the throttle, an auto clutch no longer leaves the engine stopped after the car is thrown backwards, a hybrid loses its motor drive along with a damaged engine, the Skyline R32 shares its engine braking with the front axle, and the Ferrari 488 GTE has a longer final drive that tops out at 290 km/h.",
+      "Keyboard driving: a new steering sensitivity slider, and a speed-sensitive steering curve for cars that did not have one. The steering also stays on its device when another controller appears under the same id.",
+      "The HUD now says why the car cannot move, and when the free camera or the autopilot has the controls. A car that cannot move can be towed to its pit box, and you can retire from an online race and watch it. Added a low fuel warning in every layout, a \"Wrong way\" warning outside online races, compact race notices with a \"Penalties only\" option, and a white flag with the lap counter lit for the whole final lap.",
+      "Race starts and race control: a car placed on its grid slot during the hold no longer counts as a jump start, an assisted launch holds a rolling start's limit, no penalty timer runs on a frozen frame, every scheduled race has a pit crew, and the AI stops short of a hazard it is not clear of.",
+      "Multiplayer: asks for a driver name before your first room or an invite link, counts a room's start down, tells you why you are out of a room or watching, clears \"connection lost\" once the host is heard again, lets you change car in the lobby, remembers the host's last room settings and lets you watch a scheduled race whose grid leaves you out.",
+      "Menus and showroom: a Main menu button on an open panel on phones, the car browser keeps the car you picked when you leave it, Start race is pinned to the bottom of the Race the AI panel, and the showroom keeps the old car on screen until the new one is in.",
+      "Results, podium and replays: the drive goes quiet and the HUD clears behind the results, parked podium cars stand on flat ground fully at rest, replays show the followed car's own DRS with no racing line, and the trackside TV cameras keep a clear view.",
+      "Graphics: switched-off mirrors show dark glass, a mirror switch no longer rebuilds the whole render plan, and a warning stays up while the browser is drawing on the CPU.",
+      "Translated all new text into the 12 other languages."
+    ],
+    "commits": 304,
+    "lastSha": "03dfdc8f8d1617f742547d4f274bb21725fc1df6"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Daytona, eleven new cars and the Hypercar class, Formula and Sports Car careers with adaptive AI, private league tools, hourly long races with pit stops, enforced race control, fuel use, replay highlights and a redesigned Phone HUD",
+    "items": [
+      "Added Daytona International Speedway in Daytona Beach, Florida, by joaozinfilipin373, used with permission: both the 5.75 km, 12-turn Road course (through the International Horseshoe, the Bus Stop and onto the 31° banking) and the 4.00 km, 4-turn Oval, where the inside track edge sits on the painted double yellow line and the apron and infield roads drive as paved run-off.",
+      "Added six cars by Yezhrod, used with permission (#436): the Oreca 07 (2022 LMP2, Gibson V8, 70 liveries; base model by F302, parts by Sovers and A_D_M, rework by Yezhrod, aero and data by Mach77 and Kallig, tyre data by MrBeam) in Prototypes, the Vanwall Vandervell 680 (2023, 680 hp, 5 liveries; engine, power and electronics data by MrBeam) in the new Hypercar class, and four GT cars — the Aston Martin V8 Vantage GTE (2017, V8, 13 liveries; sound and data by Mach77 and Kallig, animations by MrDK), Porsche 911 RSR (2018, 4.0 L flat-six, 52 liveries), Ferrari 488 GTE Evo (2018, 3.9 L twin-turbo V8, 80 liveries; data by Kallig, sound by CorsaMode, liveries by RaevnXIII) and Nissan GT-R NISMO GT1 (2010, 5.6 L V8, 8 liveries). The 911 RSR, Vantage GTE and GT-R GT1 carry a balance of performance so they race closely with the other GTs.",
+      "Added five cars by iballobar13, used with permission: the Audi R8 Hypercar (2025, 2.1 L turbo five hybrid, 4 liveries) in Hypercar, the Ligier JS P4 (2022, 385 hp, 15 liveries) in Prototypes, the Mazda MX-5 NE GT4 (2027, 2.0 L turbo four, 7 liveries) in GT, the Chevrolet Copa Montana (2010, V8, 23 liveries) in the new Stock Car class, and the ETSEIB Motorsport CAT04 (2011, 82 bhp, 3 liveries, with iballobar13's Motorcycle Sequential Gearbox placing neutral between first and second) in the new Formula Student class. The LC-LMDH, Audi R8 Hypercar and Vanwall Vandervell 680 now race in a new Hypercar class (with its own tab in the Hall of Fame, leaving the Oreca 07, MTRacing 496R, Ligier JS P4 and Pagani Zonda C12R in Prototypes), GT3 broadens into GT, and online rooms and races require this version for the updated classes.",
+      "Career mode expands from two ladders to four with new Formula and Sports Car careers: Formula climbs from Formula Student (CAT04) through Formula Classic (F1 2007) and Formula 25 (LC25) to Formula 26 (LC26), while Sports Car starts in GT4 Cup (MX-5 GT4) or Prototype Sprint (Ligier JS P4), moves through regional GT Challenge, branches into GTE (911 RSR, 488 GTE Evo or Vantage GTE), LMP2 (Oreca 07) or GT1 Legends (Zonda C12R or GT-R GT1), and tops out in Hypercar (LC-LMDH or Vanwall 680). Road racing also adds a Stock Cup branch in the Chevrolet Copa Montana (including Daytona's oval), adds the BMW M6 GT3 to GT3 and the Vanwall 680 to Endurance Prototypes, and expands GT3, Endurance and Historic calendars with Daytona, Sebring, Road America and Valencia; existing career saves keep working as before.",
+      "Rebuilt Career mode with Adaptive AI (on by default for new careers: your pre-season test day sets the starting skill and each race adjusts the field toward your clean-lap pace, while fixed Expert keeps the highest multiplier), itemized race scoring for new seasons (weighing completed laps, clean laps, laps led, running position, qualifying, finish, bonuses and multipliers including realism and clean driving) and a post-race Retry button to spend a mulligan after a finished round. The Career screens are reworked with discipline start cards and Past careers in the hub, compact single-screen Season views (Next race, Schedule, Standings and Scoring), an in-race pause-menu career panel with live objectives, promotion cut, clean laps and incidents, a test-day calibration chip, and links to keep racing on the lap board or in an AI race.",
+      "Private rooms now have full league tools: custom room codes and passwords, car numbers and teams, up to 4 live spectators (with an optional 15 s, 30 s or 1 min delay), appointed race directors (manual time penalties, drive-throughs, stop-gos, rescinds, driver messages, full-course yellow, VSC, red flag, early chequered flag and restarts), mandatory pit stops with a live pit crew, rejoining into your pit box after a browser reload, and a clean OBS broadcast feed link (&broadcast=1). Results export to JSON, CSV or straight to a league's Discord channel via webhook, librecorsa.org/leagues builds championship standings in your browser from results files, and hosts can now add up to 6 AI drivers, or 2 on phones (#328).",
+      "The open race at the top of each hour is now a 30 to 45 minute timed long race across 13 car and circuit pairs (including Daytona, Riverside and Grobnik) with free pit stops for fresh tyres, recharge and repairs — choosing a harder compound can save a stop — and the weekly challenge race moves to half past the hour (#413). You can also run timed races of 10 to 60 minutes in AI races and private rooms under Race length: when time runs out, the leader finishes the lap they're on and everyone finishes theirs (#316).",
+      "The open race rotation now covers every car and 38 circuits — adding all eleven new cars, Daytona's road course and oval, Jeddah and Las Vegas — rebalancing to 80 pairs weighted toward modern racecars (and 11 hourly long-race pairs, 10 of them modern) from Monday 14 December and reshuffling weekly so every pair comes up at least three times a week (#412). The 2027 weekly challenge calendar follows real race weekends, including the Copa Montana at Watkins Glen, with no Dunsfold weeks from 2027.",
+      "Online races ghost the opening lap again (until the line, or the first 6 km at Le Mans), including AI drivers in private rooms, with a \"Lap 1: no contact\" notice at the start and no race-control contact calls on lap 1; new private rooms start on Ghost lap 1 by default and Ghost mode rooms keep AI cars apart too (#395, #423). Race control in open races now enforces its penalties, a second collision penalty ghosts that driver for the rest of the race, safety ratings restart at 50 for everyone (falling under 20 ghosts you in open races until you climb back over 30, and that bar rises each time), and a stall or low frame rate on your own device no longer ghosts other cars or reads as packet loss (#378).",
+      "Touching a barrier while moving now deletes the lap in every session (and the next lap too when it happens in the final corner), and in races it counts as one track-limits strike toward the usual penalty, so riding the walls no longer pays (#448).",
+      "Added a Fuel use race rule (off by default) in the Race panel and pause menu: when turned on, every car starts a race with fuel for the distance plus one lap and gets lighter as it burns, and you can lower Starting fuel in the garage at the risk of running dry (#441). Practice, qualifying and races longer than a full tank keep a fixed fuel load.",
+      "Speeding through a rolling start's formation now earns a penalty as it happens (+5 s for more than 3 km/h over the pace for a second, +10 s for 15 km/h over), so pulling ahead and braking back before green no longer works (#394). Under the VSC and yellow flags, AI cars hold station from the flag until green instead of overtaking (#443), a car slowed with an obvious problem may be passed, pit-lane passes stand without a give-back order, and AI cars take their last pit-stop chance on the lap before the final lap rather than taking the flag in the pit lane.",
+      "Online lap boards now default to Full realism with separate boards for Standard and Casual realism, show whether damage was on and which assists were used, add a Damage on filter (#405), and load faster.",
+      "The replay of your last online race now stays after you close the results card until your next online race (open it from Last race in the lobby or Watch last race in the pause menu), keeping up to 60 minutes on desktop and 20 minutes on phones (#335). Replays add a toggleable input panel showing position, speed, gear, pedals, steering and a 5-second trace (#384), colour-coded timeline markers for contacts, wall hits, overtakes, off-tracks, big slides and the fastest lap with a Highlights mode (N skips to the next) (#351), and a compact two-row phone replay bar with damage and dash screens matching the moment being replayed (#390).",
+      "The Garage setup sheet is now tailored to each car and class — showing only the channels that car carries, hiding non-factory electronics on Pro, simplifying two-option aero kits and clamping shared setups to each car's limits. Non-factory TC and ABS and factory ABS cycling pace are calibrated, steering assist peak slip is capped, and keyboard pedal assist is softened.",
+      "Tuned the LC26 Prototype's floor, drag and hot-lap battery run-up (starting full at the line) to 2026 rules, with glowing plank sparks on WebGL and WebGPU only where the plank actually meets the road. The own-car autopilot and AI drivers now trail-brake smoothly into corners instead of pumping the brake pedal, respect tight kinks under braking, and use more of the tyres' dry grip without running wide; the autopilot also learns how much grip each corner has as it laps. AI drivers now pit for worn tyres before they lose a fifth of their grip, AI Audi R8 Hypercars start races on the race tyre instead of the qualifier, the Audi's rear tyres now wear at their own, slower rate, and the LC-LMDH's traction control now accounts for the hybrid motor on a low battery.",
+      "The cockpit view (and helmet cam) now sits closer to the steering wheel in every car (headsets keep the eye position), closed-car interiors are brighter so dark suede and carbon trim reads clearly (#365), cockpit screens and dash lamps dim automatically at night, cabin lights no longer draw oversized flares, and ported car mirrors aim back down the road without night-lamp glare veiling the glass. The Showroom uses new studio lighting, cars stand with lamps lit in the garage, headlights cast individual beams from each lens without freezing the game when switched on in daylight (#392), and the Zonda C12R keeps its separate trim colours on its paint atlas.",
+      "Windscreen raindrops now bead more naturally, slosh across the glass in corners and slide smoothly every frame without flickering (#435), and cars with modelled wipers (including the MTRacing 496R, LC-LMDH, Copa Montana, Vantage GTE and Oreca 07) sweep their own single blade across the curved glass instead of drawing a second shader blade (#435, #420). Each wheel now spins independently with its physics wheel (so a locked wheel stops turning), follows its hub over kerbs with its wishbones staying attached, and visibly flattens and bows at the sidewall under load.",
+      "Rebuilt the MTRacing 496R's sound to read its stereo recordings whole (removing loop clicks and clipped shifts and backfires), match its cockpit EQ and 60-second transmission whine loop, keep its traction-control cut sound silent below 50 km/h, and keep its gear whine playing all the way to the limiter instead of cutting out at 8,400 rpm. Muted a stray wind loop on the Chevrolet Copa Montana, and lowered the MTRacing 496R's T-cam off its roof aerial.",
+      "The Phone HUD is redesigned with no glass panels: position, gear and speed, and the lap clock and delta sit in large type in the top corners, tyre temperatures and wear show by default (#288), flags, VSC, track limits, penalties and damage appear under the delta, and touch buttons are plain outlines (#390). With a manual gearbox on slider or wheel steering, Shift down moves over the steering for the left thumb and Shift up stays clear of the pedals with a wider gap (#396; saved layouts stay where you put them), Overtake and the headlamp sit in a row above active aero and Boost where space allows, and the layout editor lets you move, resize or hide individual driving buttons alongside an Opacity slider under Settings, Controls, Touch (#414).",
+      "Added a handbrake on the cars that have one (the Liana, Scirocco, M1 Procar, 934 RSR and Zonda): hold Tab on a keyboard, or bind a controller button, wheel button or USB handbrake under Settings, Controls (#402). Added Steer with (left or right stick, moving stick pedals to the other stick) (#342), separate controller throttle and brake mapping onto their own stick or button (including alongside phone tilt and gyro steering) (#463), and Steer with phone tilt (for phones clamped in controllers such as a Razer Kishi or Backbone, with Recentre in the pause menu) (#399), under Settings, Controls, Controller. Fixed steering-wheel force feedback across every car by removing a double-rotated steered kingpin offset that made tight corners go hollow or spring-like (most noticeable on the Porsche 934, VW Scirocco, road/classic cars and the kart) and fading parked tyre-twist damping out once rolling to eliminate high-speed braking spikes on unassisted wheels, with zero change to car physics or lap times; the force-feedback bridge on macOS also now drives the Logitech RS50 and G PRO (#440).",
+      "Added Max visible cars (on Auto, Medium and Low draw 12 cars, 8 on phones, cutting about 15% off frame time in a 23-car field, #378), a Mirrors switch (off by default on Low; stays on in VR unless turned off, #323), and 60, 90 and 120 fps caps in Frame rate under Settings, Display, Graphics. Automatic quality now adds CPU-saving steps (even on Low) that halve live-mirror refresh rate and reach and switch distant AI cars to simpler models sooner, texture loading uses fewer threads on 2–4 thread laptops (#381), the home, stats and admin pages load lighter with hidden-tab polling paused (#429, #457, #459, #461), screen-reader labels, headings, live status regions and docs tables are cleaned up (#464–#469), and startup, circuit loading, Blade and Phone HUD updates, wheel force feedback in the worker and WebGPU rain and particles are all faster and smoother.",
+      "Monaco's inner rails at the Rascasse apex and through Anthony Noghès now stop the car instead of letting a wheel slip through (#404), Jeddah's pit lane walls are solid where drawn (#426), Las Vegas track limits now line up with its painted lines and walls, Riverside's walls now stand where they're drawn (no more invisible wall in the last corner, whose banking now drives as track) with sharper road, wall and sign textures, and the pit limiter at Okayama and Chang comes on at the limit board instead of at the start of the entry road, with Chang's limit now the 80 km/h its boards show. Added system requirements and a local device checker on librecorsa.org/download, memory guards for Xbox Edge and software renderers, and a WebGPU guard for standalone VR headsets. Also fixed: contact warnings name the other car for both drivers, puddle wakes keep their trail at high speed, the GT-Like and ACC-Like HUDs' tyre, weather and position panels sit and clear properly, the lap report form keeps what you typed as results come in, a wheel's force feedback now stops when you leave a session, a device that last synced before this update keeps the race settings you changed on another device, and a controller press now unlocks the game's sound; challenge cards and stats tiles are simpler.",
+      "Mod cars now keep their own saved bests, latest laps and ghosts apart from built-in cars (#444), can join any car class with up to 128 liveries and automatic Pro aids and force-feedback fitting on conversion, and converted mod circuits build with 1 m physics rows and banked ovals. In desktop app 0.5.0: a Data folder card under Settings, Profile and data (or --data when you start it) that moves downloaded circuits, cars and app data to another folder or drive (#383), a Test button for each package in the Mods panel that runs AI checks on its cars and circuits, and no more Windows background throttling."
+    ],
+    "commits": 1012,
+    "lastSha": "c73dd0dc2d23239dca3e7a81df3762a4080e969d"
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Sebring International Raceway, the Pagani Zonda C12R, TinyPedal and Minimal HUDs, touch wheel and driving assists, and landscape phone menus",
+    "items": [
+      "Added Sebring International Raceway in Florida, by MadBrain, used with permission: 5.84 km across the runways of former Hendricks Army Airfield with settled WWII concrete slab bumps through Turn 1 and Sunset Bend, 3D modelled kerbs, night lamps and night-only infield garlands, and a 30-box pit lane.",
+      "Added the Pagani Zonda C12R (2000, V12, rear-wheel drive) by Exzzeria, used with permission (#377), in the Prototypes class alongside the MTRacing 496R and the LC-LMDH: four liveries, its own physics from the mod's data with no driver aids, and its sound ported from the mod's bank.",
+      "Rebuilt the MTRacing 496R's sound from its bank's own mix (engine, barks, transmission, gear shifts and backfires), brought the BMW M6 GT3's volume in line with the other GT3s, calmed the Chaparral 2D's nose on quick steering inputs, hid an untextured window sticker on the Mercedes-AMG GT3 Evo, and kept interior glass and window stickers clear from the cockpit on the Nissan Skyline GT-R R32 JTCC and other separate-sheet interior glass cars (#371).",
+      "Added the TinyPedal HUD layout (rewritten from TinyPedal by s-victor and contributors) first under Settings > Display > HUD > Third-party, with modular widgets you can switch and tune: session bar, relative and standings lists, timing and sector bars, deltabest bar, gear, speed, RPM and shift LEDs, live trailing input graph, vertical pedals, fuel calculator, four-corner tyre and brake temperatures, track map, weather strip and proximity radar. Also added the Minimal layout (one compact plate at the bottom centre with rev lights, speed, gear, delta, lap clock and position), and setting the HUD mirror to Always now shows it in every cockpit view too (#367).",
+      "Major mobile and touch controls upgrade: added Auto accelerate, Auto brake (Off, Low or High, following the braking guide), an on-screen rotating steering Wheel style (#330) alongside Tilt with auto pedals, Tilt and pedals, Sliders and Buttons (#385), Steering sensitivity for the slider and wheel (#213), Tilt curve and sensor smoothing for finer centre control (#345), Swap sides and independent Shift up / Shift down placement in the touch layout editor (#364), hardened iOS multi-touch reliability (#372), and a Full screen toggle plus cleaner rotation handling on phones and tablets (#213). On a phone held in landscape, the pause menu, Settings and first-run setup now fit cleanly side by side, and Android's system Back closes open panels or resumes driving instead of leaving the game (#386). Mouse steering also gained a Steering travel setting under Settings > Controls > Mouse (#376).",
+      "Raindrops on the windscreen now dry after the rain stops (#371), volumetric clouds stay clear through FXAA and radial blur, and leaving the pits on RISE Motordrome's Grand Prix layout no longer counts as going off the track where the pit exit crosses the short layout's road (#363).",
+      "Added CPU-friendly automatic quality steps, trimmed background work on Low graphics, stopped weak GPUs on Low from starting below the chosen Render resolution (#379), added a crash-loop guard that recovers to the default circuit if a heavy circuit runs out of memory mid-load (#369), and added a one-time menu note when a battery saver or Low Power Mode holds the game at 30 fps. The home page now loads lighter (Latin font subsets first, best-lap summaries without car setups, and What's new loaded on demand), and lap boards and the live player count use lighter server reads.",
+      "Donate on the home page now opens the Buy Me a Coffee form right over the page with your Supporter code and a Copy button, and supporters can turn on \"Thank me by name in the credits\" beside their code or on the support page to be listed in the credits and on the support page while wearing the badge. The online race card notes in one line while you wait for the start that donations help pay for the race servers, wheel players see one support line under pedal settings once, and the site counts Donate presses per place (left out when Share anonymous usage stats is off; the privacy page says so)."
+    ],
+    "commits": 137,
+    "lastSha": "1864358e5bedd35f7e66a2b93659c50165d6df84"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Physics V3 and fresh lap boards, Las Vegas, Jeddah, Road America and Valencia, the BMW M6 GT3, Ultra graphics on WebGPU, online races every 15 minutes and desktop app 0.4.0",
+    "items": [
+      "Physics V3 is here, and every lap board starts fresh as Physics V3 (New); your laps stay under Physics V2, read only, in every board's picker. The tyres, brakes, aero and suspension changed on every car at once, and so did the flying-lap start and the track limits, so I put every change that moves lap times into this one restart. Past its limit a tyre now lets go more gradually, and a big slide, lock-up or wheelspin heats its surface and costs grip until it cools. Rubber goes down where the wheels run, so the line grips better than the road beside it, brake pressure takes a moment to build, aero is measured from the road so hills and kerbs don't fake the ride height, slotted kerbs no longer kick the car, and every car has a little give in its chassis, driveshafts and steering.",
+      "Tyres now wear across their width: the inner, middle and outer bands each wear by the load they carry, faster when hot, and the HUD and the MFD show each tyre's most worn band. Rubber run too hot in a race loses a little grip for good, the LC26 and LC25 slicks have their own tread life with a cliff at the end, and the AI pits before its most worn band gets there. The slipstream works now too: a closed car loses about a fifth of its drag 20 m behind another, so a GT3 gains about 10 km/h down a straight (it was 2) and an LMDh about 14, and the AI brakes for the tow it loses when it pulls out.",
+      "Added two floodlit night street circuits by Nukedrop, used with permission: the Las Vegas Strip Circuit (6.17 km, with UI by Fanapryde and helicopters by Mascot), whose screens play Nukedrop's videos on Medium and up, and the Jeddah Corniche Circuit (6.20 km, with logo, UI and sections by Fanapryde).",
+      "Added Road America in Wisconsin, by LilSki and Johnr777 with TV cameras by Leonardo Ratafiá, used with permission: 6.44 km of long straights and fast sweepers through the woods, up the hill to the Corvette Bridge and on through the Carousel, the Kink and Canada Corner. Its 6.49 km motorcycle course is there too, leaving the Kink for a slower loop of its own to the left before it rejoins the lap.",
+      "Added the Valencia Street Circuit by gonzaluigi, used with permission (#314): the European Grand Prix's harbour street circuit of 2008 to 2012, 5.41 km clockwise over the swing bridge and round the port's America's Cup bases, with its own pit lane and ten pit boxes.",
+      "Added the BMW M6 GT3 (2016, 4.4 L twin-turbo V8) by vityaz with Bonny, used with permission, as the third GT3: its physics come from the mod's own data, turbo lag and anti-lag included, with its own engine, gearbox and backfire sounds, two liveries and Ignacio Prieto's SimHub dash on its screen, and it races in AI and online GT3 fields. The LC26 Prototype now has gallagheri's Red Bull Ford [F1 26] engine sound, used with permission: your own car plays the mod's recorded rev sweeps one engine cycle at a time, and the car card and Credits link to the mod.",
+      "Added Ultra (beta), a graphics preset above High for computers whose browser has WebGPU, such as Chrome and Edge: every circuit lamp and headlight lights the cars, beams of light show in misty air, sun rays and lightning light up the clouds, sun shadows reach 700 m, the wet road reflects, smoke, spray, gravel and sparks fly as GPU particles and the exposure adjusts in tunnels. If WebGPU fails, the game goes back to High and remembers; VR stays on High or lower and Firefox gets High for now. Loading now also prepares the graphics for everything the drive can show, so the first laps no longer stutter as new effects come into view, and changing the car, weather or preset mid-session shows a short Preparing cover instead of freezing.",
+      "Every preset has a new look: ambient occlusion on Medium and High, softer distant sun shadows on High, a fill light in the clear sky's colour, and the tone mapping Polyphony Digital published for Gran Turismo 7, which keeps the colour in bright paint, kerbs, skies and tail lights. Brake discs glow with their heat, paint has metal flake, rain beads and runs on the bodywork, headlights light the road, the Monaco tunnel and the pit garages are lit by their own lamps on High, Low and phones get anti-aliasing, a low sun no longer washes the picture out, and the white cloud fringes along the roll cage, mirrors and light poles are gone (#245). Automatic quality is now on by default on computers too, and an older Intel graphics chip starts on Low. The anonymous usage stats now also say, in wide bands, how the game ran and which pause menu options were used; the privacy page says so, and Share anonymous usage stats under Settings > Profile and data > Privacy leaves your drives out.",
+      "The circuits now change as you race (Medium and up on a computer): every car lays rubber and skid marks, braking zones darken over a race, hard cornering throws marbles off line and a wheel back from the grass drags dirt onto the road. Puddles gather in each road's own dips and drain as it dries, the grandstands fill with crowds and the posts with marshals, whose light panels show the flags race control does, and running wide throws up stones, grass or mud by the ground. Grobnik loads Mitja Bonca's textures at up to 4K on desktops on High and Ultra.",
+      "Open online races now start every 15 minutes, each on a circuit and car picked from 20 pairs that make a good short race, with the weekly challenge's race on the hour in weeks the AI has a racing line for it, and when a race fills, Split 2, 3 and on open. The Races card lists the next three, your grid slot comes from your best lap on that circuit and car, and after any online race you can watch its replay from the results card, with every player's car, livery and name (#248). Races and private rooms take up to 20 cars (a race stops before its grid runs into a corner, so Chang seats 12), a room past 8 sends everyone's cars through the server so the host's connection no longer holds it back, private rooms have a streamer mode that hides the room code, and the host can add up to two AI drivers (one on a phone or tablet) at the level they pick (#275).",
+      "Online races now start the way their cars' series do: GT3 and prototype races get a rolling start and F1, classic and road car races start from the grid, after a 30 s grid phase that puts every driver on their slot with a countdown and a launch tip for their start type (#222). A race's rules (assists, realism, setup, weather, time of day and grip) show on the Races card and the grid and lie over your own settings without saving over them, and races run at night at Jeddah, Las Vegas and Qiddiya and at midday elsewhere. Entering a race no longer pulls you out of a career or AI race: it asks first, holds your place with Cancel, and lets you practise on its circuit until the start. Your online wins and podiums now count from your very first online race.",
+      "Online races now have race control. In the open races its stewards watch for contact, brake tests and weaving, but for now they only note those calls while I check them, so nobody gets a penalty for them yet; in a private room the host can turn on Race control, which gives penalties for causing collisions and for punts. Race control looks at how fast two cars were closing just before they touched, so a car that drifts into you while you hold your line gets the blame, not you, and when an AI driver hits you, you see its warning in the feed. Every driver gets a safety rating on their profile from their online races, you can report a driver from the results, and the host of a private room can remove a driver from the room.",
+      "From Monday 7 December (week 50) the Weekly Challenge runs everyone on the car's own setup and aero package at the same time of day, so its board compares drivers, not setups. Every run starts on the car's own electronics, and you can still change brake bias, traction control and ABS from the car. In every time trial the tyre, assists, realism and weather are now locked instead of quietly keeping your lap off the board, the lap panel says what became of each upload (with Retry), and a Flying lap button shows your restart key.",
+      "TC and ABS now mean the same on every car: each level asks for the same wheelspin or brake slip, as a share of that car's own tyre grip. TC 1 and ABS 1 barely catch a big slide, 2 to 4 are for the dry, 5 to 7 for a damp track and 8 to 12 for rain, and TC works to the wet tyre's grip as it is. TC now works from a standstill instead of waking up at about 40 km/h, ABS works down to about 5 km/h, and the Sim assist level and Car's own keep the real car's aids: TC on the GT3s, the LC-LMDH, the MTR 496R and the F1 2007, ABS on the GT3s, the R33 and the Liana. Your saved levels move to the new scales and are kept per car. The AI drives as before.",
+      "A flying lap now starts before the last corner or corners at no more than your own car's pace there, instead of 450 m out at the LC26's speed, and going off on that out-lap deletes the first timed lap. Track limits count a tyre as off only once its whole tread is past the edge, paved run-off grips nearly as well as the road instead of sliding like grass, a fast car skims over gravel instead of being dragged down at a full g, and at the Red Bull Ring the white line round the outside of Turn 1 counts as track (#266). Pit lanes got a full pass: they drive on their own smooth road with no invisible walls (#270), once you call a stop on the MFD a blue pit guide leads you off the racing line into your pit box (Pit guide, under Settings > Driving, on by default), leaving the pits across the lap's edge no longer counts as going off, Okayama's pit boxes stand on its garage apron and the limiter at Chang and Okayama comes on at the start of the entry road. At Barbagallo the divider on Novus Corner's exit is now a sausage kerb, and at Dunsfold the grass beside the runway, past the taxiway and in Bacharach's exit is off the track.",
+      "Added the Showroom, after Settings on the title menu: your car stands under the lights with its power, torque, weight and your best lap on the circuit, with a free camera to walk around it and Drive to go straight out. You now change car in the Garage, which takes the Car entry's place. The menus now show over the garage while the circuit loads, and Drive on the home page takes you straight onto the track.",
+      "The MFD is now three tabs, Car, Pit and Info, worked like the F1 games': tap the MFD button (B on a controller, I on the keyboard) for the next tab and hold it to open or close the MFD, and the prompts show your own buttons. When damage changes how the car drives, a warning now shows at the top of the screen, such as a puncture and which tyre or steering damage and which way it pulls. In open-wheel races against the AI with a required stop, you now have to use two different dry compounds, as in F1, or get 30 s at the flag, the pause menu has one Restart race, and AI drivers now take care on cold tyres, can make mistakes under pressure, try a switchback when you defend and use their hybrid energy to attack and defend.",
+      "Wheels are now recognised by their USB id across brands (MOZA, Logitech, Thrustmaster, Fanatec, Simagic and more), so the game steers with the base, never with pedals or a button box. MOZA, Logitech, Thrustmaster and Fanatec bases get their paddles and D-pad bound on first setup, and MOZA, Logitech and Thrustmaster pedals bind the first time you press them in Chrome and Edge. Force feedback over 100 % now eases into full force instead of clipping, the force curve slider reads the right way round, Thrustmaster bases on browser force feedback get their full force, and the steering goes light just before the front tyres let go. DualSense HD haptics now also work over Bluetooth in Chrome and Edge, with kerb strikes on the side that hits them and shifts in the triggers. With a wheel on the force feedback bridge, your car's physics and its force now run in a background thread, so a busy page no longer holds them up (with sandesh-saidapur, #261).",
+      "Force feedback on the Thrustmaster T150 and TMX in the browser now really pulls (#144), and force feedback and rev lights work on the Logitech G923 for PlayStation in PC mode (#307, #308). With a wheel plugged in, setup now starts by pairing it for force feedback, a wheel the game sets up by itself switches your input to Wheel and asks for its pedals (#276), pedals whose axis moves only a little, like the Venym Atrax, now calibrate (#290), the Windows force feedback bridge carries on when a wheel refuses the autocentre setting (#319), and on Linux the wheel setup shows the two terminal lines that let the browser open your wheel (#280).",
+      "The desktop app's 0.4.0 update for Windows, macOS and Linux (librecorsa.org/download) converts far more circuits and cars from other games into mods: put a download in Documents/LibreCorsa/import as it is (.zip, .7z or .rar, packs of several) and press Convert, and the Mods panel shows each step and says why something didn't convert. On one big library 637 of 645 cars and 239 of 259 circuits now convert (305 of those cars did before), hybrid and electric cars keep their own battery and motors, and every car keeps its own engine sound. The app now runs the force feedback bridge itself, so a wheel on Windows needs neither Node.js nor a terminal, keeps the game at full speed when another window covers it, can add LibreCorsa to Steam with its art and puts it in the Windows Start menu, and on macOS is notarised by Apple, so it opens without a warning. Save all under Settings > Profile and data > Data on the website brings your settings, progress and driver key into the app.",
+      "On a controller, the right stick now looks around from the in-car views (#255), and Settings > Display > Camera has a helmet cam (your head moves with the braking, the corners and the bumps; it starts off) and an At speed card for speed field of view, vignette, blur and shake. With mouse steering, moving the mouse up and down can work the throttle and brake (#229), or the mouse buttons can be the pedals or shift gears (#291). You can drag the touch controls anywhere on the screen and resize them with Edit layout under Controls > Touch > Size and position (#292, #228), tilt steering has its own card with a live meter, Invert tilt, Recentre and a dead zone (#258), and tilting an iPad in landscape now steers like a wheel (#241). On a phone the lap time tucks under the timing pod, a long press no longer opens the browser's menu (#334, #333, #324), the Phone HUD can show tyre temperatures and wear (#288), and F1 2007 races now fit in an iPhone's memory (#283). An Android handheld's own controller now reads as a controller, not a wheel, and on Xbox the game asks Edge for the controller instead of its cursor.",
+      "Export clip on the replay bar saves the replay as a video from the camera you're watching (1080p at 60 fps on a computer, 720p at 30 fps on phones and tablets), with the cars' sound where the browser can add it. The pause menu opens on a new Quick settings tab with your view, HUD, cameras, controls and music, and sessions start at midday instead of golden hour. On the manual clutch, paddle-shift cars now have anti-stall while the older foot-clutch cars still stall in gear, and picking heavy rain no longer leaves you on slicks. Added Simplified Chinese, in mainland terms (#318), entering VR on a PC headset no longer freezes the browser (#321), laps sent while the board's server had an error are kept and sent again, and the 2007 grid's teams and drivers now go by made-up names in the livery picker.",
+      "Since the update went out, AI races start again instead of waiting on the grid with no lights (#357); if you switched to librecorsa.org/play?sim=main to get round it, open librecorsa.org/play?sim=worker once to go back. Head movement now starts Locked, and a save still on Natural moves to Locked once (Natural is under Settings > Display > Camera). The Telemetry and Minimal HUD layouts are retired, and a save on either opens on Blade. After a race you finish at the flag, or a session with a personal best, a card now offers the game's monthly support and tip links and the support pages of the modders who made your car and circuit, from your third session, at most once a week and never in a store build. The loading screen now says when JavaScript is off, and what to try if the game hasn't started after 45 seconds (#352).",
+      "The GT-Like HUD is rebuilt in the Blade look with every part of a GT-style race screen, each one switchable: your position and the running order with gap bars and trend arrows, a lap timer coloured by sector, the circuit map, a digital or round rev counter, a tyre card with each band's temperature and wear, a damage diagram, aid lamps, blind-spot arcs at the sides of the screen, an overtake card, a pit-lane panel, and a countdown ring with a camera round your car while the grid waits for a standing start. The mid-screen Brake cue is now off by default on every layout (#340). Added the ACC-Like HUD: a timing plate, a session bar, a relative or standings list you switch with the ' key, a radar over your car in three sizes, and a cluster with fuel to the flag, brake bias and engine map. The racing line's braking points now follow the grip you have, coming earlier in the wet, on worn or cold tyres and with more fuel, and the racing line's options under Settings > Driving > Assists choose the whole line or only the braking zones, its length, opacity, colour and shape, how early it warns, and white or coloured lines along the track edges; the host of a private room can set the line for everyone."
+    ],
+    "commits": 1568,
+    "lastSha": "c5253eac594f91ab909107b965fc93ce11f33807"
+  },
+  {
+    "date": "2026-11-30",
+    "title": "A support page, monthly support and a Supporter badge",
+    "items": [
+      "Buy me a coffee now opens librecorsa.org/support: a short note from me, then every modder whose circuits, cars, tyres, physics or sounds are in the game and who takes donations, grouped by what they made, each with a button that goes straight to their own page.",
+      "Added monthly support and a Supporter badge. Buy me a coffee is now Donate, on the title menu and in a new tile under Press & media on the home page, and the support page has a Support monthly button next to it. If you put the code from the page in your message, a small Supporter badge shows next to your driver names on the lap boards and driver profiles (Monthly Supporter while your monthly support runs). Nothing else changes: the cars, circuits and online races are the same for everyone.",
+      "Regular players may now see a short line from me under the note after a drive, at most once a month, with a button to the support page. It stops for good once you press it, and the Android app never shows it.",
+      "Every car and every circuit now has its own page, at librecorsa.org/cars and librecorsa.org/circuits, with lengths, turns, who made each model and a link straight into the game.",
+      "If another website shows the game inside its own page, you now get a button to play it on librecorsa.org instead, where your laps and settings save and your wheel works. librecorsa.org is the only official site.",
+      "Old links to the game's first address, khazp.github.io/librecorsa, work again and carry over any saves still kept there."
+    ],
+    "commits": 104,
+    "lastSha": "db2ae4b0a8c8fd25ee3ecc0c6f17a64ff29a2580"
+  },
+  {
+    "date": "2026-11-27",
+    "title": "Career mode, F1 2007 grid, LC25 Prototype, wet weather, VR, triple screens, new HUDs and pre-release fixes",
+    "items": [
+      "Added career mode from the title menu with ladders, rivals, seasons and pre-season test days (from the Club Cup in the Suzuki Liana and a new one-make Coupé Cup in the VW Scirocco through Touring, Classic GT, Prototype Cup, GT3, Endurance Prototypes, Grand Prix, Procar, Group 4 Classic and Can-Am Legends), a skippable TV-style pre-race show with Dvořák's New World Symphony, a full-screen podium and broadcast event cards, plus player and AI pit stops on every circuit's pit lane and boxes with a pit speed limiter, required stops, D-pad MFD Pit page, wet-weather pit calls, fresh tyres on same-compound stops, End qualifying in pause, and cleared blocking pit-lane wall panels and ground gaps across circuits (including Watkins Glen pit entry and exit).",
+      "Added F1 2007 by Cimmerian Iter (used with permission): one entry whose 26 driver liveries bring all 11 teams' own 2007 chassis and V8 engine sounds (including the early-season Ferrari body), animated drivers steering with the wheel in their own team helmets, metallic and chrome paint, carbon weave finishes, live per-livery mirrors and working seven-segment steering-wheel displays on 2.4 L 19,000 rpm V8 physics with grooved tyres, traction control and no ERS or DRS.",
+      "Added the LC25 Prototype (2025-spec F1 car, body by shunqi, CC BY 4.0) with MGU-H energy flow rules, rear DRS, ground-effect aero and hahmad's re-ported Red Bull RB21 (Honda RBPT) sound on librecorsa.org (used with permission); rebuilt the LC-LMDH around the Porsche 963 reference with a live Bosch-style wheel LCD, in-car damage banners, 390° steering lock, parked wiper and Engine Lab by bimbalanch's 963 V8 sound (resetting LC-LMDH boards to revision 18); refined the LC26 Prototype's FIA 2026 ERS derating, Boost and Overtake splits and MFD lap recharge/deploy readouts (#194, #196; boards reset to revision 538); and upgraded F1 rain-tyre physics and full-wet tread artwork.",
+      "Rebuilt wet-weather visuals with three-stage wet asphalt (damp pores, glossy film and standing-water puddles with raindrop ripples), trackside and car-light reflections on Medium and High graphics, overcast sky lighting, refracting raindrops on closed-cockpit windscreens and side windows cleared by an animated wiper blade (plus visor drops in open-cockpit cars), lit falling rain streaks, dusk and night headlight beams in rain, and wake-hanging tyre spray and rooster tails that catch headlights and glow red behind brake lights.",
+      "Added experimental WebXR VR headset support (standalone Meta Quest, Pico and Wolvic browsers as well as PCVR) with live wing mirrors, phone-class standalone defaults, Enter VR in the pause menu, controller mapping, in-cockpit VR HUD plates (with Arabic right-to-left support) and an in-headset pause and seat panel, plus triple-monitor support under Settings > Display > Screens with independent off-axis views, physical monitor measurements, true cockpit FOV, centre-screen menus and HUD, and optional side-screen resolution scaling.",
+      "Added a Time Trials view pairing the Weekly Trial with the permanent Middle Gear Lap Board (Suzuki Liana at Dunsfold), S.T.I.G. and GOAT (#181) badges, a public /stats page, a What's new panel on the title screen with an unread indicator, Driver Profile 2.0 career totals (by adamikoo, #201), automatic claimed-name restoration on driver key import (#227), a Sign in prompt on online boards, translated refusal messages and exact-time lap checks.",
+      "Replaced the default HUD with a five-layout sim-style lineup (Blade as default, Trackside, Endurance, Pit wall and Racing line) alongside live input traces, a movable proximity radar and panel visibility toggles (by adamikoo, #202), Final lap banners, and a lap telemetry analysis view (by adamikoo, #200) comparing laps with sector splits, speed, pedal, gear and steering traces, a driving line map and corner observations; synced the HUD lap counter across every layout so lap-timer widgets match the race lap, removed the redundant Close button from post-race results (leaving Replay and Continue), and translated all race-control banners and 178 additional UI strings across all 12 languages.",
+      "Added rolling starts set to each circuit's pit-lane speed limit so players accelerate freely and can hold formation speed with the pit speed limiter (releasing cleanly at green) alongside a live pace bar and 3-2-1 countdown; upgraded AI pace, launches and racecraft with pre-revved standing-start launches, separate GGV braking and cornering limits for own-driver AI (faster F1 2007, road-car and career pace), per-car GT3 pack braking, 3600 deg/s drive-plan steering, single-move defence, per-car contact boxes and smooth 120/240 Hz motion; softened light car-to-car tap damage, raised VSC triggers (going green 10 to 15 s after VSC ending, #188) while eliminating the 1-frame yellow flicker at rolling-start green, and narrowed next-lap track-limit invalidation to the final-corner zone (#235).",
+      "Enabled car-to-car collisions in multiplayer by default with safety guards and a ghost toggle, enforced class and spec locks, synced opponent liveries live mid-session (by adamikoo, #193), added a pre-lights grid countdown buffer so manual starts arm only during the lights sequence, smoothed remote-car prediction with an adaptive per-peer jitter buffer and 20 Hz scheduled-race WebSocket updates (keeping peer-to-peer rooms at 60 Hz), stopped lagging remote cars from triggering flag spam, and normalized and deduplicated 3-letter driver codes and fixed simultaneous +0.0 race gaps.",
+      "Fixed Thrustmaster T300RS (B66E) WebHID force feedback in Chrome (X-axis enable, ordinal direction encoding, Block Load retry, interface selection, write-timeout recovery and diagnostics), fixed browser FFB on Thrustmaster T150 and TMX (#144), added T500RS bridge support (#189), MOZA R3 auto-setup (#206), Neutral between first and reverse, rebindable MFD dials and 8-way POV hat and Logitech G920 menu navigation; rebuilt the first-run setup wizard, switched the default driving view to T-Cam, added engine audio during replay playback, auto-hid the mouse cursor after 2 s of inactivity while driving, added an optional Kokoro-82M voice spotter (by adamikoo, #198, strictly off by default including migrated saves), rendered live mirrors in dash and shoulder views and on Low (#204), and toned down AMG GT3 downshift pops.",
+      "Replaced the Electron desktop app with a native Go launcher (signed self-updates, offline mirroring and link-code sign-in; Android now releases separately), remade /download as one plain platform-first list (marking the desktop app Coming soon until its first release), expanded docs.librecorsa.org with VR headsets, Career mode, Time Trials, /stats, Triple screens, Desktop and Android apps and Controls screenshots (by hskl18, #205), linked Docs, Press, Privacy and GitHub across the title screen and home page, and added Windows ARM Adreno GPU detection and frame-loop optimisations (by adamikoo, #192).",
+      "Added painted 2048 × 2048 image-atlas liveries and paint templates for the LC26 Prototype, LC25 Prototype, Mercedes-AMG GT3 Evo, BMW M4 GT3 Evo and LC-LMDH (plus UV paint templates for eight classic cars), along with early desktop-app modding support for custom circuits, cars, sound banks, physics patches and liveries (kept off online leaderboards)."
+    ],
+    "commits": 916,
+    "lastSha": "9b24913736d94c9288f3b5a2a717557d4522b5de"
+  },
+  {
+    "date": "2026-11-23",
+    "title": "Player accounts, 11 languages, the 2026 F1 hybrid rules and driver profiles",
+    "items": [
+      "Added 11 languages: Italian, German, Spanish, French, Brazilian Portuguese, Indonesian, Traditional Chinese, Korean, Vietnamese, Arabic and Turkish. The game and the home page follow your browser's language, or you can pick one under Settings > Display > Interface > Language. In Arabic the menus and Settings lay out right to left, while the race HUD keeps its usual layout.",
+      "Added optional accounts. Sign in with Discord, Google, Steam or a passkey under Settings > Profile and data > Account, and your driver names and save (settings, setups, race history and best laps) follow you to every device. No email is asked for. The desktop app signs in with a one-time code from a signed-in device, and librecorsa.org/account shows what an account holds or deletes it.",
+      "Rebuilt the 2026 Prototype's hybrid on the FIA's 2026 rules: the motor's power falls with speed as the regulations set it, its cuts and superclipping follow the FIA's limits and rates, and each circuit has its own recharge per lap. Spielberg and Monaco use the FIA's published figures, and the other circuits are matched to the real F1 track they drive most like. It deploys out of Qiddiya's last corner again (#180).",
+      "Split Boost and Overtake on the 2026 Prototype, as in real F1. Boost works anywhere, in a race up to the power you had when you pressed it or 150 kW. Overtake is earned within 1 s of the car ahead at the detection line and has its own control (Z, LB on the Formula style pad, or the OT touch button). A new Automatic Overtake setting, on by default, uses an earned Overtake on the straights for you, with less power than pressing it.",
+      "Added the FIA's wet-weather rules for the 2026 Prototype. Once the track needs intermediates, race control declares Low Grip Conditions: Overtake is turned off, Boost only holds the power you have, and Straight Mode opens the front flaps alone, a little later into each straight.",
+      "Fixed the LMDh prototype holding its hybrid back below 120 km/h (that limit is for the four-wheel-drive LMH cars), and smoothed its motor's torque at low speed as its rules require. Keys you hold as the pause menu closes now drive at once, and Chang's road edges now sit on its painted white lines.",
+      "Opened docs.librecorsa.org, with guides to controls and wheels, online play, performance, the desktop and Android apps, and porting cars and circuits, plus an FAQ and a Get involved page. There's also a new About page, a security.txt with a private way to report security issues, and the source code now lives at github.com/librecorsa/librecorsa. The About section now credits everyone whose code is in the game, and What's new is also an RSS feed at librecorsa.org/feed.xml.",
+      "Added a Most driven sort to the circuit and car pickers, ranking them by hours driven over the last 30 days, and a Players section on the press page with the hours, laps, drivers and countries counted so far.",
+      "Click a driver on a lap board to open their profile, with their best laps, board positions and rating across every circuit. The title screen's Up next sheet shows your personal best, the circuit browser shows your board position next to each personal best, and my own driver names now carry a Creator badge.",
+      "Added optional car damage in practice and time trials, under Settings > Driving > Practice damage: Off (the default), Reduced or Full, shown on the HUD. A wrecked car restarts its flying lap, repaired.",
+      "Added two HUD layouts, GT-Like and F1-Like, and redrew the Grand Prix layout's halo as one glass band. You can now move and resize the HUD's panels over the live game under Settings > Display > HUD > Edit layout, kept separately for each layout, and after a standing start the HUD shows your reaction time to the lights going out. Both are by adamikoo.",
+      "The kerb roar now rises in pitch and volume with your speed, the sun's glare on dry asphalt is softer, and RISE Motordrome's road no longer shows stripes when you drive into a low sun."
+    ],
+    "commits": 265,
+    "lastSha": "85bd16db4170797a4b65b614b05af7fc56a71e0a"
+  },
+  {
+    "date": "2026-11-22",
+    "title": "Night driving, full-race replays, new liveries, Virtual Safety Car, and setup sharing",
+    "items": [
+      "Added night driving across every circuit under a moonlit starry sky: circuits light their own street lamps and light towers (lighting the road and cars beneath), AI and online cars light the road with their headlights, and you can switch headlights on with U and flash them with Y (on a controller a tap flashes and a hold switches them, on L3 in GT style; the flash is synced online and shown across the HUD and third-party HUDs; F1 cars carry only the rear rain light), alongside daytime brake lights. Willow Springs (Big Willow) by Nukedrop is now open to all players with its drifting balloons and blimp overhead, every session gets its own clouds, High graphics adds aerial perspective and cloud shadows, and Istanbul Park's starting grid and lights now line up with its painted grid boxes.",
+      "Added a procedural livery painter with 11 new 2026 F1 grid liveries, 6 retro F1 liveries and a custom colour picker, 16 team liveries across the Mercedes-AMG GT3 and BMW M4 GT3, 8 LC-LMDH hypercar liveries and a Middle Gear Special for the Suzuki Liana, with per-livery car thumbnails and live hover previews (removing the unlicensed Oracle Red Bull livery). Ported sagatron918's six GT-M tyre sidewall packs across the GT3, prototype and classic cars.",
+      "Added full-race replays you can open from the pause menu or race results, switch focus between any car on track and scrub forward or in reverse, and brought Flashback rewind back to Practice and AI races while preserving damage, penalties and lap history and marking the rewound lap invalid for the boards.",
+      "Added Chase Close, Chase Far, Chase Low and Free camera presets (F7), moved Trackside TV onto its own key (F8, out of the camera cycle) and pause menu button, and added a camera picker in the pause menu with a brief HUD banner when changing views. Trackside TV and the helicopter view no longer shake as cars pass, and every car is now drawn at the frame's own time, so all cameras run smoother.",
+      "You can now share and import car setups with compact setup codes or JSON files in the Engineer's Garage, and laps recorded on the online boards carry their setup so you can apply another driver's tune straight from the leaderboard. Circuit cards on the home page and in the game now show your personal best, and online leaderboard filter toggles are remembered between visits.",
+      "Added Virtual Safety Car deployments with a live delta bar on the HUD, enforced blue-flag warnings and penalties while lapped AI yields cleanly, held rolling starts in formation until the leader crosses the line, and improved AI inside-line attacking and defending, autopilot race starts and braking-guide accuracy through chicanes, hills and rain.",
+      "Private multiplayer rooms now support qualifying, full race rules, any car class in the roster and changing the circuit straight from the lobby, with both room and AI race setups regrouped into Event, Race and Rules cards. Added a Weekly Challenge Hall of Fame, driver badges for podium winners and overhead player nameplates in multiplayer.",
+      "Added an optional full manual clutch with bite point, slip and engine stalls (auto-clutch stays on by default), WebHID gyro tilt steering for DualSense and DualShock 4 controllers (re-centred with the touchpad), snappier DualSense L2 and R2 trigger shifts, and a Kerbs volume slider in Settings > Audio.",
+      "Music is now off while you drive. Switch it back on with Music while driving in Settings > Audio; the results music still plays at the flag. Music changes no longer drop out on a slow connection, tracks run into each other without silent gaps, every track plays at the same loudness, and race music starts right on the lights out, skips the quietest openings, is evened out so soft passages don't vanish under the engine, and dips a little while the engine works hard.",
+      "Added a four-button mobile touch layout (left, right, brake, throttle) with thumb-rolling support, screen wake lock while driving, Android Game Mode and sticky immersive full-screen support, and a new Download tab and /download page for the desktop and Android apps (with SignPath Windows signing and signed Android APK builds wired into the release workflow).",
+      "Big frame-rate pass for busy races and mobile devices: added Sharp Low graphics, an optional sharpening pass when rendering below native resolution and a Lowest resolution setting that stops Automatic quality from dropping the image below the level you pick, plus lightweight AI-lite opponent physics, merged car meshes, single-draw opponent shadows, batched distant foliage, faster suspension lookups and decoupled HUD telemetry.",
+      "Brought back the curved menus with rounder panels and pill buttons, and polished the whole game: rows line up in the title menu, pause tabs fit, long circuit names wrap, the HUD holds the clock at zero on the out lap, shows one gap per car, labels the timing tower's columns and names corners in full, the first-run setup shows the essential keys first, the home page uses the game's own Original, Sim grade and Own physics badges, and the 2026 car's mirrors reflect. Also added crossfading per-venue scenic stills to the home page's Drive tile, anchored layout and livery pickers that show counts up front and live-update car thumbnails, class, physics and modder filters on the Cars tab and the Grand Prix HUD layout by adamikoo, listed Qiddiya Speed Park for everyone, and fixed the grey square on the MTRacing 496R's wheel screen, road-edge seams, crossover shadows, the left tyres' temperature bands showing mirrored and the Buy Me a Coffee button clipping inside the Source panel."
+    ],
+    "commits": 267,
+    "lastSha": "fc262de6fc4965391873a38ffae0e70e9a047845"
+  },
+  {
+    "date": "2026-11-18",
+    "title": "New physics for every car, fresh lap boards, the mods' own kerbs, and the Chaparral 2D",
+    "items": [
+      "New physics for every car. Tyres now heat in three layers (surface, tread and carcass) with the rim and the air inside, so the pressure builds as you drive and brake heat reaches the rim. Each tyre grips on three strips across the tread, and camber and pressure move the load between them. Suspension now uses each car's motion ratio, the bump stops are damped and the chassis can twist.",
+      "Because every car drives differently now, the lap boards start fresh as Physics V2 (New). Your old laps are still there under Physics V1, read only, and every board has a picker for both. I won't do constant leaderboard wipes like Polyphony, so don't worry: later changes to one car or one circuit only restart that board.",
+      "The GT3 and the LC-LMDH now run with power caps and balance of performance trims, the LC-LMDH has deploy and regen dials, and the steering kicks under braking and over kerbs on both are about a third of what they were. The GT3 corners and brakes like its reference laps on all three slicks. The LC-LMDH's high downforce and low drag packages now trim the front with the wing, so the car turns the same on all three instead of pushing on high downforce.",
+      "Kerbs on 27 layouts are now each mod's own kerbs instead of a generic bump, drawn and driven the same with the sausages included, and you feel each tyre's hits through the wheel, the controller's rumble and the DualSense.",
+      "Kerbs have a sound now: a rough roar on the side you're on that swells with each ridge, and a hit as you get on.",
+      "The road keeps its own crossfall out to its edges on 26 layouts, and the crests at Riverside, VIR and Monaco no longer cut under the car, and the Red Bull Ring's Turn 1 to Turn 3 Straight Mode zone now starts at 410 m.",
+      "AI drivers leave room beside a car, lift when they're squeezed, check their path against the cars around them, keep off kerbs too tall for them and aim at smooth road edges in traffic, so they don't push you sideways or spin off a rolling start.",
+      "Added Pfalzdriver's Porsche 934 Turbo RSR with its turbo, both tyre sets, 34 liveries and its own sound, and NPanic's 1966 and 1967 Chaparral 2D, with each livery's own scoop, spoiler and lamps, their own sound and physics, and an Engine braking slider in their garage.",
+      "AI races show your own driver code and colour instead of YOU, and the new GT classic controller layout puts throttle and brake on the right stick with shifts on the triggers.",
+      "There's a Half brake key now, on G beside Half throttle, with both amounts set in the keyboard settings, and every car's garage has a Tyre blankets switch in its Tyres tab, so you can start on warm tyres in any car, while the classic cars' tyres now reach their working range within a couple of laps without them.",
+      "Small design fixes across the site, menus and HUD: boards that hold up with long names, bigger touch targets on phones, an instant controller cursor, frosted glass that really blurs, lighter HUD animations, and key names that follow your keyboard layout.",
+      "There's music now: menus, races and results each get their own tracks from 28 public-domain recordings, crossfading as you go, ducked in the pause menu, and K skips a track. Leave the title screen for 30 s and the camera takes off on an aerial tour of the circuit."
+    ],
+    "commits": 87,
+    "lastSha": "d95304f32aef6c3e4a32519d099811cd52f5715c"
+  },
+  {
+    "date": "2026-11-17",
+    "title": "Pfalzdriver's M1 Procar and Scirocco, race rules, manual starts and qualifying, and RISE Motordrome's Assetto Corsa look",
+    "items": [
+      "Added the BMW M1 Procar and the Volkswagen Scirocco GTX 16V by Pfalzdriver, each with its own sounds and liveries.",
+      "RISE Motordrome now has the scenery and look of my Assetto Corsa release on OverTake, with Tecpro barriers in six places, and its lap times stay on the boards.",
+      "Every Source panel now starts with the modder's support page, the Credits open with Support the modders, About lists the modders with their donate buttons, and the loading screen, the pause menu and a note after each drive name who made the circuit and the car.",
+      "You can now report a bug from the pause menu, and the report carries the game's details, a screenshot and where the car was.",
+      "AI races now run in the simulation worker, AI cars plan their lines over several frames, and busy circuits check the ground faster, which cuts the stutter in races.",
+      "The off-track glow is now drawn inside the game's frame, which costs less than the old page layer.",
+      "Bigger circuit and car tiles on the home page and in the game, one row per car class in the car browser, and in-game panels that fit their content on wide screens.",
+      "AI races now follow rules by car class, open-wheel for the F1 cars and endurance for the rest, picked in the race setup along with the start and whether track limits are judged.",
+      "Track limits in AI races now build up to time penalties: the F1 cars get a strike per cut (black-and-white flag at 3, +5 s at 4, +10 s at 8, disqualified at 12), the other cars get points for how much a cut gained (+5 s at 5, +10 s at 10, disqualified at 15), and a big cut is a penalty straight away.",
+      "Yellow flags in AI races: a stopped car brings out a double yellow, the AI slows down and doesn't pass, a place taken under yellow has to be given back within 15 s or it's +5 s (+10 s under a double yellow), the F1 cars' Straight Mode and Overtake Mode stay closed in a yellow zone, and a blue flag shows when a car is about to lap you.",
+      "Manual race starts (Settings > Driving and the race rules): hold the clutch and the revs through the lights and let go at lights out, with a clutch you can bind to a pad button, a wheel pedal or a key, and neutral on gear up plus gear down. Moving early is +5 s, or +10 s past 2.5 m or past a car. New players get the GT style pad layout; the old one stays as Bumper shift.",
+      "Qualifying before AI races (5, 10 or 15 minutes, in the race setup) sets the grid from your best lap against the AI's times, the HUD mirror on Auto now only shows with other cars on track, and race control's messages take less space."
+    ],
+    "commits": 132,
+    "lastSha": "0e7061cf04cf2d98cdee99b1d766ec6e7d3c6134"
+  },
+  {
+    "date": "2026-11-16",
+    "title": "New American circuits, third-party HUDs, and cone limits at the Red Bull Ring's inner course",
+    "items": [
+      "Added Watkins Glen (Grand Prix and short course), Bridgehampton and Riverside (long, short and NASCAR layouts) by LilSki, and SpeedVegas by Gogol, with Watkins Glen in two Weekly challenge weeks next year.",
+      "Added five third-party HUD layouts in Display > HUD, with the game's own panels drawn in each layout's style.",
+      "The Red Bull Ring's inner skill course now uses its cones as the track limits, so cutting inside them no longer counts, and the AI lines and the starting grid were redone to stay inside them.",
+      "Lap boards now show what each lap was driven with: keyboard, controller, wheel or touch.",
+      "Lap times on the home page can be filtered by car, and the Weekly challenge view shows this week's times and every past week's.",
+      "The 2026 car's rev lights now fill up to its shift beep instead of its limiter.",
+      "Fixed the force feedback bridge holding on to the wheel while WebHID force feedback was on, which stopped FFB on some wheels.",
+      "Lap times now says when the online board can't be reached instead of loading forever, and keeps showing the board through a failed refresh, and a rename now waits for every lap still uploading."
+    ],
+    "commits": 56,
+    "lastSha": "0fb71b98b46c32c9c9a329ec9d19489873a3aeb7"
+  },
+  {
+    "date": "2026-11-15",
+    "title": "Fairer track limits, Straight Mode fixes, smoother phones, and LibreCorsa apps",
+    "items": [
+      "Reworked track limits from marked corner images: Norisring's whole street now counts as track up to the corner kerbs, cutting inside the Red Bull Ring's Turn 1 and Remus over the yellow kerbs now invalidates the lap, and Goodwood's limits follow the road edge instead of the grass verges.",
+      "Touching a barrier on a hill climb now ends the run, and riding the wall on a circuit deletes the lap, while a brief brush still keeps it.",
+      "Riding the wall over the finish line now deletes the next lap too, and the F1 car's steering wheel rev lights now match the HUD's instead of turning blue 2,500 rpm early.",
+      "Cars now meet barriers with their whole body, measured from each car's model, so thin posts can no longer be driven through and hay bale ends no longer launch the car, and Borgloh's and Goodwood's prop hitboxes are tighter.",
+      "2026 cars now show a Straight Mode notice before every straight and an Overtake verdict in races, an X press just before a straight opens the flaps as it starts, and the Red Bull Ring's Turn 1 to Turn 3 zone now runs to the braking for Remus.",
+      "Phones now load circuit textures that use about 85% less graphics memory, lower the graphics by themselves when they start to stutter, and can run at 30 fps from Settings to stay cooler.",
+      "A crashed graphics driver now shows a message with a way back instead of a blank screen, drives start on your saved graphics from the first frame, and loading is gentler on Intel laptops.",
+      "Laps now reach the online board even when the first connection check fails: the game keeps trying, says so on the lap card, and posts the lap once the board is back.",
+      "Downloaded circuits and cars now stay across updates, the menus say when an update is ready, and Your best laps shows which laps never made the online board and why.",
+      "Smoothed the bump outside Remus at the Red Bull Ring, sped up circuit loading with decoding off the main thread, and fixed the loading bar on compressed circuits.",
+      "Released LibreCorsa apps for Android, Windows, macOS and Linux, moved the code to the AGPL-3.0 licence, and published the circuit converters with a porting guide."
+    ],
+    "commits": 151,
+    "lastSha": "e0f1d44e51d42673c23aaadb196f9d8d302f232c"
+  },
+  {
+    "date": "2026-11-14",
+    "title": "LC-LMDH prototype, DualSense WebHID haptics, unified UI, and live lap boards",
+    "items": [
+      "Added the LC-LMDH twin-turbo V8 hybrid prototype with regulated shaft power, driveline whine, and hybrid motor audio layers, fitted Purple Sector's 2025 Pirelli tyre textures to the 2026 Prototype, and extended the Weekly challenge calendar to October 2027 with car-specific weeks.",
+      "Added PlayStation DualSense WebHID support featuring adaptive brake and throttle triggers, direct rumble, optional USB HD haptics, rev-light LEDs, and Bluetooth extended reports.",
+      "Unified the menus around a single UI kit and Settings screen with unit choices (km/h or mph, °C or °F, bar or psi), master volume, and colour-blind palettes, and added paginated My car and All cars leaderboards, a foldable HUD lap board, live driver counts, and Lap times and What's new tabs on the home hub.",
+      "Lightened phone controls with split tilt pedals, an Install app prompt, and Medium mobile graphics defaults, split multi-layout venues into shared downloads, and fixed converted-circuit tree flicker, overlapping off-road track limits, and curved flying-lap starts."
+    ],
+    "commits": 63,
+    "lastSha": "28c4d885aece99ee4026c9ac9b4bc22c9a0a2999"
+  },
+  {
+    "date": "2026-11-13",
+    "title": "Hill climbs and seven new venues, Skyline GT-R classics, and LC26 physics",
+    "items": [
+      "Added point-to-point hill climb timing alongside Barbagallo Raceway, Virginia International Raceway (seven layouts), Sachsenring, Norisring, Circuit de la Sarthe 1982, and the Goodwood and Borgloh hill climbs, plus combinable Type, Location, and Modder circuit filters.",
+      "Added a Classic GT & Touring class with the 1998 Nissan Skyline GT-R R33 JGTC and 1993 Nissan Skyline GT-R R32 JTCC, complete with centre-coupling four-wheel drive physics, full livery sets, and engine audio pitching all the way to each car's rev limiter.",
+      "Upgraded the 2026 Prototype (now LC26, carrying saved setups, personal bests, and online records over) with per-element aero drag, pressure-coupled tyre heat, temperature-dependent carbon brakes, fuel centre-of-gravity shift, Straight Mode on every straight, lift-off recovery in all gears, and an optional cockpit driver figure.",
+      "Updated AI opponents to use flat exit kerbs, account for punctured tyres, and reference leaderboard ghosts when optimising lines, refined keyboard steering return and smoothing controls, and fixed iOS tilt motion permission prompts."
+    ],
+    "commits": 49,
+    "lastSha": "febb51270c4bc8a407bdbbed5c6ccedc335a953d"
+  },
+  {
+    "date": "2026-11-12",
+    "title": "Grobnik and Oschersleben, WebHID wheel expansion, and 60 Hz binary netcode",
+    "items": [
+      "Added Automotodrom Grobnik and Motorsport Arena Oschersleben, added Source chips on every car and circuit card, and removed the circuits and F1 cars converted from ripped Sketchfab uploads.",
+      "Moved the 2026 Prototype onto Qvist Designs' 2026 concept body with articulated suspension, baked shading, and four liveries, and moved the Mercedes-AMG GT3 onto the Evo body with live GT3 cockpit dashes and rear-view mirrors.",
+      "Added WebHID force feedback for Logitech Driving Force GT, G25, G27, G29, G920, and G923 wheels (with G27 and G29 rev lights) and Thrustmaster T300RS, T248, TX, TS-XW, and TS-PC bases, alongside Windows Chrome HID PID fixes, a force curve setting, and cross-platform bridge telemetry.",
+      "Rebuilt multiplayer car sync around a 60 Hz binary protocol where stalled cars coast, turn see-through, and hide cleanly, replaced race course-cut lap losses with time penalties, refined rolling starts and AI slipstream passes, and removed replay flashbacks.",
+      "Added a Dash view over the wheel with a per-car seat adjustment panel, per-car keyboard steering curves with a road-wheel angle trace, driver renames that carry existing laps along, and live waiting-driver counts on the Races card."
+    ],
+    "commits": 127,
+    "lastSha": "22c31fcc7a66429a94f4e03c1884171478f75819"
+  },
+  {
+    "date": "2026-11-11",
+    "title": "Home hub launch, Istanbul Park, and full LC26 clean-room architecture",
+    "items": [
+      "Launched the LibreCorsa home hub at the root URL with circuit lap maps, car cards, and Sim grade vs 3D model badges, moving the simulator into /play.",
+      "Added Istanbul Park, rebuilt RISE Motordrome with FIA-style 3D kerb blocks and scanned asphalt and gravel textures, and completed the clean-room 6-DOF LC26 chassis, active aero, hybrid powertrain, and 3-layer Pirelli C1-C5 tyre physics.",
+      "Added official race results with podium grid shots, automatic post-race AI cool-down laps, yellow and green multiplayer race flags, and time-trial rules for the Weekly challenge.",
+      "Added automatic personal-best posting to online leaderboards, a privacy page explaining local and online storage, and real-time tyre smoke and skid marks tied to tread slip and lock-ups."
+    ],
+    "commits": 134,
+    "lastSha": "29cdd6abe17298778531b7a08658c1c2965d6c70"
+  },
+  {
+    "date": "2026-11-10",
+    "title": "RISE Motordrome, scheduled online races, and brush tyre physics",
+    "items": [
+      "Added RISE Motordrome (Grand Prix and Short layouts) as the default circuit, alongside scheduled online races, a Weekly challenge rotation, and shared multiplayer room pairing.",
+      "Moved all cars onto brush-model tyres with load-dependent wear curves, carcass thermal grip, graining and blistering, and temperature-dependent brake pad friction.",
+      "Added car-specific downshift throttle blips, dog-box shift cut timing, altitude torque loss, brake-operated diff lock, and fixed-rate 250 Hz controller polling.",
+      "Updated the online lap boards so every circuit and car tracks its own clean board with automatic submissions and opt-out controls."
+    ],
+    "commits": 169,
+    "lastSha": "72bba6357eaf04becdb0af2f35796d1116123e85"
+  },
+  {
+    "date": "2026-11-09",
+    "title": "MTRacing 496R prototype, volumetric clouds, and contact-patch tyre drape",
+    "items": [
+      "Added the MTRacing 496R prototype class with its own physics, sound bank, live wheel screen, and ported livery choices, and renamed the Top Gear test track to Dunsfold Aerodrome.",
+      "Enabled physically based sky lighting and volumetric clouds by default on Medium and High graphics, plus wind-driven lake waves and sun glitter in Rwanda.",
+      "Added 3D tyre contact-patch deformation and tread subdivision so sidewalls shear and drape visibly over kerbs, paired with per-tyre contact shadows.",
+      "Added a press kit and coverage page, setup overwrite undo in the Engineer's Garage, and circuit and car thumbnails across the menu browsers."
+    ],
+    "commits": 101,
+    "lastSha": "3d08dc6e11d69d0d0b9c242803d13fed69e3a8f3"
+  },
+  {
+    "date": "2026-11-08",
+    "title": "Suzuki Liana, compliant suspension kinematics, and 2026 Pirelli sidewalls",
+    "items": [
+      "Added a Road Car class featuring the Suzuki Liana 1.6 with its own physics, AC sound bank, and Top Gear test track layout, alongside car class and year grouping in the car browser.",
+      "Overhauled mechanical simulation with solved link-geometry kinematics, compliant halfshafts, exhaust-energy turbo boost, spinning-wheel gyroscopic coupling, and multi-point tyre contact patches over road texture.",
+      "Added kingpin steering rack torque and parking tyre twist for force-feedback wheels, hydraulic power-steering assist, and Pirelli 2026 sidewall visuals for dry and rain compounds.",
+      "Added GT, F1, and Forza controller layout presets, race-start reaction times and defence tactics for the AI, and car physics-grade badges."
+    ],
+    "commits": 113,
+    "lastSha": "9a9f51bed99f6c7b566ee3fc63ca92054aa3460e"
+  },
+  {
+    "date": "2026-11-07",
+    "title": "AI racecraft, collision damage, and Chang, Okayama, Spielberg, and Monaco",
+    "items": [
+      "Added Chang, Okayama, Spielberg, and Monaco circuits with surface decals, semaphores, dynamic tyre grooves, and circuit quality filters.",
+      "Added a race setup screen allowing players to customize lap count, field size, grid order, damage, rolling or standing starts, and clean/normal/hard AI racing rules.",
+      "Introduced collision and barrier damage, yellow flags, race control incident feeds, and car-specific AI racecraft paths that overtake on the brakes and recover cleanly from knocks.",
+      "Built a full contact-acoustics audio engine, downforce-compensated wheel force feedback with collision slew limiting, multi-motor gamepad rumble cues, and era-appropriate DRS/Overtake rules."
+    ],
+    "commits": 176,
+    "lastSha": "401ab0ec9e12a92408f9fe224afd26b890d4d813"
+  },
+  {
+    "date": "2026-11-06",
+    "title": "Racing Line visual redesign, dynamic chase camera, and steering assists",
+    "items": [
+      "Introduced the Racing Line design system with Geist, Geist Mono, and Chakra Petch typography, searchable car and circuit browsers, and favourites/recents tracking.",
+      "Added a dynamic chase camera responding to G-forces and road banking, alongside UI scaling for 1440p/4K monitors, centred ultra-wide 32:9 HUD framing, and safe-area notch support for phones.",
+      "Added unified per-device steering and pedal assists with self-steer previews and trigger slip buzz, plus WebHID tactile road and surface FFB enabled by default for Logitech and PXN wheels.",
+      "Added an in-game feedback panel for bug reports and car/track requests, and improved frame pacing and reflection probe performance."
+    ],
+    "commits": 39,
+    "lastSha": "6650fe9da76ad653fb4611686514190da202290f"
+  },
+  {
+    "date": "2026-11-05",
+    "title": "librecorsa.org launch, live car reflections, and starting fuel loads",
+    "items": [
+      "Moved LibreCorsa to librecorsa.org with Cloudflare edge delivery, a migration bridge for saved browser data from GitHub Pages, and full static asset compression.",
+      "Added live environment reflections and soft contact shadows on every car, positional 3D audio for AI opponents and remote multiplayer cars, and meshopt-compressed trackside props.",
+      "Added fuel tank weight simulation and starting fuel sliders on the F1 and GT3 setup sheets, alongside realism-ranked online leaderboards that record assists, tyres, and physics versions.",
+      "Tightened multiplayer packet validation, dry-line syncing in wet sessions, ABS slip-angle behaviour, and WebHID 500 Hz force-feedback subframe playback."
+    ],
+    "commits": 139,
+    "lastSha": "6d491962a8ef3474f984f6f10b43c969dc747efe"
+  },
+  {
+    "date": "2026-11-04",
+    "title": "Seven F1 cars, two GT3s, five classic circuits, and native sound banks",
+    "items": [
+      "Added Silverstone, Spa-Francorchamps, Monza, Yas Marina, and Marina Bay Street Circuit with scanned road tarmac shaders and track kerbs.",
+      "Added seven F1 cars (SF-26, W17, RB22, SF71H, RB8, R25, F2004) and two GT3 cars (Mercedes-AMG GT3 Evo and BMW M4 GT3 Evo) with clearcoat PBR paint, livery repainting, and live GT3 cockpit dashes and mirrors.",
+      "Ported multi-layer engine audio banks for F1 and GT3 cars without FMOD, added a manual gearbox option, and introduced cockpit head stabilization and cold tyre pressure tuning.",
+      "Added per-car steering lock overrides for force-feedback wheels, two-lane AI standing starts, and softer fading tyre smoke and rain spray."
+    ],
+    "commits": 61,
+    "lastSha": "275b67e33c869a6011e3499f8f0c3c42e55b539d"
+  },
+  {
+    "date": "2026-11-03",
+    "title": "Sepang and Daytona, banked oval physics, and Rwanda trackside scenery",
+    "items": [
+      "Added Sepang International Circuit and Daytona (oval and road course), updating vehicle placement and AI corner speed planning to handle steep banking up to 34 degrees.",
+      "Generated open-licensed grandstands, media centres, barriers, fences, trackside props, and level-of-detail instanced trees for Rwanda.",
+      "Updated the AI autopilot to drive through each car's own TC and 4-channel ABS and steer clear of road-edge collider lips."
+    ],
+    "commits": 40,
+    "lastSha": "5f4f747280a58e52d52dc8859a95cb2edca4fbb4"
+  },
+  {
+    "date": "2026-11-02",
+    "title": "Cascaded shadows, damper tuning, and force-feedback wheel docs",
+    "items": [
+      "Improved track rendering with a reversed depth buffer, cascaded sun shadows, cockpit driver head shadows, and rough-diffuse grass, concrete, and scenery surfaces.",
+      "Exposed bump and rebound damper adjustments on the F1 setup sheet and refined GT3 aerodynamics, braking plans, and per-car TC/ABS tuning.",
+      "Added a supported-wheels list and bridge setup guidance in wheel settings, and fixed Logitech wheel startup and Fanatec CSL Elite belt-drive defaults."
+    ],
+    "commits": 25,
+    "lastSha": "e1651ca3d8d3792ba0e0856b9d1696eccc7cd9bc"
+  },
+  {
+    "date": "2026-10-30",
+    "title": "Official cryptocurrency disclaimer",
+    "items": [
+      "Added an explicit disclaimer warning players about unauthorized cryptocurrency tokens claiming association with LibreCorsa."
+    ],
+    "commits": 1,
+    "lastSha": "ba7ba77583f7d8f638e8ccd59e08d6276b4ee573"
+  },
+  {
+    "date": "2026-10-22",
+    "title": "Dynamic weather, wet physics, puddles, and live race split gaps",
+    "items": [
+      "Added a 5-node dynamic weather forecast with regional rain grids, topographical road puddles, puddle yaw drag, and a drying racing line.",
+      "Added wet and slick tyre overhaul with hydroplaning trails, wet aero and throttle/ERS harvest maps, wet road reflections, rooster-tail spray plumes, and cockpit visor droplets.",
+      "Added aerodynamic wind effects, surface-table kerb serrations, rebuilt Suzuka, Motegi, and Shanghai kerbs, and an optional race split-gap HUD toggle."
+    ],
+    "commits": 18,
+    "lastSha": "b6bd7a419d5f4c12f34254a79e5aec05c74d7867"
+  },
+  {
+    "date": "2026-10-21",
+    "title": "Updated project credits",
+    "items": [
+      "Updated the in-game and documentation credits to recognize asset and physics contributors."
+    ],
+    "commits": 1,
+    "lastSha": "46f3eb4f7762f3e9855e9ce11093248373d05bef"
+  },
+  {
+    "date": "2026-10-20",
+    "title": "Unified car registry and class chooser",
+    "items": [
+      "Organized cars into a single registry with class tabs across the garage, pause menu, and setup wizard while keeping telemetry, setups, and lap records intact."
+    ],
+    "commits": 1,
+    "lastSha": "fb96f55e228d7c1e4127018279af2924fdacac7e"
+  },
+  {
+    "date": "2026-10-19",
+    "title": "Engineer's Garage, multi-page MFD, and race control penalties",
+    "items": [
+      "Released v0.2.0 with the Engineer's Garage setup sheets, a live multi-page MFD tuner, a proximity radar, a rear-view mirror, and a dedicated mobile HUD layout.",
+      "Added track-limit race control penalties, replay flashback rewind, wheel setup with gamepad button maps, and restyled title and loading screens.",
+      "Seeded every circuit's racing-line optimizer from minimum-time trajectories and tuned GT3 braking plans on measured tyre grip."
+    ],
+    "commits": 16,
+    "lastSha": "4a0566f09162b12a47abd0708c121d3540ce8b3a"
+  },
+  {
+    "date": "2026-10-18",
+    "title": "LibreCorsa rebrand, Broadcast HUDs, and online leaderboards",
+    "items": [
+      "Rebranded the project to LibreCorsa with Broadcast, Wheel Dash, and Telemetry HUD presets and an in-menu car and track request form.",
+      "Added online lap leaderboards with device-key driver name claiming and first-lap upload validation fixes.",
+      "Compressed circuit models, refined Suzuka's track geometry, and improved WebHID wheel pairing status feedback."
+    ],
+    "commits": 23,
+    "lastSha": "e85ffc90565f1ab65f90eade44fbf35056fb9461"
+  },
+  {
+    "date": "2026-10-17",
+    "title": "Initial release of the 500 Hz browser racing simulator",
+    "items": [
+      "Published the initial 500 Hz 6-DOF browser simulator featuring WebGL2 rendering, WebRTC multiplayer, and high-speed barrier collision handling."
+    ],
+    "commits": 2,
+    "lastSha": "22105d88ef1ea49ec63ac89f2d35259be27f8601"
+  }
+]

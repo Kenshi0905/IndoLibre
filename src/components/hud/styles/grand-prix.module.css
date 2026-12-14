@@ -1,0 +1,629 @@
+/*
+ * Grand Prix: Halo HUD (when driving an open-wheel car in tv_pod camera) and a standard HUD
+ * (for all other cameras or car classes). Surfaces are dark translucent technical plates; semantic colours come from
+ * LibreCorsa's HUD tokens so colour-blind palettes remain supported.
+ */
+.palette {
+  --gp-panel: rgb(11 14 20 / 0.84);
+  --gp-panel-deep: rgb(7 9 14 / 0.92);
+  --gp-well: rgb(255 255 255 / 0.05);
+  --gp-track: rgb(255 255 255 / 0.1);
+  --gp-edge: rgb(255 255 255 / 0.14);
+  --gp-edge-strong: rgb(255 255 255 / 0.28);
+  --gp-ink: var(--color-lc-chalk);
+  --gp-dim: var(--color-lc-slate);
+  --gp-faint: rgb(255 255 255 / 0.42);
+  --gp-cyan: #22d3ee;
+  --gp-cyan-soft: rgb(34 211 238 / 0.16);
+  --gp-red: #e10600;
+  --gp-volt: var(--color-lc-volt);
+  color: var(--gp-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.plate {
+  background: var(--gp-panel);
+  border: 1px solid var(--gp-edge);
+  box-shadow:
+    0 14px 36px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(10px);
+}
+
+/* ---- Mode A: Top-Left Timing Tower ---- */
+
+.tvTower {
+  width: clamp(205px, 19cqw, 248px);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.tvTowerHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 10px 6px;
+  background: linear-gradient(180deg, rgb(20 24 34 / 0.96), rgb(12 15 22 / 0.9));
+  border-bottom: 1px solid var(--gp-edge);
+}
+
+.tvBrandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tvBrandMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--gp-ink);
+}
+
+.tvBrandSlash {
+  display: inline-block;
+  width: 14px;
+  height: 7px;
+  background: var(--gp-red);
+  transform: skewX(-22deg);
+  border-radius: 1px;
+}
+
+.tvSessionBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gp-ink);
+}
+
+.tvRows {
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  max-height: min(58vh, 520px);
+  overflow: hidden;
+}
+
+.tvRow {
+  display: grid;
+  grid-template-columns: 22px 4px 1fr auto 16px;
+  align-items: center;
+  gap: 6px;
+  height: 23px;
+  padding: 0 8px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tvRowPlayer {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.tvPos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gp-ink);
+}
+
+.tvPosLead {
+  background: var(--gp-red);
+  color: #fff;
+}
+
+.tvCode {
+  letter-spacing: 0.05em;
+  color: var(--gp-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tvGap {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gp-ink);
+  opacity: 0.9;
+}
+
+.tvTyre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* ---- Mode A: Halo-Mounted Center Cluster ---- */
+
+/* The band's hoop line sits on the halo's own hoop in the TV pod camera */
+.haloAnchor {
+  position: absolute;
+  left: 56.6%;
+  bottom: 15%;
+  width: clamp(600px, 54cqw, 1040px);
+  transform: translateX(-50%);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .haloAnchor {
+    bottom: 14%;
+    width: clamp(560px, 40cqw, 1000px);
+  }
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .haloAnchor {
+    bottom: 18%;
+    width: clamp(480px, 70cqw, 860px);
+  }
+}
+
+/* On three screens the window is 48:9 but the HUD has the centre screen (a size container): its own shape decides */
+@container (max-aspect-ratio: 2/1) {
+  .haloAnchor {
+    bottom: 15%;
+    width: clamp(600px, 54cqw, 1040px);
+  }
+}
+
+@container (max-aspect-ratio: 4/3) {
+  .haloAnchor {
+    bottom: 18%;
+    width: clamp(480px, 70cqw, 860px);
+  }
+}
+
+.haloSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 22px rgb(0 0 0 / 0.6));
+}
+
+/* ---- Mode A: Bottom-Left Driver Card ---- */
+
+.driverCard {
+  width: 244px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.driverCardHead {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px 0 0;
+  background: rgb(18 22 30 / 0.92);
+}
+
+.driverCardPos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.driverCardName {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.driverCardAccent {
+  height: 2px;
+  width: 100%;
+}
+
+.driverCardBody {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 10px 5px;
+}
+
+.driverCardPrimary {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.driverCardRef {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.driverCardRefTime {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.driverCardRefLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gp-dim);
+}
+
+.driverCardSectors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 10px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gp-dim);
+}
+
+.sectorPip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectorPipBar {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gp-track);
+}
+
+/* ---- Mode B: Standard HUD ---- */
+
+.stdSessionCard {
+  width: clamp(220px, 21cqw, 276px);
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.stdSessionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: linear-gradient(90deg, rgb(20 24 34 / 0.96), rgb(12 15 22 / 0.88));
+  border-bottom: 1px solid var(--gp-edge);
+}
+
+.stdSessionTitle {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gp-ink);
+  text-align: right;
+  line-height: 1.15;
+}
+
+.stdLapStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  background: rgb(255 255 255 / 0.04);
+  border-bottom: 1px solid var(--gp-edge);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stdRow {
+  display: grid;
+  grid-template-columns: 18px 1fr 16px auto;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stdDeltaCard {
+  width: clamp(230px, 22cqw, 290px);
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.stdSectorBars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 4px 4px 0;
+}
+
+.stdSectorSeg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: var(--gp-track);
+  border-radius: 2px;
+}
+
+.stdTimeRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 12px;
+}
+
+.stdPosCounter {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gp-dim);
+}
+
+.stdLapClock {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.stdDeltaBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 12px;
+  border-top: 1px solid var(--gp-edge);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.stdDeltaFill {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* ---- Mode B: Bottom-Center Twin-Circle Cluster ---- */
+
+.stdCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(7 9 14 / 0.72);
+  border: 1px solid var(--gp-edge);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.stdGauge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+}
+
+.stdGaugeText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.stdCenterGear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  gap: 3px;
+}
+
+.stdGearNum {
+  font-size: 38px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--gp-ink);
+}
+
+.stdModePill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--gp-edge);
+  background: var(--gp-well);
+  color: var(--gp-dim);
+}
+
+.stdModePillActive {
+  border-color: rgb(34 211 238 / 0.55);
+  background: rgb(34 211 238 / 0.2);
+  color: #67e8f9;
+}
+
+.stdAidCard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stdAidRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* The halo's ready states blink as the car's wheel does (2.5 times a second); a yellow flag blinks slower */
+.haloBlink {
+  animation: gp-halo-blink 0.4s step-end infinite;
+}
+
+.haloBlinkSlow {
+  animation: gp-halo-blink 0.67s step-end infinite;
+}
+
+@keyframes gp-halo-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A call's tag rises from its part, holds, and fades */
+.haloCall {
+  animation-name: gp-halo-call;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+  pointer-events: none;
+}
+
+@keyframes gp-halo-call {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 12px));
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+}
+
+/* A light running once along a path (pathLength 1, a short dash) */
+.haloRun,
+.haloRunLong {
+  animation: gp-halo-run 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.haloRunLong {
+  animation-duration: 1.2s;
+}
+
+@keyframes gp-halo-run {
+  0% {
+    stroke-dashoffset: 0.24;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* The dial's ring drawn round once, then let go */
+.haloDraw {
+  animation: gp-halo-draw 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gp-halo-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haloBlink,
+  .haloBlinkSlow {
+    animation: none;
+  }
+  .haloRun,
+  .haloRunLong,
+  .haloDraw {
+    display: none;
+  }
+  .haloCall {
+    animation-name: gp-halo-fade;
+  }
+}
+
+@keyframes gp-halo-fade {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+  8%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}

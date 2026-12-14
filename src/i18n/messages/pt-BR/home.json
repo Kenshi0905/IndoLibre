@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "Os circuitos e carros do LibreCorsa, entre eles o RISE Motordrome e os protótipos LC26 e LC25, ficam somente em librecorsa.org: uma cópia do repositório não os inclui.",
+    "read": "Jogue em <site>librecorsa.org</site>. Para trabalhar no jogo, <code>npm run dev</code> roda o RISE Motordrome, o LC26 e o LC25 com os arquivos baixados de lá; o README explica mais."
+  },
+  "notice": {
+    "back": "Voltar ao início",
+    "notFound": {
+      "title": "Página não encontrada",
+      "body": "Não há nada neste endereço. O link pode ser antigo ou ter sido digitado errado."
+    },
+    "error": {
+      "title": "Algo deu errado",
+      "body": "Esta página parou com um erro."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "Início",
+      "circuits": "Circuitos",
+      "cars": "Carros",
+      "laps": "Tempos de volta",
+      "whatsNew": "Novidades",
+      "download": "Baixar",
+      "about": "Sobre"
+    },
+    "unread": "(atualizações não lidas)",
+    "sections": "Seções",
+    "skip": "Pular para o conteúdo",
+    "heading": "LibreCorsa: simulador de corrida gratuito e de código aberto no seu navegador",
+    "drive": "Dirigir",
+    "prompts": {
+      "move": "Mover",
+      "select": "Selecionar",
+      "back": "Voltar",
+      "switchSection": "Trocar de seção",
+      "page": "Página de tempos",
+      "drive": "Dirigir"
+    },
+    "length": "{distance} {unit}, {turns, plural, one {# curva} other {# curvas}}",
+    "classYear": "{class}, {year}",
+    "footer": "{venue}, {car}",
+    "driveTile": {
+      "label": "Dirigir: {venue}, {layout}, com o {car}",
+      "title": "Dirigir",
+      "detail": "{venue}, {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "Trocar circuito: {venue}, {layout}",
+      "more": "Trocar circuito",
+      "map": "Mapa de {venue}, {layout}",
+      "onLine": "na linha ideal"
+    },
+    "carTile": {
+      "label": "Trocar carro: {car}",
+      "more": "Trocar carro"
+    },
+    "includedWithPermission": "Incluído com a permissão de {author}",
+    "press": {
+      "title": "Imprensa e mídia",
+      "label": "Imprensa e mídia: {count, plural, other {{n} artigos e vídeos}} e o kit de imprensa",
+      "count": "{count, plural, other {{n} artigos e vídeos}}",
+      "onPlatform": "{outlet} no {platform}",
+      "more": "Cobertura e kit de imprensa"
+    },
+    "careerTile": {
+      "title": "Carreira",
+      "hint": "Suba das corridas de clube ao Grand Prix",
+      "label": "Carreira: abre o jogo no modo carreira, das corridas de clube ao Grand Prix"
+    },
+    "donateTile": {
+      "title": "Doar",
+      "hint": "Para manter o LibreCorsa gratuito e os servidores no ar",
+      "label": "Doar: apoie o LibreCorsa pelo formulário de gorjeta do Buy Me a Coffee, que abre sobre esta página"
+    },
+    "whatsNew": {
+      "intro": "Notas de atualização e mudanças recentes.",
+      "commitLog": "Histórico de commits no GitHub",
+      "empty": "Ainda não há notas de atualização.",
+      "commits": "{count, plural, one {# commit} other {# commits}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "Limpar filtros",
+    "venueFilters": {
+      "type": {
+        "label": "Tipo",
+        "all": "Todos os tipos"
+      },
+      "country": {
+        "label": "Local",
+        "all": "Todos os locais"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "Todos os modders"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "Classe",
+        "all": "Todas as classes"
+      },
+      "physics": {
+        "label": "Física",
+        "all": "Qualquer física"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "Todos os modders"
+      }
+    },
+    "circuits": {
+      "filter": "Filtrar circuitos",
+      "shown": "{shown} de {total} circuitos",
+      "empty": "Nenhum circuito corresponde a estes filtros.",
+      "personalBest": "Recorde pessoal",
+      "oldPhysics": "Física antiga",
+      "carOldPhysics": "{car} · Antiga"
+    },
+    "cars": {
+      "filter": "Filtrar carros",
+      "shown": "{shown} de {total} carros",
+      "empty": "Nenhum carro corresponde a estes filtros."
+    },
+    "about": {
+      "lead": "Simulador de corrida gratuito e de código aberto no navegador.",
+      "addMod": "Adicione seu mod",
+      "addModText": "Fez um mod de carro ou pista e quer vê-lo no LibreCorsa? Escreva para mim em <mail>{email}</mail> com um link. Todo modder é creditado pelo nome no jogo.",
+      "modders": "Os modders",
+      "moddersText": "Os circuitos e carros são trabalho deles. Os créditos dizem como cada um está incluído: com a permissão de quem o fez, sob a licença com que foi lançado ou sem licença declarada. Se curtir algum, você pode agradecer diretamente a quem fez.",
+      "contributors": "Contribuidores de código",
+      "contributorsText": "O código deles faz parte do jogo. Obrigado.",
+      "links": {
+        "download": "Baixar apps",
+        "press": "Toda a cobertura e o kit de imprensa",
+        "stats": "Estatísticas públicas",
+        "docs": "Documentação",
+        "controls": "Controles",
+        "faq": "FAQ",
+        "privacy": "Privacidade",
+        "terms": "Termos",
+        "support": "Doar"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "Física",
+        "text": "Simulada 500 vezes por segundo, com temperatura dos pneus, aerodinâmica ativa e potência híbrida"
+      },
+      "racing": {
+        "label": "Corridas",
+        "text": "Voltas rápidas, corridas contra a IA, salas multiplayer e tempos de volta online"
+      },
+      "controls": {
+        "label": "Controles",
+        "text": "Teclado, controle, toque ou volante com force feedback"
+      },
+      "platforms": {
+        "label": "Roda em",
+        "text": "Qualquer navegador moderno: computador, celular ou tablet"
+      },
+      "conditions": {
+        "label": "Condições",
+        "text": "Clima e hora do dia à sua escolha"
+      },
+      "price": {
+        "label": "Preço",
+        "text": "Grátis. Sem conta obrigatória e sem anúncios; gorjetas são opcionais e não liberam nada"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "Carregando tempos de volta…",
+    "offline": "Os tempos de volta estão offline no momento.",
+    "unreachable": "Ranking inacessível. Tentando de novo…"
+  },
+  "boards": {
+    "board": "Ranking",
+    "allLaps": "Todas as voltas",
+    "challenge": "Desafio semanal",
+    "timeTrials": "Contra o relógio",
+    "hallOfFame": "Hall da Fama",
+    "lapTimesTitle": "Tempos de volta",
+    "challengeTitle": "Desafio semanal",
+    "timeTrialsTitle": "Contra o relógio",
+    "week": "Semana",
+    "trialPicker": "Contra o relógio",
+    "thisWeek": "Esta semana · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "Termina em {timeLeft}",
+    "permanent": "Setup fixo",
+    "ran": "Realizado em {dates}",
+    "rules": "Regras",
+    "emptyThisWeek": "Ainda não há tempos nesta semana.",
+    "emptyPermanent": "Nenhum tempo ainda.",
+    "emptyPastWeek": "Nenhum tempo registrado nesta semana."
+  },
+  "layoutPicker": {
+    "chosen": "Layout de {venue}: {layout} ({index} de {count})",
+    "closed": "{venue}: {count, plural, one {# layout} other {# layouts}}",
+    "count": "{count, plural, one {# layout} other {# layouts}}",
+    "list": "Layouts de {venue}"
+  },
+  "liveryPicker": {
+    "custom": "Pintura personalizada",
+    "chosen": "Pintura do {car}: {livery} ({index} de {count})",
+    "chosenCustom": "Pintura do {car}: Pintura personalizada ({count, plural, one {# predefinição} other {# predefinições}})",
+    "closed": "{car}: {count, plural, one {# pintura} other {# pinturas}}",
+    "count": "{count, plural, one {# pintura} other {# pinturas}}",
+    "list": "Pinturas do {car}"
+  },
+  "downloads": {
+    "introApps": "Um app de desktop para Windows, macOS e Linux que também roda offline e aceita mods, e um app para Android. Online, os dois rodam o jogo ao vivo, então as atualizações chegam sem reinstalar.",
+    "directLink": "Link direto",
+    "platforms": "Plataformas",
+    "installed": "Instalado",
+    "comingSoon": "Em breve",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}, {size})",
+    "detailSized": "{detail}, {size}",
+    "installCommand": "Comando de instalação para {platform}",
+    "allReleases": "Todas as versões no GitHub",
+    "signingPolicy": "Política de assinatura de código",
+    "appGuide": "Guia dos apps"
+  }
+}

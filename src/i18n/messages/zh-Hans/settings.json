@@ -1,0 +1,1614 @@
+{
+  "screen": {
+    "title": "设置",
+    "dialogLabel": "设置",
+    "detailLabel": "显示设置的详细程度",
+    "simple": "精简",
+    "advanced": "进阶",
+    "close": "关闭",
+    "categoriesLabel": "设置分类",
+    "sectionsLabel": "{category}分区",
+    "paneLabel": "{category}：{tab}",
+    "noAdvancedHere": "此页面没有进阶设置",
+    "moreInAdvanced": "「进阶」模式提供更多设置",
+    "steeringInAdvanced": "转向辅助位于「进阶」模式中",
+    "categories": {
+      "driving": "驾驶",
+      "controls": "控制",
+      "ffb": "力反馈",
+      "display": "显示",
+      "audio": "音讯",
+      "profile": "文件与数据"
+    },
+    "tabs": {
+      "driving": {
+        "assists": "驾驶辅助",
+        "steering": "转向辅助"
+      },
+      "controls": {
+        "device": "设备",
+        "keyboard": "键盘",
+        "controller": "控制器",
+        "wheel": "方向盘",
+        "touch": "触控"
+      },
+      "ffb": {
+        "main": "力反馈"
+      },
+      "display": {
+        "graphics": "画面",
+        "hud": "HUD",
+        "camera": "视角",
+        "interface": "界面",
+        "screens": "屏幕"
+      },
+      "audio": {
+        "main": "音讯"
+      },
+      "profile": {
+        "driver": "车手",
+        "account": "账号",
+        "data": "数据"
+      }
+    },
+    "prompts": {
+      "move": "移动",
+      "change": "调整",
+      "tabs": "切换分页",
+      "resetRow": "重设此项",
+      "showAdvanced": "显示进阶",
+      "showSimple": "显示精简",
+      "back": "返回"
+    }
+  },
+  "field": {
+    "resetRow": "将「{setting}」重设为默认值",
+    "reset": "重设",
+    "resetTitle": "要重设「{card}」吗？",
+    "resetConfirm": "重设",
+    "resetBody": "这会将「{what}」恢复为默认值。",
+    "resetBodyDefault": "这会将这些设置恢复为默认值。",
+    "showAdvanced": "显示进阶"
+  },
+  "values": {
+    "off": "关闭",
+    "linear": "线性",
+    "progressive": "渐进 {value}",
+    "aggressive": "灵敏 {value}",
+    "raw": "原始讯号",
+    "fullLock": "{value}，转向打满"
+  },
+  "off": {
+    "triggerPedals": "需要将踏板设于扳机键",
+    "touchScreen": "需要触控屏幕",
+    "mouseSteer": "需要开启「鼠标转向」",
+    "mousePedals": "需要开启「鼠标踏板」"
+  },
+  "rows": {
+    "assistLevel": {
+      "label": "辅助等级",
+      "options": {
+        "beginner": "新手",
+        "intermediate": "中阶",
+        "sim": "拟真"
+      },
+      "details": {
+        "beginner": "完整 TC 与 ABS、赛车线、转向辅助",
+        "intermediate": "TC 与 ABS、赛车线",
+        "sim": "无赛车线；TC 与 ABS 视车辆配置而定"
+      }
+    },
+    "assistPreset": {
+      "label": "循迹控制与 ABS",
+      "options": {
+        "pro": "原车配置",
+        "semi_pro": "TC + ABS",
+        "assisted": "全开"
+      }
+    },
+    "racingLine": {
+      "label": "赛车线",
+      "hint": "按键 {key}",
+      "roomHeld": {
+        "off": "所有人关闭：由房主设定",
+        "zones": "仅刹车区：由房主设定"
+      }
+    },
+    "racingLineShows": {
+      "label": "显示内容",
+      "hint": "仅刹车区：只显示需要松油和刹车的地方，每处前面有一小段引导",
+      "options": {
+        "full": "完整赛车线",
+        "zones": "刹车区"
+      }
+    },
+    "racingLineFollowsGrip": {
+      "label": "刹车点随抓地力变化",
+      "hint": "赛车线、目标速度和刹车提示会随当前抓地力移动：雨天、轮胎磨损或温度低、油量多时会更早。不影响赛车本身和 AI"
+    },
+    "racingLineLength": {
+      "label": "前方长度",
+      "hint": "赛车线越短，绘制越少",
+      "options": {
+        "short": "短",
+        "medium": "中",
+        "long": "长",
+        "lap": "整圈"
+      }
+    },
+    "racingLineOpacity": {
+      "label": "不透明度"
+    },
+    "racingLineColour": {
+      "label": "颜色",
+      "hint": "单色：在松油和刹车处更亮",
+      "options": {
+        "braking": "绿、黄、红",
+        "single": "单色"
+      }
+    },
+    "racingLineShape": {
+      "label": "形状",
+      "options": {
+        "dashes": "虚线",
+        "chevrons": "箭头",
+        "ribbon": "色带"
+      }
+    },
+    "racingLineWarning": {
+      "label": "刹车提示时机",
+      "hint": "赛车线在刹车点之前多早变黄；刹车点本身不变",
+      "options": {
+        "early": "早",
+        "normal": "正常",
+        "late": "晚"
+      }
+    },
+    "trackEdges": {
+      "label": "赛道边线",
+      "hint": "沿路面两侧边缘、紧贴前方的细线。在维修区通道内只在开启进站引导线时显示"
+    },
+    "trackEdgeColour": {
+      "label": "边线颜色",
+      "options": {
+        "white": "白色",
+        "braking": "刹车颜色"
+      }
+    },
+    "pitGuide": {
+      "label": "进站引导线",
+      "hint": "在「进站」页面呼叫「本圈进站」后，赛道上会显示一条引导线，带你离开赛车线驶入自己的维修位"
+    },
+    "autoGearbox": {
+      "label": "自动变速箱",
+      "hint": "手动换档键：{up}／{down}"
+    },
+    "autoOvertake": {
+      "label": "自动超车",
+      "hint": "2026 F1：在直线自动使用已获得的超车，功率低于按 {key}"
+    },
+    "autoClutch": {
+      "label": "自动离合器",
+      "hint": "替你操作离合器，引擎永不熄火 · 关闭：手动离合器。配备离合器踏板的老式赛车，挂着档停车而不踩离合器就会熄火",
+      "off": {
+        "gearbox": "需要手动变速箱",
+        "wheel": "请至「控制 > 方向盘」绑定离合器",
+        "controller": "请至「控制 > 控制器」绑定离合器",
+        "touch": "触控操作不支持此项",
+        "keyboard": "请至「控制 > 键盘」绑定离合器"
+      },
+      "overridden": {
+        "gearbox": "暂时被覆盖（需要手动变速箱）；开启即可恢复默认",
+        "wheel": "暂时被覆盖（请至「控制 > 方向盘」绑定离合器）；开启即可恢复默认",
+        "controller": "暂时被覆盖（请至「控制 > 控制器」绑定离合器）；开启即可恢复默认",
+        "touch": "暂时被覆盖（触控操作不支持此项）；开启即可恢复默认",
+        "keyboard": "暂时被覆盖（请至「控制 > 键盘」绑定离合器）；开启即可恢复默认"
+      }
+    },
+    "gamepadAssist": {
+      "label": "控制器转向辅助",
+      "hint": "将转向角限制于前轮抓地力极限内，并协助救回打滑"
+    },
+    "exitAssist": {
+      "label": "油门辅助",
+      "hint": "后轮打滑时自动调节油门（键盘、关闭 TC 时生效）"
+    },
+    "brakeAssist": {
+      "label": "刹车辅助",
+      "hint": "车轮锁死时自动调节刹车（键盘、关闭 ABS 时生效）"
+    },
+    "realism": {
+      "label": "模拟拟真度"
+    },
+    "launch": {
+      "label": "起步控制"
+    },
+    "ghost": {
+      "label": "最佳单圈幽灵车"
+    },
+    "steeringPreset": {
+      "label": "默认组合",
+      "custom": "自定义",
+      "options": {
+        "custom": "自定义"
+      }
+    },
+    "pedalAssistStrength": {
+      "label": "踏板辅助强度",
+      "hint": "决定油门辅助与刹车辅助介入的早晚及收放幅度"
+    },
+    "mouseSteer": {
+      "label": "鼠标转向",
+      "hint": "按键 {key}"
+    },
+    "mouseSteerTravel": {
+      "label": "转向行程",
+      "hint": "距离中央多远时方向打满。数值越低越灵敏"
+    },
+    "mousePedals": {
+      "label": "鼠标踏板",
+      "hint": "高于屏幕中央为油门，低于中央为刹车",
+      "buttonsHint": "左键为油门，右键为刹车",
+      "options": {
+        "height": "鼠标高度",
+        "buttons": "按键"
+      }
+    },
+    "mouseButtonShift": {
+      "label": "鼠标按键换档",
+      "hint": "左键降档，右键升档"
+    },
+    "mousePedalTravel": {
+      "label": "踏板行程",
+      "hint": "距离中央多远时踏板踩到底"
+    },
+    "mousePedalDeadzone": {
+      "label": "中央死区",
+      "hint": "在中央附近此范围内不会踩下任何踏板"
+    },
+    "mousePedalInvert": {
+      "label": "反转踏板",
+      "hint": "向下为油门，向上为刹车"
+    },
+    "throttleRiseS": {
+      "label": "油门上升时间"
+    },
+    "brakeRiseS": {
+      "label": "刹车上升时间"
+    },
+    "steerRiseS": {
+      "label": "转向平滑度",
+      "hint": "数值越低越敏锐"
+    },
+    "steerReturnS": {
+      "label": "转向回正速度"
+    },
+    "steerSensitivity": {
+      "label": "转向灵敏度",
+      "hint": "调低后轻按按键转向会更柔和"
+    },
+    "halfThrottle": {
+      "label": "半油门比例"
+    },
+    "halfBrake": {
+      "label": "半刹车比例"
+    },
+    "rumble": {
+      "label": "震动反馈"
+    },
+    "steeringRate": {
+      "label": "转向速度"
+    },
+    "deadzone": {
+      "label": "内侧死区"
+    },
+    "outerDeadzone": {
+      "label": "外侧死区"
+    },
+    "linearity": {
+      "label": "摇杆线性度",
+      "hint": "大于 1 会使中央区域更柔和"
+    },
+    "throttleGamma": {
+      "label": "油门曲线",
+      "hint": "大于 1 会使轻踩区段更柔和"
+    },
+    "brakeGamma": {
+      "label": "刹车曲线",
+      "hint": "大于 1 会使轻煞区段更柔和"
+    },
+    "stickPedalDeadzone": {
+      "label": "摇杆踏板死区",
+      "off": "需要将踏板设于摇杆"
+    },
+    "triggerRumble": {
+      "label": "扳机震动",
+      "hint": "于扳机键提供打滑、ABS 与车轮空转震动反馈"
+    },
+    "triggerSlipAlwaysOn": {
+      "label": "开启 ABS/TC 时保留扳机打滑反馈",
+      "off": "需要开启「扳机震动」"
+    },
+    "freeLook": {
+      "label": "右摇杆环顾",
+      "hint": "在车内视角转动头部；放开即回到正前方",
+      "offStickPedals": "右摇杆已用于踏板",
+      "offSteerStick": "右摇杆已用于转向"
+    },
+    "freeLookRange": {
+      "label": "环顾幅度",
+      "off": "需要开启「右摇杆环顾」"
+    },
+    "freeLookInvertY": {
+      "label": "反转上下"
+    },
+    "steerStick": {
+      "label": "转向摇杆",
+      "hintRight": "使用右摇杆转向时，右摇杆环顾功能将关闭",
+      "hintRightPedals": "摇杆踏板已移至左摇杆。使用右摇杆转向时，右摇杆环顾功能将关闭",
+      "hintPhoneTilt": "手机倾斜转向已开启，两个摇杆都可用作踏板",
+      "options": {
+        "left": "左摇杆",
+        "right": "右摇杆"
+      }
+    },
+    "steerDeadzone": {
+      "label": "中央死区"
+    },
+    "steerSmoothingS": {
+      "label": "输入滤波"
+    },
+    "wheelBrakeGamma": {
+      "label": "刹车曲线",
+      "hint": "压力感测踏板建议 1.0 · 电位计踏板建议 1.3 至 1.6"
+    },
+    "touchMode": {
+      "label": "触控操作",
+      "options": {
+        "auto": "自动",
+        "on": "开启",
+        "off": "关闭"
+      }
+    },
+    "touchLayout": {
+      "label": "触控样式",
+      "hint": "类比拖曳滑杆或数位按键",
+      "off": "触控操作已关闭",
+      "options": {
+        "sliders": "滑杆",
+        "wheel": "方向盘",
+        "buttons": "按键"
+      }
+    },
+    "touchPreset": {
+      "label": "操控方式",
+      "options": {
+        "tiltAuto": "倾斜，自动踏板",
+        "tilt": "倾斜与踏板",
+        "sliders": "滑杆",
+        "wheel": "方向盘",
+        "buttons": "按键"
+      },
+      "details": {
+        "tiltAuto": "倾斜转向。车辆会自动加速并在过弯时刹车；点击刹车可进一步减速",
+        "tilt": "倾斜转向，搭配刹车与油门踏板",
+        "sliders": "拖动转向，搭配刹车与油门踏板",
+        "wheel": "转动屏幕上的方向盘转向，搭配刹车与油门踏板",
+        "buttons": "左、右、刹车与油门按键，搭配转向辅助"
+      }
+    },
+    "touchAutoThrottle": {
+      "label": "自动加速",
+      "hint": "车辆会自动加速，任何刹车操作都会松开油门"
+    },
+    "touchAutoBrake": {
+      "label": "自动刹车",
+      "hint": "车辆会在入弯时自动刹车。「低」会轻踩且较晚刹车，「高」会全程完全刹车",
+      "options": {
+        "off": "关闭",
+        "low": "低",
+        "high": "高"
+      }
+    },
+    "tiltSteer": {
+      "label": "倾斜转向"
+    },
+    "tiltRangeDeg": {
+      "label": "倾斜角度范围",
+      "hint": "屏幕向左右各倾斜多少角度即转向打满",
+      "off": "需要开启「倾斜转向」"
+    },
+    "tiltLinearity": {
+      "label": "倾斜曲线",
+      "hint": "数值越高，在保持设定倾斜范围打满的同时，直行附近的微调转向越精细"
+    },
+    "tiltDeadZoneDeg": {
+      "label": "倾斜死区",
+      "hint": "倾斜多大角度后车辆才开始转向。若小幅倾斜无反应，请调低此值。"
+    },
+    "tiltInvert": {
+      "label": "反转倾斜方向",
+      "hint": "左右对调"
+    },
+    "phoneTilt": {
+      "label": "以手机倾斜转向",
+      "hint": "适用于夹在 Razer Kishi、Backbone 等控制器中的手机：倾斜控制器即可转向。踏板与按钮仍在控制器上，左类比摇杆不再转向"
+    },
+    "touchSteerSensitivity": {
+      "label": "转向灵敏度",
+      "hint": "数值越高，在滑杆或方向盘上只需更小的拇指移动幅度即可转向打满",
+      "offTilt": "关闭「倾斜转向」后才能调整触控转向",
+      "offButtons": "仅适用于「滑杆」或「方向盘」方式"
+    },
+    "touchSize": {
+      "label": "大小",
+      "hint": "踏板、转向与驾驶按键一起调整"
+    },
+    "touchInset": {
+      "label": "与边缘距离",
+      "hint": "将控件从两侧向内移动"
+    },
+    "touchLift": {
+      "label": "高度",
+      "hint": "将控件向屏幕上方移动"
+    },
+    "touchOpacity": {
+      "label": "不透明度",
+      "hint": "数值越低，透过控件看到的赛道越清晰，操控响应不变"
+    },
+    "ffbEnabled": {
+      "label": "力反馈"
+    },
+    "ffbGain": {
+      "label": "强度",
+      "hintPerCar": "已由下方的单车强度覆盖（{gain}）",
+      "hintOwn": "正在编辑 {car} 的个别强度（通过力反馈仪表设置）。全局：{global}"
+    },
+    "ffbDamping": {
+      "label": "阻尼"
+    },
+    "ffbKerb": {
+      "label": "路肩震动"
+    },
+    "ffbAbs": {
+      "label": "ABS 震动"
+    },
+    "ffbSlip": {
+      "label": "打滑震动",
+      "hint": "仅支持 WebHID"
+    },
+    "ffbShift": {
+      "label": "升档提示震动",
+      "hint": "仅支持 WebHID"
+    },
+    "ffbCurve": {
+      "label": "力反馈曲线",
+      "hint": "+ 加重微弱力道，方向盘在中央附近更沉 · − 让微弱力道保持轻盈，把方向盘的力度范围留给大负载"
+    },
+    "ffbMinForce": {
+      "label": "最小力度",
+      "hint": "消除方向盘中央空行程死区",
+      "hintPerCar": "已由单车最小力反馈设置覆盖",
+      "hintOwn": "正在编辑 {car} 的个别最小力度。全局：{global}"
+    },
+    "ffbFilterS": {
+      "label": "平滑滤波"
+    },
+    "ffbDownforceComp": {
+      "label": "下压力补偿",
+      "hint": "减少高速空力下压力造成的过载截顶"
+    },
+    "ffbFriction": {
+      "label": "摩擦力",
+      "hint": "方向盘硬件效果"
+    },
+    "ffbInertia": {
+      "label": "惯性",
+      "hint": "方向盘硬件效果"
+    },
+    "ffbCollisionGuard": {
+      "label": "碰撞保护",
+      "hint": "限制撞击瞬间的尖峰扭力"
+    },
+    "revLeds": {
+      "label": "转速灯"
+    },
+    "quality": {
+      "label": "画质",
+      "options": {
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "ultra": "极致（测试版）"
+      },
+      "details": {
+        "low": "无阴影与泛光，较低分辨率",
+        "medium": "有阴影，无泛光",
+        "mediumTouch": "有阴影，无泛光与 MSAA",
+        "high": "完整特效",
+        "highTouch": "完整特效（不含 MSAA）",
+        "ultra": "以 WebGPU 呈现高画质的特效"
+      },
+      "weakHigh": "这块显卡芯片跑「高」会很慢：「低」更适合它。",
+      "weakUltra": "这块显卡芯片跑「极致」会很慢：「低」更适合它。",
+      "softwareSlow": "图形加速已关闭，所以运行会很慢：「低」更适合。"
+    },
+    "sharpLow": {
+      "label": "高清晰低画质",
+      "hint": "以「中」分辨率绘制「低」画质",
+      "hintAuto": "以「中」分辨率绘制「低」画质；自动画质可能会关闭此项",
+      "off": "需要将「画质」设为「低」"
+    },
+    "upscale": {
+      "label": "超分辨率",
+      "hint": "以较少像素绘制，再通过多帧重建细节",
+      "options": {
+        "native": "原生",
+        "quality": "质量",
+        "balanced": "平衡",
+        "performance": "性能"
+      }
+    },
+    "renderScale": {
+      "label": "渲染分辨率"
+    },
+    "sharpen": {
+      "label": "锐利化",
+      "hint": "缩放后强化边缘与柏油路面清晰度"
+    },
+    "fpsCap": {
+      "label": "帧率",
+      "hint": "无上限时跟随屏幕刷新率。30 fps 可降低移动设备发热",
+      "options": {
+        "full": "无上限",
+        "fps": "{fps} fps"
+      }
+    },
+    "autoQuality": {
+      "label": "自动画质",
+      "hint": "掉帧时降低画质，绝不高于你的设置",
+      "hintLowered": "已自动调降：{what}"
+    },
+    "autoQualityMinScale": {
+      "label": "最低分辨率",
+      "hint": "自动画质不会将「渲染分辨率」降至此值以下",
+      "hintLow": "维持目前分辨率；「低」画质已无可关闭的特效",
+      "hintEffects": "维持目前分辨率；仅调降画面特效",
+      "off": "需要开启「自动画质」"
+    },
+    "driverBody": {
+      "label": "车手身体模型",
+      "hint": "适用于车内视角。在车外视角、重播与场边转播视角中，始终会显示车手。"
+    },
+    "carMirrors": {
+      "label": "后视镜",
+      "hint": "车辆自带的后视镜。关闭后会以普通玻璃绘制并省去一次渲染通道，有助于手机性能。HUD 后视镜另有单独设置"
+    },
+    "hudScale": {
+      "label": "大小"
+    },
+    "deltaBar": {
+      "label": "时间差条"
+    },
+    "lapSummary": {
+      "label": "单圈摘要"
+    },
+    "virtualMirror": {
+      "label": "后视镜",
+      "hint": "自动：在有其他车辆时（赛事、线上房间）、看不到本车后视镜的视角中，以及比赛时的追尾视角中显示。",
+      "options": {
+        "auto": "自动",
+        "always": "永远显示",
+        "off": "关闭"
+      }
+    },
+    "radar": {
+      "label": "车距雷达"
+    },
+    "showPlayerNames": {
+      "label": "玩家名称标签"
+    },
+    "preRaceShow": {
+      "label": "生涯赛前节目",
+      "hint": "每站生涯赛事开始前，搭配音乐介绍赛道、天气、轮胎与发车顺位。按 Space 略过，按 Enter 开始。"
+    },
+    "fullPodium": {
+      "label": "全屏幕颁奖台",
+      "hint": "AI 赛事结束后、显示成绩前：颁奖台前三名、前十名与最快单圈。按任意键关闭。"
+    },
+    "raceEventCards": {
+      "label": "赛事事件卡",
+      "hint": "在 AI 赛事中：有车夺冠、取得领先、跑出最快单圈、进站或退赛时显示车手卡，出现激烈缠斗时则显示附带追近预测的对战信息条。"
+    },
+    "noticeSize": {
+      "label": "赛事提示",
+      "hint": "“精简”会将赛道边界、旗语和处罚提示以单行窄条显示，不显示详情行。",
+      "options": {
+        "full": "完整",
+        "compact": "精简"
+      }
+    },
+    "raceMessages": {
+      "label": "赛事消息",
+      "hint": "“仅处罚”会隐藏黄旗、绿旗提示、“赛道清空”以及驶出赛道提示。处罚、警告、蓝旗和取消资格始终显示。",
+      "options": {
+        "all": "全部",
+        "penalties": "仅处罚"
+      }
+    },
+    "boardWidget": {
+      "label": "圈速榜",
+      "options": {
+        "lapEnd": "完成单圈时",
+        "open": "永远展开",
+        "closed": "永远收合"
+      }
+    },
+    "engineeringTelemetry": {
+      "label": "悬吊与空力遥测",
+      "hint": "即时显示轮胎抓地力、缓冲块行程、车身高度、空力平衡与差速器锁定"
+    },
+    "inputTrace": {
+      "label": "输入曲线"
+    },
+    "towerGaps": {
+      "label": "排名栏差距显示",
+      "options": {
+        "interval": "与前车差距",
+        "leader": "与领先者差距"
+      }
+    },
+    "mapMode": {
+      "label": "地图模式",
+      "options": {
+        "full": "完整赛道",
+        "local": "局部放大"
+      }
+    },
+    "splitGaps": {
+      "label": "赛段车距"
+    },
+    "mfdAutoCollapse": {
+      "label": "MFD 自动收合"
+    },
+    "camera": {
+      "label": "默认视角",
+      "hint": "按键 {key}"
+    },
+    "cockpitFovDeg": {
+      "label": "视野角度（FOV）",
+      "hintCarOwn": "使用各车款默认值",
+      "hintCarDefault": "车款默认：{degrees}°",
+      "valueCar": "{value}°（车款默认）",
+      "offTrueFov": "由「屏幕」中的「真实视野角度」设置"
+    },
+    "headMovement": {
+      "label": "头部动态",
+      "options": {
+        "natural": "自然",
+        "static": "锁定"
+      }
+    },
+    "wheelScreen": {
+      "label": "方向盘屏幕",
+      "hint": "LC26 和 LC25 方向盘上的页面",
+      "options": {
+        "standard": "标准",
+        "blue": "蓝色"
+      },
+      "offCar": "仅限 LC26 和 LC25",
+      "offCopy": "仅在 librecorsa.org 和应用中提供"
+    },
+    "helmetCam": {
+      "label": "头盔视角",
+      "hint": "头部会随刹车、过弯与颠簸晃动；开放式座舱在高速时还会震动。可能引起晕眩",
+      "offLocked": "需要将「头部动态」设为「自然」"
+    },
+    "helmetCamStrength": {
+      "label": "头盔视角强度",
+      "off": "需要开启「头盔视角」"
+    },
+    "language": {
+      "label": "语言",
+      "options": {
+        "auto": "自动"
+      },
+      "details": {
+        "auto": "跟随浏览器语言"
+      }
+    },
+    "speedUnit": {
+      "label": "车速"
+    },
+    "temperatureUnit": {
+      "label": "温度"
+    },
+    "pressureUnit": {
+      "label": "胎压"
+    },
+    "uiScale": {
+      "label": "界面大小"
+    },
+    "palette": {
+      "label": "色盲友善配色",
+      "options": {
+        "standard": "标准",
+        "protan": "红弱",
+        "deutan": "绿弱",
+        "tritan": "蓝弱"
+      },
+      "details": {
+        "protan": "红色盲与红色弱",
+        "deutan": "绿色盲与绿色弱",
+        "tritan": "蓝色盲与蓝色弱"
+      }
+    },
+    "volume": {
+      "label": "主音量"
+    },
+    "kerbs": {
+      "label": "路肩"
+    },
+    "muted": {
+      "label": "静音",
+      "hint": "按键 {key}"
+    },
+    "drsBeep": {
+      "label": "DRS 提示音"
+    },
+    "drsCloseBeep": {
+      "label": "DRS 关闭提示音"
+    },
+    "shiftBeep": {
+      "label": "升档提示音"
+    },
+    "spotter": {
+      "label": "观察员",
+      "hint": "以英语语音播报身旁车辆位置：car left、car right、three wide、clear",
+      "off": "观察员已关闭"
+    },
+    "spotterVolume": {
+      "label": "观察员音量"
+    },
+    "spotterVoice": {
+      "label": "观察员语音"
+    },
+    "spotterRadio": {
+      "label": "无线电音效",
+      "hint": "让观察员听起来像车队无线电，每次播报前会带有按键提示音"
+    },
+    "musicOn": {
+      "label": "音乐"
+    },
+    "menuMusic": {
+      "label": "菜单音乐"
+    },
+    "raceMusicOn": {
+      "label": "驾驶时播放音乐"
+    },
+    "raceMusic": {
+      "label": "正赛音乐",
+      "hint": "跳至下一首：{key}",
+      "off": "「驾驶时播放音乐」已关闭"
+    },
+    "replayMusic": {
+      "label": "结算与重播音乐"
+    },
+    "uiSound": {
+      "label": "界面音效",
+      "hint": "在菜单中移动时发出轻柔的声音。驾驶时绝不播放。",
+      "off": "界面音效已关闭"
+    },
+    "uiSoundSet": {
+      "label": "音效组",
+      "options": {
+        "felt": "柔和钢琴",
+        "desk": "桌面",
+        "marimba": "马林巴",
+        "synth": "合成器"
+      },
+      "details": {
+        "felt": "真实立式钢琴，轻柔弹奏",
+        "desk": "轻敲、点击和开关声，没有音符",
+        "marimba": "真实马林巴，用软槌敲击",
+        "synth": "由游戏自身生成的柔和玻璃铃声"
+      }
+    },
+    "uiSoundVolume": {
+      "label": "界面音量"
+    },
+    "autoUpload": {
+      "label": "自动上传最佳单圈"
+    },
+    "anonymousUsage": {
+      "label": "共享匿名使用统计",
+      "hint": "仅按汇总总数统计赛道、赛车、驾驶时长和打开的标签页。不发送名称、账号或 ID。"
+    },
+    "telemetryOut": {
+      "label": "UDP 遥测",
+      "hint": "将即时遥测传送至本机 bridge（供外部仪表板、低音震动器使用）"
+    },
+    "practiceDamage": {
+      "label": "练习车损",
+      "hints": {
+        "off": "练习赛与计时赛中无车损",
+        "reduced": "车损减半；车辆全毁后会修复并以飞行单圈重新开始",
+        "full": "正赛车损；车辆全毁后会修复并以飞行单圈重新开始"
+      }
+    },
+    "screensMode": {
+      "label": "屏幕",
+      "hint": "并排的三个屏幕会各自显示独立画面，菜单与 HUD 则显示于中央屏幕。请使用 NVIDIA Surround 或 AMD Eyefinity 将游戏横跨三个屏幕。",
+      "options": {
+        "single": "单屏幕",
+        "triple": "三屏幕"
+      }
+    },
+    "screenSize": {
+      "label": "屏幕尺寸",
+      "hint": "单一屏幕显示区域的对角线长度（即标称尺寸）",
+      "value": "{value} 寸"
+    },
+    "screenDistance": {
+      "label": "与屏幕的距离",
+      "hint": "从双眼到中央屏幕的直线距离"
+    },
+    "screenBezel": {
+      "label": "边框",
+      "hint": "单一屏幕画面旁的边框宽度。若 Surround 或 Eyefinity 已补偿边框请设为 0；使用隐藏边框的光学条则设为负值"
+    },
+    "sideAngle": {
+      "label": "侧边屏幕角度",
+      "hint": "侧边屏幕相对于中央屏幕的内折角度。设为 {degrees}° 时，屏幕中心会正对双眼",
+      "valueFacing": "{value}°（正对你）"
+    },
+    "eyeHeight": {
+      "label": "眼睛高度",
+      "hint": "双眼高于（+）或低于（−）屏幕中心的高度"
+    },
+    "trueFov": {
+      "label": "真实视野角度",
+      "hint": "驾驶视角会准确呈现从你坐姿通过屏幕所见的范围。关闭时使用「视角」中的「视野角度（FOV）」"
+    },
+    "sideScale": {
+      "label": "侧边屏幕分辨率",
+      "hint": "降低余光所见侧边屏幕的画质细节，以换取更高帧率"
+    },
+    "screens": {
+      "tripleOnly": "仅适用于三屏幕"
+    },
+    "speedFov": {
+      "label": "速度视野",
+      "hint": "速度越快视野越宽，极速时最多加宽 {degrees}°。"
+    },
+    "speedVignette": {
+      "label": "速度暗角",
+      "hint": "高速时让画面四角变暗。"
+    },
+    "radialBlur": {
+      "label": "径向模糊",
+      "hint": "高速时让画面边缘从中心向外模糊。"
+    },
+    "cameraShake": {
+      "label": "镜头晃动",
+      "hint": "在赛车自身的动态之外，加入速度、路肩与颠簸带来的晃动。"
+    },
+    "cameraFeelOutside": {
+      "label": "追车视角也应用",
+      "hint": "在追车视角中也使用这些效果。关闭时只有车上视角使用。"
+    },
+    "roadDetailBlur": {
+      "label": "路面细节模糊",
+      "hint": "高速时沿行驶方向柔化路面细纹，让它看起来不会向后滑动。"
+    },
+    "displayTimePose": {
+      "label": "预测显示时间",
+      "hint": "把赛车画在画面送达屏幕时所在的位置。只影响画面：驾驶与单圈时间不变。"
+    },
+    "lowLatencyCanvas": {
+      "label": "低延迟画布",
+      "hint": "在 Chrome 中更早把画面送到屏幕。可能出现画面撕裂。下次加载赛道时生效。",
+      "offUltra": "极致画质下不可用"
+    },
+    "maxVisibleCars": {
+      "label": "最大可见车辆数",
+      "hint": "仅绘制离镜头最近的车辆。其余车辆仍正常比赛，且你周围的车辆始终会显示。减少数量有助于低性能设备在大型赛事中保持流畅。",
+      "options": {
+        "autoAll": "自动（全部）",
+        "autoCount": "自动（{count}）",
+        "all": "全部",
+        "count": "{count} 辆"
+      }
+    },
+    "gamepadEvents": {
+      "label": "控制器输入事件",
+      "hint": "在 Chrome 提供时（需开启实验标志或参加试用），通过其输入事件读取控制器。数值相同，有时更新更及时。"
+    },
+    "showFps": {
+      "label": "帧率计数器",
+      "hint": "驾驶时在右上角显示每秒帧数"
+    },
+    "gtLike": {
+      "order": {
+        "label": "即时排名",
+        "hint": "你的名次和你周围的赛车，附带每个差距、表示差距大小的条，以及表示差距自上一圈以来是缩小还是拉大的箭头。联机时还显示每位车手的连接情况。"
+      },
+      "timer": {
+        "label": "单圈计时器"
+      },
+      "chimes": {
+        "label": "最快分段提示音",
+        "hint": "创下个人最佳分段或单圈时响起短促提示音，创下赛程最佳时提示音更明亮。"
+      },
+      "map": {
+        "label": "赛道地图"
+      },
+      "lapList": {
+        "label": "圈速列表"
+      },
+      "cluster": {
+        "label": "速度与转速"
+      },
+      "revCounter": {
+        "label": "转速表",
+        "hint": "自动：民用车和经典车使用圆形表盘，赛车使用数字转速条。",
+        "options": {
+          "auto": "自动",
+          "digital": "数字",
+          "analog": "指针"
+        }
+      },
+      "pedals": {
+        "label": "踏板条"
+      },
+      "tyres": {
+        "label": "轮胎",
+        "hint": "每条轮胎内侧、中部和外侧胎面的温度与磨损。"
+      },
+      "tyrePressure": {
+        "label": "胎压"
+      },
+      "damage": {
+        "label": "损伤",
+        "options": {
+          "auto": "受损时",
+          "always": "始终",
+          "off": "关闭"
+        }
+      },
+      "aids": {
+        "label": "辅助指示灯",
+        "hint": "ABS、循迹控制、转向辅助、维修区限速器、车灯和警告：关闭时暗，开启时亮，介入时高亮。"
+      },
+      "blindSpot": {
+        "label": "盲区弧线",
+        "hint": "有车与你并行时，屏幕边缘显示弧线，重叠越多弧线越满。关闭后改为显示车距雷达。"
+      },
+      "mfdRadar": {
+        "label": "MFD 雷达页"
+      },
+      "overtake": {
+        "label": "超车卡片",
+        "hint": "比赛中超越一辆车后，显示其图片、车型和车手几秒钟。"
+      },
+      "startCamera": {
+        "label": "发车镜头",
+        "hint": "离线时，静态起跑前在发车区等待期间，镜头环绕你的赛车，并在发车灯亮起前切回你的视角。"
+      },
+      "countdown": {
+        "label": "发车倒计时"
+      },
+      "countdownBeeps": {
+        "label": "倒计时提示音"
+      },
+      "pitPanel": {
+        "label": "维修区面板",
+        "hint": "在维修区内：限速器、你的车速与限速对比、到你维修位的距离以及计划的进站。"
+      },
+      "session": {
+        "label": "赛程信息",
+        "hint": "赛程时钟、时段和天气。"
+      },
+      "brakeCue": {
+        "label": "刹车提示",
+        "hint": "每个刹车点前闪烁“刹车”。"
+      }
+    },
+    "gtSim": {
+      "timing": {
+        "label": "计时面板",
+        "hint": "名次、带差值的当前圈、最佳圈、上一圈和预测圈。"
+      },
+      "session": {
+        "label": "赛段栏",
+        "hint": "剩余圈数或时间、赛段和当日时间。"
+      },
+      "banner": {
+        "label": "赛事消息",
+        "hint": "在赛段栏下方显示旗语、处罚、赛道界限和进站呼叫。关闭后像其他布局一样显示，进站过程也一样。"
+      },
+      "relative": {
+        "label": "前后车距列表",
+        "hint": "仅限正赛。"
+      },
+      "list": {
+        "label": "列表显示",
+        "hint": "前后车距：赛道上离你最近的赛车。场上排名：领先者和你前后的名次。",
+        "keyHint": "驾驶时按 {key} 切换。",
+        "options": {
+          "relative": "前后车距",
+          "standings": "场上排名"
+        }
+      },
+      "radar": {
+        "label": "雷达",
+        "hint": "还需打开车距雷达。"
+      },
+      "radarSize": {
+        "label": "雷达大小",
+        "hint": "HUD 大小也会缩放它；在小屏幕上，它会被限制，以免碰到其他面板。",
+        "options": {
+          "small": "小",
+          "medium": "中",
+          "large": "大"
+        }
+      },
+      "cluster": {
+        "label": "仪表盘",
+        "hint": "挡位、转速、车速、燃油、踏板、驾驶辅助和电池。"
+      },
+      "tyres": {
+        "label": "轮胎",
+        "hint": "胎面温度、刹车、胎压和磨损。"
+      },
+      "damage": {
+        "label": "损伤",
+        "hint": "有部件损坏时显示。"
+      },
+      "pit": {
+        "label": "维修区面板",
+        "hint": "仅在维修区通道内显示。"
+      }
+    },
+    "tinyPedal": {
+      "list": {
+        "label": "赛事列表",
+        "hint": "显示赛道上你周围的车辆（前后车距）、比赛顺序（场上排名）、上下同时显示，或全部关闭。",
+        "options": {
+          "relative": "前后车距",
+          "standings": "场上排名",
+          "both": "两者",
+          "off": "关闭"
+        }
+      },
+      "radarSize": {
+        "label": "雷达大小",
+        "hint": "屏幕中央 TinyPedal 同心圆车距雷达的直径。",
+        "options": {
+          "small": "小",
+          "medium": "中",
+          "large": "大"
+        }
+      },
+      "session": {
+        "label": "赛段栏",
+        "hint": "赛段模式、时钟、圈数、名次与赛道边界违规次数。"
+      },
+      "timing": {
+        "label": "练习计时与分段",
+        "hint": "本节、最佳、上一圈与当前单圈时间、分段成绩及单圈历史。"
+      },
+      "deltabest": {
+        "label": "最佳时间差条",
+        "hint": "实时时间差条与预计单圈时间。"
+      },
+      "flag": {
+        "label": "旗帜提示栏",
+        "hint": "维修区限速器、旗帜、VSC、低油量与完赛警示。"
+      },
+      "gear": {
+        "label": "档位、车速与转速栏",
+        "hint": "档位、车速、换档提示、转速与电池条。"
+      },
+      "rpmLed": {
+        "label": "转速换档灯",
+        "hint": "位于档位与踏板上方的换档指示灯条。"
+      },
+      "trailing": {
+        "label": "实时遥测曲线图",
+        "hint": "踏板、FFB、车轮抱死与滑移的 5 秒实时曲线。"
+      },
+      "pedal": {
+        "label": "踏板与 FFB 条",
+        "hint": "显示原始与滤波输入值的 FFB、离合器、刹车与油门条。"
+      },
+      "steeringWheel": {
+        "label": "方向盘",
+        "hint": "位于踏板旁同步转动的方向盘。"
+      },
+      "onboard": {
+        "label": "车载电子系统",
+        "hint": "TC、ABS、刹车平衡、刹车平衡转移、引擎模式、ERS 与主动空力。"
+      },
+      "fuel": {
+        "label": "燃油计算器",
+        "hint": "剩余油量、单圈油耗、预计可跑圈数与进站油量余量。"
+      },
+      "tyreTemp": {
+        "label": "轮胎温度（内/中/外）",
+        "hint": "内侧、中部与外侧轮胎温度及配方。"
+      },
+      "tyreWear": {
+        "label": "轮胎磨损",
+        "hint": "四个车轮的剩余胎纹。"
+      },
+      "brakeTemp": {
+        "label": "刹车温度",
+        "hint": "四个车轮的刹车盘温度。"
+      },
+      "trackMap": {
+        "label": "赛道地图",
+        "hint": "标示起跑线、你的车辆、领先者与被套圈车辆的赛道地图。"
+      },
+      "weather": {
+        "label": "天气栏",
+        "hint": "气温与赛道温度、降雨、路面湿度、时钟与头灯。"
+      },
+      "radar": {
+        "label": "车距雷达",
+        "hint": "附近车辆与并排重叠警示。"
+      },
+      "damage": {
+        "label": "车辆损伤图示",
+        "hint": "车身、悬架与爆胎状态（受损时显示）。"
+      },
+      "frictionCircle": {
+        "label": "摩擦圆与 G 值",
+        "hint": "显示峰值抓地力及实时横向、纵向 G 值的图表。"
+      },
+      "tyrePressure": {
+        "label": "胎压",
+        "hint": "实时胎压及各轮与目标值的偏差。"
+      },
+      "brakePressure": {
+        "label": "刹车压力",
+        "hint": "各车轮的刹车压力及 ABS 释放状态。"
+      },
+      "electricMotor": {
+        "label": "电机与电池",
+        "hint": "电池电量、电机输出与能量回收、总功率及 ERS 模式。"
+      },
+      "steeringMeter": {
+        "label": "转向角度条",
+        "hint": "附带前轮转角（度）的转向指示条。"
+      },
+      "wheelTelemetry": {
+        "label": "车轮载荷与滑移",
+        "hint": "各车轮的垂直载荷占比与侧滑角。"
+      },
+      "suspension": {
+        "label": "车高与倾角",
+        "hint": "以毫米显示的车身高度与空气动力学倾角。"
+      },
+      "pitEstimate": {
+        "label": "进站预估",
+        "hint": "进站指令、预计进站耗时与下一套轮胎配方。"
+      },
+      "navigation": {
+        "label": "弯道信息",
+        "hint": "当前赛段、弯道编号与名称，以及路面坡度。"
+      }
+    }
+  },
+  "driving": {
+    "drivingAids": "驾驶辅助",
+    "lineOptions": "赛车线选项",
+    "lineOptionsHide": "隐藏赛车线选项",
+    "pedalHelp": "踏板辅助",
+    "onTrack": "场上设置",
+    "keyboardSteering": "键盘转向",
+    "controllerSteering": "控制器转向"
+  },
+  "controls": {
+    "activeDevice": "使用中设备",
+    "quickSetup": "快速设置",
+    "runSetupWizard": "执行设置精灵",
+    "runSetup": "开始设置",
+    "touch": "触控",
+    "tilt": {
+      "title": "倾斜转向",
+      "resetWhat": "倾斜转向",
+      "meter": "转向",
+      "straight": "直行位置",
+      "hintAuto": "以驾驶时的姿势拿好屏幕，再点击。在此之前，每次开始驾驶时的握持姿势即为直行位置",
+      "hintSaved": "已保存在此设备。以驾驶时的姿势拿好屏幕，再点击即可更改",
+      "recentre": "重新置中",
+      "allowMotion": "点击「重新置中」以允许运动传感器访问",
+      "blocked": "运动传感器访问已关闭。请在浏览器设置中允许此网站使用",
+      "noSensor": "无倾斜传感器"
+    },
+    "touchPlacement": {
+      "title": "大小与位置",
+      "resetWhat": "触控操作的大小与位置",
+      "preview": "此屏幕上的触控操作",
+      "fits": "此屏幕最多可容纳 {size}",
+      "placed": "在布局编辑器中移动过的控件会保留在原位。「大小」、「与边缘距离」与「高度」仅调整其余控件。",
+      "edit": "移动与调整大小",
+      "editHint": "直接在实际屏幕上将踏板、转向与驾驶按键拖动到任意位置。",
+      "editButton": "编辑配置"
+    },
+    "drivingHelp": {
+      "title": "驾驶辅助",
+      "resetWhat": "驾驶辅助"
+    }
+  },
+  "display": {
+    "layout": {
+      "title": "配置",
+      "resetWhat": "HUD 配置"
+    },
+    "placement": {
+      "title": "大小与位置",
+      "resetWhat": "HUD 大小与此配置的面板位置",
+      "edit": "面板位置",
+      "editHint": "直接在 HUD 上移动此配置的面板并调整大小。",
+      "editButton": "编辑配置"
+    },
+    "graphics": {
+      "title": "画面",
+      "vr": "VR",
+      "vrOff": "需要 WebXR 头戴设备",
+      "experimental": "实验性",
+      "inVr": "VR 模式中",
+      "enterVr": "进入 VR",
+      "vrUltra": "VR 只能在高或更低画质下运行，不支持极致",
+      "ultraWaiting": "极致正等待切换",
+      "ultraWaitingHint": "游戏仍在用 WebGL 绘制。“立即切换”会以极致重新开始本次驾驶。",
+      "ultraWaitingLater": "游戏仍在用 WebGL 绘制。离开赛车后即会启用极致。",
+      "ultraLeaving": "仍在使用极致",
+      "ultraLeavingHint": "“立即切换”会以 WebGL 重新开始本次驾驶。",
+      "ultraLeavingLater": "离开赛车后，新的画质会以 WebGL 启用。",
+      "switchNow": "立即切换",
+      "ultraOnWebGL": "极致正以高画质运行",
+      "ultraOnWebGLHint": "WebGPU 最近在此浏览器中出错，因此游戏改用 WebGL 绘制。",
+      "tryAgain": "重试"
+    },
+    "hud": {
+      "title": "HUD 显示项目",
+      "gtLikeTitle": "GT-Like 布局",
+      "gtLikeDescription": "GT-Like 布局显示的内容。关闭的部分不会显示。"
+    },
+    "camera": {
+      "title": "视角",
+      "freeCamera": "自由视角",
+      "freeCameraHint": "拖曳转向 · WASD 移动 · Q/E 升降 · 滚轮调速 · R 重设",
+      "freeCameraUnbound": "未绑定",
+      "tvCamera": "场边转播视角",
+      "tvCameraUnbound": "未绑定",
+      "adjustSeat": "调整座椅",
+      "adjustSeatHint": "于赛道上长按 {key} 或 {button}",
+      "adjustSeatOff": "驾驶时方可使用（长按 {key} 或 {button}）",
+      "adjust": "调整",
+      "resetSeats": "重设座椅位置",
+      "resetSeatsOff": "已是默认值",
+      "resetSeatsButton": "重设",
+      "resetSeatsTitle": "要重设座椅位置吗？",
+      "resetSeatsConfirm": "全部重设",
+      "resetSeatsBody": "这会将所有车款的驾驶舱与仪表板座椅偏移恢复为默认值。",
+      "speedTitle": "高速效果",
+      "speedDescription": "车上视角的效果。设为 0 即关闭，在 VR 与三屏模式下始终不应用。",
+      "speedOffTriple": "三屏模式下关闭"
+    },
+    "interface": {
+      "language": "语言",
+      "units": "单位",
+      "sizeColour": "大小与色彩"
+    },
+    "screens": {
+      "title": "屏幕",
+      "viewTitle": "视野",
+      "diagramTitle": "俯视图",
+      "diagramLabel": "屏幕配置俯视图与各屏幕显示范围",
+      "picture": "单一屏幕：{width} × {height} cm",
+      "trueFov": "真实视野角度：{degrees}°",
+      "total": "三屏幕总视野：{degrees}°",
+      "useFov": "应用 {degrees}°",
+      "useFovHint": "将「视野角度（FOV）」设为从你坐姿通过屏幕所见的范围",
+      "fovNow": "目前视野角度（FOV）：{degrees}°",
+      "notWide": "此视窗宽度不足三个屏幕。请先使用 NVIDIA Surround 或 AMD Eyefinity 将画面横跨三屏幕并切换为全屏幕，让各屏幕显示独立画面。",
+      "looksTriple": "此视窗比例接近并排的三屏幕。请选择「三屏幕」，让每个屏幕各自显示独立画面。"
+    },
+    "gtSim": {
+      "title": "ACC-Like 元素"
+    },
+    "tinyPedal": {
+      "title": "TinyPedal 组件",
+      "description": "分别开关各核心 TinyPedal 信息栏，或选择赛事列表与雷达的显示方式。",
+      "extraTitle": "TinyPedal · 遥测与底盘",
+      "extraDescription": "可选工程组件，用于显示 G 值、胎压、车轮载荷、悬架、混合动力与进站信息。"
+    }
+  },
+  "audio": {
+    "sound": "音效",
+    "interfaceSound": "界面音效",
+    "music": "音乐",
+    "musicSource": "所有音乐都是公有领域的古典录音（CC0 或美国政府作品），直播和视频中都可以放心开着。不过自动版权检测仍可能把某首曲子误认为同一作品的其他录音。",
+    "menuTracks": "菜单曲目",
+    "raceTracks": "正赛曲目",
+    "resultsTracks": "结算与重播曲目",
+    "cockpitCues": "座舱提示音"
+  },
+  "profile": {
+    "driver": {
+      "title": "车手",
+      "name": "名称",
+      "code": "代码",
+      "colour": "代表色",
+      "colourGroup": "代表色",
+      "otherColour": "其他颜色",
+      "colours": {
+        "red": "红色",
+        "teal": "蓝绿色",
+        "orange": "橘色",
+        "blue": "蓝色",
+        "racingGreen": "赛车绿",
+        "navy": "海军蓝",
+        "silver": "银色",
+        "lime": "莱姆绿"
+      }
+    },
+    "stats": {
+      "title": "统计",
+      "note": "所有游玩阶段的累计数据，只有你看得到。",
+      "timeDriven": "驾驶时间",
+      "distance": "里程",
+      "races": "赛事",
+      "wins": "胜场",
+      "podiums": "颁奖台",
+      "fastestLaps": "最快单圈",
+      "averageFinish": "平均名次",
+      "retirements": "退赛",
+      "mostDrivenCar": "最常驾驶的车辆",
+      "mostDrivenCircuit": "最常驾驶的赛道",
+      "none": "尚无",
+      "hoursMinutes": "{hours} 小时 {minutes} 分",
+      "minutes": "{minutes} 分",
+      "km": "{km} km"
+    },
+    "data": {
+      "driverKey": "车手密钥",
+      "identityKey": "身分密钥",
+      "identityKeyHint": "用于签署线上单圈。可备份以供其他浏览器使用",
+      "save": "储存",
+      "load": "加载",
+      "privacy": "隐私",
+      "telemetry": "遥测",
+      "udpPort": "UDP 连接埠",
+      "udpPortField": "UDP 连接埠",
+      "portConflict": "连接埠 {port} 与 {app} 冲突（默认 {defaultPort}）",
+      "portOff": "需要开启「UDP 遥测」",
+      "reset": "重设",
+      "resetAll": "重设所有设置",
+      "resetAllHint": "恢复默认的控制、辅助、显示与音讯设置",
+      "resetAllButton": "重设",
+      "resetAllTitle": "要重设所有设置吗？",
+      "resetAllConfirm": "全部重设",
+      "resetAllBody": "这会将所有设置、按键绑定与校准恢复为默认值。车手文件、车辆调校与圈速纪录将保留。",
+      "clear": "清除已储存数据",
+      "clearHint": "删除本机设置、车手密钥、单圈、幽灵车与车辆调校",
+      "clearButton": "清除",
+      "clearTitle": "要清除所有已储存数据吗？",
+      "clearConfirm": "全部清除",
+      "clearBody": "这会永久移除此浏览器中的所有设置、车手密钥、单圈、幽灵车与调校，并重新加载页面。已登录的设备会先退出账号；账号及其云端存档会保留。",
+      "steam": "Steam",
+      "steamLibrary": "Steam 库",
+      "steamHint": "将 LibreCorsa 作为非 Steam 游戏添加到你的 Steam 库，并附带封面、背景、徽标与图标。",
+      "steamAdd": "添加到 Steam",
+      "steamInLibrary": "LibreCorsa 已在你的 Steam 库中。点击「更新图片」可重新写入其封面、背景、徽标与图标。",
+      "steamUpdateArt": "更新图片",
+      "steamOtherCopy": "你的 Steam 库中的 LibreCorsa 指向另一个文件夹。点击「在 Steam 中更新」可将其指向此处，并更新图片。",
+      "steamUpdateEntry": "在 Steam 中更新",
+      "steamAdded": "已添加。启动 Steam 即可在库中找到 LibreCorsa。",
+      "steamUpdated": "已在 Steam 中更新，并同步了图片。",
+      "steamRunning": "请先完全退出 Steam，然后再按一次：Steam 会在退出时重写其游戏库。",
+      "steamFailed": "无法将 LibreCorsa 添加到 Steam：{error}",
+      "steamMoveApp": "请先将 LibreCorsa 移至「应用程序」：在此之前，macOS 会从临时副本运行它。",
+      "identityKeyHintApp": "为在线单圈签名。曾在 librecorsa.org 上驾驶？请在那里的“数据”中选择“全部保存”，再在这里用“加载”打开文件",
+      "saveAllLabel": "设置与进度",
+      "saveAllHint": "设置、调校、涂装、生涯与比赛记录，连同你的车手密钥，存在同一个文件中。用“加载”即可在桌面应用或其他浏览器中打开",
+      "saveAll": "全部保存",
+      "loadAllTitle": "要加载这份存档吗？",
+      "loadAllConfirm": "加载并重新启动",
+      "loadAllBody": "以文件中的内容及其车手密钥替换这里的设置、调校、涂装、生涯与比赛记录，然后重新启动游戏。单圈与幽灵车会保留。",
+      "dataFolder": "数据文件夹",
+      "dataFolderLabel": "LibreCorsa 数据存放位置",
+      "dataFolderHint": "{dir}（{size}）。你的存档、设置以及已下载的赛道和车辆均保存在此处。",
+      "dataFolderOpen": "打开",
+      "dataFolderChange": "更改",
+      "dataFolderFixed": "{dir}。此路径在启动 LibreCorsa 时通过 --data 指定，请在启动项中修改。",
+      "dataFolderLastError": "上次更改未成功：{error}",
+      "dataFolderFailed": "操作失败：{error}",
+      "dataFolderRestarting": "LibreCorsa 即将关闭游戏、更换文件夹并重新打开游戏。数据较多时可能需要几分钟。",
+      "dataFolderProfileHint": "浏览器会将游戏存档保存在其自带文件夹（{dir}）中，不会随数据文件夹一同移动。",
+      "dataFolderPath": "文件夹",
+      "dataFolderPathHint": "输入文件夹的完整路径，例如 D:\\Games。系统会在其中创建一个 LibreCorsa 文件夹。",
+      "dataFolderCheck": "检查",
+      "dataFolderNew": "新数据文件夹",
+      "dataFolderMoveHint": "移动会将 {size} 复制到新位置，随后从 {dir} 中移除。下次转换时会重新下载转换工具。",
+      "dataFolderMove": "移动我的数据",
+      "dataFolderFresh": "在此重新开始",
+      "dataFolderUseThere": "使用该处的数据",
+      "dataFolderCancel": "取消",
+      "dataProblemNotAbsolute": "请填写文件夹的完整路径，例如 D:\\Games。",
+      "dataProblemSame": "你的数据已位于此文件夹中。",
+      "dataProblemNested": "请选择当前数据文件夹（{dir}）之外的文件夹。",
+      "dataProblemLauncher": "LibreCorsa 或系统自身正在使用该文件夹，请选择其他文件夹。",
+      "dataProblemNotFolder": "已存在同名文件，请选择其他文件夹。",
+      "dataProblemNotWritable": "我无法写入该文件夹。请选择其他文件夹，或检查其权限。",
+      "dataProblemHasData": "该文件夹中已有 LibreCorsa 数据。你可以直接使用它，或选择一个空文件夹来移入你的数据。",
+      "dataProblemNotEmpty": "该文件夹中已有文件。数据只能移至空文件夹或新文件夹，但你可以选择在此重新开始。",
+      "dataProblemNoSpace": "该磁盘剩余空间为 {free}，而你的数据需要 {need}。"
+    }
+  },
+  "hudPicker": {
+    "label": "HUD 配置",
+    "thirdParty": "第三方配置",
+    "thirdPartyNote": "参考其他开源 HUD 专案重制，并署名致谢原作者。",
+    "touchNote": "手机设备一律使用 Touch HUD。",
+    "description": "{detail}。作者：{author}",
+    "descriptionSite": "{detail}。作者：{author} · {site}",
+    "sourceLink": "{layout} 原始码，作者：{author}（于新分页开启）",
+    "siteLink": "{site}，{author} 的网站（于新分页开启）"
+  },
+  "account": {
+    "checking": "正在检查你的账号",
+    "unavailable": "账号功能目前无法使用，请稍后再试。",
+    "deleted": "账号已删除。",
+    "deletedLaps": "账号及其单圈已删除。",
+    "page": {
+      "intro": "账号为选用功能。账号会在每部设备上保留你的车手名称与存档，且不会收集电子邮件。在此登录即可查看账号内容，或删除账号。",
+      "privacy": "账号储存的内容请见<link>隐私权页面</link>。"
+    },
+    "signedOut": {
+      "titlePage": "登录",
+      "title": "账号",
+      "description": "登录后，即可在每部设备上保留你的车手名称与存档。不会收集电子邮件。",
+      "codeLabel": "使用另一部设备的代码",
+      "codeHint": "在已登录的设备上选择「显示代码」，再于此输入",
+      "enterCode": "输入代码",
+      "signInWith": "登录方式",
+      "oauthHint": "会开启对方的登录页面，完成后返回此处",
+      "passkeyHint": "可使用此设备、手机或安全密钥上的通行密钥",
+      "passkey": "通行密钥",
+      "createLabel": "以通行密钥建立账号",
+      "createHint": "不需要其他登录方式",
+      "create": "建立",
+      "needsBrowserCode": "{providers} 登录需要使用浏览器。请前往 librecorsa.org/account 登录，选择「显示代码」，再于此输入。",
+      "needsBrowser": "{providers} 登录需要使用浏览器。"
+    },
+    "signedIn": {
+      "yourAccount": "你的账号",
+      "signedInWith": "已通过 {ways} 登录",
+      "combineLabel": "待合并的存档",
+      "combineHint": "此设备与账号都已有存档",
+      "choose": "选择",
+      "save": "存档",
+      "syncing": "正在同步",
+      "synced": "{ago}已同步",
+      "cloudWritten": "云端存档于{ago}写入",
+      "notSynced": "尚未同步",
+      "syncNow": "立即同步",
+      "signOut": "退出登录",
+      "signOutHint": "此设备会保留自己的存档。再次登录后，会继续以你的名称发布单圈",
+      "lastWay": "无法移除最后一种登录方式。如要移除，请改为删除账号。"
+    },
+    "names": {
+      "title": "车手名称",
+      "description": "此账号下的每部设备都能以这些名称发布单圈。只要账号存在，名称就一直属于你。",
+      "lastLap": "上次单圈：{ago}",
+      "noLaps": "尚无单圈纪录",
+      "none": "尚无车手名称。你首次发布单圈所用的名称会加入此账号。",
+      "elsewhere": "{count, plural, other {{names} 属于另一个账号。}}如要合并两者，请在下方新增该账号的登录方式。"
+    },
+    "ways": {
+      "title": "登录方式",
+      "description": "只会保存账号在各平台的 ID，不含电子邮件、使用者名称或头像。",
+      "added": "新增于 {date}",
+      "addedUsed": "新增于 {date}，{ago}使用",
+      "notAdded": "未新增",
+      "remove": "移除",
+      "add": "新增",
+      "passkeyName": "通行密钥（新增于 {date}）",
+      "used": "{ago}使用",
+      "addPasskey": "新增通行密钥",
+      "addPasskeyHint": "以此设备的屏幕锁定、手机或安全密钥登录",
+      "combinePasskey": "与已有通行密钥的账号合并",
+      "combinePasskeyHint": "其车手名称、设备与存档会并入此账号",
+      "usePasskey": "使用通行密钥",
+      "desktopOthers": "其他登录方式可在浏览器前往 librecorsa.org/account 新增。"
+    },
+    "devices": {
+      "title": "设备",
+      "description": "已登录此账号的浏览器与应用程序。",
+      "thisBrowser": "此浏览器",
+      "notJoined": "尚未加入的设备",
+      "thisDevice": "此设备",
+      "seen": "登录于 {date}，最后上线：{ago}",
+      "signOut": "退出登录"
+    },
+    "keys": {
+      "title": "车手密钥",
+      "description": "每部设备都以自己的车手密钥签署单圈。此处的每把密钥都能以账号的名称发布单圈。",
+      "fallback": "车手密钥 {id}",
+      "added": "新增于 {date}",
+      "addedLap": "新增于 {date}，上次单圈：{ago}",
+      "none": "尚无车手密钥。设备加入账号时会一并加入其密钥。"
+    },
+    "remove": {
+      "identityTitle": "要移除 {provider} 登录吗？",
+      "identityBody": "{provider} 将无法再登录此账号，之后可以重新新增。",
+      "passkeyTitle": "要移除此通行密钥吗？",
+      "passkeyBody": "它将无法再登录此账号。你也可以从保存它的设备或密码管理器中删除。",
+      "keyTitle": "要移除此车手密钥吗？",
+      "keyBody": "来自 {label} 的单圈将不再以账号的名称发布。已在圈速榜上的单圈会保留。",
+      "confirm": "移除"
+    },
+    "delete": {
+      "title": "删除账号",
+      "label": "删除此账号",
+      "hint": "会删除其登录方式与云端存档，你可选择是否保留单圈",
+      "button": "删除",
+      "question": "要删除此账号吗？",
+      "confirm": "删除账号",
+      "body": "这会删除账号、其登录方式与云端存档。此设备上储存的内容会保留。",
+      "lapsGo": "你的车手名称会连同单圈、赛事结果与徽章一并从圈速榜移除，任何人都可以取用。",
+      "lapsStay": "你的车手名称与单圈会保留在圈速榜上。没有账号的名称，在六个月没有新单圈后便会释出。",
+      "tick": "同时从圈速榜移除我的单圈与赛事结果"
+    },
+    "join": {
+      "notNow": "稍后再说",
+      "join": "加入",
+      "joining": "正在加入…此设备的存档正与账号同步，可能需要一点时间。",
+      "body": "此设备的车手名称与存档会成为该账号的一部分。选择「稍后再说」会退出登录此设备。",
+      "codeBody": "此设备的车手名称与存档会成为该账号的一部分。"
+    },
+    "firstSync": {
+      "title": "要合并两份存档吗？",
+      "combine": "合并",
+      "useCloud": "使用云端存档",
+      "keepLocal": "保留此设备的存档",
+      "notNow": "稍后再说",
+      "intro": "此设备与账号都已有存档。",
+      "thisDevice": "此设备",
+      "cloud": "云端存档",
+      "bestLaps": "{count, plural, other {<n>#</n> 笔最佳单圈}}",
+      "setups": "{count, plural, other {<n>#</n> 组已存调校}}",
+      "races": "{count, plural, other {<n>#</n> 场赛事}}",
+      "savedAgoOn": "{ago}储存于 {device}",
+      "savedAgo": "{ago}储存",
+      "savedOn": "储存于 {device}",
+      "combineExplain": "<b>合并。</b>两份都保留。同一项目两边都有变更时，以较新的为准。",
+      "cloudExplain": "<b>使用云端存档。</b>此设备改用账号的设置、调校与赛事纪录，原有内容会被取代。",
+      "localExplain": "<b>保留此设备的存档。</b>账号改用此设备的设置、调校与赛事纪录，其他设备会在下次启动时取得。",
+      "bestLapsKept": "两边的最佳单圈一律保留。"
+    },
+    "code": {
+      "title": "使用另一部设备的代码",
+      "how": "在已登录的设备上，开启「设置」，再选「个人数据与数据」，然后选「账号」，并选择「显示代码」。",
+      "label": "代码",
+      "continue": "继续",
+      "format": "代码由 8 个字母和数字组成，例如 ABCD-EFGH"
+    },
+    "showCode": {
+      "label": "为另一部设备显示代码",
+      "hint": "让另一部设备（例如桌面应用程序）登录此账号",
+      "hide": "隐藏",
+      "new": "新代码",
+      "show": "显示代码",
+      "aria": "代码 {code}",
+      "left": "{minutes, plural, =0 {剩不到一分钟，仅能使用一次。} other {剩 # 分钟，仅能使用一次。}}",
+      "expired": "此代码已失效。请选择「新代码」重新取得。",
+      "how": "在另一部设备上，开启「设置」，再选「个人数据与数据」，然后选「账号」。选择「使用另一部设备的代码」并输入此代码。"
+    }
+  }
+}

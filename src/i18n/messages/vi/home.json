@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "Các đường đua và xe của LibreCorsa, trong đó có RISE Motordrome cùng các mẫu thử LC26 và LC25, chỉ được cung cấp trên librecorsa.org: bản sao của kho mã không chứa chúng.",
+    "read": "Chơi game tại <site>librecorsa.org</site>. Để phát triển, <code>npm run dev</code> chạy RISE Motordrome, LC26 và LC25 với các tệp tải về từ đó; README có thêm thông tin."
+  },
+  "notice": {
+    "back": "Về trang chủ",
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "body": "Không có nội dung tại địa chỉ này. Liên kết có thể đã cũ hoặc bị nhập sai."
+    },
+    "error": {
+      "title": "Đã xảy ra sự cố",
+      "body": "Trang này đã dừng do gặp lỗi."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "Trang chủ",
+      "circuits": "Đường đua",
+      "cars": "Xe",
+      "laps": "Thành tích vòng",
+      "whatsNew": "Có gì mới",
+      "download": "Tải xuống",
+      "about": "Giới thiệu"
+    },
+    "unread": "(có cập nhật chưa đọc)",
+    "sections": "Các mục",
+    "skip": "Chuyển đến nội dung chính",
+    "heading": "LibreCorsa: game mô phỏng đua xe miễn phí, mã nguồn mở ngay trên trình duyệt",
+    "drive": "Lái xe",
+    "prompts": {
+      "move": "Di chuyển",
+      "select": "Chọn",
+      "back": "Quay lại",
+      "switchSection": "Chuyển mục",
+      "page": "Trang thành tích vòng",
+      "drive": "Lái xe"
+    },
+    "length": "{distance} {unit}, {turns, plural, other {# khúc cua}}",
+    "classYear": "{class}, {year}",
+    "footer": "{venue}, {car}",
+    "driveTile": {
+      "label": "Lái xe: {venue}, {layout}, trên chiếc {car}",
+      "title": "Lái xe",
+      "detail": "{venue}, {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "Đổi đường đua: {venue}, {layout}",
+      "more": "Đổi đường đua",
+      "map": "Bản đồ {venue}, {layout}",
+      "onLine": "trên đường chạy lý tưởng"
+    },
+    "carTile": {
+      "label": "Đổi xe: {car}",
+      "more": "Đổi xe"
+    },
+    "includedWithPermission": "Được đưa vào với sự cho phép của {author}",
+    "press": {
+      "title": "Báo chí & truyền thông",
+      "label": "Báo chí & truyền thông: {count, plural, other {{n} bài viết và video}}, cùng bộ tài liệu báo chí",
+      "count": "{count, plural, other {{n} bài viết & video}}",
+      "onPlatform": "{outlet} trên {platform}",
+      "more": "Bài đưa tin và bộ tài liệu báo chí"
+    },
+    "careerTile": {
+      "title": "Sự nghiệp",
+      "hint": "Leo từ đua câu lạc bộ lên Grand Prix",
+      "label": "Sự nghiệp: mở game ở chế độ sự nghiệp, từ đua câu lạc bộ đến Grand Prix"
+    },
+    "donateTile": {
+      "title": "Ủng hộ",
+      "hint": "Giữ LibreCorsa miễn phí và máy chủ luôn chạy",
+      "label": "Ủng hộ: ủng hộ LibreCorsa qua biểu mẫu Buy Me a Coffee, mở ngay trên trang này"
+    },
+    "whatsNew": {
+      "intro": "Ghi chú bản vá và các cập nhật gần đây.",
+      "commitLog": "Nhật ký commit trên GitHub",
+      "empty": "Chưa có ghi chú bản vá nào.",
+      "commits": "{count, plural, other {# commit}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "Xóa bộ lọc",
+    "venueFilters": {
+      "type": {
+        "label": "Loại",
+        "all": "Tất cả loại"
+      },
+      "country": {
+        "label": "Địa điểm",
+        "all": "Tất cả địa điểm"
+      },
+      "modder": {
+        "label": "Tác giả mod",
+        "all": "Tất cả tác giả mod"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "Hạng xe",
+        "all": "Tất cả hạng xe"
+      },
+      "physics": {
+        "label": "Vật lý",
+        "all": "Mọi mô hình vật lý"
+      },
+      "modder": {
+        "label": "Tác giả mod",
+        "all": "Tất cả tác giả mod"
+      }
+    },
+    "circuits": {
+      "filter": "Lọc đường đua",
+      "shown": "{shown} trên {total} đường đua",
+      "empty": "Không có đường đua nào khớp với bộ lọc này.",
+      "personalBest": "Kỷ lục cá nhân",
+      "oldPhysics": "Vật lý cũ",
+      "carOldPhysics": "{car} · Cũ"
+    },
+    "cars": {
+      "filter": "Lọc xe",
+      "shown": "{shown} trên {total} xe",
+      "empty": "Không có xe nào khớp với bộ lọc này."
+    },
+    "about": {
+      "lead": "Game mô phỏng đua xe trên trình duyệt miễn phí, mã nguồn mở.",
+      "addMod": "Đóng góp bản mod của bạn",
+      "addModText": "Bạn có bản mod xe hoặc đường đua muốn đưa vào LibreCorsa? Hãy gửi email cho tôi tại <mail>{email}</mail> kèm liên kết. Mọi tác giả mod đều được ghi tên trong game.",
+      "modders": "Các tác giả mod",
+      "moddersText": "Các đường đua và xe là công sức của họ. Phần Ghi công cho biết mỗi mẫu được đưa vào như thế nào: với sự cho phép của tác giả, theo giấy phép mà mẫu được phát hành kèm, hoặc không nêu giấy phép. Nếu bạn thích mẫu nào, bạn có thể cảm ơn trực tiếp tác giả.",
+      "contributors": "Người đóng góp mã nguồn",
+      "contributorsText": "Mã của họ là một phần của trò chơi. Xin cảm ơn.",
+      "links": {
+        "download": "Tải ứng dụng",
+        "press": "Toàn bộ bài đưa tin và bộ tài liệu báo chí",
+        "stats": "Thống kê công khai",
+        "docs": "Tài liệu",
+        "controls": "Điều khiển",
+        "faq": "Hỏi đáp",
+        "privacy": "Quyền riêng tư",
+        "terms": "Điều khoản",
+        "support": "Ủng hộ"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "Vật lý",
+        "text": "Mô phỏng 500 lần mỗi giây, có nhiệt độ lốp, khí động học chủ động và động cơ hybrid"
+      },
+      "racing": {
+        "label": "Chế độ đua",
+        "text": "Đua tính giờ, đua với AI, phòng chơi mạng và bảng xếp hạng vòng trực tuyến"
+      },
+      "controls": {
+        "label": "Điều khiển",
+        "text": "Bàn phím, tay cầm, cảm ứng hoặc vô lăng phản hồi lực"
+      },
+      "platforms": {
+        "label": "Nền tảng",
+        "text": "Mọi trình duyệt hiện đại: máy tính, điện thoại hoặc máy tính bảng"
+      },
+      "conditions": {
+        "label": "Điều kiện",
+        "text": "Tự do chọn thời tiết và thời gian trong ngày"
+      },
+      "price": {
+        "label": "Chi phí",
+        "text": "Miễn phí. Không cần tài khoản, không quảng cáo; ủng hộ hoàn toàn tự nguyện và không mở khóa tính năng nào"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "Đang tải thành tích vòng…",
+    "offline": "Bảng thành tích vòng hiện đang ngoại tuyến.",
+    "unreachable": "Không thể kết nối bảng xếp hạng. Đang thử lại…"
+  },
+  "boards": {
+    "board": "Bảng xếp hạng",
+    "allLaps": "Tất cả vòng",
+    "challenge": "Thử thách tuần",
+    "timeTrials": "Đua tính giờ",
+    "hallOfFame": "Đại sảnh Danh vọng",
+    "lapTimesTitle": "Thành tích vòng",
+    "challengeTitle": "Thử thách tuần",
+    "timeTrialsTitle": "Đua tính giờ",
+    "week": "Tuần",
+    "trialPicker": "Đua tính giờ",
+    "thisWeek": "Tuần này · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "Còn {timeLeft}",
+    "permanent": "Thiết lập cố định",
+    "ran": "Diễn ra {dates}",
+    "rules": "Quy tắc",
+    "emptyThisWeek": "Chưa có thành tích nào trong tuần này.",
+    "emptyPermanent": "Chưa có thành tích nào.",
+    "emptyPastWeek": "Không có thành tích nào được ghi nhận cho tuần này."
+  },
+  "layoutPicker": {
+    "chosen": "Bố cục {venue}: {layout} ({index} trên {count})",
+    "closed": "{venue}: {count, plural, other {# bố cục}}",
+    "count": "{count, plural, other {# bố cục}}",
+    "list": "Các bố cục {venue}"
+  },
+  "liveryPicker": {
+    "custom": "Sơn tùy chỉnh",
+    "chosen": "Màu sơn {car}: {livery} ({index} trên {count})",
+    "chosenCustom": "Màu sơn {car}: Sơn tùy chỉnh ({count, plural, other {# mẫu có sẵn}})",
+    "closed": "{car}: {count, plural, other {# màu sơn}}",
+    "count": "{count, plural, other {# màu sơn}}",
+    "list": "Các màu sơn {car}"
+  },
+  "downloads": {
+    "introApps": "Ứng dụng máy tính cho Windows, macOS và Linux hỗ trợ chơi ngoại tuyến lẫn cài mod, cùng một ứng dụng cho Android. Khi trực tuyến, cả hai đều chạy bản trực tiếp nên bản cập nhật đến ngay mà không cần cài lại.",
+    "directLink": "Liên kết trực tiếp",
+    "platforms": "Nền tảng",
+    "installed": "Đã cài đặt",
+    "comingSoon": "Sắp ra mắt",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}, {size})",
+    "detailSized": "{detail}, {size}",
+    "installCommand": "Lệnh cài đặt trên {platform}",
+    "allReleases": "Tất cả bản phát hành trên GitHub",
+    "signingPolicy": "Chính sách ký mã số",
+    "appGuide": "Hướng dẫn ứng dụng"
+  }
+}

@@ -1,0 +1,1614 @@
+{
+  "screen": {
+    "title": "Einstellungen",
+    "dialogLabel": "Einstellungen",
+    "detailLabel": "Wie viele Einstellungen angezeigt werden",
+    "simple": "Einfach",
+    "advanced": "Erweitert",
+    "close": "Schließen",
+    "categoriesLabel": "Einstellungskategorien",
+    "sectionsLabel": "Bereiche von {category}",
+    "paneLabel": "{category}: {tab}",
+    "noAdvancedHere": "Hier keine erweiterten Einstellungen",
+    "moreInAdvanced": "Mehr Einstellungen unter Erweitert",
+    "steeringInAdvanced": "Lenkhilfe ist unter Erweitert",
+    "categories": {
+      "driving": "Fahren",
+      "controls": "Steuerung",
+      "ffb": "Force Feedback",
+      "display": "Anzeige",
+      "audio": "Audio",
+      "profile": "Profil"
+    },
+    "tabs": {
+      "driving": {
+        "assists": "Fahrhilfen",
+        "steering": "Lenkhilfe"
+      },
+      "controls": {
+        "device": "Gerät",
+        "keyboard": "Tastatur",
+        "controller": "Controller",
+        "wheel": "Lenkrad",
+        "touch": "Touch"
+      },
+      "ffb": {
+        "main": "Force Feedback"
+      },
+      "display": {
+        "graphics": "Grafik",
+        "hud": "HUD",
+        "camera": "Kamera",
+        "interface": "Oberfläche",
+        "screens": "Bildschirme"
+      },
+      "audio": {
+        "main": "Audio"
+      },
+      "profile": {
+        "driver": "Fahrer",
+        "account": "Konto",
+        "data": "Daten"
+      }
+    },
+    "prompts": {
+      "move": "Bewegen",
+      "change": "Ändern",
+      "tabs": "Tabs",
+      "resetRow": "Zeile zurücksetzen",
+      "showAdvanced": "Erweitert zeigen",
+      "showSimple": "Einfach zeigen",
+      "back": "Zurück"
+    }
+  },
+  "field": {
+    "resetRow": "{setting} auf Standard zurücksetzen",
+    "reset": "Zurücksetzen",
+    "resetTitle": "{card} zurücksetzen?",
+    "resetConfirm": "Zurücksetzen",
+    "resetBody": "Setzt {what} auf Standard zurück.",
+    "resetBodyDefault": "Setzt diese Einstellungen auf Standard zurück.",
+    "showAdvanced": "Erweitert zeigen"
+  },
+  "values": {
+    "off": "Aus",
+    "linear": "Linear",
+    "progressive": "Progressiv {value}",
+    "aggressive": "Aggressiv {value}",
+    "raw": "Roh",
+    "fullLock": "{value}, voller Einschlag"
+  },
+  "off": {
+    "triggerPedals": "Benötigt Trigger-Pedale",
+    "touchScreen": "Benötigt einen Touchscreen",
+    "mouseSteer": "Benötigt Mauslenkung",
+    "mousePedals": "Benötigt Mauspedale"
+  },
+  "rows": {
+    "assistLevel": {
+      "label": "Fahrhilfen-Stufe",
+      "options": {
+        "beginner": "Anfänger",
+        "intermediate": "Fortgeschritten",
+        "sim": "Sim"
+      },
+      "details": {
+        "beginner": "Volle TC & volles ABS, Ideallinie, Lenkhilfe",
+        "intermediate": "TC & ABS, Ideallinie",
+        "sim": "Keine Ideallinie; TC und ABS wo verbaut"
+      }
+    },
+    "assistPreset": {
+      "label": "Traktionskontrolle & ABS",
+      "options": {
+        "pro": "Wie verbaut",
+        "semi_pro": "TC + ABS",
+        "assisted": "Voll"
+      }
+    },
+    "racingLine": {
+      "label": "Ideallinie",
+      "hint": "Taste {key}",
+      "roomHeld": {
+        "off": "Für alle aus: vom Host des Raums festgelegt",
+        "zones": "Nur Bremszonen: vom Host des Raums festgelegt"
+      }
+    },
+    "racingLineShows": {
+      "label": "Linie zeigt",
+      "hint": "Nur Bremszonen: nur wo du lupfst und bremst, jeweils mit kurzem Vorlauf",
+      "options": {
+        "full": "Ganze Linie",
+        "zones": "Bremszonen"
+      }
+    },
+    "racingLineFollowsGrip": {
+      "label": "Bremspunkte folgen dem Grip",
+      "hint": "Linie, Zielgeschwindigkeit und Bremshinweis richten sich nach dem Grip, den du gerade hast: früher bei Nässe, mit abgefahrenen oder kalten Reifen und mit mehr Sprit. Auto und KI bleiben unverändert"
+    },
+    "racingLineLength": {
+      "label": "Länge voraus",
+      "hint": "Eine kürzere Linie zeichnet weniger",
+      "options": {
+        "short": "Kurz",
+        "medium": "Mittel",
+        "long": "Lang",
+        "lap": "Ganze Runde"
+      }
+    },
+    "racingLineOpacity": {
+      "label": "Deckkraft"
+    },
+    "racingLineColour": {
+      "label": "Farbe",
+      "hint": "Eine Farbe: heller, wo du lupfst und bremst",
+      "options": {
+        "braking": "Grün, Gelb, Rot",
+        "single": "Eine Farbe"
+      }
+    },
+    "racingLineShape": {
+      "label": "Form",
+      "options": {
+        "dashes": "Striche",
+        "chevrons": "Winkel",
+        "ribbon": "Band"
+      }
+    },
+    "racingLineWarning": {
+      "label": "Bremswarnung",
+      "hint": "Wie früh die Linie vor einem Bremspunkt gelb wird; die Bremspunkte bleiben, wo sie sind",
+      "options": {
+        "early": "Früh",
+        "normal": "Normal",
+        "late": "Spät"
+      }
+    },
+    "trackEdges": {
+      "label": "Streckenrandlinien",
+      "hint": "Dünne Linien an beiden Rändern der Fahrbahn, kurz voraus. In der Boxengasse nur mit eingeschalteter Boxen-Leitlinie"
+    },
+    "trackEdgeColour": {
+      "label": "Farbe der Randlinien",
+      "options": {
+        "white": "Weiß",
+        "braking": "Bremsfarbe"
+      }
+    },
+    "pitGuide": {
+      "label": "Boxen-Leitlinie",
+      "hint": "Sobald du auf der Seite „Box“ „Diese Runde an die Box“ wählst, führt dich eine Linie von der Ideallinie an deinen Boxenplatz"
+    },
+    "autoGearbox": {
+      "label": "Automatikgetriebe",
+      "hint": "Manuelle Tasten: {up} / {down}"
+    },
+    "autoOvertake": {
+      "label": "Automatisches Überholen",
+      "hint": "F1 2026: nutzt ein freigeschaltetes Überholen auf den Geraden, mit weniger Leistung als ein Druck auf {key}"
+    },
+    "autoClutch": {
+      "label": "Auto-Kupplung",
+      "hint": "Kuppelt für dich, so geht der Motor nie aus · Aus: manuelle Kupplung. Ältere Rennautos mit Kupplungspedal würgen ab, sobald du mit eingelegtem Gang ohne Kupplung anhältst",
+      "off": {
+        "gearbox": "Benötigt Schaltgetriebe",
+        "wheel": "Kupplung belegen unter Steuerung > Lenkrad",
+        "controller": "Kupplung belegen unter Steuerung > Controller",
+        "touch": "Mit Touch-Steuerung nicht verfügbar",
+        "keyboard": "Kupplung belegen unter Steuerung > Tastatur"
+      },
+      "overridden": {
+        "gearbox": "Vorübergehend überschrieben (benötigt Schaltgetriebe); zum Wiederherstellen des Standards einschalten",
+        "wheel": "Vorübergehend überschrieben (Kupplung belegen unter Steuerung > Lenkrad); zum Wiederherstellen des Standards einschalten",
+        "controller": "Vorübergehend überschrieben (Kupplung belegen unter Steuerung > Controller); zum Wiederherstellen des Standards einschalten",
+        "touch": "Vorübergehend überschrieben (mit Touch-Steuerung nicht verfügbar); zum Wiederherstellen des Standards einschalten",
+        "keyboard": "Vorübergehend überschrieben (Kupplung belegen unter Steuerung > Tastatur); zum Wiederherstellen des Standards einschalten"
+      }
+    },
+    "gamepadAssist": {
+      "label": "Controller-Lenkhilfe",
+      "hint": "Begrenzt den Einschlag auf den Grip der Vorderreifen und fängt Rutscher ab"
+    },
+    "exitAssist": {
+      "label": "Gashilfe",
+      "hint": "Dosiert Gas bei Heckschlupf (Tastatur, TC aus)"
+    },
+    "brakeAssist": {
+      "label": "Bremshilfe",
+      "hint": "Dosiert die Bremse beim Blockieren (Tastatur, ABS aus)"
+    },
+    "realism": {
+      "label": "Simulationsrealismus"
+    },
+    "launch": {
+      "label": "Startmethode"
+    },
+    "ghost": {
+      "label": "Ghost der besten Runde"
+    },
+    "steeringPreset": {
+      "label": "Voreinstellung",
+      "custom": "Benutzerdefiniert",
+      "options": {
+        "custom": "Benutzerdefiniert"
+      }
+    },
+    "pedalAssistStrength": {
+      "label": "Stärke der Pedalhilfe",
+      "hint": "Wie früh und wie weit Gas- und Bremshilfe die Tasten zurücknehmen"
+    },
+    "mouseSteer": {
+      "label": "Mauslenkung",
+      "hint": "Taste {key}"
+    },
+    "mouseSteerTravel": {
+      "label": "Lenkweg",
+      "hint": "Abstand zur Mitte, bei dem voll eingeschlagen ist. Niedriger ist empfindlicher"
+    },
+    "mousePedals": {
+      "label": "Mauspedale",
+      "hint": "Über der Bildschirmmitte Gas, darunter Bremse",
+      "buttonsHint": "Linke Taste Gas, rechte Taste Bremse",
+      "options": {
+        "height": "Maushöhe",
+        "buttons": "Tasten"
+      }
+    },
+    "mouseButtonShift": {
+      "label": "Schalten mit Maustasten",
+      "hint": "Linke Taste schaltet runter, rechte hoch"
+    },
+    "mousePedalTravel": {
+      "label": "Pedalweg",
+      "hint": "Abstand zur Mitte, bei dem das Pedal voll durchgedrückt ist"
+    },
+    "mousePedalDeadzone": {
+      "label": "Totzone in der Mitte",
+      "hint": "So nah an der Mitte wird kein Pedal gedrückt"
+    },
+    "mousePedalInvert": {
+      "label": "Pedale umkehren",
+      "hint": "Unten Gas, oben Bremse"
+    },
+    "throttleRiseS": {
+      "label": "Gasanstieg"
+    },
+    "brakeRiseS": {
+      "label": "Bremsanstieg"
+    },
+    "steerRiseS": {
+      "label": "Lenkglättung",
+      "hint": "Niedriger ist direkter"
+    },
+    "steerReturnS": {
+      "label": "Lenkrückstellung"
+    },
+    "steerSensitivity": {
+      "label": "Lenkempfindlichkeit",
+      "hint": "Niedriger lenkt beim Antippen einer Taste sanfter ein"
+    },
+    "halfThrottle": {
+      "label": "Halbgas"
+    },
+    "halfBrake": {
+      "label": "Halbe Bremse"
+    },
+    "rumble": {
+      "label": "Vibration"
+    },
+    "steeringRate": {
+      "label": "Lenkgeschwindigkeit"
+    },
+    "deadzone": {
+      "label": "Innere Totzone"
+    },
+    "outerDeadzone": {
+      "label": "Äußere Totzone"
+    },
+    "linearity": {
+      "label": "Stick-Linearität",
+      "hint": "Über 1 wird die Mitte weicher"
+    },
+    "throttleGamma": {
+      "label": "Gaskurve",
+      "hint": "Über 1 werden kleine Eingaben weicher"
+    },
+    "brakeGamma": {
+      "label": "Bremskurve",
+      "hint": "Über 1 wird leichtes Bremsen weicher"
+    },
+    "stickPedalDeadzone": {
+      "label": "Totzone der Pedal-Sticks",
+      "off": "Benötigt Stick-Pedale"
+    },
+    "triggerRumble": {
+      "label": "Trigger-Vibration",
+      "hint": "Schlupf-, ABS- und Wheelspin-Feedback in den Triggern"
+    },
+    "triggerSlipAlwaysOn": {
+      "label": "Trigger-Schlupf bei ABS/TC an",
+      "off": "Benötigt Trigger-Vibration"
+    },
+    "freeLook": {
+      "label": "Umsehen mit rechtem Stick",
+      "hint": "Dreht deinen Kopf in den Innenansichten; loslassen, um nach vorn zu sehen",
+      "offStickPedals": "Der rechte Stick bedient die Pedale",
+      "offSteerStick": "Der rechte Stick lenkt"
+    },
+    "freeLookRange": {
+      "label": "Blickweite",
+      "off": "Benötigt Umsehen mit rechtem Stick"
+    },
+    "freeLookInvertY": {
+      "label": "Blick hoch/runter umkehren"
+    },
+    "steerStick": {
+      "label": "Lenken mit",
+      "hintRight": "Umsehen mit dem rechten Stick ist aus, solange er lenkt",
+      "hintRightPedals": "Die Stick-Pedale wurden auf den linken Stick verschoben. Umsehen mit dem rechten Stick ist aus, solange er lenkt",
+      "hintPhoneTilt": "Smartphone-Neigung ist an, beide Sticks sind frei für Pedale",
+      "options": {
+        "left": "Linker Stick",
+        "right": "Rechter Stick"
+      }
+    },
+    "steerDeadzone": {
+      "label": "Mitten-Totzone"
+    },
+    "steerSmoothingS": {
+      "label": "Eingabefilter"
+    },
+    "wheelBrakeGamma": {
+      "label": "Bremskurve",
+      "hint": "1,0 für Load Cell · 1,3 bis 1,6 für Potentiometer"
+    },
+    "touchMode": {
+      "label": "Touch-Steuerung",
+      "options": {
+        "auto": "Auto",
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "touchLayout": {
+      "label": "Touch-Stil",
+      "hint": "Analoge Schieberegler oder digitale Tasten",
+      "off": "Touch-Steuerung ist aus",
+      "options": {
+        "sliders": "Schieberegler",
+        "wheel": "Lenkrad",
+        "buttons": "Tasten"
+      }
+    },
+    "touchPreset": {
+      "label": "Steuerungsstil",
+      "options": {
+        "tiltAuto": "Neigung, Auto-Pedale",
+        "tilt": "Neigung und Pedale",
+        "sliders": "Schieberegler",
+        "wheel": "Lenkrad",
+        "buttons": "Tasten"
+      },
+      "details": {
+        "tiltAuto": "Neigen zum Lenken. Das Auto gibt selbst Gas und bremst vor Kurven; tippe auf die Bremse, um stärker zu bremsen",
+        "tilt": "Neigen zum Lenken, mit Brems- und Gaspedal",
+        "sliders": "Ziehen zum Lenken, mit Brems- und Gaspedal",
+        "wheel": "Bildschirm-Lenkrad drehen, mit Brems- und Gaspedal",
+        "buttons": "Tasten für links, rechts, Bremse und Gas, mit Lenkhilfe"
+      }
+    },
+    "touchAutoThrottle": {
+      "label": "Auto-Gas",
+      "hint": "Das Auto gibt von selbst Gas. Jedes Bremsen nimmt das Gas weg"
+    },
+    "touchAutoBrake": {
+      "label": "Auto-Bremse",
+      "hint": "Das Auto bremst vor Kurven von selbst. Niedrig bremst leicht und spät, Hoch bremst vollständig",
+      "options": {
+        "off": "Aus",
+        "low": "Niedrig",
+        "high": "Hoch"
+      }
+    },
+    "tiltSteer": {
+      "label": "Neigen zum Lenken"
+    },
+    "tiltRangeDeg": {
+      "label": "Neigungsbereich",
+      "hint": "Wie weit du den Bildschirm je Seite für vollen Einschlag neigst",
+      "off": "Benötigt Neigen zum Lenken"
+    },
+    "tiltLinearity": {
+      "label": "Neigungskurve",
+      "hint": "Höhere Werte machen die Lenkung um die Mitte feiner und behalten den vollen Einschlag am Ende deines Neigungsbereichs bei"
+    },
+    "tiltDeadZoneDeg": {
+      "label": "Neigungs-Totzone",
+      "hint": "Wie weit du neigst, bevor das Auto lenkt. Verringere den Wert, wenn kleine Neigungen nichts bewirken."
+    },
+    "tiltInvert": {
+      "label": "Neigung umkehren",
+      "hint": "Vertauscht links und rechts"
+    },
+    "phoneTilt": {
+      "label": "Mit Smartphone-Neigung lenken",
+      "hint": "Für ein Smartphone in einem Controller wie Razer Kishi oder Backbone: Neige den Controller zum Lenken. Pedale und Tasten bleiben am Controller, der linke Stick lenkt nicht mehr"
+    },
+    "touchSteerSensitivity": {
+      "label": "Lenkempfindlichkeit",
+      "hint": "Höhere Werte erreichen den vollen Einschlag mit weniger Daumenweg auf dem Schieberegler oder Lenkrad",
+      "offTilt": "Schalte „Neigen zum Lenken“ aus, um die Touch-Lenkung anzupassen",
+      "offButtons": "Gilt für den Stil „Schieberegler“ oder „Lenkrad“"
+    },
+    "touchSize": {
+      "label": "Größe",
+      "hint": "Pedale, Lenkung und Fahrtasten zusammen"
+    },
+    "touchInset": {
+      "label": "Abstand zum Rand",
+      "hint": "Rückt die Steuerung von den Seiten nach innen"
+    },
+    "touchLift": {
+      "label": "Höhe",
+      "hint": "Hebt die Steuerung auf dem Bildschirm an"
+    },
+    "touchOpacity": {
+      "label": "Deckkraft",
+      "hint": "Niedrigere Werte lassen mehr von der Strecke durch die Steuerung sehen. Sie funktioniert unverändert weiter"
+    },
+    "ffbEnabled": {
+      "label": "Force Feedback"
+    },
+    "ffbGain": {
+      "label": "Stärke",
+      "hintPerCar": "Überschrieben durch Stärke pro Auto ({gain}) unten",
+      "hintOwn": "Du bearbeitest die eigene Stärke für {car}, festgelegt über die Kraftanzeige. Global: {global}"
+    },
+    "ffbDamping": {
+      "label": "Dämpfung"
+    },
+    "ffbKerb": {
+      "label": "Kerb-Vibration"
+    },
+    "ffbAbs": {
+      "label": "ABS-Vibration"
+    },
+    "ffbSlip": {
+      "label": "Schlupf-Vibration",
+      "hint": "Nur WebHID"
+    },
+    "ffbShift": {
+      "label": "Schaltwarnung",
+      "hint": "Nur WebHID"
+    },
+    "ffbCurve": {
+      "label": "Kraftkurve",
+      "hint": "+ gibt kleinen Kräften mehr Gewicht, das Lenkrad fühlt sich um die Mitte schwerer an · − hält sie leicht und spart den Kraftbereich des Lenkrads für große Lasten auf"
+    },
+    "ffbMinForce": {
+      "label": "Mindestkraft",
+      "hint": "Beseitigt die Totzone in der Mitte",
+      "hintPerCar": "Überschrieben durch Mindestkraft pro Auto",
+      "hintOwn": "Du bearbeitest die eigene Mindestkraft für {car}. Global: {global}"
+    },
+    "ffbFilterS": {
+      "label": "Glättung"
+    },
+    "ffbDownforceComp": {
+      "label": "Abtriebskompensation",
+      "hint": "Verringert Aero-Clipping bei hohem Tempo"
+    },
+    "ffbFriction": {
+      "label": "Reibung",
+      "hint": "Hardware-Lenkradeffekt"
+    },
+    "ffbInertia": {
+      "label": "Trägheit",
+      "hint": "Hardware-Lenkradeffekt"
+    },
+    "ffbCollisionGuard": {
+      "label": "Kollisionsschutz",
+      "hint": "Begrenzt Kraftspitzen bei Einschlägen"
+    },
+    "revLeds": {
+      "label": "Drehzahllichter"
+    },
+    "quality": {
+      "label": "Qualität",
+      "options": {
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "high": "Hoch",
+        "ultra": "Ultra (Beta)"
+      },
+      "details": {
+        "low": "Keine Schatten oder Bloom, niedrigere Auflösung",
+        "medium": "Schatten, kein Bloom",
+        "mediumTouch": "Schatten, kein Bloom oder MSAA",
+        "high": "Alle Effekte",
+        "highTouch": "Alle Effekte außer MSAA",
+        "ultra": "Die Effekte von Hoch über WebGPU"
+      },
+      "weakHigh": "Dieser Grafikchip schafft Hoch nur langsam: Niedrig passt zu ihm.",
+      "weakUltra": "Dieser Grafikchip schafft Ultra nur langsam: Niedrig passt zu ihm.",
+      "softwareSlow": "Die Grafikbeschleunigung ist aus, daher läuft das langsam: Niedrig passt."
+    },
+    "sharpLow": {
+      "label": "Scharf Niedrig",
+      "hint": "Rendert Niedrig in Auflösung „Mittel“",
+      "hintAuto": "Rendert Niedrig in Auflösung „Mittel“; die automatische Qualität kann dies abschalten",
+      "off": "Qualität muss auf Niedrig stehen"
+    },
+    "upscale": {
+      "label": "Upscaling",
+      "hint": "Zeichnet weniger Pixel und baut die Details über mehrere Frames auf",
+      "options": {
+        "native": "Nativ",
+        "quality": "Qualität",
+        "balanced": "Ausgewogen",
+        "performance": "Leistung"
+      }
+    },
+    "renderScale": {
+      "label": "Renderauflösung"
+    },
+    "sharpen": {
+      "label": "Schärfen",
+      "hint": "Schärft Kanten und Asphalt nach dem Skalieren"
+    },
+    "fpsCap": {
+      "label": "Bildrate",
+      "hint": "Unbegrenzt folgt der Bildwiederholrate deines Bildschirms. 30 fps verringert die Wärmeentwicklung am Handy",
+      "options": {
+        "full": "Unbegrenzt",
+        "fps": "{fps} fps"
+      }
+    },
+    "autoQuality": {
+      "label": "Automatische Qualität",
+      "hint": "Senkt die Grafik bei Einbrüchen, nie über deine Wahl",
+      "hintLowered": "Heruntergeregelt: {what}"
+    },
+    "autoQualityMinScale": {
+      "label": "Niedrigste Auflösung",
+      "hint": "Die automatische Qualität senkt die Renderauflösung nie darunter",
+      "hintLow": "Auflösung bleibt; Niedrig hat keine Effekte zum Abschalten",
+      "hintEffects": "Auflösung bleibt; nur Effekte werden zurückgestuft",
+      "off": "Benötigt automatische Qualität"
+    },
+    "driverBody": {
+      "label": "Fahrerkörper",
+      "hint": "In den Ansichten aus dem Auto. Von außen, im Replay und im Trackside-TV ist der Fahrer immer zu sehen."
+    },
+    "carMirrors": {
+      "label": "Spiegel",
+      "hint": "Die eigenen Spiegel des Autos. Aus zeichnet sie als einfaches Glas und spart einen Renderdurchgang, was auf Smartphones hilft. Der HUD-Spiegel hat eine eigene Einstellung"
+    },
+    "hudScale": {
+      "label": "Größe"
+    },
+    "deltaBar": {
+      "label": "Delta-Balken"
+    },
+    "lapSummary": {
+      "label": "Rundenübersicht"
+    },
+    "virtualMirror": {
+      "label": "Spiegel",
+      "hint": "Auto: wird angezeigt, wenn andere Autos unterwegs sind (Rennen, Online-Räume), in den Ansichten, in denen die Spiegel deines Autos nicht zu sehen sind, und während eines Rennens in den Verfolgeransichten.",
+      "options": {
+        "auto": "Auto",
+        "always": "Immer",
+        "off": "Aus"
+      }
+    },
+    "radar": {
+      "label": "Näherungsradar"
+    },
+    "showPlayerNames": {
+      "label": "Spielernamen"
+    },
+    "preRaceShow": {
+      "label": "Karriere-Vorprogramm",
+      "hint": "Vor jedem Karrierelauf: Strecke, Wetter, Reifen und Startaufstellung mit Musik. Space überspringt, Enter startet."
+    },
+    "fullPodium": {
+      "label": "Vollbild-Podium",
+      "hint": "Nach einem KI-Rennen: die ersten drei auf dem Podium, die Top Ten und die schnellste Runde, vor dem Ergebnis. Jede Taste schließt es."
+    },
+    "raceEventCards": {
+      "label": "Renn-Ereigniskarten",
+      "hint": "In KI-Rennen: eine Fahrerkarte, wenn ein Auto gewinnt, die Führung übernimmt, die schnellste Runde fährt, an die Box kommt oder ausscheidet, und ein Balken zu einem engen Duell mit Prognose."
+    },
+    "noticeSize": {
+      "label": "Rennhinweise",
+      "hint": "Kompakt zeigt Hinweise zu Streckenlimits, Flaggen und Strafen als eine schmale Zeile ohne Detailzeile an.",
+      "options": {
+        "full": "Vollständig",
+        "compact": "Kompakt"
+      }
+    },
+    "raceMessages": {
+      "label": "Rennmeldungen",
+      "hint": "Nur Strafen blendet Hinweise zu gelben und grünen Flaggen, „Strecke frei“ sowie den Hinweis beim Verlassen der Strecke aus. Strafen, Verwarnungen, blaue Flaggen und Disqualifikationen werden immer angezeigt.",
+      "options": {
+        "all": "Alle",
+        "penalties": "Nur Strafen"
+      }
+    },
+    "boardWidget": {
+      "label": "Bestenliste",
+      "options": {
+        "lapEnd": "Am Rundenende",
+        "open": "Offen",
+        "closed": "Geschlossen"
+      }
+    },
+    "engineeringTelemetry": {
+      "label": "Fahrwerks- & Aero-Telemetrie",
+      "hint": "Live: Grip je Rad, Anschlagpuffer-Weg, Fahrhöhe, Aero-Balance und Differenzialsperre"
+    },
+    "inputTrace": {
+      "label": "Eingabeverlauf"
+    },
+    "towerGaps": {
+      "label": "Abstände im Zeitenturm",
+      "options": {
+        "interval": "Intervall",
+        "leader": "Zum Führenden"
+      }
+    },
+    "mapMode": {
+      "label": "Kartenmodus",
+      "options": {
+        "full": "Ganze Runde",
+        "local": "Gezoomt"
+      }
+    },
+    "splitGaps": {
+      "label": "Zwischenabstände"
+    },
+    "mfdAutoCollapse": {
+      "label": "MFD automatisch einklappen"
+    },
+    "camera": {
+      "label": "Standardansicht",
+      "hint": "Taste {key}"
+    },
+    "cockpitFovDeg": {
+      "label": "Sichtfeld",
+      "hintCarOwn": "Standard des jeweiligen Autos",
+      "hintCarDefault": "Standard des Autos: {degrees}°",
+      "valueCar": "{value}° (Auto)",
+      "offTrueFov": "Durch Echtes Sichtfeld unter Bildschirme festgelegt"
+    },
+    "headMovement": {
+      "label": "Kopfbewegung",
+      "options": {
+        "natural": "Natürlich",
+        "static": "Fixiert"
+      }
+    },
+    "wheelScreen": {
+      "label": "Lenkradbildschirm",
+      "hint": "Die Seite auf dem Lenkrad des LC26 und LC25",
+      "options": {
+        "standard": "Standard",
+        "blue": "Blau"
+      },
+      "offCar": "Nur LC26 und LC25",
+      "offCopy": "Nur auf librecorsa.org und in der App"
+    },
+    "helmetCam": {
+      "label": "Helmkamera",
+      "hint": "Der Kopf bewegt sich beim Bremsen, in Kurven und über Bodenwellen; in offenen Cockpits wackelt er bei Tempo zusätzlich. Kann Übelkeit auslösen",
+      "offLocked": "Benötigt Kopfbewegung „Natürlich“"
+    },
+    "helmetCamStrength": {
+      "label": "Stärke der Helmkamera",
+      "off": "Benötigt Helmkamera"
+    },
+    "language": {
+      "label": "Sprache",
+      "options": {
+        "auto": "Automatisch"
+      },
+      "details": {
+        "auto": "Sprache deines Browsers"
+      }
+    },
+    "speedUnit": {
+      "label": "Geschwindigkeit"
+    },
+    "temperatureUnit": {
+      "label": "Temperatur"
+    },
+    "pressureUnit": {
+      "label": "Reifendruck"
+    },
+    "uiScale": {
+      "label": "Größe der Oberfläche"
+    },
+    "palette": {
+      "label": "Palette für Farbenblindheit",
+      "options": {
+        "standard": "Standard",
+        "protan": "Rotschwäche",
+        "deutan": "Grünschwäche",
+        "tritan": "Blauschwäche"
+      },
+      "details": {
+        "protan": "Protanopie und Protanomalie",
+        "deutan": "Deuteranopie und Deuteranomalie",
+        "tritan": "Tritanopie und Tritanomalie"
+      }
+    },
+    "volume": {
+      "label": "Gesamtlautstärke"
+    },
+    "kerbs": {
+      "label": "Kerbs"
+    },
+    "muted": {
+      "label": "Stumm",
+      "hint": "Taste {key}"
+    },
+    "drsBeep": {
+      "label": "DRS-Pieptöne"
+    },
+    "drsCloseBeep": {
+      "label": "DRS-Schließton"
+    },
+    "shiftBeep": {
+      "label": "Schaltton"
+    },
+    "spotter": {
+      "label": "Spotter",
+      "hint": "Eine Stimme meldet Autos neben dir (auf Englisch): car left, car right, three wide, clear",
+      "off": "Spotter ist aus"
+    },
+    "spotterVolume": {
+      "label": "Spotter-Lautstärke"
+    },
+    "spotterVoice": {
+      "label": "Spotter-Stimme"
+    },
+    "spotterRadio": {
+      "label": "Funk-Klang",
+      "hint": "Der Spotter klingt wie Teamfunk, mit einem Klicken vor jeder Durchsage"
+    },
+    "musicOn": {
+      "label": "Musik"
+    },
+    "menuMusic": {
+      "label": "Menümusik"
+    },
+    "raceMusicOn": {
+      "label": "Musik beim Fahren"
+    },
+    "raceMusic": {
+      "label": "Rennmusik",
+      "hint": "Titel überspringen: {key}",
+      "off": "Musik beim Fahren ist aus"
+    },
+    "replayMusic": {
+      "label": "Musik bei Ergebnis & Replay"
+    },
+    "uiSound": {
+      "label": "Menü-Sounds",
+      "hint": "Leise Klänge beim Navigieren durch die Menüs. Nie während der Fahrt.",
+      "off": "Menü-Sounds sind aus"
+    },
+    "uiSoundSet": {
+      "label": "Sound-Set",
+      "options": {
+        "felt": "Sanftes Klavier",
+        "desk": "Schreibtisch",
+        "marimba": "Marimba",
+        "synth": "Synth"
+      },
+      "details": {
+        "felt": "Ein echtes Klavier, sanft gespielt",
+        "desk": "Tippen, Klicken und Schalter, keine Töne",
+        "marimba": "Eine echte Marimba mit weichen Schlägeln",
+        "synth": "Sanfte Glasglocken, vom Spiel selbst erzeugt"
+      }
+    },
+    "uiSoundVolume": {
+      "label": "Menü-Lautstärke"
+    },
+    "autoUpload": {
+      "label": "Bestzeiten automatisch hochladen"
+    },
+    "anonymousUsage": {
+      "label": "Anonyme Nutzungsstatistiken teilen",
+      "hint": "Zählt Strecken, Fahrzeuge, Fahrzeit und geöffnete Tabs nur in Gesamtsummen. Kein Name, Konto oder keine ID wird gesendet."
+    },
+    "telemetryOut": {
+      "label": "UDP-Telemetrie",
+      "hint": "Sendet Live-Telemetrie an lokale Bridge (Dashboards, Bass Shaker)"
+    },
+    "practiceDamage": {
+      "label": "Schaden im Training",
+      "hints": {
+        "off": "Kein Schaden im Training oder Zeitfahren",
+        "reduced": "Halber Schaden; ein zerstörtes Auto startet repariert in eine fliegende Runde",
+        "full": "Rennschaden; ein zerstörtes Auto startet repariert in eine fliegende Runde"
+      }
+    },
+    "screensMode": {
+      "label": "Bildschirme",
+      "hint": "Drei Bildschirme nebeneinander zeigen jeweils eine eigene Ansicht, mit Menüs und HUD in der Mitte. Erweitere das Spiel über alle drei mit NVIDIA Surround oder AMD Eyefinity.",
+      "options": {
+        "single": "Einer",
+        "triple": "Drei"
+      }
+    },
+    "screenSize": {
+      "label": "Bildschirmgröße",
+      "hint": "Die Bilddiagonale eines Bildschirms, wie beim Kauf angegeben",
+      "value": "{value} Zoll"
+    },
+    "screenDistance": {
+      "label": "Abstand zum Bildschirm",
+      "hint": "Von deinen Augen geradeaus bis zum mittleren Bildschirm"
+    },
+    "screenBezel": {
+      "label": "Rahmen",
+      "hint": "Der Rahmen eines Bildschirms neben dem Bild. 0, wenn Surround oder Eyefinity die Rahmen schon korrigiert, unter 0 für Streifen, die sie verdecken"
+    },
+    "sideAngle": {
+      "label": "Winkel der Seitenbildschirme",
+      "hint": "Wie weit die Seitenbildschirme gegenüber dem mittleren eingedreht sind. Bei {degrees}° zeigt ihre Mitte direkt auf deine Augen",
+      "valueFacing": "{value}° (auf dich gerichtet)"
+    },
+    "eyeHeight": {
+      "label": "Augenhöhe",
+      "hint": "Deine Augen über (+) oder unter (−) der Bildschirmmitte"
+    },
+    "trueFov": {
+      "label": "Echtes Sichtfeld",
+      "hint": "Die Fahreransichten zeigen genau den Ausschnitt deiner Bildschirme von deinem Sitzplatz aus. Aus: das Sichtfeld unter Kamera"
+    },
+    "sideScale": {
+      "label": "Auflösung der Seitenbildschirme",
+      "hint": "Weniger Details auf den Seitenbildschirmen, wo deine Augen weniger davon wahrnehmen, für mehr Bilder pro Sekunde"
+    },
+    "screens": {
+      "tripleOnly": "Nur mit drei Bildschirmen"
+    },
+    "speedFov": {
+      "label": "Sichtfeld bei Tempo",
+      "hint": "Weitet die Sicht mit steigendem Tempo, bei Höchstgeschwindigkeit um bis zu {degrees}°."
+    },
+    "speedVignette": {
+      "label": "Vignette bei Tempo",
+      "hint": "Dunkelt die Bildecken bei hohem Tempo ab."
+    },
+    "radialBlur": {
+      "label": "Radiale Unschärfe",
+      "hint": "Verwischt die Bildränder bei hohem Tempo von der Mitte nach außen."
+    },
+    "cameraShake": {
+      "label": "Kamerawackeln",
+      "hint": "Fügt Wackeln durch Tempo, Randsteine und Bodenwellen zur Eigenbewegung des Autos hinzu."
+    },
+    "cameraFeelOutside": {
+      "label": "Auch Verfolgerkameras",
+      "hint": "Auch in den Verfolgerkameras verwenden. Sonst nur in den Ansichten am Auto."
+    },
+    "roadDetailBlur": {
+      "label": "Unschärfe der Straßendetails",
+      "hint": "Macht die feine Körnung der Straße bei Tempo in Fahrtrichtung weicher, damit sie nicht rückwärts zu gleiten scheint."
+    },
+    "displayTimePose": {
+      "label": "Anzeigezeit vorhersagen",
+      "hint": "Zeichnet die Autos dort, wo sie sind, wenn das Bild den Bildschirm erreicht. Nur die Darstellung: Fahren und Rundenzeiten ändern sich nicht."
+    },
+    "lowLatencyCanvas": {
+      "label": "Canvas mit niedriger Latenz",
+      "hint": "Schickt Bilder in Chrome früher an den Bildschirm. Kann zu Tearing führen. Wirkt ab dem Laden der nächsten Strecke.",
+      "offUltra": "Auf Ultra nicht verfügbar"
+    },
+    "maxVisibleCars": {
+      "label": "Max. sichtbare Autos",
+      "hint": "Nur die Autos nächst der Kamera werden gezeichnet. Die anderen fahren weiter, und die Autos um dich herum werden immer gezeichnet. Weniger hilft langsameren Geräten bei großen Rennen.",
+      "options": {
+        "autoAll": "Auto (alle)",
+        "autoCount": "Auto ({count})",
+        "all": "Alle",
+        "count": "{count} Autos"
+      }
+    },
+    "gamepadEvents": {
+      "label": "Controller-Eingabeereignisse",
+      "hint": "Liest Controller über Chromes Eingabeereignisse, wo vorhanden (hinter einem Flag oder Test). Gleiche Werte, manchmal aktueller."
+    },
+    "showFps": {
+      "label": "Bildratenanzeige",
+      "hint": "Bilder pro Sekunde oben rechts während der Fahrt"
+    },
+    "gtLike": {
+      "order": {
+        "label": "Reihenfolge",
+        "hint": "Deine Position und die Autos um dich herum, mit jedem Abstand, einem Balken für seine Größe und einem Pfeil, ob er seit der letzten Runde kleiner oder größer wurde. Online die Verbindung jedes Fahrers."
+      },
+      "timer": {
+        "label": "Rundentimer"
+      },
+      "chimes": {
+        "label": "Töne bei Bestsektoren",
+        "hint": "Ein kurzer Ton bei deinem besten Sektor oder deiner besten Runde, ein hellerer bei der Bestzeit der Session."
+      },
+      "map": {
+        "label": "Streckenkarte"
+      },
+      "lapList": {
+        "label": "Rundenliste"
+      },
+      "cluster": {
+        "label": "Tempo und Drehzahl"
+      },
+      "revCounter": {
+        "label": "Drehzahlmesser",
+        "hint": "Auto gibt Straßenautos und Klassikern ein rundes Instrument und Rennwagen eine digitale Leiste.",
+        "options": {
+          "auto": "Auto",
+          "digital": "Digital",
+          "analog": "Analog"
+        }
+      },
+      "pedals": {
+        "label": "Pedalbalken"
+      },
+      "tyres": {
+        "label": "Reifen",
+        "hint": "Temperatur und Verschleiß der inneren, mittleren und äußeren Lauffläche jedes Reifens."
+      },
+      "tyrePressure": {
+        "label": "Reifendrücke"
+      },
+      "damage": {
+        "label": "Schaden",
+        "options": {
+          "auto": "Bei Schaden",
+          "always": "Immer",
+          "off": "Aus"
+        }
+      },
+      "aids": {
+        "label": "Fahrhilfe-Leuchten",
+        "hint": "ABS, Traktionskontrolle, Lenkhilfe, Boxenlimiter, Licht und Warnungen: gedimmt wenn aus, hell wenn an, kräftig, während sie eingreifen."
+      },
+      "blindSpot": {
+        "label": "Toter-Winkel-Bögen",
+        "hint": "Ein Bogen am Bildschirmrand, solange ein Auto neben dir fährt, umso voller, je mehr es sich überlappt. Aus: Stattdessen erscheint das Näherungsradar."
+      },
+      "mfdRadar": {
+        "label": "Radarseite im MFD"
+      },
+      "overtake": {
+        "label": "Überholkarte",
+        "hint": "Nachdem du im Rennen ein Auto überholt hast: sein Bild, Modell und Fahrer für ein paar Sekunden."
+      },
+      "startCamera": {
+        "label": "Startkamera",
+        "hint": "Offline eine Kamera um dein Auto, während das Feld auf einen stehenden Start wartet. Sie gibt vor den Ampeln an dich zurück."
+      },
+      "countdown": {
+        "label": "Start-Countdown"
+      },
+      "countdownBeeps": {
+        "label": "Countdown-Töne"
+      },
+      "pitPanel": {
+        "label": "Boxengassen-Anzeige",
+        "hint": "In der Boxengasse: der Limiter, dein Tempo gegenüber dem Limit, der Weg zu deiner Box und der geplante Stopp."
+      },
+      "session": {
+        "label": "Session-Info",
+        "hint": "Die Session-Uhr, die Tageszeit und das Wetter."
+      },
+      "brakeCue": {
+        "label": "Bremshinweis",
+        "hint": "„Bremse“ blinkt vor jedem Bremspunkt."
+      }
+    },
+    "gtSim": {
+      "timing": {
+        "label": "Zeitentafel",
+        "hint": "Position, laufende Runde mit Delta, beste, letzte und prognostizierte Runde."
+      },
+      "session": {
+        "label": "Sessionleiste",
+        "hint": "Runde oder Restzeit, Session und Tageszeit."
+      },
+      "banner": {
+        "label": "Rennmeldungen",
+        "hint": "Flaggen, Strafen, Streckenbegrenzung und Boxenrufe unter der Sessionleiste. Aus zeigt sie wie die anderen Layouts, den Boxenstopp ebenso."
+      },
+      "relative": {
+        "label": "Relativ-Liste",
+        "hint": "Nur in Rennen."
+      },
+      "list": {
+        "label": "Liste zeigt",
+        "hint": "Relativ: die Autos, die dir auf der Strecke am nächsten sind. Wertung: der Führende und die Plätze um deinen.",
+        "keyHint": "{key} wechselt sie während der Fahrt.",
+        "options": {
+          "relative": "Relativ",
+          "standings": "Wertung"
+        }
+      },
+      "radar": {
+        "label": "Radar",
+        "hint": "Braucht auch das Näherungsradar."
+      },
+      "radarSize": {
+        "label": "Radargröße",
+        "hint": "Die HUD-Größe skaliert es mit; auf kleinen Bildschirmen wird es begrenzt, wo es die anderen Anzeigen berühren würde.",
+        "options": {
+          "small": "Klein",
+          "medium": "Mittel",
+          "large": "Groß"
+        }
+      },
+      "cluster": {
+        "label": "Instrumente",
+        "hint": "Gang, Drehzahl, Tempo, Tank, Pedale, Fahrhilfen und Batterie."
+      },
+      "tyres": {
+        "label": "Reifen",
+        "hint": "Laufflächentemperaturen, Bremsen, Drücke und Verschleiß."
+      },
+      "damage": {
+        "label": "Schaden",
+        "hint": "Erscheint, sobald etwas kaputt ist."
+      },
+      "pit": {
+        "label": "Boxengassen-Anzeige",
+        "hint": "Nur in der Boxengasse."
+      }
+    },
+    "tinyPedal": {
+      "list": {
+        "label": "Rennliste",
+        "hint": "Zeigt Autos um dich herum auf der Strecke (Relativ), die Rennreihenfolge (Wertung), beides übereinander oder keines.",
+        "options": {
+          "relative": "Relativ",
+          "standings": "Wertung",
+          "both": "Beides",
+          "off": "Aus"
+        }
+      },
+      "radarSize": {
+        "label": "Radargröße",
+        "hint": "Durchmesser des konzentrischen TinyPedal-Näherungsradars in der Bildschirmmitte.",
+        "options": {
+          "small": "Klein",
+          "medium": "Mittel",
+          "large": "Groß"
+        }
+      },
+      "session": {
+        "label": "Sessionleiste",
+        "hint": "Session-Modus, Uhr, Rundenzahl, Position und Streckenlimit-Verstöße."
+      },
+      "timing": {
+        "label": "Trainingszeiten & Sektoren",
+        "hint": "Session-, beste, letzte und aktuelle Rundenzeit, Sektorzeiten und Rundenverlauf."
+      },
+      "deltabest": {
+        "label": "Deltabest-Leiste",
+        "hint": "Live-Deltabalken und geschätzte Rundenzeit."
+      },
+      "flag": {
+        "label": "Flaggenleiste",
+        "hint": "Boxenlimiter, Flaggen, VSC, wenig Kraftstoff und Ziel-Hinweise."
+      },
+      "gear": {
+        "label": "Gang, Tempo & Drehzahl-Leiste",
+        "hint": "Gang, Tempo, Schaltwarnung, Drehzahl- und Batteriebalken."
+      },
+      "rpmLed": {
+        "label": "Drehzahl-Schalt-LEDs",
+        "hint": "Schaltlichtleiste über Gang und Pedalen."
+      },
+      "trailing": {
+        "label": "Telemetrie-Verlaufsgrafik",
+        "hint": "Live-5-Sekunden-Spur für Pedale, FFB, Radblockieren und Schlupf."
+      },
+      "pedal": {
+        "label": "Pedal- & FFB-Balken",
+        "hint": "FFB-, Kupplungs-, Brems- und Gasbalken mit Roh- und gefilterten Werten."
+      },
+      "steeringWheel": {
+        "label": "Lenkrad",
+        "hint": "Drehendes Lenkrad neben den Pedalen."
+      },
+      "onboard": {
+        "label": "Bordelektronik",
+        "hint": "TC, ABS, Bremsbalance, Verlagerung, Motor-Map, ERS und aktive Aerodynamik."
+      },
+      "fuel": {
+        "label": "Kraftstoffrechner",
+        "hint": "Restkraftstoff, Verbrauch pro Runde, geschätzte Runden und Boxen-Reserve."
+      },
+      "tyreTemp": {
+        "label": "Reifentemperaturen (I/M/A)",
+        "hint": "Innere, mittlere und äußere Reifentemperaturen mit Mischung."
+      },
+      "tyreWear": {
+        "label": "Reifenverschleiß",
+        "hint": "Restprofil für jedes Rad."
+      },
+      "brakeTemp": {
+        "label": "Bremstemperaturen",
+        "hint": "Bremsscheibentemperaturen für jedes Rad."
+      },
+      "trackMap": {
+        "label": "Streckenkarte",
+        "hint": "Streckenkarte mit Startlinie, deinem Auto, dem Führenden und überrundeten Autos."
+      },
+      "weather": {
+        "label": "Wetterleiste",
+        "hint": "Luft- und Streckentemperatur, Regen, Nässe, Uhr und Scheinwerfer."
+      },
+      "radar": {
+        "label": "Näherungsradar",
+        "hint": "Autos in der Nähe und Warnungen bei Überlappung Seite an Seite."
+      },
+      "damage": {
+        "label": "Schadensdiagramm",
+        "hint": "Karosserie, Aufhängung und Reifenschäden (nur bei Schaden sichtbar)."
+      },
+      "frictionCircle": {
+        "label": "Kamm’scher Kreis & G-Kraft",
+        "hint": "G-Kraft-Diagramm mit Spitzen-Grip sowie Live-Quer- und Längs-G."
+      },
+      "tyrePressure": {
+        "label": "Reifendrücke",
+        "hint": "Live-Reifendrücke und Abweichung vom Zielwert."
+      },
+      "brakePressure": {
+        "label": "Bremsdruck",
+        "hint": "Bremsdruck pro Rad mit ABS-Entlastung."
+      },
+      "electricMotor": {
+        "label": "Elektromotor & Batterie",
+        "hint": "Batterieladung, Motor-Einsatz und Rekuperation, Gesamtleistung und ERS-Modus."
+      },
+      "steeringMeter": {
+        "label": "Lenkwinkelanzeige",
+        "hint": "Lenkbalken mit Vorderradwinkel in Grad."
+      },
+      "wheelTelemetry": {
+        "label": "Radlast & Schlupf",
+        "hint": "Vertikaler Lastanteil und Schlupfwinkel pro Rad."
+      },
+      "suspension": {
+        "label": "Fahrhöhe & Rake",
+        "hint": "Fahrhöhe in Millimetern und aerodynamischer Rake."
+      },
+      "pitEstimate": {
+        "label": "Boxenstopp-Schätzung",
+        "hint": "Boxenruf, geschätzte Boxenstopp-Zeit und nächste Reifenmischung."
+      },
+      "navigation": {
+        "label": "Kurvennavigation",
+        "hint": "Aktueller Sektor, Kurvennummer und -name sowie Streckenneigung."
+      }
+    }
+  },
+  "driving": {
+    "drivingAids": "Fahrhilfen",
+    "lineOptions": "Optionen der Ideallinie",
+    "lineOptionsHide": "Optionen der Ideallinie ausblenden",
+    "pedalHelp": "Pedalhilfe",
+    "onTrack": "Auf der Strecke",
+    "keyboardSteering": "Tastaturlenkung",
+    "controllerSteering": "Controller-Lenkung"
+  },
+  "controls": {
+    "activeDevice": "Aktives Gerät",
+    "quickSetup": "Schnell-Setup",
+    "runSetupWizard": "Setup-Assistent starten",
+    "runSetup": "Setup starten",
+    "touch": "Touch",
+    "tilt": {
+      "title": "Neigungslenkung",
+      "resetWhat": "die Neigungslenkung",
+      "meter": "Lenkung",
+      "straight": "Geradeausstellung",
+      "hintAuto": "Halte den Bildschirm wie beim Fahren und tippe dann. Bis dahin gilt als geradeaus, wie du ihn beim Losfahren hältst",
+      "hintSaved": "Auf diesem Gerät gespeichert. Halte den Bildschirm wie beim Fahren und tippe, um sie zu ändern",
+      "recentre": "Neu zentrieren",
+      "allowMotion": "Tippe auf Neu zentrieren, um Bewegung zu erlauben",
+      "blocked": "Bewegungszugriff ist aus. Erlaube ihn für diese Seite in den Browser-Einstellungen",
+      "noSensor": "Kein Neigungssensor"
+    },
+    "touchPlacement": {
+      "title": "Größe und Position",
+      "resetWhat": "Größe und Position der Touch-Steuerung",
+      "preview": "Die Touch-Steuerung auf diesem Bildschirm",
+      "fits": "Auf diesen Bildschirm passt sie bis {size}",
+      "placed": "Bedienelemente, die du im Layout-Editor verschoben hast, bleiben, wo du sie hingesetzt hast. „Größe“, „Abstand zum Rand“ und „Höhe“ verschieben die übrigen.",
+      "edit": "Verschieben und Größe ändern",
+      "editHint": "Zieh Pedale, Lenkung und Fahrtasten direkt auf dem Bildschirm an jede beliebige Stelle.",
+      "editButton": "Layout bearbeiten"
+    },
+    "drivingHelp": {
+      "title": "Fahrhilfe",
+      "resetWhat": "die Fahrhilfe"
+    }
+  },
+  "display": {
+    "layout": {
+      "title": "Layout",
+      "resetWhat": "das HUD-Layout"
+    },
+    "placement": {
+      "title": "Größe und Position",
+      "resetWhat": "die HUD-Größe und die Positionen der Elemente dieses Layouts",
+      "edit": "Positionen der Elemente",
+      "editHint": "Verschiebe die Elemente dieses Layouts im laufenden HUD und ändere ihre Größe.",
+      "editButton": "Layout bearbeiten"
+    },
+    "graphics": {
+      "title": "Grafik",
+      "vr": "VR",
+      "vrOff": "Benötigt WebXR-Headset",
+      "experimental": "Experimentell",
+      "inVr": "In VR",
+      "enterVr": "VR starten",
+      "vrUltra": "VR läuft auf Hoch oder niedriger, nicht auf Ultra",
+      "ultraWaiting": "Ultra wartet auf den Wechsel",
+      "ultraWaitingHint": "Das Spiel zeichnet noch mit WebGL. „Jetzt wechseln“ startet diese Fahrt mit Ultra neu.",
+      "ultraWaitingLater": "Das Spiel zeichnet noch mit WebGL. Ultra startet, sobald du das Auto verlässt.",
+      "ultraLeaving": "Noch mit Ultra",
+      "ultraLeavingHint": "„Jetzt wechseln“ startet diese Fahrt mit WebGL neu.",
+      "ultraLeavingLater": "Die neue Stufe startet mit WebGL, sobald du das Auto verlässt.",
+      "switchNow": "Jetzt wechseln",
+      "ultraOnWebGL": "Ultra läuft als Hoch",
+      "ultraOnWebGLHint": "WebGPU ist in diesem Browser kürzlich fehlgeschlagen, daher zeichnet das Spiel mit WebGL.",
+      "tryAgain": "Erneut versuchen"
+    },
+    "hud": {
+      "title": "Was das HUD zeigt",
+      "gtLikeTitle": "GT-Like-Layout",
+      "gtLikeDescription": "Was das GT-Like-Layout zeigt. Jeder ausgeschaltete Teil fällt weg."
+    },
+    "camera": {
+      "title": "Kamera",
+      "freeCamera": "Freie Kamera",
+      "freeCameraHint": "Ziehen: umschauen · WASD: fliegen · Q/E: Höhe · Scrollen: Tempo · R: zurücksetzen",
+      "freeCameraUnbound": "Nicht belegt",
+      "tvCamera": "Trackside-TV",
+      "tvCameraUnbound": "Nicht belegt",
+      "adjustSeat": "Sitz anpassen",
+      "adjustSeatHint": "{key} oder {button} auf der Strecke halten",
+      "adjustSeatOff": "Beim Fahren verfügbar ({key} oder {button} halten)",
+      "adjust": "Anpassen",
+      "resetSeats": "Sitzpositionen zurücksetzen",
+      "resetSeatsOff": "Bereits Standard",
+      "resetSeatsButton": "Zurücksetzen",
+      "resetSeatsTitle": "Sitzpositionen zurücksetzen?",
+      "resetSeatsConfirm": "Alle zurücksetzen",
+      "resetSeatsBody": "Setzt Cockpit- und Armaturenbrett-Sitzversatz aller Autos zurück.",
+      "speedTitle": "Bei Tempo",
+      "speedDescription": "Effekte für die Ansichten am Auto. Bei 0 aus, nie in VR oder auf drei Bildschirmen.",
+      "speedOffTriple": "Auf drei Bildschirmen aus"
+    },
+    "interface": {
+      "language": "Sprache",
+      "units": "Einheiten",
+      "sizeColour": "Größe und Farbe"
+    },
+    "screens": {
+      "title": "Bildschirme",
+      "viewTitle": "Ansicht",
+      "diagramTitle": "Von oben gesehen",
+      "diagramLabel": "Deine Bildschirme von oben gesehen, mit dem Bildausschnitt jedes einzelnen",
+      "picture": "Ein Bildschirm: {width} × {height} cm",
+      "trueFov": "Echtes Sichtfeld: {degrees}°",
+      "total": "Über drei Bildschirme: {degrees}°",
+      "useFov": "{degrees}° nutzen",
+      "useFovHint": "Setzt Sichtfeld auf den Ausschnitt deines Bildschirms von deinem Sitzplatz aus",
+      "fovNow": "Aktuelles Sichtfeld: {degrees}°",
+      "notWide": "Dieses Fenster ist nicht drei Bildschirme breit. Erweitere das Spiel über alle drei (NVIDIA Surround oder AMD Eyefinity, dann Vollbild), damit jeder seine eigene Ansicht bekommt.",
+      "looksTriple": "Dieses Fenster wirkt wie drei Bildschirme nebeneinander. Wähle Drei, damit jeder Bildschirm seine eigene Ansicht bekommt."
+    },
+    "gtSim": {
+      "title": "ACC-Like-Elemente"
+    },
+    "tinyPedal": {
+      "title": "TinyPedal-Widgets",
+      "description": "Schalte jede zentrale TinyPedal-Leiste einzeln um oder wähle, wie Rennliste und Radar angezeigt werden.",
+      "extraTitle": "TinyPedal · Telemetrie & Fahrwerk",
+      "extraDescription": "Optionale Technik-Widgets für G-Kraft, Reifendrücke, Radlast, Fahrwerk, Hybridleistung und Boxenstopps."
+    }
+  },
+  "audio": {
+    "sound": "Sound",
+    "interfaceSound": "Menü-Sounds",
+    "music": "Musik",
+    "musicSource": "Die ganze Musik besteht aus gemeinfreien Klassikaufnahmen (CC0 oder Werke der US-Regierung), du kannst sie also in Streams und Videos anlassen. Automatische Urheberrechtsprüfungen können ein Stück trotzdem mit einer anderen Aufnahme desselben Werks verwechseln.",
+    "menuTracks": "Menütitel",
+    "raceTracks": "Renntitel",
+    "resultsTracks": "Titel für Ergebnis und Replay",
+    "cockpitCues": "Cockpit-Signale"
+  },
+  "profile": {
+    "driver": {
+      "title": "Fahrer",
+      "name": "Name",
+      "code": "Kürzel",
+      "colour": "Farbe",
+      "colourGroup": "Farbe",
+      "otherColour": "Andere Farbe",
+      "colours": {
+        "red": "Rot",
+        "teal": "Petrol",
+        "orange": "Orange",
+        "blue": "Blau",
+        "racingGreen": "Racing Green",
+        "navy": "Marineblau",
+        "silver": "Silber",
+        "lime": "Limette"
+      }
+    },
+    "stats": {
+      "title": "Statistik",
+      "note": "Alle Fahrten zusammengerechnet. Nur du siehst diese Werte.",
+      "timeDriven": "Fahrzeit",
+      "distance": "Distanz",
+      "races": "Rennen",
+      "wins": "Siege",
+      "podiums": "Podien",
+      "fastestLaps": "Schnellste Runden",
+      "averageFinish": "Ø Platzierung",
+      "retirements": "Ausfälle",
+      "mostDrivenCar": "Meistgefahrenes Auto",
+      "mostDrivenCircuit": "Meistgefahrene Strecke",
+      "none": "Noch nichts",
+      "hoursMinutes": "{hours} Std. {minutes} Min.",
+      "minutes": "{minutes} Min.",
+      "km": "{km} km"
+    },
+    "data": {
+      "driverKey": "Fahrerschlüssel",
+      "identityKey": "Identitätsschlüssel",
+      "identityKeyHint": "Signiert Online-Runden. Sichern, um ihn in einem anderen Browser zu nutzen",
+      "save": "Speichern",
+      "load": "Laden",
+      "privacy": "Datenschutz",
+      "telemetry": "Telemetrie",
+      "udpPort": "UDP-Port",
+      "udpPortField": "UDP-Port",
+      "portConflict": "Port {port} kollidiert mit {app} (Standard {defaultPort})",
+      "portOff": "Benötigt UDP-Telemetrie",
+      "reset": "Zurücksetzen",
+      "resetAll": "Alle Einstellungen zurücksetzen",
+      "resetAllHint": "Stellt Standard für Steuerung, Fahrhilfen, Anzeige und Audio wieder her",
+      "resetAllButton": "Zurücksetzen",
+      "resetAllTitle": "Alle Einstellungen zurücksetzen?",
+      "resetAllConfirm": "Alle zurücksetzen",
+      "resetAllBody": "Setzt alle Einstellungen, Belegungen und Kalibrierung auf Standard zurück. Profil, Setups und Rundenzeiten bleiben.",
+      "clear": "Gespeicherte Daten löschen",
+      "clearHint": "Löscht lokale Einstellungen, Fahrerschlüssel, Runden, Ghosts und Setups",
+      "clearButton": "Löschen",
+      "clearTitle": "Gespeicherte Daten löschen?",
+      "clearConfirm": "Alles löschen",
+      "clearBody": "Entfernt alle Einstellungen, den Fahrerschlüssel, Runden, Ghosts und Setups dauerhaft aus diesem Browser und lädt dann neu. Ein angemeldetes Gerät wird zuerst vom Konto abgemeldet; das Konto und sein Cloud-Spielstand bleiben bestehen.",
+      "steam": "Steam",
+      "steamLibrary": "Steam-Bibliothek",
+      "steamHint": "Fügt LibreCorsa deiner Steam-Bibliothek als Nicht-Steam-Spiel hinzu, mit Cover, Hintergrund, Logo und Symbol.",
+      "steamAdd": "Zu Steam hinzufügen",
+      "steamInLibrary": "LibreCorsa ist in deiner Steam-Bibliothek. „Bilder aktualisieren“ setzt Cover, Hintergrund, Logo und Symbol wieder ein.",
+      "steamUpdateArt": "Bilder aktualisieren",
+      "steamOtherCopy": "Deine Steam-Bibliothek enthält LibreCorsa aus einem anderen Ordner. „In Steam aktualisieren“ lässt den Eintrag hierher zeigen, mit seinen Bildern.",
+      "steamUpdateEntry": "In Steam aktualisieren",
+      "steamAdded": "Hinzugefügt. Starte Steam, um LibreCorsa in deiner Bibliothek zu finden.",
+      "steamUpdated": "In Steam aktualisiert, mit Bildern.",
+      "steamRunning": "Beende Steam zuerst vollständig und drücke dann erneut: Steam schreibt seine Bibliothek beim Beenden neu.",
+      "steamFailed": "LibreCorsa konnte nicht zu Steam hinzugefügt werden: {error}",
+      "steamMoveApp": "Verschiebe LibreCorsa zuerst in den Ordner „Programme“: Bis dahin startet macOS es aus einer Kopie, die wieder verschwindet.",
+      "identityKeyHintApp": "Signiert Online-Runden. Schon auf librecorsa.org gefahren? Wähle dort unter Daten Alles speichern und lade die Datei hier mit Laden",
+      "saveAllLabel": "Einstellungen und Fortschritt",
+      "saveAllHint": "Einstellungen, Setups, Lackierungen, Karrieren und Rennverlauf mit deinem Fahrerschlüssel in einer Datei. Laden öffnet sie in der Desktop-App oder einem anderen Browser",
+      "saveAll": "Alles speichern",
+      "loadAllTitle": "Diesen Spielstand laden?",
+      "loadAllConfirm": "Laden und neu starten",
+      "loadAllBody": "Ersetzt die Einstellungen, Setups, Lackierungen, Karrieren und den Rennverlauf hier durch die aus der Datei, dazu den Fahrerschlüssel, und startet das Spiel neu. Runden und Ghosts bleiben.",
+      "dataFolder": "Datenordner",
+      "dataFolderLabel": "Wo LibreCorsa seine Daten speichert",
+      "dataFolderHint": "{dir} ({size}). Deine Spielstände, Einstellungen sowie heruntergeladene Strecken und Autos liegen hier.",
+      "dataFolderOpen": "Öffnen",
+      "dataFolderChange": "Ändern",
+      "dataFolderFixed": "{dir}. Über --data beim Start von LibreCorsa festgelegt, ändere es also dort.",
+      "dataFolderLastError": "Die letzte Änderung hat nicht geklappt: {error}",
+      "dataFolderFailed": "Das hat nicht geklappt: {error}",
+      "dataFolderRestarting": "LibreCorsa schließt das Spiel jetzt, ändert den Ordner und öffnet das Spiel wieder. Das Verschieben vieler Daten kann einige Minuten dauern.",
+      "dataFolderProfileHint": "Dein Browser speichert die Spielstände in seinem eigenen Ordner, {dir}. Sie werden nicht mit dem Datenordner verschoben.",
+      "dataFolderPath": "Ordner",
+      "dataFolderPathHint": "Gib den vollständigen Pfad eines Ordners ein, zum Beispiel D:\\Games. Darin wird ein Ordner namens LibreCorsa erstellt.",
+      "dataFolderCheck": "Prüfen",
+      "dataFolderNew": "Neuer Datenordner",
+      "dataFolderMoveHint": "Beim Verschieben werden {size} dorthin kopiert und danach aus {dir} entfernt. Die Werkzeuge des Konverters werden beim nächsten Konvertieren erneut heruntergeladen.",
+      "dataFolderMove": "Meine Daten verschieben",
+      "dataFolderFresh": "Dort neu beginnen",
+      "dataFolderUseThere": "Daten dort verwenden",
+      "dataFolderCancel": "Abbrechen",
+      "dataProblemNotAbsolute": "Gib den vollständigen Pfad des Ordners an, zum Beispiel D:\\Games.",
+      "dataProblemSame": "Deine Daten liegen bereits in diesem Ordner.",
+      "dataProblemNested": "Wähle einen Ordner außerhalb des aktuellen Datenordners ({dir}).",
+      "dataProblemLauncher": "LibreCorsa oder das System nutzt diesen Ordner selbst. Wähle einen anderen.",
+      "dataProblemNotFolder": "Es gibt bereits eine Datei mit diesem Namen. Wähle einen anderen Ordner.",
+      "dataProblemNotWritable": "Ich kann nicht in diesen Ordner schreiben. Wähle einen anderen oder prüfe die Berechtigungen.",
+      "dataProblemHasData": "In diesem Ordner liegen bereits LibreCorsa-Daten. Verwende sie wie sie sind oder wähle einen leeren Ordner, um deine dorthin zu verschieben.",
+      "dataProblemNotEmpty": "In diesem Ordner liegen bereits Dateien. Deine Daten können nur in einen leeren oder neuen Ordner verschoben werden, aber du kannst dort neu beginnen.",
+      "dataProblemNoSpace": "Auf diesem Laufwerk sind {free} frei, deine Daten brauchen aber {need}."
+    }
+  },
+  "hudPicker": {
+    "label": "HUD-Layout",
+    "thirdParty": "Drittanbieter",
+    "thirdPartyNote": "Nachgebaut aus anderen Open-Source-HUD-Projekten, mit Nennung der Autoren.",
+    "touchNote": "Handys nutzen immer das Touch-HUD.",
+    "description": "{detail}. Von {author}",
+    "descriptionSite": "{detail}. Von {author} · {site}",
+    "sourceLink": "{layout}-Quelle, von {author} (öffnet in neuem Tab)",
+    "siteLink": "{site}, Seite von {author} (öffnet in neuem Tab)"
+  },
+  "account": {
+    "checking": "Dein Konto wird geprüft",
+    "unavailable": "Konten sind gerade nicht verfügbar. Versuch es später noch einmal.",
+    "deleted": "Das Konto wurde gelöscht.",
+    "deletedLaps": "Das Konto und seine Runden wurden gelöscht.",
+    "page": {
+      "intro": "Konten sind optional. Ein Konto bewahrt deine Fahrernamen und deinen Spielstand auf jedem Gerät auf, und es wird keine E-Mail-Adresse erfasst. Melde dich hier an, um zu sehen, was dein Konto enthält, oder um es zu löschen.",
+      "privacy": "Was ein Konto speichert, steht auf der <link>Datenschutzseite</link>."
+    },
+    "signedOut": {
+      "titlePage": "Anmelden",
+      "title": "Konto",
+      "description": "Melde dich an, um deine Fahrernamen und deinen Spielstand auf jedem Gerät zu behalten. Es wird keine E-Mail-Adresse erfasst.",
+      "codeLabel": "Code von einem anderen Gerät verwenden",
+      "codeHint": "Wähle auf einem angemeldeten Gerät „Code anzeigen“ und gib ihn hier ein",
+      "enterCode": "Code eingeben",
+      "signInWith": "Anmelden mit",
+      "oauthHint": "Öffnet die Anmeldeseite des Anbieters und kehrt dann hierher zurück",
+      "passkeyHint": "Ein Passkey auf diesem Gerät, einem Smartphone oder einem Sicherheitsschlüssel",
+      "passkey": "Passkey",
+      "createLabel": "Konto mit einem Passkey erstellen",
+      "createHint": "Keine andere Anmeldung nötig",
+      "create": "Erstellen",
+      "needsBrowserCode": "Die Anmeldung mit {providers} braucht einen Browser. Melde dich auf librecorsa.org/account an, wähle „Code anzeigen“ und gib ihn hier ein.",
+      "needsBrowser": "Die Anmeldung mit {providers} braucht einen Browser."
+    },
+    "signedIn": {
+      "yourAccount": "Dein Konto",
+      "signedInWith": "Angemeldet mit {ways}",
+      "combineLabel": "Spielstände zusammenführen",
+      "combineHint": "Dieses Gerät und das Konto haben beide einen Spielstand",
+      "choose": "Wählen",
+      "save": "Spielstand",
+      "syncing": "Synchronisierung läuft",
+      "synced": "Synchronisiert {ago}",
+      "cloudWritten": "Der Cloud-Spielstand wurde {ago} geschrieben",
+      "notSynced": "Noch nicht synchronisiert",
+      "syncNow": "Jetzt synchronisieren",
+      "signOut": "Abmelden",
+      "signOutHint": "Dieses Gerät behält seinen Spielstand. Es sendet Runden wieder unter deinen Namen, sobald du dich anmeldest",
+      "lastWay": "Die letzte Anmeldemöglichkeit kann nicht entfernt werden. Lösche stattdessen das Konto."
+    },
+    "names": {
+      "title": "Fahrernamen",
+      "description": "Jedes Gerät dieses Kontos kann Runden unter diesen Namen einreichen. Sie gehören dir, solange das Konto besteht.",
+      "lastLap": "Letzte Runde {ago}",
+      "noLaps": "Noch keine Runden",
+      "none": "Noch keine Fahrernamen. Der Name, unter dem du deine erste Runde einreichst, wird dem Konto zugeordnet.",
+      "elsewhere": "{count, plural, one {{names} gehört zu einem anderen Konto.} other {{names} gehören zu einem anderen Konto.}} Um die beiden zusammenzuführen, füge unten die Anmeldung dieses Kontos hinzu."
+    },
+    "ways": {
+      "title": "Anmeldemöglichkeiten",
+      "description": "Gespeichert wird nur die Konto-ID beim jeweiligen Anbieter: keine E-Mail-Adresse, kein Benutzername, kein Bild.",
+      "added": "Hinzugefügt am {date}",
+      "addedUsed": "Hinzugefügt am {date}, verwendet {ago}",
+      "notAdded": "Nicht hinzugefügt",
+      "remove": "Entfernen",
+      "add": "Hinzufügen",
+      "passkeyName": "Passkey vom {date}",
+      "used": "Verwendet {ago}",
+      "addPasskey": "Passkey hinzufügen",
+      "addPasskeyHint": "Anmeldung mit der Bildschirmsperre dieses Geräts, einem Smartphone oder einem Sicherheitsschlüssel",
+      "combinePasskey": "Mit einem Konto mit Passkey zusammenführen",
+      "combinePasskeyHint": "Dessen Namen, Geräte und Spielstand kommen zu diesem Konto",
+      "usePasskey": "Passkey nutzen",
+      "desktopOthers": "Weitere Anmeldungen kannst du auf librecorsa.org/account im Browser hinzufügen."
+    },
+    "devices": {
+      "title": "Geräte",
+      "description": "Die Browser und Apps, die bei diesem Konto angemeldet sind.",
+      "thisBrowser": "Dieser Browser",
+      "notJoined": "Ein Gerät, das noch nicht beigetreten ist",
+      "thisDevice": "Dieses Gerät",
+      "seen": "Angemeldet am {date}, zuletzt gesehen {ago}",
+      "signOut": "Abmelden"
+    },
+    "keys": {
+      "title": "Fahrerschlüssel",
+      "description": "Jedes Gerät signiert seine Runden mit einem eigenen Fahrerschlüssel. Jeder Schlüssel hier darf unter den Namen des Kontos einreichen.",
+      "fallback": "Fahrerschlüssel {id}",
+      "added": "Hinzugefügt am {date}",
+      "addedLap": "Hinzugefügt am {date}, letzte Runde {ago}",
+      "none": "Noch keine Fahrerschlüssel. Ein Gerät fügt seinen Schlüssel hinzu, wenn es dem Konto beitritt."
+    },
+    "remove": {
+      "identityTitle": "Anmeldung mit {provider} entfernen?",
+      "identityBody": "Mit {provider} kann man sich nicht mehr bei diesem Konto anmelden. Du kannst es später wieder hinzufügen.",
+      "passkeyTitle": "Diesen Passkey entfernen?",
+      "passkeyBody": "Er kann nicht mehr zur Anmeldung bei diesem Konto genutzt werden. Du kannst ihn auch auf dem Gerät oder im Passwortmanager löschen, der ihn speichert.",
+      "keyTitle": "Diesen Fahrerschlüssel entfernen?",
+      "keyBody": "Runden von {label} werden nicht mehr unter den Namen des Kontos eingereicht. Seine Runden, die schon in den Bestenlisten stehen, bleiben.",
+      "confirm": "Entfernen"
+    },
+    "delete": {
+      "title": "Konto löschen",
+      "label": "Dieses Konto löschen",
+      "hint": "Löscht Anmeldungen und Cloud-Spielstand. Du entscheidest, ob deine Runden bleiben",
+      "button": "Löschen",
+      "question": "Dieses Konto löschen?",
+      "confirm": "Konto löschen",
+      "body": "Das löscht das Konto, seine Anmeldungen und seinen Cloud-Spielstand. Was auf diesem Gerät gespeichert ist, bleibt.",
+      "lapsGo": "Deine Fahrernamen verschwinden mit ihren Runden, Rennergebnissen und Abzeichen aus den Bestenlisten und können von jedem übernommen werden.",
+      "lapsStay": "Deine Fahrernamen und Runden bleiben in den Bestenlisten. Ohne Konto verfällt ein Name nach sechs Monaten ohne Runde.",
+      "tick": "Auch meine Runden und Rennergebnisse aus den Bestenlisten entfernen"
+    },
+    "join": {
+      "notNow": "Nicht jetzt",
+      "join": "Beitreten",
+      "joining": "Beitritt läuft… Der Spielstand dieses Geräts wird mit dem Konto synchronisiert. Das kann einen Moment dauern.",
+      "body": "Die Fahrernamen und der Spielstand dieses Geräts werden Teil dieses Kontos. „Nicht jetzt“ meldet dieses Gerät ab.",
+      "codeBody": "Die Fahrernamen und der Spielstand dieses Geräts werden Teil dieses Kontos."
+    },
+    "firstSync": {
+      "title": "Beide Spielstände zusammenführen?",
+      "combine": "Zusammenführen",
+      "useCloud": "Cloud-Spielstand verwenden",
+      "keepLocal": "Spielstand dieses Geräts behalten",
+      "notNow": "Nicht jetzt",
+      "intro": "Dieses Gerät und das Konto haben beide einen Spielstand.",
+      "thisDevice": "Dieses Gerät",
+      "cloud": "Cloud-Spielstand",
+      "bestLaps": "{count, plural, one {<n>#</n> beste Runde} other {<n>#</n> beste Runden}}",
+      "setups": "{count, plural, one {<n>#</n> gespeichertes Setup} other {<n>#</n> gespeicherte Setups}}",
+      "races": "{count, plural, one {<n>#</n> Rennen} other {<n>#</n> Rennen}}",
+      "savedAgoOn": "Gespeichert {ago} auf {device}",
+      "savedAgo": "Gespeichert {ago}",
+      "savedOn": "Gespeichert auf {device}",
+      "combineExplain": "<b>Zusammenführen.</b> Behält beide. Wo beide dasselbe geändert haben, gewinnt die neuere Änderung.",
+      "cloudExplain": "<b>Cloud-Spielstand verwenden.</b> Dieses Gerät übernimmt Einstellungen, Setups und Rennverlauf des Kontos. Die eigenen werden ersetzt.",
+      "localExplain": "<b>Spielstand dieses Geräts behalten.</b> Das Konto übernimmt Einstellungen, Setups und Rennverlauf dieses Geräts. Andere Geräte erhalten sie beim nächsten Start.",
+      "bestLapsKept": "Die besten Runden aus beiden bleiben immer erhalten."
+    },
+    "code": {
+      "title": "Code von einem anderen Gerät verwenden",
+      "how": "Öffne auf einem angemeldeten Gerät Einstellungen, dann Profil, dann Konto und wähle „Code anzeigen“.",
+      "label": "Code",
+      "continue": "Weiter",
+      "format": "Ein Code besteht aus 8 Buchstaben und Ziffern, zum Beispiel ABCD-EFGH"
+    },
+    "showCode": {
+      "label": "Code für ein anderes Gerät anzeigen",
+      "hint": "Meldet ein anderes Gerät bei diesem Konto an, zum Beispiel die Desktop-App",
+      "hide": "Ausblenden",
+      "new": "Neuer Code",
+      "show": "Code anzeigen",
+      "aria": "Code {code}",
+      "left": "{minutes, plural, =0 {Weniger als eine Minute übrig. Er funktioniert einmal.} one {# Minute übrig. Er funktioniert einmal.} other {# Minuten übrig. Er funktioniert einmal.}}",
+      "expired": "Dieser Code ist abgelaufen. Wähle „Neuer Code“ für einen weiteren.",
+      "how": "Öffne auf dem anderen Gerät Einstellungen, dann Profil, dann Konto. Wähle „Code von einem anderen Gerät verwenden“ und gib diesen Code ein."
+    }
+  }
+}

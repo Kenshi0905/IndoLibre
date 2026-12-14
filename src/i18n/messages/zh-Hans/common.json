@@ -1,0 +1,181 @@
+{
+  "newTab": "（于新分页开启）",
+  "confirm": {
+    "cancel": "取消",
+    "busy": "请等待操作完成"
+  },
+  "toggle": {
+    "on": "开启",
+    "off": "关闭"
+  },
+  "disclosure": {
+    "more": "更多",
+    "less": "收起"
+  },
+  "select": {
+    "placeholder": "请选择",
+    "labelValue": "{label}：{value}"
+  },
+  "settingRow": {
+    "changed": "已变更自默认值",
+    "resetNamed": "将「{setting}」重设为默认值",
+    "resetThis": "将此设置重设为默认值",
+    "reset": "重设为默认值"
+  },
+  "mediaTile": {
+    "chosen": "已选择"
+  },
+  "keys": {
+    "up": "上方向键",
+    "down": "下方向键",
+    "left": "左方向键",
+    "right": "右方向键",
+    "wheelButton": "按键 {button}"
+  },
+  "pad": {
+    "namedButton": "{name} 按钮",
+    "shapeButton": "{shape, select, cross {交叉按钮} circle {圆圈按钮} square {方块按钮} other {三角按钮}}",
+    "faceButton": "{position, select, bottom {下方动作按钮} right {右侧动作按钮} left {左侧动作按钮} other {上方动作按钮}}",
+    "dpad": "方向键（D-pad）",
+    "dpadDirection": "{direction, select, up {方向键上} down {方向键下} left {方向键左} right {方向键右} horizontal {方向键左右} other {方向键上下}}",
+    "shoulder": "{button, select, lb {左肩键} rb {右肩键} lt {左扳机键} other {右扳机键}}（{name}）",
+    "touchpad": "触控板",
+    "stick": "{side, select, left {左类比摇杆} other {右类比摇杆}}",
+    "stickPress": "{side, select, left {按下左类比摇杆} other {按下右类比摇杆}}（{name}）",
+    "stickDirection": "{side, select, left {左类比摇杆} other {右类比摇杆}}{direction, select, up {向上} down {向下} left {向左} right {向右} horizontal {左右} other {上下}}"
+  },
+  "badges": {
+    "you": "你",
+    "ai": "AI",
+    "position": "第 {position} 名",
+    "qualityDescription": "：{description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, other {上升 # 位}}",
+    "placesLost": "{places, plural, other {下降 # 位}}",
+    "placesHeld": "名次不变",
+    "medal": "{place, select, 1 {金牌} 2 {银牌} other {铜牌}}",
+    "locked": "未解锁",
+    "medalLocked": "{place, select, 1 {金牌，未解锁} 2 {银牌，未解锁} other {铜牌，未解锁}}",
+    "achievementLocked": "<title></title><sr>，未解锁</sr>",
+    "fastestLap": "最快单圈",
+    "streakHistory": "最近 {total} 次中保持 {kept} 次",
+    "progress": "{done}/{total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {持平} faster {快 {seconds} 秒} other {慢 {seconds} 秒}}{best, select, yes {，最佳} other {}}",
+    "best": "最佳"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "通过维修区处罚",
+    "warning": "警告",
+    "trackLimits": "赛道边界 {strikes}/{of}",
+    "disqualified": "取消资格"
+  },
+  "flags": {
+    "green": "绿旗",
+    "yellow": "黄旗",
+    "doubleYellow": "双黄旗",
+    "blue": "蓝旗",
+    "red": "红旗",
+    "white": "白旗",
+    "black": "黑旗",
+    "blackWhite": "黑白旗",
+    "chequered": "方格旗"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "超软胎",
+      "soft": "软胎",
+      "medium": "中性胎",
+      "hard": "硬胎",
+      "intermediate": "半雨胎",
+      "wet": "全雨胎"
+    },
+    "short": {
+      "supersoft": "超软胎",
+      "soft": "软胎",
+      "medium": "中性",
+      "hard": "硬胎",
+      "intermediate": "半雨",
+      "wet": "全雨"
+    },
+    "long": {
+      "supersoft": "超软胎",
+      "soft": "软胎",
+      "medium": "中性胎",
+      "hard": "硬胎",
+      "intermediate": "半雨胎（湿地赛道）",
+      "wet": "全雨胎（积水路面）"
+    },
+    "tyres": {
+      "supersoft": "超软胎",
+      "soft": "软胎",
+      "medium": "中性胎",
+      "hard": "硬胎",
+      "intermediate": "半雨胎",
+      "wet": "全雨胎"
+    }
+  },
+  "carClass": {
+    "openWheel": "方程式",
+    "gt3": "GT",
+    "hypercar": "Hypercar",
+    "proto": "原型车",
+    "stock": "Stock Car 赛车",
+    "classic": "经典",
+    "road": "市售车",
+    "formulaStudent": "大学生方程式"
+  },
+  "session": {
+    "practice": "练习赛",
+    "race": "正赛",
+    "timeAttack": "计时赛",
+    "hillClimb": "爬山赛",
+    "online": "线上",
+    "offline": "离线",
+    "host": "房主"
+  },
+  "state": {
+    "new": "新增",
+    "beta": "测试版",
+    "wip": "开发中",
+    "experimental": "实验性",
+    "downloaded": "已下载",
+    "downloading": "下载中",
+    "updateAvailable": "有可用更新",
+    "inUse": "使用中"
+  },
+  "surface": {
+    "dry": "干地",
+    "damp": "微湿",
+    "wet": "湿地",
+    "flooded": "积水"
+  },
+  "dialog": {
+    "close": "关闭"
+  },
+  "tooltip": {
+    "about": "关于{label}"
+  },
+  "modderWork": {
+    "physics": "{title}（物理）",
+    "tyres": "{title}（轮胎）",
+    "engineSound": "{title}（引擎声）",
+    "sound": "{title}（音效）"
+  },
+  "notifications": {
+    "region": "通知",
+    "promptsRegion": "提示",
+    "screenRegion": "此屏幕上的消息",
+    "dismiss": "关闭",
+    "notNow": "稍后再说",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, other {# 次}}"
+  },
+  "hold": {
+    "again": "再按一次以确认",
+    "spoken": "长按以确认，或按两次。"
+  }
+}

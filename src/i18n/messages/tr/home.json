@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "RISE Motordrome ile LC26 ve LC25 prototipleri dahil LibreCorsa'nın pistleri ve araçları yalnızca librecorsa.org'da sunuluyor: deponun bir kopyası bunları içermiyor.",
+    "read": "Oyunu <site>librecorsa.org</site> adresinde oyna. Üzerinde çalışmak için <code>npm run dev</code>, RISE Motordrome'u, LC26'yı ve LC25'i dosyaları oradan çekerek çalıştırır; ayrıntılar README'de."
+  },
+  "notice": {
+    "back": "Ana sayfaya dön",
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "body": "Bu adreste hiçbir şey yok. Bağlantı eskimiş veya yanlış yazılmış olabilir."
+    },
+    "error": {
+      "title": "Bir şeyler ters gitti",
+      "body": "Bu sayfa bir hatayla durdu."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "Ana Sayfa",
+      "circuits": "Pistler",
+      "cars": "Araçlar",
+      "laps": "Tur zamanları",
+      "whatsNew": "Yenilikler",
+      "download": "İndir",
+      "about": "Hakkında"
+    },
+    "unread": "(okunmamış güncellemeler)",
+    "sections": "Bölümler",
+    "skip": "İçeriğe geç",
+    "heading": "LibreCorsa: tarayıcında ücretsiz, açık kaynaklı yarış simülatörü",
+    "drive": "Sür",
+    "prompts": {
+      "move": "Gezin",
+      "select": "Seç",
+      "back": "Geri",
+      "switchSection": "Bölüm değiştir",
+      "page": "Tur zamanları sayfası",
+      "drive": "Sür"
+    },
+    "length": "{distance} {unit}, {turns, plural, one {# viraj} other {# viraj}}",
+    "classYear": "{class}, {year}",
+    "footer": "{venue}, {car}",
+    "driveTile": {
+      "label": "Sür: {venue}, {layout}, araç: {car}",
+      "title": "Sür",
+      "detail": "{venue}, {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "Pist değiştir: {venue}, {layout}",
+      "more": "Pist değiştir",
+      "map": "{venue}, {layout} haritası",
+      "onLine": "yarış çizgisinde"
+    },
+    "carTile": {
+      "label": "Araç değiştir: {car}",
+      "more": "Araç değiştir"
+    },
+    "includedWithPermission": "{author} izniyle eklendi",
+    "press": {
+      "title": "Basın ve medya",
+      "label": "Basın ve medya: {count, plural, one {{n} yazı ve video} other {{n} yazı ve video}} ve basın kiti",
+      "count": "{count, plural, one {{n} yazı ve video} other {{n} yazı ve video}}",
+      "onPlatform": "{platform} üzerinde {outlet}",
+      "more": "Basın haberleri ve basın kiti"
+    },
+    "careerTile": {
+      "title": "Kariyer",
+      "hint": "Kulüp yarışlarından Grand Prix’ye yüksel",
+      "label": "Kariyer: oyunu kariyer modunda açar, kulüp yarışlarından Grand Prix’ye"
+    },
+    "donateTile": {
+      "title": "Bağış yap",
+      "hint": "LibreCorsa ücretsiz kalsın, sunucular çalışsın",
+      "label": "Bağış yap: LibreCorsa’yı, bu sayfanın üzerinde açılan Buy Me a Coffee bağış formuyla destekle"
+    },
+    "whatsNew": {
+      "intro": "Yama notları ve son güncellemeler.",
+      "commitLog": "GitHub’da commit günlüğü",
+      "empty": "Henüz yama notu yok.",
+      "commits": "{count, plural, one {# commit} other {# commit}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "Filtreleri temizle",
+    "venueFilters": {
+      "type": {
+        "label": "Tür",
+        "all": "Tüm türler"
+      },
+      "country": {
+        "label": "Konum",
+        "all": "Tüm konumlar"
+      },
+      "modder": {
+        "label": "Mod yapımcısı",
+        "all": "Tüm mod yapımcıları"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "Sınıf",
+        "all": "Tüm sınıflar"
+      },
+      "physics": {
+        "label": "Fizik",
+        "all": "Tüm fizikler"
+      },
+      "modder": {
+        "label": "Mod yapımcısı",
+        "all": "Tüm mod yapımcıları"
+      }
+    },
+    "circuits": {
+      "filter": "Pistleri filtrele",
+      "shown": "{total} pistten {shown} tanesi",
+      "empty": "Bu filtrelere uyan pist yok.",
+      "personalBest": "Kişisel en iyi",
+      "oldPhysics": "Eski fizik",
+      "carOldPhysics": "{car} · Eski"
+    },
+    "cars": {
+      "filter": "Araçları filtrele",
+      "shown": "{total} araçtan {shown} tanesi",
+      "empty": "Bu filtrelere uyan araç yok."
+    },
+    "about": {
+      "lead": "Ücretsiz, açık kaynaklı tarayıcı yarış simülatörü.",
+      "addMod": "Modunu ekle",
+      "addModText": "Bir araç veya pist modu yaptın ve LibreCorsa’da görmek mi istiyorsun? Bağlantısıyla birlikte bana <mail>{email}</mail> adresinden e-posta gönder. Her mod yapımcısı oyunda adıyla anılır.",
+      "modders": "Mod yapımcıları",
+      "moddersText": "Pistler ve araçlar onların emeği. Emeği Geçenler bölümü her birinin oyuna nasıl dahil edildiğini söylüyor: yapımcısının izniyle, yayımlandığı lisansla ya da belirtilmiş bir lisans olmadan. Beğendiğin bir iş varsa yapımcısına doğrudan teşekkür edebilirsin.",
+      "contributors": "Koda katkıda bulunanlar",
+      "contributorsText": "Kodları oyunun bir parçası. Teşekkürler.",
+      "links": {
+        "download": "Uygulamaları indir",
+        "press": "Tüm haberler ve basın kiti",
+        "stats": "Herkese açık istatistikler",
+        "docs": "Belgeler",
+        "controls": "Kontroller",
+        "faq": "SSS",
+        "privacy": "Gizlilik",
+        "terms": "Koşullar",
+        "support": "Bağış yap"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "Fizik",
+        "text": "Saniyede 500 kez simüle edilir; lastik sıcaklıkları, aktif aero ve hibrit güç dahil"
+      },
+      "racing": {
+        "label": "Yarış",
+        "text": "Hızlı turlar, yapay zekaya karşı yarışlar, çok oyunculu odalar ve çevrimiçi tur zamanları"
+      },
+      "controls": {
+        "label": "Kontroller",
+        "text": "Klavye, kontrolcü, dokunmatik ekran veya force feedback direksiyon"
+      },
+      "platforms": {
+        "label": "Çalıştığı yerler",
+        "text": "Herhangi bir modern tarayıcı: bilgisayar, telefon veya tablet"
+      },
+      "conditions": {
+        "label": "Koşullar",
+        "text": "İstediğin hava durumu ve günün saati"
+      },
+      "price": {
+        "label": "Fiyat",
+        "text": "Ücretsiz. Hesap gerekmez, reklam yok; bağışlar isteğe bağlıdır ve hiçbir şeyin kilidini açmaz"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "Tur zamanları yükleniyor…",
+    "offline": "Tur zamanları şu anda çevrimdışı.",
+    "unreachable": "Tur tablosuna ulaşılamıyor. Yeniden deneniyor…"
+  },
+  "boards": {
+    "board": "Tablo",
+    "allLaps": "Tüm turlar",
+    "challenge": "Haftalık mücadele",
+    "timeTrials": "Zamana karşı",
+    "hallOfFame": "Onur Listesi",
+    "lapTimesTitle": "Tur zamanları",
+    "challengeTitle": "Haftalık mücadele",
+    "timeTrialsTitle": "Zamana karşı",
+    "week": "Hafta",
+    "trialPicker": "Zamana karşı",
+    "thisWeek": "Bu hafta · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "{timeLeft} kaldı",
+    "permanent": "Sabit ayar",
+    "ran": "{dates} tarihlerinde yapıldı",
+    "rules": "Kurallar",
+    "emptyThisWeek": "Bu hafta henüz süre kaydedilmedi.",
+    "emptyPermanent": "Henüz kayıtlı süre yok.",
+    "emptyPastWeek": "Bu hafta için kayıtlı süre yok."
+  },
+  "layoutPicker": {
+    "chosen": "{venue} düzeni: {layout} ({index} / {count})",
+    "closed": "{venue}: {count, plural, one {# düzen} other {# düzen}}",
+    "count": "{count, plural, one {# düzen} other {# düzen}}",
+    "list": "{venue} düzenleri"
+  },
+  "liveryPicker": {
+    "custom": "Özel Boya",
+    "chosen": "{car} kaplaması: {livery} ({index} / {count})",
+    "chosenCustom": "{car} kaplaması: Özel Boya ({count, plural, one {# hazır kaplama} other {# hazır kaplama}})",
+    "closed": "{car}: {count, plural, one {# kaplama} other {# kaplama}}",
+    "count": "{count, plural, one {# kaplama} other {# kaplama}}",
+    "list": "{car} kaplamaları"
+  },
+  "downloads": {
+    "introApps": "Windows, macOS ve Linux için çevrimdışı da çalışan ve mod alan bir masaüstü uygulaması ile Android için bir uygulama. Çevrimiçiyken ikisi de canlı oyunu çalıştırır; güncellemeler yeniden kurmaya gerek kalmadan gelir.",
+    "directLink": "Doğrudan bağlantı",
+    "platforms": "Platformlar",
+    "installed": "Yüklü",
+    "comingSoon": "Yakında",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}, {size})",
+    "detailSized": "{detail}, {size}",
+    "installCommand": "{platform} kurulum komutu",
+    "allReleases": "GitHub’daki tüm sürümler",
+    "signingPolicy": "Kod imzalama politikası",
+    "appGuide": "Uygulama rehberi"
+  }
+}

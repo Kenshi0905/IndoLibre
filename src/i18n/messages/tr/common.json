@@ -1,0 +1,181 @@
+{
+  "newTab": "(yeni sekmede açılır)",
+  "confirm": {
+    "cancel": "İptal",
+    "busy": "Tamamlanmasını bekle"
+  },
+  "toggle": {
+    "on": "Açık",
+    "off": "Kapalı"
+  },
+  "disclosure": {
+    "more": "Daha fazla",
+    "less": "Daha az"
+  },
+  "select": {
+    "placeholder": "Seç",
+    "labelValue": "{label}: {value}"
+  },
+  "settingRow": {
+    "changed": "Varsayılandan değiştirildi",
+    "resetNamed": "{setting} ayarını varsayılana sıfırla",
+    "resetThis": "Bu ayarı varsayılana sıfırla",
+    "reset": "Varsayılana sıfırla"
+  },
+  "mediaTile": {
+    "chosen": "Seçili"
+  },
+  "keys": {
+    "up": "Yukarı",
+    "down": "Aşağı",
+    "left": "Sol",
+    "right": "Sağ",
+    "wheelButton": "Tuş {button}"
+  },
+  "pad": {
+    "namedButton": "{name} tuşu",
+    "shapeButton": "{shape, select, cross {Çarpı tuşu} circle {Daire tuşu} square {Kare tuşu} other {Üçgen tuşu}}",
+    "faceButton": "{position, select, bottom {Alttaki tuş} right {Sağdaki tuş} left {Soldaki tuş} other {Üstteki tuş}}",
+    "dpad": "D-pad",
+    "dpadDirection": "{direction, select, up {D-pad yukarı} down {D-pad aşağı} left {D-pad sol} right {D-pad sağ} horizontal {D-pad sol ve sağ} other {D-pad yukarı ve aşağı}}",
+    "shoulder": "{button, select, lb {Sol omuz tuşu} rb {Sağ omuz tuşu} lt {Sol tetik} other {Sağ tetik}} ({name})",
+    "touchpad": "Dokunmatik yüzey",
+    "stick": "{side, select, left {Sol analog} other {Sağ analog}}",
+    "stickPress": "{side, select, left {Sol analog tıklama} other {Sağ analog tıklama}} ({name})",
+    "stickDirection": "{side, select, left {Sol analog} other {Sağ analog}} {direction, select, up {yukarı} down {aşağı} left {sol} right {sağ} horizontal {sol ve sağ} other {yukarı ve aşağı}}"
+  },
+  "badges": {
+    "you": "Sen",
+    "ai": "YZ",
+    "position": "Pozisyon {position}",
+    "qualityDescription": ": {description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, other {# sıra kazanıldı}}",
+    "placesLost": "{places, plural, other {# sıra kaybedildi}}",
+    "placesHeld": "Değişmedi",
+    "medal": "{place, select, 1 {Altın madalya} 2 {Gümüş madalya} other {Bronz madalya}}",
+    "locked": "Kilitli",
+    "medalLocked": "{place, select, 1 {Altın madalya, kilitli} 2 {Gümüş madalya, kilitli} other {Bronz madalya, kilitli}}",
+    "achievementLocked": "<title></title><sr>, kilitli</sr>",
+    "fastestLap": "En hızlı tur",
+    "streakHistory": "Son {total} içinde {kept} kez seri sürdü",
+    "progress": "{done}/{total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {Eşit} faster {{seconds} saniye daha hızlı} other {{seconds} saniye daha yavaş}}{best, select, yes {, en iyi} other {}}",
+    "best": "En iyi"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "Pitten geçme",
+    "warning": "Uyarı",
+    "trackLimits": "Pist sınırları {strikes}/{of}",
+    "disqualified": "Diskalifiye"
+  },
+  "flags": {
+    "green": "Yeşil bayrak",
+    "yellow": "Sarı bayrak",
+    "doubleYellow": "Çift sarı",
+    "blue": "Mavi bayrak",
+    "red": "Kırmızı bayrak",
+    "white": "Beyaz bayrak",
+    "black": "Siyah bayrak",
+    "blackWhite": "Siyah-beyaz bayrak",
+    "chequered": "Damalı bayrak"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "Süper yumuşak",
+      "soft": "Yumuşak",
+      "medium": "Orta",
+      "hard": "Sert",
+      "intermediate": "Geçiş",
+      "wet": "Yağmur"
+    },
+    "short": {
+      "supersoft": "S.Yumuşak",
+      "soft": "Yumuşak",
+      "medium": "Orta",
+      "hard": "Sert",
+      "intermediate": "Geçiş",
+      "wet": "Yağmur"
+    },
+    "long": {
+      "supersoft": "Süper yumuşak lastikler",
+      "soft": "Yumuşak lastikler",
+      "medium": "Orta lastikler",
+      "hard": "Sert lastikler",
+      "intermediate": "Geçiş lastikleri (ıslak pist)",
+      "wet": "Tam yağmur lastikleri (su birikintisi)"
+    },
+    "tyres": {
+      "supersoft": "Süper yumuşak lastikler",
+      "soft": "Yumuşak lastikler",
+      "medium": "Orta lastikler",
+      "hard": "Sert lastikler",
+      "intermediate": "Geçiş lastikleri",
+      "wet": "Yağmur lastikleri"
+    }
+  },
+  "carClass": {
+    "openWheel": "Açık tekerlekli",
+    "gt3": "GT",
+    "hypercar": "Hypercar",
+    "proto": "Prototip",
+    "stock": "Stock Car",
+    "classic": "Klasik",
+    "road": "Yol",
+    "formulaStudent": "Formula Student"
+  },
+  "session": {
+    "practice": "Antrenman",
+    "race": "Yarış",
+    "timeAttack": "Zamana karşı",
+    "hillClimb": "Tırmanma",
+    "online": "Çevrimiçi",
+    "offline": "Çevrimdışı",
+    "host": "Kurucu"
+  },
+  "state": {
+    "new": "Yeni",
+    "beta": "Beta",
+    "wip": "Yapımda",
+    "experimental": "Deneysel",
+    "downloaded": "İndirildi",
+    "downloading": "İndiriliyor",
+    "updateAvailable": "Güncelleme var",
+    "inUse": "Kullanımda"
+  },
+  "surface": {
+    "dry": "Kuru",
+    "damp": "Nemli",
+    "wet": "Islak",
+    "flooded": "Su birikintili"
+  },
+  "dialog": {
+    "close": "Kapat"
+  },
+  "tooltip": {
+    "about": "{label} hakkında"
+  },
+  "modderWork": {
+    "physics": "{title} (fizik)",
+    "tyres": "{title} (lastikler)",
+    "engineSound": "{title} (motor sesi)",
+    "sound": "{title} (ses)"
+  },
+  "notifications": {
+    "region": "Bildirimler",
+    "promptsRegion": "Öneriler",
+    "screenRegion": "Bu ekrandaki mesajlar",
+    "dismiss": "Kapat",
+    "notNow": "Şimdi değil",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, other {# kez}}"
+  },
+  "hold": {
+    "again": "Onaylamak için tekrar bas",
+    "spoken": "Onaylamak için basılı tut veya iki kez bas."
+  }
+}

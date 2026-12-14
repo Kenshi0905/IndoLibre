@@ -1,0 +1,1614 @@
+{
+  "screen": {
+    "title": "Cài đặt",
+    "dialogLabel": "Cài đặt",
+    "detailLabel": "Mức độ hiển thị cài đặt",
+    "simple": "Đơn giản",
+    "advanced": "Nâng cao",
+    "close": "Đóng",
+    "categoriesLabel": "Danh mục cài đặt",
+    "sectionsLabel": "Các mục {category}",
+    "paneLabel": "{category}: {tab}",
+    "noAdvancedHere": "Không có cài đặt nâng cao trên trang này",
+    "moreInAdvanced": "Có thêm cài đặt ở chế độ Nâng cao",
+    "steeringInAdvanced": "Hỗ trợ đánh lái nằm ở chế độ Nâng cao",
+    "categories": {
+      "driving": "Lái xe",
+      "controls": "Điều khiển",
+      "ffb": "Phản hồi lực",
+      "display": "Hiển thị",
+      "audio": "Âm thanh",
+      "profile": "Hồ sơ và dữ liệu"
+    },
+    "tabs": {
+      "driving": {
+        "assists": "Hỗ trợ lái",
+        "steering": "Hỗ trợ đánh lái"
+      },
+      "controls": {
+        "device": "Thiết bị",
+        "keyboard": "Bàn phím",
+        "controller": "Tay cầm",
+        "wheel": "Vô lăng",
+        "touch": "Cảm ứng"
+      },
+      "ffb": {
+        "main": "Phản hồi lực"
+      },
+      "display": {
+        "graphics": "Đồ họa",
+        "hud": "HUD",
+        "camera": "Camera",
+        "interface": "Giao diện",
+        "screens": "Màn hình"
+      },
+      "audio": {
+        "main": "Âm thanh"
+      },
+      "profile": {
+        "driver": "Tay đua",
+        "account": "Tài khoản",
+        "data": "Dữ liệu"
+      }
+    },
+    "prompts": {
+      "move": "Di chuyển",
+      "change": "Đổi",
+      "tabs": "Chuyển thẻ",
+      "resetRow": "Đặt lại mục",
+      "showAdvanced": "Hiện nâng cao",
+      "showSimple": "Hiện đơn giản",
+      "back": "Quay lại"
+    }
+  },
+  "field": {
+    "resetRow": "Đặt lại {setting} về mặc định",
+    "reset": "Đặt lại",
+    "resetTitle": "Đặt lại {card}?",
+    "resetConfirm": "Đặt lại",
+    "resetBody": "Đặt lại {what} về mặc định.",
+    "resetBodyDefault": "Đặt lại các cài đặt này về mặc định.",
+    "showAdvanced": "Hiện nâng cao"
+  },
+  "values": {
+    "off": "Tắt",
+    "linear": "Tuyến tính",
+    "progressive": "Lũy tiến {value}",
+    "aggressive": "Nhạy gắt {value}",
+    "raw": "Nguyên bản",
+    "fullLock": "{value}, đánh hết lái"
+  },
+  "off": {
+    "triggerPedals": "Cần dùng cò bấm làm bàn đạp",
+    "touchScreen": "Cần có màn hình cảm ứng",
+    "mouseSteer": "Cần bật lái bằng chuột",
+    "mousePedals": "Cần bật bàn đạp bằng chuột"
+  },
+  "rows": {
+    "assistLevel": {
+      "label": "Mức hỗ trợ lái",
+      "options": {
+        "beginner": "Người mới",
+        "intermediate": "Trung cấp",
+        "sim": "Mô phỏng"
+      },
+      "details": {
+        "beginner": "TC & ABS tối đa, đường chạy lý tưởng, hỗ trợ đánh lái",
+        "intermediate": "TC & ABS, đường chạy lý tưởng",
+        "sim": "Không đường chạy lý tưởng; TC và ABS nếu xe có"
+      }
+    },
+    "assistPreset": {
+      "label": "Kiểm soát lực kéo & ABS",
+      "options": {
+        "pro": "Theo xe",
+        "semi_pro": "TC + ABS",
+        "assisted": "Đầy đủ"
+      }
+    },
+    "racingLine": {
+      "label": "Đường chạy lý tưởng",
+      "hint": "Phím {key}",
+      "roomHeld": {
+        "off": "Tắt cho mọi người: do chủ phòng đặt",
+        "zones": "Chỉ vùng phanh: do chủ phòng đặt"
+      }
+    },
+    "racingLineShows": {
+      "label": "Hiển thị",
+      "hint": "Chỉ vùng phanh: chỉ những chỗ nhả ga và phanh, mỗi chỗ có một đoạn dẫn ngắn",
+      "options": {
+        "full": "Toàn bộ đường",
+        "zones": "Vùng phanh"
+      }
+    },
+    "racingLineFollowsGrip": {
+      "label": "Điểm phanh theo độ bám",
+      "hint": "Đường chạy, tốc độ mục tiêu và tín hiệu phanh thay đổi theo độ bám hiện tại của bạn: sớm hơn khi đường ướt, khi lốp mòn hoặc nguội và khi nhiều nhiên liệu. Xe và AI không bị ảnh hưởng"
+    },
+    "racingLineLength": {
+      "label": "Độ dài phía trước",
+      "hint": "Đường ngắn hơn thì vẽ ít hơn",
+      "options": {
+        "short": "Ngắn",
+        "medium": "Vừa",
+        "long": "Dài",
+        "lap": "Cả vòng"
+      }
+    },
+    "racingLineOpacity": {
+      "label": "Độ mờ đục"
+    },
+    "racingLineColour": {
+      "label": "Màu",
+      "hint": "Một màu: sáng hơn ở chỗ bạn nhả ga và phanh",
+      "options": {
+        "braking": "Xanh, vàng, đỏ",
+        "single": "Một màu"
+      }
+    },
+    "racingLineShape": {
+      "label": "Hình dạng",
+      "options": {
+        "dashes": "Gạch ngang",
+        "chevrons": "Mũi tên",
+        "ribbon": "Dải"
+      }
+    },
+    "racingLineWarning": {
+      "label": "Cảnh báo phanh",
+      "hint": "Đường chạy chuyển sang vàng sớm đến mức nào trước điểm phanh; điểm phanh vẫn giữ nguyên",
+      "options": {
+        "early": "Sớm",
+        "normal": "Bình thường",
+        "late": "Muộn"
+      }
+    },
+    "trackEdges": {
+      "label": "Đường viền mép đường đua",
+      "hint": "Các đường mảnh dọc hai mép mặt đường, ngay phía trước. Trong làn pit chỉ hiện khi bật dẫn đường vào pit"
+    },
+    "trackEdgeColour": {
+      "label": "Màu đường viền",
+      "options": {
+        "white": "Trắng",
+        "braking": "Màu phanh"
+      }
+    },
+    "pitGuide": {
+      "label": "Dẫn đường vào pit",
+      "hint": "Khi bạn chọn “Vào pit vòng này” trên trang “Pit”, một đường dẫn sẽ đưa bạn rời đường chạy lý tưởng vào ô pit của mình"
+    },
+    "autoGearbox": {
+      "label": "Hộp số tự động",
+      "hint": "Phím số sàn: {up} / {down}"
+    },
+    "autoOvertake": {
+      "label": "Vượt tự động",
+      "hint": "F1 2026: dùng chế độ Vượt đã nhận trên đường thẳng, với công suất thấp hơn khi nhấn {key}"
+    },
+    "autoClutch": {
+      "label": "Côn tự động",
+      "hint": "Xử lý côn thay bạn, nên xe không bao giờ chết máy · Tắt: côn thủ công. Các xe đua đời cũ có bàn đạp côn sẽ chết máy mỗi khi bạn dừng lại mà vẫn vào số và không đạp côn",
+      "off": {
+        "gearbox": "Cần dùng hộp số sàn",
+        "wheel": "Gán côn trong Điều khiển > Vô lăng",
+        "controller": "Gán côn trong Điều khiển > Tay cầm",
+        "touch": "Không khả dụng với điều khiển cảm ứng",
+        "keyboard": "Gán Côn trong Điều khiển > Bàn phím"
+      },
+      "overridden": {
+        "gearbox": "Tạm thời bị ghi đè (cần dùng hộp số sàn); bật lại để khôi phục mặc định",
+        "wheel": "Tạm thời bị ghi đè (gán côn trong điều khiển > vô lăng); bật lại để khôi phục mặc định",
+        "controller": "Tạm thời bị ghi đè (gán côn trong điều khiển > tay cầm); bật lại để khôi phục mặc định",
+        "touch": "Tạm thời bị ghi đè (không khả dụng với điều khiển cảm ứng); bật lại để khôi phục mặc định",
+        "keyboard": "Tạm thời bị ghi đè (gán côn trong điều khiển > bàn phím); bật lại để khôi phục mặc định"
+      }
+    },
+    "gamepadAssist": {
+      "label": "Hỗ trợ đánh lái tay cầm",
+      "hint": "Giới hạn góc lái theo độ bám bánh trước và tự sửa khi xe trượt"
+    },
+    "exitAssist": {
+      "label": "Hỗ trợ chân ga",
+      "hint": "Điều tiết chân ga khi trượt bánh sau (bàn phím, tắt TC)"
+    },
+    "brakeAssist": {
+      "label": "Hỗ trợ phanh",
+      "hint": "Điều tiết phanh khi bó cứng bánh (bàn phím, tắt ABS)"
+    },
+    "realism": {
+      "label": "Độ chân thực mô phỏng"
+    },
+    "launch": {
+      "label": "Đề-pa"
+    },
+    "ghost": {
+      "label": "Xe bóng ma vòng tốt nhất"
+    },
+    "steeringPreset": {
+      "label": "Cấu hình sẵn",
+      "custom": "Tùy chỉnh",
+      "options": {
+        "custom": "Tùy chỉnh"
+      }
+    },
+    "pedalAssistStrength": {
+      "label": "Mức hỗ trợ bàn đạp",
+      "hint": "Độ sớm và mức độ Hỗ trợ chân ga cùng Hỗ trợ phanh tự nhả phím"
+    },
+    "mouseSteer": {
+      "label": "Lái bằng chuột",
+      "hint": "Phím {key}"
+    },
+    "mouseSteerTravel": {
+      "label": "Hành trình lái",
+      "hint": "Khoảng cách từ giữa để đánh lái hết cỡ. Càng thấp càng nhạy"
+    },
+    "mousePedals": {
+      "label": "Bàn đạp bằng chuột",
+      "hint": "Trên giữa màn hình là ga, dưới là phanh",
+      "buttonsHint": "Nút trái là ga, nút phải là phanh",
+      "options": {
+        "height": "Độ cao chuột",
+        "buttons": "Nút bấm"
+      }
+    },
+    "mouseButtonShift": {
+      "label": "Chuyển số bằng nút chuột",
+      "hint": "Nút trái về số, nút phải lên số"
+    },
+    "mousePedalTravel": {
+      "label": "Hành trình bàn đạp",
+      "hint": "Khoảng cách từ giữa để bàn đạp được nhấn hết"
+    },
+    "mousePedalDeadzone": {
+      "label": "Vùng chết ở giữa",
+      "hint": "Trong khoảng này quanh giữa màn hình, không bàn đạp nào được nhấn"
+    },
+    "mousePedalInvert": {
+      "label": "Đảo bàn đạp",
+      "hint": "Xuống là ga, lên là phanh"
+    },
+    "throttleRiseS": {
+      "label": "Tốc độ lên ga"
+    },
+    "brakeRiseS": {
+      "label": "Tốc độ đạp phanh"
+    },
+    "steerRiseS": {
+      "label": "Làm mượt đánh lái",
+      "hint": "Càng thấp càng nhạy"
+    },
+    "steerReturnS": {
+      "label": "Tốc độ trả lái"
+    },
+    "steerSensitivity": {
+      "label": "Độ nhạy đánh lái",
+      "hint": "Giá trị thấp hơn giúp đánh lái êm hơn khi nhấp phím"
+    },
+    "halfThrottle": {
+      "label": "Nửa ga"
+    },
+    "halfBrake": {
+      "label": "Nửa phanh"
+    },
+    "rumble": {
+      "label": "Rung tay cầm"
+    },
+    "steeringRate": {
+      "label": "Tốc độ đánh lái"
+    },
+    "deadzone": {
+      "label": "Vùng chết trong"
+    },
+    "outerDeadzone": {
+      "label": "Vùng chết ngoài"
+    },
+    "linearity": {
+      "label": "Độ tuyến tính cần gạt",
+      "hint": "Trên 1 sẽ êm hơn quanh tâm"
+    },
+    "throttleGamma": {
+      "label": "Đường cong chân ga",
+      "hint": "Trên 1 sẽ dịu hơn khi nhấp ga nhẹ"
+    },
+    "brakeGamma": {
+      "label": "Đường cong phanh",
+      "hint": "Trên 1 sẽ dịu hơn khi rà phanh nhẹ"
+    },
+    "stickPedalDeadzone": {
+      "label": "Vùng chết cần bàn đạp",
+      "off": "Cần dùng cần gạt làm bàn đạp"
+    },
+    "triggerRumble": {
+      "label": "Rung cò bấm",
+      "hint": "Phản hồi trượt bánh, ABS và quay trơn bánh ngay trên cò bấm"
+    },
+    "triggerSlipAlwaysOn": {
+      "label": "Rung trượt cò bấm khi bật ABS/TC",
+      "off": "Cần bật Rung cò bấm"
+    },
+    "freeLook": {
+      "label": "Nhìn quanh bằng cần phải",
+      "hint": "Xoay đầu trong các góc nhìn trong xe; thả ra để nhìn thẳng",
+      "offStickPedals": "Cần phải đang dùng làm bàn đạp",
+      "offSteerStick": "Cần phải đang dùng để lái"
+    },
+    "freeLookRange": {
+      "label": "Phạm vi nhìn",
+      "off": "Cần bật Nhìn quanh bằng cần phải"
+    },
+    "freeLookInvertY": {
+      "label": "Đảo ngược lên và xuống"
+    },
+    "steerStick": {
+      "label": "Đánh lái bằng",
+      "hintRight": "Nhìn quanh bằng cần phải sẽ tắt khi cần này dùng để lái",
+      "hintRightPedals": "Bàn đạp trên cần đã chuyển sang cần trái. Nhìn quanh bằng cần phải sẽ tắt khi cần này dùng để lái",
+      "hintPhoneTilt": "Đang lái bằng nghiêng điện thoại; cả hai cần đều dùng được cho bàn đạp",
+      "options": {
+        "left": "Cần trái",
+        "right": "Cần phải"
+      }
+    },
+    "steerDeadzone": {
+      "label": "Vùng chết tâm lái"
+    },
+    "steerSmoothingS": {
+      "label": "Bộ lọc tín hiệu lái"
+    },
+    "wheelBrakeGamma": {
+      "label": "Đường cong phanh",
+      "hint": "1.0 cho phanh cảm biến lực · 1.3 đến 1.6 cho bàn đạp biến trở"
+    },
+    "touchMode": {
+      "label": "Điều khiển cảm ứng",
+      "options": {
+        "auto": "Tự động",
+        "on": "Bật",
+        "off": "Tắt"
+      }
+    },
+    "touchLayout": {
+      "label": "Kiểu cảm ứng",
+      "hint": "Thanh kéo tương tự hoặc nút bấm số",
+      "off": "Điều khiển cảm ứng đang tắt",
+      "options": {
+        "sliders": "Thanh trượt",
+        "wheel": "Vô lăng",
+        "buttons": "Nút bấm"
+      }
+    },
+    "touchPreset": {
+      "label": "Kiểu điều khiển",
+      "options": {
+        "tiltAuto": "Nghiêng máy, bàn đạp tự động",
+        "tilt": "Nghiêng máy và bàn đạp",
+        "sliders": "Thanh trượt",
+        "wheel": "Vô lăng",
+        "buttons": "Nút bấm"
+      },
+      "details": {
+        "tiltAuto": "Nghiêng máy để lái. Xe tự tăng tốc và phanh vào cua; chạm phanh để giảm tốc thêm",
+        "tilt": "Nghiêng máy để lái, kèm bàn đạp phanh và chân ga",
+        "sliders": "Kéo để đánh lái, kèm bàn đạp phanh và chân ga",
+        "wheel": "Xoay vô lăng trên màn hình, kèm bàn đạp phanh và chân ga",
+        "buttons": "Các nút trái, phải, phanh và chân ga, kèm hỗ trợ đánh lái"
+      }
+    },
+    "touchAutoThrottle": {
+      "label": "Tự động tăng tốc",
+      "hint": "Xe tự tăng tốc. Bất kỳ lúc nào phanh cũng sẽ nhả ga"
+    },
+    "touchAutoBrake": {
+      "label": "Tự động phanh",
+      "hint": "Xe tự phanh khi vào cua. Thấp phanh nhẹ và muộn, Cao phanh tối đa",
+      "options": {
+        "off": "Tắt",
+        "low": "Thấp",
+        "high": "Cao"
+      }
+    },
+    "tiltSteer": {
+      "label": "Nghiêng máy để lái"
+    },
+    "tiltRangeDeg": {
+      "label": "Góc nghiêng tối đa",
+      "hint": "Góc nghiêng màn hình mỗi bên để đánh hết lái",
+      "off": "Cần bật Nghiêng máy để lái"
+    },
+    "tiltLinearity": {
+      "label": "Đường cong nghiêng",
+      "hint": "Giá trị cao hơn giúp đánh lái mịn hơn quanh vị trí lái thẳng mà vẫn giữ đánh hết lái ở góc nghiêng tối đa"
+    },
+    "tiltDeadZoneDeg": {
+      "label": "Vùng chết khi nghiêng",
+      "hint": "Góc nghiêng cần đạt trước khi xe bắt đầu đánh lái. Hãy giảm nếu nghiêng nhẹ không có tác dụng."
+    },
+    "tiltInvert": {
+      "label": "Đảo chiều nghiêng",
+      "hint": "Đổi chiều trái và phải"
+    },
+    "phoneTilt": {
+      "label": "Lái bằng cách nghiêng điện thoại",
+      "hint": "Dành cho điện thoại gắn vào tay cầm như Razer Kishi hoặc Backbone: nghiêng tay cầm để lái. Bàn đạp và nút vẫn ở trên tay cầm, cần gạt trái không còn đánh lái"
+    },
+    "touchSteerSensitivity": {
+      "label": "Độ nhạy đánh lái",
+      "hint": "Giá trị cao hơn giúp đánh hết lái với quãng di chuyển ngón cái ngắn hơn trên thanh trượt hoặc vô lăng",
+      "offTilt": "Tắt Nghiêng máy để lái để chỉnh độ nhạy cảm ứng",
+      "offButtons": "Áp dụng cho kiểu Thanh trượt hoặc Vô lăng"
+    },
+    "touchSize": {
+      "label": "Kích thước",
+      "hint": "Bàn đạp, đánh lái và nút lái xe cùng lúc"
+    },
+    "touchInset": {
+      "label": "Khoảng cách tới mép",
+      "hint": "Đưa các nút điều khiển từ hai bên vào trong"
+    },
+    "touchLift": {
+      "label": "Độ cao",
+      "hint": "Nâng các nút điều khiển lên trên màn hình"
+    },
+    "touchOpacity": {
+      "label": "Độ mờ đục",
+      "hint": "Giá trị thấp hơn giúp nhìn rõ đường đua hơn qua các nút điều khiển. Chúng vẫn hoạt động như bình thường"
+    },
+    "ffbEnabled": {
+      "label": "Phản hồi lực"
+    },
+    "ffbGain": {
+      "label": "Cường độ",
+      "hintPerCar": "Đang bị ghi đè bởi cường độ riêng của xe ({gain}) bên dưới",
+      "hintOwn": "Đang chỉnh cường độ riêng của {car}, đặt từ đồng hồ lực. Mức chung: {global}"
+    },
+    "ffbDamping": {
+      "label": "Giảm chấn"
+    },
+    "ffbKerb": {
+      "label": "Rung gờ lề"
+    },
+    "ffbAbs": {
+      "label": "Rung ABS"
+    },
+    "ffbSlip": {
+      "label": "Rung trượt lốp",
+      "hint": "Chỉ hỗ trợ WebHID"
+    },
+    "ffbShift": {
+      "label": "Cảnh báo chuyển số",
+      "hint": "Chỉ hỗ trợ WebHID"
+    },
+    "ffbCurve": {
+      "label": "Đường cong lực",
+      "hint": "+ làm lực nhẹ đầm hơn, nên vô lăng nặng hơn quanh tâm · − giữ lực nhẹ như cũ và dành dải lực của vô lăng cho tải lớn"
+    },
+    "ffbMinForce": {
+      "label": "Lực tối thiểu",
+      "hint": "Khử vùng chết ở tâm vô lăng",
+      "hintPerCar": "Đang bị ghi đè bởi lực tối thiểu riêng của xe",
+      "hintOwn": "Đang chỉnh lực tối thiểu riêng của {car}. Mức chung: {global}"
+    },
+    "ffbFilterS": {
+      "label": "Làm mượt"
+    },
+    "ffbDownforceComp": {
+      "label": "Bù lực ép khí động",
+      "hint": "Giảm quá ngưỡng lực ở tốc độ cao do lực ép"
+    },
+    "ffbFriction": {
+      "label": "Ma sát",
+      "hint": "Hiệu ứng phần cứng vô lăng"
+    },
+    "ffbInertia": {
+      "label": "Quán tính",
+      "hint": "Hiệu ứng phần cứng vô lăng"
+    },
+    "ffbCollisionGuard": {
+      "label": "Bảo vệ va chạm",
+      "hint": "Giới hạn xung lực đột ngột khi va chạm"
+    },
+    "revLeds": {
+      "label": "Đèn vòng tua"
+    },
+    "quality": {
+      "label": "Chất lượng",
+      "options": {
+        "low": "Thấp",
+        "medium": "Trung bình",
+        "high": "Cao",
+        "ultra": "Siêu cao (beta)"
+      },
+      "details": {
+        "low": "Không đổ bóng hoặc tỏa sáng, độ phân giải thấp hơn",
+        "medium": "Có đổ bóng, không hiệu ứng tỏa sáng",
+        "mediumTouch": "Có đổ bóng, không tỏa sáng hay MSAA",
+        "high": "Đầy đủ hiệu ứng",
+        "highTouch": "Đầy đủ hiệu ứng trừ MSAA",
+        "ultra": "Hiệu ứng của mức Cao trên WebGPU"
+      },
+      "weakHigh": "Chip đồ họa này chạy mức Cao chậm: mức Thấp hợp hơn.",
+      "weakUltra": "Chip đồ họa này chạy mức Siêu cao chậm: mức Thấp hợp hơn.",
+      "softwareSlow": "Tăng tốc đồ họa đang tắt nên mức này chạy chậm: mức Thấp hợp hơn."
+    },
+    "sharpLow": {
+      "label": "Thấp sắc nét",
+      "hint": "Vẽ mức Thấp ở độ phân giải Trung bình",
+      "hintAuto": "Vẽ mức Thấp ở độ phân giải Trung bình; Chất lượng tự động có thể tắt mục này",
+      "off": "Cần đặt Chất lượng ở mức Thấp"
+    },
+    "upscale": {
+      "label": "Nâng độ phân giải",
+      "hint": "Vẽ ít điểm ảnh hơn và dựng lại chi tiết qua nhiều khung hình",
+      "options": {
+        "native": "Gốc",
+        "quality": "Chất lượng",
+        "balanced": "Cân bằng",
+        "performance": "Hiệu năng"
+      }
+    },
+    "renderScale": {
+      "label": "Độ phân giải kết xuất"
+    },
+    "sharpen": {
+      "label": "Làm nét",
+      "hint": "Làm sắc cạnh và mặt đường nhựa sau khi phóng tỉ lệ"
+    },
+    "fpsCap": {
+      "label": "Tốc độ khung hình",
+      "hint": "Không giới hạn theo tần số quét của màn hình. 30 fps giúp giảm nóng máy trên di động",
+      "options": {
+        "full": "Không giới hạn",
+        "fps": "{fps} fps"
+      }
+    },
+    "autoQuality": {
+      "label": "Chất lượng tự động",
+      "hint": "Giảm đồ họa khi tụt khung hình, không vượt quá lựa chọn của bạn",
+      "hintLowered": "Đã tự động hạ: {what}"
+    },
+    "autoQualityMinScale": {
+      "label": "Độ phân giải thấp nhất",
+      "hint": "Chất lượng tự động không hạ Độ phân giải kết xuất thấp hơn mức này",
+      "hintLow": "Giữ nguyên độ phân giải; mức Thấp không còn hiệu ứng để tắt",
+      "hintEffects": "Giữ nguyên độ phân giải; chỉ giảm hiệu ứng",
+      "off": "Cần bật Chất lượng tự động"
+    },
+    "driverBody": {
+      "label": "Thân tay đua",
+      "hint": "Trong các góc nhìn từ trong xe. Từ bên ngoài, khi phát lại và trên TV ven đường đua, tay đua luôn hiện ra."
+    },
+    "carMirrors": {
+      "label": "Gương xe",
+      "hint": "Gương trên chính chiếc xe. Tắt sẽ vẽ chúng như kính thường và tiết kiệm một lượt dựng hình, hữu ích trên điện thoại. Gương HUD có cài đặt riêng"
+    },
+    "hudScale": {
+      "label": "Kích thước"
+    },
+    "deltaBar": {
+      "label": "Thanh delta"
+    },
+    "lapSummary": {
+      "label": "Tóm tắt vòng"
+    },
+    "virtualMirror": {
+      "label": "Gương chiếu hậu",
+      "hint": "Tự động: hiện khi có xe khác trên đường đua (cuộc đua, phòng trực tuyến), ở các góc nhìn không thấy gương của xe bạn, và ở các góc nhìn sau xe trong cuộc đua.",
+      "options": {
+        "auto": "Tự động",
+        "always": "Luôn bật",
+        "off": "Tắt"
+      }
+    },
+    "radar": {
+      "label": "Radar khoảng cách"
+    },
+    "showPlayerNames": {
+      "label": "Bảng tên người chơi"
+    },
+    "preRaceShow": {
+      "label": "Chương trình trước đua sự nghiệp",
+      "hint": "Trước mỗi chặng sự nghiệp: đường đua, thời tiết, lốp và hàng xuất phát kèm nhạc. Nhấn Space để bỏ qua, Enter để bắt đầu."
+    },
+    "fullPodium": {
+      "label": "Bục vinh quang toàn màn hình",
+      "hint": "Sau mỗi cuộc đua với AI: ba tay đua trên bục vinh quang, tốp 10 và vòng nhanh nhất, trước bảng kết quả. Nhấn phím bất kỳ để đóng."
+    },
+    "raceEventCards": {
+      "label": "Thẻ sự kiện cuộc đua",
+      "hint": "Khi đua với AI: thẻ tay đua khi một xe thắng, vươn lên dẫn đầu, lập vòng nhanh nhất, dừng pit hoặc bỏ cuộc, cùng dải theo dõi một cuộc so kè sát nút kèm dự báo."
+    },
+    "noticeSize": {
+      "label": "Thông báo khi đua",
+      "hint": "Gọn hiển thị thông báo giới hạn đường đua, cờ và án phạt trên một dòng mảnh, không có dòng chi tiết.",
+      "options": {
+        "full": "Đầy đủ",
+        "compact": "Gọn"
+      }
+    },
+    "raceMessages": {
+      "label": "Thông báo cuộc đua",
+      "hint": "Chỉ án phạt sẽ ẩn thông báo cờ vàng, cờ xanh lá, \"Đường đua thông thoáng\" và thông báo ra ngoài đường đua. Án phạt, cảnh cáo, cờ xanh dương và tước quyền thi đấu luôn hiển thị.",
+      "options": {
+        "all": "Tất cả",
+        "penalties": "Chỉ án phạt"
+      }
+    },
+    "boardWidget": {
+      "label": "Bảng xếp hạng vòng",
+      "options": {
+        "lapEnd": "Khi hết vòng",
+        "open": "Mở",
+        "closed": "Đóng"
+      }
+    },
+    "engineeringTelemetry": {
+      "label": "Dữ liệu đo từ xa hệ thống treo & khí động",
+      "hint": "Độ bám từng bánh, hành trình đệm chặn, độ cao gầm, cân bằng khí động và khóa vi sai theo thời gian thực"
+    },
+    "inputTrace": {
+      "label": "Biểu đồ thao tác"
+    },
+    "towerGaps": {
+      "label": "Khoảng cách bảng thứ hạng",
+      "options": {
+        "interval": "Cách xe trước",
+        "leader": "Cách xe dẫn đầu"
+      }
+    },
+    "mapMode": {
+      "label": "Chế độ bản đồ",
+      "options": {
+        "full": "Cả vòng",
+        "local": "Phóng cận"
+      }
+    },
+    "splitGaps": {
+      "label": "Khoảng cách theo sector"
+    },
+    "mfdAutoCollapse": {
+      "label": "Tự thu gọn MFD"
+    },
+    "camera": {
+      "label": "Camera mặc định",
+      "hint": "Phím {key}"
+    },
+    "cockpitFovDeg": {
+      "label": "Góc nhìn (FOV)",
+      "hintCarOwn": "Đang dùng mặc định của từng xe",
+      "hintCarDefault": "Mặc định của xe: {degrees}°",
+      "valueCar": "{value}° (theo xe)",
+      "offTrueFov": "Do Góc nhìn thực trong Màn hình thiết lập"
+    },
+    "headMovement": {
+      "label": "Chuyển động đầu",
+      "options": {
+        "natural": "Tự nhiên",
+        "static": "Khóa cố định"
+      }
+    },
+    "wheelScreen": {
+      "label": "Màn hình vô lăng",
+      "hint": "Trang hiển thị trên vô lăng của LC26 và LC25",
+      "options": {
+        "standard": "Tiêu chuẩn",
+        "blue": "Xanh dương"
+      },
+      "offCar": "Chỉ LC26 và LC25",
+      "offCopy": "Chỉ có trên librecorsa.org và trong ứng dụng"
+    },
+    "helmetCam": {
+      "label": "Camera mũ bảo hiểm",
+      "hint": "Đầu chuyển động khi phanh, vào cua và qua chỗ xóc; xe buồng lái mở còn rung khi chạy nhanh. Có thể gây say xe",
+      "offLocked": "Cần đặt Chuyển động đầu là Tự nhiên"
+    },
+    "helmetCamStrength": {
+      "label": "Cường độ camera mũ bảo hiểm",
+      "off": "Cần bật Camera mũ bảo hiểm"
+    },
+    "language": {
+      "label": "Ngôn ngữ",
+      "options": {
+        "auto": "Tự động"
+      },
+      "details": {
+        "auto": "Theo ngôn ngữ trình duyệt của bạn"
+      }
+    },
+    "speedUnit": {
+      "label": "Tốc độ"
+    },
+    "temperatureUnit": {
+      "label": "Nhiệt độ"
+    },
+    "pressureUnit": {
+      "label": "Áp suất lốp"
+    },
+    "uiScale": {
+      "label": "Kích thước giao diện"
+    },
+    "palette": {
+      "label": "Bảng màu hỗ trợ mù màu",
+      "options": {
+        "standard": "Tiêu chuẩn",
+        "protan": "Yếu màu đỏ",
+        "deutan": "Yếu màu xanh lá",
+        "tritan": "Yếu màu xanh dương"
+      },
+      "details": {
+        "protan": "Mù màu đỏ và suy giảm sắc đỏ",
+        "deutan": "Mù màu xanh lá và suy giảm sắc xanh lá",
+        "tritan": "Mù màu xanh dương và suy giảm sắc xanh dương"
+      }
+    },
+    "volume": {
+      "label": "Âm lượng chính"
+    },
+    "kerbs": {
+      "label": "Gờ lề"
+    },
+    "muted": {
+      "label": "Tắt tiếng",
+      "hint": "Phím {key}"
+    },
+    "drsBeep": {
+      "label": "Tiếng bíp DRS"
+    },
+    "drsCloseBeep": {
+      "label": "Âm báo DRS đóng"
+    },
+    "shiftBeep": {
+      "label": "Tiếng bíp chuyển số"
+    },
+    "spotter": {
+      "label": "Spotter",
+      "hint": "Giọng nói báo các xe chạy song song với bạn (tiếng Anh): car left, car right, three wide, clear",
+      "off": "Spotter đang tắt"
+    },
+    "spotterVolume": {
+      "label": "Âm lượng spotter"
+    },
+    "spotterVoice": {
+      "label": "Giọng spotter"
+    },
+    "spotterRadio": {
+      "label": "Âm thanh bộ đàm",
+      "hint": "Giọng spotter nghe như bộ đàm đội đua, có tiếng tách trước mỗi câu báo"
+    },
+    "musicOn": {
+      "label": "Âm nhạc"
+    },
+    "menuMusic": {
+      "label": "Nhạc menu"
+    },
+    "raceMusicOn": {
+      "label": "Nhạc khi đang lái"
+    },
+    "raceMusic": {
+      "label": "Nhạc đua",
+      "hint": "Qua bài: {key}",
+      "off": "Nhạc khi đang lái đang tắt"
+    },
+    "replayMusic": {
+      "label": "Nhạc kết quả & phát lại"
+    },
+    "uiSound": {
+      "label": "Âm thanh giao diện",
+      "hint": "Âm thanh nhẹ khi bạn di chuyển trong menu. Không bao giờ phát khi đang lái.",
+      "off": "Âm thanh giao diện đang tắt"
+    },
+    "uiSoundSet": {
+      "label": "Bộ âm thanh",
+      "options": {
+        "felt": "Piano êm",
+        "desk": "Bàn làm việc",
+        "marimba": "Marimba",
+        "synth": "Synth"
+      },
+      "details": {
+        "felt": "Đàn piano đứng thật, chơi nhẹ nhàng",
+        "desk": "Tiếng gõ, tiếng click và công tắc, không có nốt nhạc",
+        "marimba": "Đàn marimba thật với dùi mềm",
+        "synth": "Tiếng chuông thủy tinh êm, do chính trò chơi tạo ra"
+      }
+    },
+    "uiSoundVolume": {
+      "label": "Âm lượng giao diện"
+    },
+    "autoUpload": {
+      "label": "Tự tải lên vòng tốt nhất"
+    },
+    "anonymousUsage": {
+      "label": "Chia sẻ thống kê sử dụng ẩn danh",
+      "hint": "Chỉ cộng dồn đường đua, xe, thời gian lái và số thẻ đang mở vào tổng chung. Không gửi tên, tài khoản hay ID."
+    },
+    "telemetryOut": {
+      "label": "Dữ liệu đo từ xa UDP",
+      "hint": "Gửi dữ liệu đo từ xa trực tiếp tới bridge cục bộ (màn hình phụ, bộ rung ghế)"
+    },
+    "practiceDamage": {
+      "label": "Hư hại khi luyện tập",
+      "hints": {
+        "off": "Không hư hại trong luyện tập hoặc đua tính giờ",
+        "reduced": "Giảm một nửa hư hại; xe hỏng nặng sẽ được sửa và bắt đầu lại vòng chạy đà",
+        "full": "Hư hại như đua chính; xe hỏng nặng sẽ được sửa và bắt đầu lại vòng chạy đà"
+      }
+    },
+    "screensMode": {
+      "label": "Màn hình",
+      "hint": "Ba màn hình đặt cạnh nhau, mỗi màn hiển thị góc nhìn riêng, còn menu và HUD ở màn giữa. Trải game ra cả ba màn bằng NVIDIA Surround hoặc AMD Eyefinity.",
+      "options": {
+        "single": "Một",
+        "triple": "Ba"
+      }
+    },
+    "screenSize": {
+      "label": "Kích thước màn hình",
+      "hint": "Đường chéo vùng hiển thị của một màn hình, đúng theo thông số bán ra",
+      "value": "{value} inch"
+    },
+    "screenDistance": {
+      "label": "Khoảng cách tới màn hình",
+      "hint": "Từ mắt bạn tới màn hình giữa, đo thẳng trực diện"
+    },
+    "screenBezel": {
+      "label": "Viền màn hình",
+      "hint": "Phần viền cạnh hình ảnh của một màn hình. Đặt 0 nếu Surround hoặc Eyefinity đã bù viền, dưới 0 nếu dùng dải che viền"
+    },
+    "sideAngle": {
+      "label": "Góc màn hình bên",
+      "hint": "Độ xoay vào trong của hai màn hình bên so với màn giữa. Ở {degrees}°, tâm hai màn hướng thẳng vào mắt bạn",
+      "valueFacing": "{value}° (hướng vào bạn)"
+    },
+    "eyeHeight": {
+      "label": "Độ cao tầm mắt",
+      "hint": "Mắt bạn cao hơn (+) hoặc thấp hơn (−) tâm màn hình"
+    },
+    "trueFov": {
+      "label": "Góc nhìn thực (FOV)",
+      "hint": "Các góc nhìn tay đua hiển thị đúng những gì màn hình đóng khung từ vị trí ngồi của bạn. Tắt: Góc nhìn (FOV) trong Camera"
+    },
+    "sideScale": {
+      "label": "Độ phân giải màn hình bên",
+      "hint": "Giảm chi tiết ở hai màn hình bên, nơi mắt bạn ít để ý hơn, để tăng số khung hình mỗi giây"
+    },
+    "screens": {
+      "tripleOnly": "Chỉ dùng với ba màn hình"
+    },
+    "speedFov": {
+      "label": "Góc nhìn theo tốc độ",
+      "hint": "Mở rộng góc nhìn khi bạn đi nhanh hơn, thêm tối đa {degrees}° ở tốc độ cao nhất."
+    },
+    "speedVignette": {
+      "label": "Làm tối viền theo tốc độ",
+      "hint": "Làm tối các góc hình ở tốc độ cao."
+    },
+    "radialBlur": {
+      "label": "Làm mờ hướng tâm",
+      "hint": "Làm mờ các cạnh hình từ giữa ra ngoài ở tốc độ cao."
+    },
+    "cameraShake": {
+      "label": "Rung camera",
+      "hint": "Thêm rung từ tốc độ, vỉa và gờ đường bên trên chuyển động của chính chiếc xe."
+    },
+    "cameraFeelOutside": {
+      "label": "Cả camera đuổi theo",
+      "hint": "Dùng cả ở các camera đuổi theo. Nếu tắt, chỉ các góc nhìn trên xe dùng chúng."
+    },
+    "roadDetailBlur": {
+      "label": "Làm mờ chi tiết mặt đường",
+      "hint": "Làm mềm các hạt nhỏ của mặt đường theo hướng chạy ở tốc độ cao, để chúng không trông như trượt lùi."
+    },
+    "displayTimePose": {
+      "label": "Dự đoán thời điểm hiển thị",
+      "hint": "Vẽ các xe ở vị trí của chúng khi khung hình tới màn hình. Chỉ phần hình: việc lái và thời gian vòng không đổi."
+    },
+    "lowLatencyCanvas": {
+      "label": "Canvas độ trễ thấp",
+      "hint": "Gửi khung hình tới màn hình sớm hơn trong Chrome. Có thể bị xé hình. Áp dụng khi tải đường đua tiếp theo.",
+      "offUltra": "Không có ở Ultra"
+    },
+    "maxVisibleCars": {
+      "label": "Số xe hiển thị tối đa",
+      "hint": "Chỉ những xe gần camera nhất mới được vẽ. Các xe khác vẫn tiếp tục đua, và những xe quanh bạn luôn được hiển thị. Giảm số lượng giúp thiết bị yếu chạy mượt hơn trong cuộc đua đông xe.",
+      "options": {
+        "autoAll": "Tự động (tất cả)",
+        "autoCount": "Tự động ({count})",
+        "all": "Tất cả",
+        "count": "{count} xe"
+      }
+    },
+    "gamepadEvents": {
+      "label": "Sự kiện nhập của tay cầm",
+      "hint": "Đọc tay cầm từ sự kiện nhập của Chrome khi có (sau một cờ hoặc bản thử). Cùng giá trị, đôi khi mới hơn."
+    },
+    "showFps": {
+      "label": "Bộ đếm khung hình",
+      "hint": "Số khung hình mỗi giây ở góc trên bên phải khi đang lái"
+    },
+    "gtLike": {
+      "order": {
+        "label": "Thứ tự đua",
+        "hint": "Vị trí của bạn và các xe quanh bạn, kèm từng khoảng cách, một thanh cho độ lớn và một mũi tên cho biết nó thu hẹp hay nới rộng từ vòng trước. Khi chơi trực tuyến, kết nối của từng tay đua."
+      },
+      "timer": {
+        "label": "Đồng hồ vòng"
+      },
+      "chimes": {
+        "label": "Âm báo chặng nhanh nhất",
+        "hint": "Một âm ngắn khi bạn lập chặng hoặc vòng tốt nhất của mình, một âm sáng hơn cho thành tích tốt nhất của phiên."
+      },
+      "map": {
+        "label": "Bản đồ đường đua"
+      },
+      "lapList": {
+        "label": "Danh sách vòng"
+      },
+      "cluster": {
+        "label": "Tốc độ và vòng tua"
+      },
+      "revCounter": {
+        "label": "Đồng hồ vòng tua",
+        "hint": "Tự động dùng mặt đồng hồ tròn cho xe đường phố và xe cổ, thanh số cho xe đua.",
+        "options": {
+          "auto": "Tự động",
+          "digital": "Số",
+          "analog": "Kim"
+        }
+      },
+      "pedals": {
+        "label": "Thanh bàn đạp"
+      },
+      "tyres": {
+        "label": "Lốp",
+        "hint": "Nhiệt độ và độ mòn của dải trong, giữa và ngoài của từng lốp."
+      },
+      "tyrePressure": {
+        "label": "Áp suất lốp"
+      },
+      "damage": {
+        "label": "Hư hại",
+        "options": {
+          "auto": "Khi bị hư hại",
+          "always": "Luôn luôn",
+          "off": "Tắt"
+        }
+      },
+      "aids": {
+        "label": "Đèn hỗ trợ",
+        "hint": "ABS, kiểm soát lực kéo, hỗ trợ đánh lái, giới hạn pit, đèn và cảnh báo: mờ khi tắt, sáng khi bật, rực khi đang can thiệp."
+      },
+      "blindSpot": {
+        "label": "Vòng cung điểm mù",
+        "hint": "Một vòng cung ở mép màn hình khi có xe chạy song song, càng đầy khi xe chồng lấn càng nhiều. Khi tắt, radar khoảng cách sẽ hiện thay thế."
+      },
+      "mfdRadar": {
+        "label": "Trang radar trong MFD"
+      },
+      "overtake": {
+        "label": "Thẻ vượt xe",
+        "hint": "Sau khi bạn vượt một xe trong cuộc đua: hình, mẫu xe và tay đua của xe đó trong vài giây."
+      },
+      "startCamera": {
+        "label": "Camera xuất phát",
+        "hint": "Khi chơi ngoại tuyến, trước một lần xuất phát đứng, một camera quay quanh xe bạn trong lúc hàng xuất phát chờ. Camera trả lại góc nhìn trước khi đèn bật."
+      },
+      "countdown": {
+        "label": "Đếm ngược xuất phát"
+      },
+      "countdownBeeps": {
+        "label": "Tiếng bíp đếm ngược"
+      },
+      "pitPanel": {
+        "label": "Bảng làn pit",
+        "hint": "Trong làn pit: bộ giới hạn, tốc độ của bạn so với giới hạn, khoảng cách tới ô pit và lần dừng đã lên kế hoạch."
+      },
+      "session": {
+        "label": "Thông tin phiên",
+        "hint": "Đồng hồ phiên, giờ trong ngày và thời tiết."
+      },
+      "brakeCue": {
+        "label": "Báo phanh",
+        "hint": "\"Phanh\" nhấp nháy trước mỗi điểm phanh."
+      }
+    },
+    "gtSim": {
+      "timing": {
+        "label": "Bảng thời gian",
+        "hint": "Thứ hạng, vòng đang chạy kèm delta, vòng tốt nhất, vòng trước và dự kiến."
+      },
+      "session": {
+        "label": "Thanh phiên",
+        "hint": "Số vòng hoặc thời gian còn lại, phiên và giờ trong ngày."
+      },
+      "banner": {
+        "label": "Thông báo cuộc đua",
+        "hint": "Cờ, án phạt, giới hạn đường đua và lệnh vào pit dưới thanh phiên. Tắt sẽ hiển thị chúng như các bố cục khác, kể cả lượt dừng pit."
+      },
+      "relative": {
+        "label": "Danh sách xe lân cận",
+        "hint": "Chỉ khi đua."
+      },
+      "list": {
+        "label": "Danh sách hiển thị",
+        "hint": "Xe lân cận: những xe gần bạn nhất trên đường đua. Bảng xếp hạng: xe dẫn đầu và các vị trí quanh bạn.",
+        "keyHint": "Nhấn {key} để đổi khi đang lái.",
+        "options": {
+          "relative": "Xe lân cận",
+          "standings": "Bảng xếp hạng"
+        }
+      },
+      "radar": {
+        "label": "Radar",
+        "hint": "Cần bật cả Radar khoảng cách."
+      },
+      "radarSize": {
+        "label": "Kích thước radar",
+        "hint": "Kích thước HUD cũng thu phóng nó; trên màn hình nhỏ, nó bị giới hạn để không chạm các bảng khác.",
+        "options": {
+          "small": "Nhỏ",
+          "medium": "Vừa",
+          "large": "Lớn"
+        }
+      },
+      "cluster": {
+        "label": "Cụm đồng hồ",
+        "hint": "Số, vòng tua, tốc độ, xăng, bàn đạp, hỗ trợ lái và pin."
+      },
+      "tyres": {
+        "label": "Lốp",
+        "hint": "Nhiệt độ mặt lốp, phanh, áp suất và độ mòn."
+      },
+      "damage": {
+        "label": "Hư hại",
+        "hint": "Hiện khi có bộ phận hỏng."
+      },
+      "pit": {
+        "label": "Bảng làn pit",
+        "hint": "Chỉ hiện trong làn pit."
+      }
+    },
+    "tinyPedal": {
+      "list": {
+        "label": "Danh sách đua",
+        "hint": "Hiển thị xe quanh bạn trên đường đua (Xe lân cận), thứ tự cuộc đua (Bảng xếp hạng), xếp chồng cả hai, hoặc tắt.",
+        "options": {
+          "relative": "Xe lân cận",
+          "standings": "Bảng xếp hạng",
+          "both": "Cả hai",
+          "off": "Tắt"
+        }
+      },
+      "radarSize": {
+        "label": "Kích thước radar",
+        "hint": "Đường kính radar khoảng cách đồng tâm của TinyPedal ở giữa màn hình.",
+        "options": {
+          "small": "Nhỏ",
+          "medium": "Vừa",
+          "large": "Lớn"
+        }
+      },
+      "session": {
+        "label": "Thanh phiên",
+        "hint": "Chế độ phiên, đồng hồ, số vòng, vị trí và lỗi giới hạn đường đua."
+      },
+      "timing": {
+        "label": "Bấm giờ luyện tập & sector",
+        "hint": "Thời gian phiên, vòng tốt nhất, vòng trước và vòng hiện tại, thời gian từng sector và lịch sử vòng."
+      },
+      "deltabest": {
+        "label": "Thanh Deltabest",
+        "hint": "Thanh delta trực tiếp và thời gian vòng dự kiến."
+      },
+      "flag": {
+        "label": "Thanh cờ báo",
+        "hint": "Giới hạn tốc độ pit, cờ, VSC, sắp hết nhiên liệu và báo về đích."
+      },
+      "gear": {
+        "label": "Thanh số, tốc độ & vòng tua",
+        "hint": "Số, tốc độ, báo chuyển số, vòng tua và thanh pin."
+      },
+      "rpmLed": {
+        "label": "Đèn LED chuyển số",
+        "hint": "Dải đèn chuyển số phía trên cụm số và bàn đạp."
+      },
+      "trailing": {
+        "label": "Đồ thị đo từ xa trực tiếp",
+        "hint": "Biểu đồ 5 giây trực tiếp của bàn đạp, FFB, bó bánh và trượt bánh."
+      },
+      "pedal": {
+        "label": "Thanh bàn đạp & FFB",
+        "hint": "Thanh FFB, côn, phanh và chân ga với mức thô và mức đã lọc."
+      },
+      "steeringWheel": {
+        "label": "Vô lăng",
+        "hint": "Vô lăng xoay đặt cạnh bàn đạp."
+      },
+      "onboard": {
+        "label": "Điện tử trên xe",
+        "hint": "TC, ABS, phân bổ phanh, dịch chuyển phanh, bản đồ động cơ, ERS và khí động học chủ động."
+      },
+      "fuel": {
+        "label": "Tính nhiên liệu",
+        "hint": "Nhiên liệu còn lại, mức tiêu thụ mỗi vòng, số vòng dự kiến và biên độ vào pit."
+      },
+      "tyreTemp": {
+        "label": "Nhiệt độ lốp (I/M/O)",
+        "hint": "Nhiệt độ trong, giữa và ngoài của lốp kèm loại lốp."
+      },
+      "tyreWear": {
+        "label": "Độ mòn lốp",
+        "hint": "Gai lốp còn lại ở từng bánh xe."
+      },
+      "brakeTemp": {
+        "label": "Nhiệt độ phanh",
+        "hint": "Nhiệt độ đĩa phanh ở từng bánh xe."
+      },
+      "trackMap": {
+        "label": "Bản đồ đường đua",
+        "hint": "Bản đồ đường đua với vạch xuất phát, xe của bạn, xe dẫn đầu và xe bị bắt vòng."
+      },
+      "weather": {
+        "label": "Thanh thời tiết",
+        "hint": "Nhiệt độ không khí và mặt đường, mưa, độ ướt, đồng hồ và đèn pha."
+      },
+      "radar": {
+        "label": "Radar khoảng cách",
+        "hint": "Các xe ở gần và cảnh báo chạy song song."
+      },
+      "damage": {
+        "label": "Sơ đồ hư hại xe",
+        "hint": "Tình trạng thân xe, hệ thống treo và thủng lốp (chỉ hiện khi hư hại)."
+      },
+      "frictionCircle": {
+        "label": "Vòng ma sát & lực G",
+        "hint": "Biểu đồ lực G với độ bám đỉnh và lực G ngang, dọc trực tiếp."
+      },
+      "tyrePressure": {
+        "label": "Áp suất lốp",
+        "hint": "Áp suất lốp trực tiếp và mức chênh lệch so với mục tiêu của từng lốp."
+      },
+      "brakePressure": {
+        "label": "Áp suất phanh",
+        "hint": "Áp suất phanh từng bánh kèm trạng thái nhả ABS."
+      },
+      "electricMotor": {
+        "label": "Động cơ điện & pin",
+        "hint": "Mức pin, xả và thu hồi của động cơ điện, tổng công suất và chế độ ERS."
+      },
+      "steeringMeter": {
+        "label": "Thanh góc lái",
+        "hint": "Thanh đánh lái kèm góc bánh trước theo độ."
+      },
+      "wheelTelemetry": {
+        "label": "Tải trọng & độ trượt bánh",
+        "hint": "Tỉ lệ tải trọng thẳng đứng và góc trượt của từng bánh xe."
+      },
+      "suspension": {
+        "label": "Độ cao gầm & độ chúi",
+        "hint": "Độ cao gầm tính bằng milimét và độ chúi khí động học."
+      },
+      "pitEstimate": {
+        "label": "Ước tính vào pit",
+        "hint": "Lệnh vào pit, thời gian dừng pit dự kiến và loại lốp tiếp theo."
+      },
+      "navigation": {
+        "label": "Chỉ dẫn cua",
+        "hint": "Sector hiện tại, số và tên góc cua, cùng độ dốc mặt đường."
+      }
+    }
+  },
+  "driving": {
+    "drivingAids": "Hỗ trợ lái",
+    "lineOptions": "Tùy chọn đường chạy lý tưởng",
+    "lineOptionsHide": "Ẩn tùy chọn đường chạy lý tưởng",
+    "pedalHelp": "Hỗ trợ bàn đạp",
+    "onTrack": "Trên đường đua",
+    "keyboardSteering": "Đánh lái bàn phím",
+    "controllerSteering": "Đánh lái tay cầm"
+  },
+  "controls": {
+    "activeDevice": "Thiết bị đang dùng",
+    "quickSetup": "Thiết lập nhanh",
+    "runSetupWizard": "Chạy trình hướng dẫn thiết lập",
+    "runSetup": "Chạy thiết lập",
+    "touch": "Cảm ứng",
+    "tilt": {
+      "title": "Lái bằng nghiêng máy",
+      "resetWhat": "lái bằng nghiêng máy",
+      "meter": "Đánh lái",
+      "straight": "Vị trí lái thẳng",
+      "hintAuto": "Cầm màn hình như khi lái rồi chạm. Trước đó, vị trí lái thẳng là cách bạn cầm máy lúc bắt đầu lái",
+      "hintSaved": "Đã lưu trên thiết bị này. Cầm màn hình như khi lái rồi chạm để đổi",
+      "recentre": "Căn lại tâm",
+      "allowMotion": "Chạm Căn lại tâm để cho phép cảm biến",
+      "blocked": "Quyền truy cập cảm biến đang tắt. Hãy cho phép trang này trong cài đặt trình duyệt",
+      "noSensor": "Không có cảm biến nghiêng"
+    },
+    "touchPlacement": {
+      "title": "Kích thước và vị trí",
+      "resetWhat": "kích thước và vị trí của điều khiển cảm ứng",
+      "preview": "Điều khiển cảm ứng trên màn hình này",
+      "fits": "Màn hình này vừa tối đa {size}",
+      "placed": "Các nút điều khiển bạn đã di chuyển trong trình chỉnh bố cục sẽ giữ nguyên vị trí. “Kích thước”, “Khoảng cách tới mép” và “Độ cao” chỉ di chuyển các nút còn lại.",
+      "edit": "Di chuyển và đổi kích thước",
+      "editHint": "Kéo bàn đạp, đánh lái và nút lái xe đến bất kỳ đâu trên màn hình thực.",
+      "editButton": "Chỉnh bố cục"
+    },
+    "drivingHelp": {
+      "title": "Trợ giúp lái",
+      "resetWhat": "trợ giúp lái"
+    }
+  },
+  "display": {
+    "layout": {
+      "title": "Bố cục",
+      "resetWhat": "bố cục HUD"
+    },
+    "placement": {
+      "title": "Kích thước và vị trí",
+      "resetWhat": "kích thước HUD và vị trí các bảng của bố cục này",
+      "edit": "Vị trí các bảng",
+      "editHint": "Di chuyển và đổi kích thước các bảng của bố cục này ngay trên HUD.",
+      "editButton": "Chỉnh bố cục"
+    },
+    "graphics": {
+      "title": "Đồ họa",
+      "vr": "VR",
+      "vrOff": "Cần kính thực tế ảo hỗ trợ WebXR",
+      "experimental": "Thử nghiệm",
+      "inVr": "Đang ở chế độ VR",
+      "enterVr": "Vào chế độ VR",
+      "vrUltra": "VR chạy ở mức Cao trở xuống, không chạy ở Siêu cao",
+      "ultraWaiting": "Siêu cao đang chờ chuyển",
+      "ultraWaitingHint": "Trò chơi vẫn vẽ bằng WebGL. Chuyển ngay sẽ bắt đầu lại lượt chạy này ở mức Siêu cao.",
+      "ultraWaitingLater": "Trò chơi vẫn vẽ bằng WebGL. Mức Siêu cao bắt đầu khi bạn rời xe.",
+      "ultraLeaving": "Vẫn đang ở mức Siêu cao",
+      "ultraLeavingHint": "Chuyển ngay sẽ bắt đầu lại lượt chạy này bằng WebGL.",
+      "ultraLeavingLater": "Mức mới sẽ bắt đầu bằng WebGL khi bạn rời xe.",
+      "switchNow": "Chuyển ngay",
+      "ultraOnWebGL": "Siêu cao đang chạy như mức Cao",
+      "ultraOnWebGLHint": "WebGPU vừa gặp lỗi trên trình duyệt này, nên trò chơi vẽ bằng WebGL.",
+      "tryAgain": "Thử lại"
+    },
+    "hud": {
+      "title": "Nội dung hiển thị trên HUD",
+      "gtLikeTitle": "Bố cục GT-Like",
+      "gtLikeDescription": "Những gì bố cục GT-Like hiển thị. Phần nào tắt sẽ bị lược bỏ."
+    },
+    "camera": {
+      "title": "Camera",
+      "freeCamera": "Camera tự do",
+      "freeCameraHint": "Kéo nhìn · WASD bay · Q/E cao độ · Cuộn tốc độ · R đặt lại",
+      "freeCameraUnbound": "Chưa gán",
+      "tvCamera": "TV ven đường đua",
+      "tvCameraUnbound": "Chưa gán",
+      "adjustSeat": "Chỉnh ghế ngồi",
+      "adjustSeatHint": "Giữ {key} hoặc {button} trên đường đua",
+      "adjustSeatOff": "Khả dụng khi đang lái (giữ {key} hoặc {button})",
+      "adjust": "Chỉnh",
+      "resetSeats": "Đặt lại vị trí ghế",
+      "resetSeatsOff": "Đang ở mặc định",
+      "resetSeatsButton": "Đặt lại",
+      "resetSeatsTitle": "Đặt lại vị trí ghế?",
+      "resetSeatsConfirm": "Đặt lại tất cả",
+      "resetSeatsBody": "Đặt lại vị trí ghế buồng lái và bảng đồng hồ của mọi xe về mặc định.",
+      "speedTitle": "Ở tốc độ cao",
+      "speedDescription": "Hiệu ứng cho các góc nhìn trên xe. Tắt ở 0, và không bao giờ trong VR hay trên ba màn hình.",
+      "speedOffTriple": "Tắt trên ba màn hình"
+    },
+    "interface": {
+      "language": "Ngôn ngữ",
+      "units": "Đơn vị",
+      "sizeColour": "Kích thước và màu sắc"
+    },
+    "screens": {
+      "title": "Màn hình",
+      "viewTitle": "Góc nhìn",
+      "diagramTitle": "Nhìn từ trên xuống",
+      "diagramLabel": "Các màn hình của bạn nhìn từ trên xuống, kèm vùng hiển thị của từng màn",
+      "picture": "Một màn hình: {width} × {height} cm",
+      "trueFov": "Góc nhìn thực (FOV): {degrees}°",
+      "total": "Trên cả ba màn hình: {degrees}°",
+      "useFov": "Dùng {degrees}°",
+      "useFovHint": "Đặt Góc nhìn (FOV) đúng theo vùng màn hình đóng khung từ vị trí ngồi của bạn",
+      "fovNow": "Góc nhìn (FOV) hiện tại: {degrees}°",
+      "notWide": "Cửa sổ này chưa rộng bằng ba màn hình. Hãy trải game ra cả ba màn (NVIDIA Surround hoặc AMD Eyefinity, rồi bật toàn màn hình) để mỗi màn có góc nhìn riêng.",
+      "looksTriple": "Cửa sổ này trông như ba màn hình đặt cạnh nhau. Hãy chọn Ba để mỗi màn hình có góc nhìn riêng."
+    },
+    "gtSim": {
+      "title": "Thành phần ACC-Like"
+    },
+    "tinyPedal": {
+      "title": "Tiện ích TinyPedal",
+      "description": "Bật tắt riêng từng thanh TinyPedal cơ bản, hoặc chọn cách hiển thị danh sách đua và radar.",
+      "extraTitle": "TinyPedal · Đo từ xa & khung gầm",
+      "extraDescription": "Các tiện ích kỹ thuật tùy chọn cho lực G, áp suất lốp, tải trọng bánh, hệ thống treo, động cơ hybrid và dừng pit."
+    }
+  },
+  "audio": {
+    "sound": "Âm thanh",
+    "interfaceSound": "Âm thanh giao diện",
+    "music": "Âm nhạc",
+    "musicSource": "Toàn bộ nhạc là các bản thu âm nhạc cổ điển thuộc phạm vi công cộng (CC0 hoặc tác phẩm của chính phủ Mỹ), nên bạn có thể để nhạc khi phát trực tiếp và quay video. Các hệ thống kiểm tra bản quyền tự động vẫn có thể nhầm một bản nhạc với bản thu khác của cùng tác phẩm.",
+    "menuTracks": "Nhạc menu",
+    "raceTracks": "Nhạc đua",
+    "resultsTracks": "Nhạc kết quả và phát lại",
+    "cockpitCues": "Âm báo buồng lái"
+  },
+  "profile": {
+    "driver": {
+      "title": "Tay đua",
+      "name": "Tên",
+      "code": "Mã tay đua",
+      "colour": "Màu sắc",
+      "colourGroup": "Màu sắc",
+      "otherColour": "Màu khác",
+      "colours": {
+        "red": "Đỏ",
+        "teal": "Xanh mòng két",
+        "orange": "Cam",
+        "blue": "Xanh dương",
+        "racingGreen": "Xanh lá đua",
+        "navy": "Xanh hải quân",
+        "silver": "Bạc",
+        "lime": "Xanh chanh"
+      }
+    },
+    "stats": {
+      "title": "Thống kê",
+      "note": "Tổng hợp mọi phiên chơi. Chỉ bạn mới thấy.",
+      "timeDriven": "Thời gian lái",
+      "distance": "Quãng đường",
+      "races": "Cuộc đua",
+      "wins": "Chiến thắng",
+      "podiums": "Bục vinh quang",
+      "fastestLaps": "Vòng nhanh nhất",
+      "averageFinish": "Vị trí về đích trung bình",
+      "retirements": "Bỏ cuộc",
+      "mostDrivenCar": "Xe lái nhiều nhất",
+      "mostDrivenCircuit": "Đường đua lái nhiều nhất",
+      "none": "Chưa có",
+      "hoursMinutes": "{hours} giờ {minutes} phút",
+      "minutes": "{minutes} phút",
+      "km": "{km} km"
+    },
+    "data": {
+      "driverKey": "Khóa tay đua",
+      "identityKey": "Khóa định danh",
+      "identityKeyHint": "Xác thực các vòng đua trực tuyến. Hãy sao lưu để dùng trên trình duyệt khác",
+      "save": "Lưu",
+      "load": "Tải",
+      "privacy": "Quyền riêng tư",
+      "telemetry": "Dữ liệu đo từ xa",
+      "udpPort": "Cổng UDP",
+      "udpPortField": "Cổng UDP",
+      "portConflict": "Cổng {port} xung đột với {app} (mặc định {defaultPort})",
+      "portOff": "Cần bật Dữ liệu đo từ xa UDP",
+      "reset": "Đặt lại",
+      "resetAll": "Đặt lại toàn bộ cài đặt",
+      "resetAllHint": "Khôi phục mặc định cho điều khiển, hỗ trợ lái, hiển thị và âm thanh",
+      "resetAllButton": "Đặt lại",
+      "resetAllTitle": "Đặt lại toàn bộ cài đặt?",
+      "resetAllConfirm": "Đặt lại tất cả",
+      "resetAllBody": "Đặt lại mọi cài đặt, phím gán và hiệu chỉnh về mặc định. Hồ sơ, thiết lập xe và thành tích vòng vẫn được giữ nguyên.",
+      "clear": "Xóa dữ liệu đã lưu",
+      "clearHint": "Xóa cài đặt cục bộ, khóa tay đua, thành tích vòng, xe bóng ma và thiết lập xe",
+      "clearButton": "Xóa",
+      "clearTitle": "Xóa dữ liệu đã lưu?",
+      "clearConfirm": "Xóa tất cả",
+      "clearBody": "Xóa vĩnh viễn toàn bộ cài đặt, khóa tay đua, thành tích vòng, xe bóng ma và thiết lập xe khỏi trình duyệt này, sau đó tải lại trang. Thiết bị đã đăng nhập sẽ được đăng xuất khỏi tài khoản trước; tài khoản và bản lưu đám mây vẫn được giữ.",
+      "steam": "Steam",
+      "steamLibrary": "Thư viện Steam",
+      "steamHint": "Thêm LibreCorsa vào thư viện Steam của bạn dưới dạng trò chơi ngoài Steam, kèm ảnh bìa, ảnh nền, logo và biểu tượng.",
+      "steamAdd": "Thêm vào Steam",
+      "steamInLibrary": "LibreCorsa đã có trong thư viện Steam của bạn. “Cập nhật hình ảnh” sẽ đặt lại ảnh bìa, ảnh nền, logo và biểu tượng.",
+      "steamUpdateArt": "Cập nhật hình ảnh",
+      "steamOtherCopy": "Thư viện Steam của bạn có LibreCorsa từ một thư mục khác. “Cập nhật trong Steam” sẽ trỏ nó về đây, kèm hình ảnh.",
+      "steamUpdateEntry": "Cập nhật trong Steam",
+      "steamAdded": "Đã thêm. Hãy mở Steam để tìm LibreCorsa trong thư viện của bạn.",
+      "steamUpdated": "Đã cập nhật trong Steam, kèm hình ảnh.",
+      "steamRunning": "Hãy thoát hẳn Steam trước rồi nhấn lại: Steam ghi lại thư viện khi thoát.",
+      "steamFailed": "Không thể thêm LibreCorsa vào Steam: {error}",
+      "steamMoveApp": "Hãy chuyển LibreCorsa vào Ứng dụng trước: cho đến lúc đó, macOS chạy nó từ một bản sao tạm thời sẽ biến mất.",
+      "identityKeyHintApp": "Ký các vòng trực tuyến. Bạn đã lái trên librecorsa.org? Hãy chọn Lưu tất cả trong mục Dữ liệu ở đó, rồi tải tệp vào đây bằng nút Tải",
+      "saveAllLabel": "Cài đặt và tiến trình",
+      "saveAllHint": "Cài đặt, thiết lập xe, màu sơn, sự nghiệp và lịch sử đua, cùng khóa tay đua của bạn, trong một tệp. Nút Tải sẽ mở tệp trong ứng dụng máy tính hoặc trình duyệt khác",
+      "saveAll": "Lưu tất cả",
+      "loadAllTitle": "Tải bản lưu này?",
+      "loadAllConfirm": "Tải và khởi động lại",
+      "loadAllBody": "Thay cài đặt, thiết lập xe, màu sơn, sự nghiệp và lịch sử đua ở đây bằng dữ liệu trong tệp, cùng khóa tay đua của tệp, rồi khởi động lại game. Các vòng và xe bóng ma vẫn được giữ.",
+      "dataFolder": "Thư mục dữ liệu",
+      "dataFolderLabel": "Nơi LibreCorsa lưu dữ liệu",
+      "dataFolderHint": "{dir} ({size}). Các bản lưu, cài đặt cùng đường đua và xe bạn đã tải được giữ tại đây.",
+      "dataFolderOpen": "Mở",
+      "dataFolderChange": "Đổi",
+      "dataFolderFixed": "{dir}. Được đặt bằng --data tại nơi khởi chạy LibreCorsa, nên hãy thay đổi ở đó.",
+      "dataFolderLastError": "Thay đổi gần nhất không thành công: {error}",
+      "dataFolderFailed": "Không thực hiện được: {error}",
+      "dataFolderRestarting": "LibreCorsa sẽ đóng game ngay bây giờ, đổi thư mục rồi mở lại game. Di chuyển nhiều dữ liệu có thể mất vài phút.",
+      "dataFolderProfileHint": "Trình duyệt của bạn giữ các bản lưu của game trong thư mục riêng, {dir}. Chúng không di chuyển cùng thư mục dữ liệu.",
+      "dataFolderPath": "Thư mục",
+      "dataFolderPathHint": "Nhập đường dẫn đầy đủ của một thư mục, ví dụ D:\\Games. Một thư mục LibreCorsa sẽ được tạo bên trong.",
+      "dataFolderCheck": "Kiểm tra",
+      "dataFolderNew": "Thư mục dữ liệu mới",
+      "dataFolderMoveHint": "Di chuyển sẽ sao chép {size} sang đó rồi xóa khỏi {dir}. Công cụ của trình chuyển đổi sẽ được tải lại vào lần chuyển đổi tiếp theo.",
+      "dataFolderMove": "Chuyển dữ liệu của tôi",
+      "dataFolderFresh": "Bắt đầu mới tại đó",
+      "dataFolderUseThere": "Dùng dữ liệu có sẵn ở đó",
+      "dataFolderCancel": "Hủy",
+      "dataProblemNotAbsolute": "Hãy nhập đường dẫn đầy đủ của thư mục, ví dụ D:\\Games.",
+      "dataProblemSame": "Dữ liệu của bạn đã nằm trong thư mục này rồi.",
+      "dataProblemNested": "Hãy chọn một thư mục nằm ngoài thư mục hiện đang chứa dữ liệu của bạn ({dir}).",
+      "dataProblemLauncher": "LibreCorsa hoặc hệ thống đang dùng thư mục đó cho riêng mình. Hãy chọn thư mục khác.",
+      "dataProblemNotFolder": "Đã có một tệp mang tên đó. Hãy chọn thư mục khác.",
+      "dataProblemNotWritable": "Tôi không thể ghi vào thư mục đó. Hãy chọn thư mục khác, hoặc kiểm tra quyền truy cập của nó.",
+      "dataProblemHasData": "Thư mục đó đã có sẵn dữ liệu LibreCorsa. Hãy dùng nguyên dữ liệu đó, hoặc chọn một thư mục trống để chuyển dữ liệu của bạn vào.",
+      "dataProblemNotEmpty": "Thư mục đó đang có tệp bên trong. Dữ liệu của bạn chỉ có thể chuyển sang thư mục trống hoặc mới, nhưng bạn vẫn có thể bắt đầu mới tại đó.",
+      "dataProblemNoSpace": "Ổ đĩa đó còn trống {free}, trong khi dữ liệu của bạn cần {need}."
+    }
+  },
+  "hudPicker": {
+    "label": "Bố cục HUD",
+    "thirdParty": "Bên thứ ba",
+    "thirdPartyNote": "Được tái hiện từ các dự án HUD mã nguồn mở khác, ghi công đầy đủ cho tác giả.",
+    "touchNote": "Điện thoại luôn sử dụng Touch HUD.",
+    "description": "{detail}. Tác giả: {author}",
+    "descriptionSite": "{detail}. Tác giả: {author} · {site}",
+    "sourceLink": "Mã nguồn {layout} của {author} (mở trong thẻ mới)",
+    "siteLink": "{site}, trang web của {author} (mở trong thẻ mới)"
+  },
+  "account": {
+    "checking": "Đang kiểm tra tài khoản của bạn",
+    "unavailable": "Tài khoản hiện chưa khả dụng. Hãy thử lại sau.",
+    "deleted": "Tài khoản đã bị xóa.",
+    "deletedLaps": "Tài khoản và các vòng của nó đã bị xóa.",
+    "page": {
+      "intro": "Tài khoản là tùy chọn. Tài khoản giữ tên tay đua và bản lưu của bạn trên mọi thiết bị, và không thu thập email. Hãy đăng nhập tại đây để xem tài khoản đang lưu những gì, hoặc để xóa tài khoản.",
+      "privacy": "Nội dung tài khoản lưu trữ có trong <link>trang quyền riêng tư</link>."
+    },
+    "signedOut": {
+      "titlePage": "Đăng nhập",
+      "title": "Tài khoản",
+      "description": "Đăng nhập để giữ tên tay đua và bản lưu của bạn trên mọi thiết bị. Không thu thập email.",
+      "codeLabel": "Dùng mã từ thiết bị khác",
+      "codeHint": "Trên thiết bị đã đăng nhập, chọn Hiện mã rồi nhập mã đó vào đây",
+      "enterCode": "Nhập mã",
+      "signInWith": "Đăng nhập bằng",
+      "oauthHint": "Mở trang đăng nhập của họ, sau đó quay lại đây",
+      "passkeyHint": "Khóa truy cập trên thiết bị này, điện thoại hoặc khóa bảo mật",
+      "passkey": "Khóa truy cập",
+      "createLabel": "Tạo tài khoản bằng khóa truy cập",
+      "createHint": "Không cần cách đăng nhập nào khác",
+      "create": "Tạo",
+      "needsBrowserCode": "Đăng nhập bằng {providers} cần dùng trình duyệt. Hãy đăng nhập tại librecorsa.org/account, chọn Hiện mã rồi nhập mã vào đây.",
+      "needsBrowser": "Đăng nhập bằng {providers} cần dùng trình duyệt."
+    },
+    "signedIn": {
+      "yourAccount": "Tài khoản của bạn",
+      "signedInWith": "Đã đăng nhập bằng {ways}",
+      "combineLabel": "Bản lưu cần gộp",
+      "combineHint": "Thiết bị này và tài khoản đều có bản lưu",
+      "choose": "Chọn",
+      "save": "Bản lưu",
+      "syncing": "Đang đồng bộ",
+      "synced": "Đã đồng bộ {ago}",
+      "cloudWritten": "Bản lưu đám mây được ghi {ago}",
+      "notSynced": "Chưa đồng bộ",
+      "syncNow": "Đồng bộ ngay",
+      "signOut": "Đăng xuất",
+      "signOutHint": "Thiết bị này vẫn giữ bản lưu. Thiết bị sẽ đăng thành tích vòng dưới tên của bạn trở lại khi bạn đăng nhập",
+      "lastWay": "Không thể gỡ cách đăng nhập cuối cùng. Hãy xóa tài khoản thay vào đó."
+    },
+    "names": {
+      "title": "Tên tay đua",
+      "description": "Mọi thiết bị trong tài khoản này đều có thể đăng thành tích vòng dưới các tên này. Các tên này thuộc về bạn chừng nào tài khoản còn tồn tại.",
+      "lastLap": "Vòng gần nhất {ago}",
+      "noLaps": "Chưa có vòng nào",
+      "none": "Chưa có tên tay đua nào. Tên bạn dùng để đăng vòng đầu tiên sẽ được thêm vào tài khoản.",
+      "elsewhere": "{count, plural, other {{names} đang ở trong một tài khoản khác.}} Để gộp hai tài khoản, hãy thêm cách đăng nhập của tài khoản đó bên dưới."
+    },
+    "ways": {
+      "title": "Cách đăng nhập",
+      "description": "Chỉ lưu mã định danh của tài khoản ở mỗi nơi: không lưu email, tên người dùng hay ảnh.",
+      "added": "Thêm {date}",
+      "addedUsed": "Thêm {date}, dùng {ago}",
+      "notAdded": "Chưa thêm",
+      "remove": "Gỡ bỏ",
+      "add": "Thêm",
+      "passkeyName": "Khóa truy cập thêm {date}",
+      "used": "Dùng {ago}",
+      "addPasskey": "Thêm khóa truy cập",
+      "addPasskeyHint": "Đăng nhập bằng khóa màn hình của thiết bị này, điện thoại hoặc khóa bảo mật",
+      "combinePasskey": "Gộp với tài khoản có khóa truy cập",
+      "combinePasskeyHint": "Tên tay đua, thiết bị và bản lưu của tài khoản đó sẽ gia nhập tài khoản này",
+      "usePasskey": "Dùng khóa",
+      "desktopOthers": "Có thể thêm các cách đăng nhập khác tại librecorsa.org/account trong trình duyệt."
+    },
+    "devices": {
+      "title": "Thiết bị",
+      "description": "Các trình duyệt và ứng dụng đã đăng nhập tài khoản này.",
+      "thisBrowser": "Trình duyệt này",
+      "notJoined": "Thiết bị chưa tham gia",
+      "thisDevice": "Thiết bị này",
+      "seen": "Đăng nhập {date}, hoạt động gần nhất {ago}",
+      "signOut": "Đăng xuất"
+    },
+    "keys": {
+      "title": "Khóa tay đua",
+      "description": "Mỗi thiết bị ký thành tích vòng bằng khóa tay đua riêng. Mọi khóa ở đây đều có thể đăng dưới tên của tài khoản.",
+      "fallback": "Khóa tay đua {id}",
+      "added": "Thêm {date}",
+      "addedLap": "Thêm {date}, vòng gần nhất {ago}",
+      "none": "Chưa có khóa tay đua nào. Thiết bị sẽ thêm khóa của mình khi tham gia tài khoản."
+    },
+    "remove": {
+      "identityTitle": "Gỡ cách đăng nhập {provider}?",
+      "identityBody": "{provider} sẽ không còn đăng nhập được vào tài khoản này. Bạn có thể thêm lại sau.",
+      "passkeyTitle": "Gỡ khóa truy cập này?",
+      "passkeyBody": "Khóa này sẽ không còn đăng nhập được vào tài khoản. Bạn cũng có thể xóa nó khỏi thiết bị hoặc trình quản lý mật khẩu đang lưu khóa.",
+      "keyTitle": "Gỡ khóa tay đua này?",
+      "keyBody": "Các vòng từ {label} sẽ không còn được đăng dưới tên của tài khoản. Các vòng của nó đã có trên bảng xếp hạng vẫn được giữ.",
+      "confirm": "Gỡ bỏ"
+    },
+    "delete": {
+      "title": "Xóa tài khoản",
+      "label": "Xóa tài khoản này",
+      "hint": "Xóa các cách đăng nhập và bản lưu đám mây. Bạn chọn có giữ lại các vòng hay không",
+      "button": "Xóa",
+      "question": "Xóa tài khoản này?",
+      "confirm": "Xóa tài khoản",
+      "body": "Thao tác này xóa tài khoản, các cách đăng nhập và bản lưu đám mây. Dữ liệu lưu trên thiết bị này vẫn được giữ.",
+      "lapsGo": "Tên tay đua của bạn sẽ bị gỡ khỏi bảng xếp hạng cùng các vòng, kết quả đua và huy hiệu, và ai cũng có thể dùng lại các tên đó.",
+      "lapsStay": "Tên tay đua và các vòng của bạn vẫn ở trên bảng xếp hạng. Khi không có tài khoản, một tên sẽ hết hạn giữ chỗ sau sáu tháng không có vòng nào.",
+      "tick": "Đồng thời gỡ các vòng và kết quả đua của tôi khỏi bảng xếp hạng"
+    },
+    "join": {
+      "notNow": "Để sau",
+      "join": "Tham gia",
+      "joining": "Đang tham gia… Bản lưu của thiết bị này đang đồng bộ với tài khoản. Việc này có thể mất một lúc.",
+      "body": "Tên tay đua và bản lưu của thiết bị này sẽ trở thành một phần của tài khoản đó. Chọn Để sau sẽ đăng xuất thiết bị này.",
+      "codeBody": "Tên tay đua và bản lưu của thiết bị này sẽ trở thành một phần của tài khoản đó."
+    },
+    "firstSync": {
+      "title": "Gộp hai bản lưu?",
+      "combine": "Gộp",
+      "useCloud": "Dùng bản lưu đám mây",
+      "keepLocal": "Giữ bản lưu của thiết bị này",
+      "notNow": "Để sau",
+      "intro": "Thiết bị này và tài khoản đều có bản lưu.",
+      "thisDevice": "Thiết bị này",
+      "cloud": "Bản lưu đám mây",
+      "bestLaps": "{count, plural, other {<n>#</n> vòng tốt nhất}}",
+      "setups": "{count, plural, other {<n>#</n> thiết lập xe đã lưu}}",
+      "races": "{count, plural, other {<n>#</n> cuộc đua}}",
+      "savedAgoOn": "Lưu {ago} trên {device}",
+      "savedAgo": "Lưu {ago}",
+      "savedOn": "Lưu trên {device}",
+      "combineExplain": "<b>Gộp.</b> Giữ cả hai. Nếu cả hai cùng thay đổi một mục, thay đổi mới hơn sẽ được chọn.",
+      "cloudExplain": "<b>Dùng bản lưu đám mây.</b> Thiết bị này lấy cài đặt, thiết lập xe và lịch sử đua của tài khoản. Dữ liệu hiện có của thiết bị sẽ bị thay thế.",
+      "localExplain": "<b>Giữ bản lưu của thiết bị này.</b> Tài khoản lấy cài đặt, thiết lập xe và lịch sử đua của thiết bị này. Các thiết bị khác nhận chúng ở lần mở tiếp theo.",
+      "bestLapsKept": "Vòng tốt nhất từ cả hai bên luôn được giữ lại."
+    },
+    "code": {
+      "title": "Dùng mã từ thiết bị khác",
+      "how": "Trên thiết bị đã đăng nhập, hãy mở Cài đặt, rồi Hồ sơ và dữ liệu, rồi Tài khoản, và chọn Hiện mã.",
+      "label": "Mã",
+      "continue": "Tiếp tục",
+      "format": "Mã gồm 8 chữ cái và chữ số, ví dụ ABCD-EFGH"
+    },
+    "showCode": {
+      "label": "Hiện mã cho thiết bị khác",
+      "hint": "Đăng nhập thiết bị khác vào tài khoản này, chẳng hạn ứng dụng máy tính",
+      "hide": "Ẩn",
+      "new": "Mã mới",
+      "show": "Hiện mã",
+      "aria": "Mã {code}",
+      "left": "{minutes, plural, =0 {Còn chưa đến một phút. Mã chỉ dùng được một lần.} other {Còn # phút. Mã chỉ dùng được một lần.}}",
+      "expired": "Mã này đã hết hạn. Chọn Mã mới để lấy mã khác.",
+      "how": "Trên thiết bị kia, hãy mở Cài đặt, rồi Hồ sơ và dữ liệu, rồi Tài khoản. Chọn Dùng mã từ thiết bị khác và nhập mã này."
+    }
+  }
+}

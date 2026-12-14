@@ -1,0 +1,1614 @@
+{
+  "screen": {
+    "title": "Pengaturan",
+    "dialogLabel": "Pengaturan",
+    "detailLabel": "Jumlah pengaturan yang ditampilkan",
+    "simple": "Sederhana",
+    "advanced": "Lanjutan",
+    "close": "Tutup",
+    "categoriesLabel": "Kategori pengaturan",
+    "sectionsLabel": "Bagian {category}",
+    "paneLabel": "{category}: {tab}",
+    "noAdvancedHere": "Tidak ada pengaturan lanjutan di halaman ini",
+    "moreInAdvanced": "Pengaturan lainnya di Lanjutan",
+    "steeringInAdvanced": "Bantuan kemudi ada di Lanjutan",
+    "categories": {
+      "driving": "Mengemudi",
+      "controls": "Kontrol",
+      "ffb": "Force feedback",
+      "display": "Tampilan",
+      "audio": "Audio",
+      "profile": "Profil dan data"
+    },
+    "tabs": {
+      "driving": {
+        "assists": "Bantuan",
+        "steering": "Bantuan kemudi"
+      },
+      "controls": {
+        "device": "Perangkat",
+        "keyboard": "Keyboard",
+        "controller": "Kontroler",
+        "wheel": "Setir",
+        "touch": "Sentuh"
+      },
+      "ffb": {
+        "main": "Force feedback"
+      },
+      "display": {
+        "graphics": "Grafis",
+        "hud": "HUD",
+        "camera": "Kamera",
+        "interface": "Antarmuka",
+        "screens": "Layar"
+      },
+      "audio": {
+        "main": "Audio"
+      },
+      "profile": {
+        "driver": "Pembalap",
+        "account": "Akun",
+        "data": "Data"
+      }
+    },
+    "prompts": {
+      "move": "Pindah",
+      "change": "Ubah",
+      "tabs": "Tab",
+      "resetRow": "Reset baris",
+      "showAdvanced": "Tampilkan lanjutan",
+      "showSimple": "Tampilkan sederhana",
+      "back": "Kembali"
+    }
+  },
+  "field": {
+    "resetRow": "Reset {setting} ke bawaan",
+    "reset": "Reset",
+    "resetTitle": "Reset {card}?",
+    "resetConfirm": "Reset",
+    "resetBody": "Mengembalikan {what} ke bawaan.",
+    "resetBodyDefault": "Mengembalikan pengaturan ini ke bawaan.",
+    "showAdvanced": "Tampilkan lanjutan"
+  },
+  "values": {
+    "off": "Mati",
+    "linear": "Linear",
+    "progressive": "Progresif {value}",
+    "aggressive": "Agresif {value}",
+    "raw": "Mentah",
+    "fullLock": "{value}, belok penuh"
+  },
+  "off": {
+    "triggerPedals": "Memerlukan pedal di pemicu",
+    "touchScreen": "Memerlukan layar sentuh",
+    "mouseSteer": "Memerlukan kemudi mouse",
+    "mousePedals": "Memerlukan pedal mouse"
+  },
+  "rows": {
+    "assistLevel": {
+      "label": "Tingkat bantuan",
+      "options": {
+        "beginner": "Pemula",
+        "intermediate": "Menengah",
+        "sim": "Sim"
+      },
+      "details": {
+        "beginner": "TC & ABS penuh, racing line, bantuan kemudi",
+        "intermediate": "TC & ABS, racing line",
+        "sim": "Tanpa racing line; TC dan ABS jika mobil memilikinya"
+      }
+    },
+    "assistPreset": {
+      "label": "Kontrol traksi & ABS",
+      "options": {
+        "pro": "Bawaan mobil",
+        "semi_pro": "TC + ABS",
+        "assisted": "Penuh"
+      }
+    },
+    "racingLine": {
+      "label": "Racing line",
+      "hint": "Tombol {key}",
+      "roomHeld": {
+        "off": "Mati untuk semua: diatur host ruang",
+        "zones": "Zona pengereman saja: diatur host ruang"
+      }
+    },
+    "racingLineShows": {
+      "label": "Tampilkan",
+      "hint": "Zona pengereman saja: hanya tempat mengangkat gas dan mengerem, masing-masing dengan awalan singkat",
+      "options": {
+        "full": "Seluruh garis",
+        "zones": "Zona pengereman"
+      }
+    },
+    "racingLineFollowsGrip": {
+      "label": "Titik pengereman mengikuti cengkeraman",
+      "hint": "Garis, kecepatan target, dan isyarat pengereman menyesuaikan cengkeraman yang kamu punya saat ini: lebih awal saat basah, dengan ban aus atau dingin, dan dengan bahan bakar lebih banyak. Mobil dan AI tidak terpengaruh"
+    },
+    "racingLineLength": {
+      "label": "Panjang ke depan",
+      "hint": "Garis yang lebih pendek menggambar lebih sedikit",
+      "options": {
+        "short": "Pendek",
+        "medium": "Sedang",
+        "long": "Panjang",
+        "lap": "Satu lap penuh"
+      }
+    },
+    "racingLineOpacity": {
+      "label": "Opasitas"
+    },
+    "racingLineColour": {
+      "label": "Warna",
+      "hint": "Satu warna: lebih terang di tempat kamu mengangkat gas dan mengerem",
+      "options": {
+        "braking": "Hijau, kuning, merah",
+        "single": "Satu warna"
+      }
+    },
+    "racingLineShape": {
+      "label": "Bentuk",
+      "options": {
+        "dashes": "Garis putus",
+        "chevrons": "Chevron",
+        "ribbon": "Pita"
+      }
+    },
+    "racingLineWarning": {
+      "label": "Peringatan pengereman",
+      "hint": "Seberapa awal garis berubah kuning sebelum titik pengereman; titik pengereman tetap di tempatnya",
+      "options": {
+        "early": "Awal",
+        "normal": "Normal",
+        "late": "Lambat"
+      }
+    },
+    "trackEdges": {
+      "label": "Garis tepi trek",
+      "hint": "Garis tipis di kedua tepi jalan, tepat di depan. Di pit lane hanya jika panduan pit aktif"
+    },
+    "trackEdgeColour": {
+      "label": "Warna garis tepi",
+      "options": {
+        "white": "Putih",
+        "braking": "Warna pengereman"
+      }
+    },
+    "pitGuide": {
+      "label": "Panduan pit",
+      "hint": "Setelah kamu memilih “Box di lap ini” di halaman “Pit”, sebuah garis menuntunmu keluar dari racing line menuju pit box-mu"
+    },
+    "autoGearbox": {
+      "label": "Transmisi otomatis",
+      "hint": "Tombol manual: {up} / {down}"
+    },
+    "autoOvertake": {
+      "label": "Overtake otomatis",
+      "hint": "F1 2026: memakai Overtake yang sudah diperoleh di lintasan lurus, dengan tenaga lebih kecil daripada menekan {key}"
+    },
+    "autoClutch": {
+      "label": "Kopling otomatis",
+      "hint": "Mengatur kopling untukmu, jadi mesin tidak pernah mati · Nonaktif: kopling manual. Mobil balap lama dengan pedal kopling akan mati setiap kali kamu berhenti dalam keadaan masuk gigi tanpa menginjaknya",
+      "off": {
+        "gearbox": "Memerlukan transmisi manual",
+        "wheel": "Tetapkan kopling di Kontrol > Setir",
+        "controller": "Tetapkan kopling di Kontrol > Kontroler",
+        "touch": "Tidak tersedia dengan kontrol sentuh",
+        "keyboard": "Tetapkan Kopling di Kontrol > Keyboard"
+      },
+      "overridden": {
+        "gearbox": "Diabaikan sementara (memerlukan transmisi manual); aktifkan untuk mengembalikan bawaan",
+        "wheel": "Diabaikan sementara (tetapkan kopling di kontrol > setir); aktifkan untuk mengembalikan bawaan",
+        "controller": "Diabaikan sementara (tetapkan kopling di kontrol > kontroler); aktifkan untuk mengembalikan bawaan",
+        "touch": "Diabaikan sementara (tidak tersedia dengan kontrol sentuh); aktifkan untuk mengembalikan bawaan",
+        "keyboard": "Diabaikan sementara (tetapkan kopling di kontrol > keyboard); aktifkan untuk mengembalikan bawaan"
+      }
+    },
+    "gamepadAssist": {
+      "label": "Bantuan kemudi kontroler",
+      "hint": "Membatasi sudut belok sesuai cengkeraman ban depan dan menangkap selip"
+    },
+    "exitAssist": {
+      "label": "Bantuan gas",
+      "hint": "Mengatur gas saat roda belakang selip (keyboard, TC mati)"
+    },
+    "brakeAssist": {
+      "label": "Bantuan rem",
+      "hint": "Mengatur rem saat roda mengunci (keyboard, ABS mati)"
+    },
+    "realism": {
+      "label": "Realisme simulasi"
+    },
+    "launch": {
+      "label": "Peluncuran"
+    },
+    "ghost": {
+      "label": "Ghost lap terbaik"
+    },
+    "steeringPreset": {
+      "label": "Preset",
+      "custom": "Kustom",
+      "options": {
+        "custom": "Kustom"
+      }
+    },
+    "pedalAssistStrength": {
+      "label": "Kekuatan bantuan pedal",
+      "hint": "Seberapa awal dan seberapa jauh Bantuan gas dan Bantuan rem menahan tombol"
+    },
+    "mouseSteer": {
+      "label": "Kemudi mouse",
+      "hint": "Tombol {key}"
+    },
+    "mouseSteerTravel": {
+      "label": "Jarak kemudi",
+      "hint": "Seberapa jauh dari tengah kemudi berbelok penuh. Lebih rendah lebih sensitif"
+    },
+    "mousePedals": {
+      "label": "Pedal mouse",
+      "hint": "Di atas tengah layar untuk gas, di bawahnya untuk rem",
+      "buttonsHint": "Tombol kiri untuk gas, tombol kanan untuk rem",
+      "options": {
+        "height": "Tinggi mouse",
+        "buttons": "Tombol"
+      }
+    },
+    "mouseButtonShift": {
+      "label": "Pindah gigi dengan tombol mouse",
+      "hint": "Tombol kiri turun gigi, tombol kanan naik gigi"
+    },
+    "mousePedalTravel": {
+      "label": "Jarak pedal",
+      "hint": "Seberapa jauh dari tengah pedal tertekan penuh"
+    },
+    "mousePedalDeadzone": {
+      "label": "Zona mati tengah",
+      "hint": "Sedekat ini dengan tengah, tidak ada pedal yang ditekan"
+    },
+    "mousePedalInvert": {
+      "label": "Balik pedal",
+      "hint": "Bawah untuk gas, atas untuk rem"
+    },
+    "throttleRiseS": {
+      "label": "Naiknya gas"
+    },
+    "brakeRiseS": {
+      "label": "Naiknya rem"
+    },
+    "steerRiseS": {
+      "label": "Penghalusan kemudi",
+      "hint": "Lebih rendah lebih tajam"
+    },
+    "steerReturnS": {
+      "label": "Kembalinya kemudi"
+    },
+    "steerSensitivity": {
+      "label": "Sensitivitas kemudi",
+      "hint": "Semakin rendah, belokan semakin halus saat tombol ditekan singkat"
+    },
+    "halfThrottle": {
+      "label": "Setengah gas"
+    },
+    "halfBrake": {
+      "label": "Setengah rem"
+    },
+    "rumble": {
+      "label": "Getaran"
+    },
+    "steeringRate": {
+      "label": "Kecepatan kemudi"
+    },
+    "deadzone": {
+      "label": "Zona mati dalam"
+    },
+    "outerDeadzone": {
+      "label": "Zona mati luar"
+    },
+    "linearity": {
+      "label": "Linearitas stik",
+      "hint": "Di atas 1 melembutkan bagian tengah"
+    },
+    "throttleGamma": {
+      "label": "Kurva gas",
+      "hint": "Di atas 1 melembutkan input rendah"
+    },
+    "brakeGamma": {
+      "label": "Kurva rem",
+      "hint": "Di atas 1 melembutkan pengereman ringan"
+    },
+    "stickPedalDeadzone": {
+      "label": "Zona mati stik pedal",
+      "off": "Memerlukan pedal di stik"
+    },
+    "triggerRumble": {
+      "label": "Getaran pemicu",
+      "hint": "Umpan balik selip, ABS, dan roda selip di pemicu"
+    },
+    "triggerSlipAlwaysOn": {
+      "label": "Selip pemicu saat ABS/TC aktif",
+      "off": "Memerlukan Getaran pemicu"
+    },
+    "freeLook": {
+      "label": "Melihat dengan stik kanan",
+      "hint": "Memutar kepalamu di tampilan dalam mobil; lepaskan untuk melihat ke depan",
+      "offStickPedals": "Stik kanan dipakai untuk pedal",
+      "offSteerStick": "Stik kanan dipakai untuk belok"
+    },
+    "freeLookRange": {
+      "label": "Jangkauan pandangan",
+      "off": "Memerlukan Melihat dengan stik kanan"
+    },
+    "freeLookInvertY": {
+      "label": "Balik arah atas dan bawah"
+    },
+    "steerStick": {
+      "label": "Belok dengan",
+      "hintRight": "Melihat sekitar dengan stik kanan nonaktif selama dipakai untuk belok",
+      "hintRightPedals": "Pedal stik dipindahkan ke stik kiri. Melihat sekitar dengan stik kanan nonaktif selama dipakai untuk belok",
+      "hintPhoneTilt": "Kemiringan ponsel aktif; kedua stik bebas untuk pedal",
+      "options": {
+        "left": "Stik kiri",
+        "right": "Stik kanan"
+      }
+    },
+    "steerDeadzone": {
+      "label": "Zona mati tengah"
+    },
+    "steerSmoothingS": {
+      "label": "Filter input"
+    },
+    "wheelBrakeGamma": {
+      "label": "Kurva rem",
+      "hint": "1.0 untuk load cell · 1.3 hingga 1.6 untuk potensiometer"
+    },
+    "touchMode": {
+      "label": "Kontrol sentuh",
+      "options": {
+        "auto": "Otomatis",
+        "on": "Aktif",
+        "off": "Mati"
+      }
+    },
+    "touchLayout": {
+      "label": "Gaya sentuh",
+      "hint": "Penggeser analog atau tombol digital",
+      "off": "Kontrol sentuh mati",
+      "options": {
+        "sliders": "Penggeser",
+        "wheel": "Setir",
+        "buttons": "Tombol"
+      }
+    },
+    "touchPreset": {
+      "label": "Gaya kontrol",
+      "options": {
+        "tiltAuto": "Miring, pedal auto",
+        "tilt": "Miring dan pedal",
+        "sliders": "Penggeser",
+        "wheel": "Setir",
+        "buttons": "Tombol"
+      },
+      "details": {
+        "tiltAuto": "Miringkan untuk berbelok. Mobil mengegas dan mengerem di tikungan; ketuk rem untuk melambat lebih banyak",
+        "tilt": "Miringkan untuk berbelok, dengan pedal rem dan gas",
+        "sliders": "Seret untuk berbelok, dengan pedal rem dan gas",
+        "wheel": "Putar setir di layar, dengan pedal rem dan gas",
+        "buttons": "Tombol kiri, kanan, rem, dan gas, dengan bantuan kemudi"
+      }
+    },
+    "touchAutoThrottle": {
+      "label": "Gas otomatis",
+      "hint": "Mobil berakselerasi sendiri. Setiap pengereman melepasnya"
+    },
+    "touchAutoBrake": {
+      "label": "Rem otomatis",
+      "hint": "Mobil mengerem sendiri di tikungan. Rendah mengerem ringan dan terlambat, Tinggi mengerem penuh",
+      "options": {
+        "off": "Mati",
+        "low": "Rendah",
+        "high": "Tinggi"
+      }
+    },
+    "tiltSteer": {
+      "label": "Miringkan untuk berbelok"
+    },
+    "tiltRangeDeg": {
+      "label": "Rentang kemiringan",
+      "hint": "Seberapa jauh layar dimiringkan ke tiap sisi untuk belok penuh",
+      "off": "Memerlukan Miringkan untuk berbelok"
+    },
+    "tiltLinearity": {
+      "label": "Kurva kemiringan",
+      "hint": "Nilai lebih tinggi memberi kemudi lebih halus di sekitar posisi lurus sambil tetap mencapai belok penuh di rentang kemiringanmu"
+    },
+    "tiltDeadZoneDeg": {
+      "label": "Zona mati kemiringan",
+      "hint": "Seberapa jauh kamu memiringkan sebelum mobil berbelok. Turunkan jika kemiringan kecil tidak berpengaruh."
+    },
+    "tiltInvert": {
+      "label": "Balik kemiringan",
+      "hint": "Menukar kiri dan kanan"
+    },
+    "phoneTilt": {
+      "label": "Berbelok dengan memiringkan ponsel",
+      "hint": "Untuk ponsel yang terpasang di kontroler seperti Razer Kishi atau Backbone: miringkan kontroler untuk berbelok. Pedal dan tombol tetap di kontroler, dan stik kiri tidak lagi dipakai berbelok"
+    },
+    "touchSteerSensitivity": {
+      "label": "Sensitivitas kemudi",
+      "hint": "Nilai lebih tinggi mencapai belok penuh dengan gerakan ibu jari lebih sedikit di penggeser atau setir",
+      "offTilt": "Matikan Miringkan untuk berbelok untuk mengatur kemudi sentuh",
+      "offButtons": "Berlaku untuk gaya Penggeser atau Setir"
+    },
+    "touchSize": {
+      "label": "Ukuran",
+      "hint": "Pedal, kemudi, dan tombol berkendara sekaligus"
+    },
+    "touchInset": {
+      "label": "Jarak dari tepi",
+      "hint": "Menggeser kontrol ke dalam dari sisi layar"
+    },
+    "touchLift": {
+      "label": "Tinggi",
+      "hint": "Menaikkan kontrol ke atas layar"
+    },
+    "touchOpacity": {
+      "label": "Opasitas",
+      "hint": "Lebih rendah menampilkan lebih banyak trek di balik kontrol. Cara kerjanya tetap sama"
+    },
+    "ffbEnabled": {
+      "label": "Force feedback"
+    },
+    "ffbGain": {
+      "label": "Kekuatan",
+      "hintPerCar": "Digantikan oleh kekuatan per mobil ({gain}) di bawah",
+      "hintOwn": "Mengedit kekuatan tersendiri {car}, diatur dari pengukur gaya. Global: {global}"
+    },
+    "ffbDamping": {
+      "label": "Peredaman"
+    },
+    "ffbKerb": {
+      "label": "Getaran kerb"
+    },
+    "ffbAbs": {
+      "label": "Getaran ABS"
+    },
+    "ffbSlip": {
+      "label": "Getaran selip",
+      "hint": "Hanya WebHID"
+    },
+    "ffbShift": {
+      "label": "Peringatan pindah gigi",
+      "hint": "Hanya WebHID"
+    },
+    "ffbCurve": {
+      "label": "Kurva gaya",
+      "hint": "+ memberi gaya ringan bobot lebih, jadi setir terasa lebih berat di sekitar tengah · − menjaganya tetap ringan dan menyisakan rentang gaya setir untuk beban besar"
+    },
+    "ffbMinForce": {
+      "label": "Gaya minimum",
+      "hint": "Menghilangkan zona mati tengah",
+      "hintPerCar": "Digantikan oleh gaya minimum per mobil",
+      "hintOwn": "Mengedit gaya minimum tersendiri {car}. Global: {global}"
+    },
+    "ffbFilterS": {
+      "label": "Penghalusan"
+    },
+    "ffbDownforceComp": {
+      "label": "Kompensasi downforce",
+      "hint": "Mengurangi clipping aero di kecepatan tinggi"
+    },
+    "ffbFriction": {
+      "label": "Gesekan",
+      "hint": "Efek perangkat keras setir"
+    },
+    "ffbInertia": {
+      "label": "Inersia",
+      "hint": "Efek perangkat keras setir"
+    },
+    "ffbCollisionGuard": {
+      "label": "Perlindungan benturan",
+      "hint": "Membatasi lonjakan gaya benturan"
+    },
+    "revLeds": {
+      "label": "Lampu RPM"
+    },
+    "quality": {
+      "label": "Kualitas",
+      "options": {
+        "low": "Rendah",
+        "medium": "Sedang",
+        "high": "Tinggi",
+        "ultra": "Ultra (beta)"
+      },
+      "details": {
+        "low": "Tanpa bayangan atau bloom, resolusi lebih rendah",
+        "medium": "Bayangan, tanpa bloom",
+        "mediumTouch": "Bayangan, tanpa bloom atau MSAA",
+        "high": "Efek penuh",
+        "highTouch": "Efek penuh kecuali MSAA",
+        "ultra": "Efek Tinggi dengan WebGPU"
+      },
+      "weakHigh": "Chip grafis ini menjalankan Tinggi dengan lambat: Rendah lebih cocok.",
+      "weakUltra": "Chip grafis ini menjalankan Ultra dengan lambat: Rendah lebih cocok.",
+      "softwareSlow": "Akselerasi grafis mati, jadi ini berjalan lambat: Rendah lebih cocok."
+    },
+    "sharpLow": {
+      "label": "Rendah Tajam",
+      "hint": "Merender Rendah pada resolusi Sedang",
+      "hintAuto": "Merender Rendah pada resolusi Sedang; kualitas otomatis dapat mematikannya",
+      "off": "Memerlukan Kualitas diatur ke Rendah"
+    },
+    "upscale": {
+      "label": "Upscaling",
+      "hint": "Menggambar lebih sedikit piksel dan membangun ulang detail dari beberapa frame",
+      "options": {
+        "native": "Asli",
+        "quality": "Kualitas",
+        "balanced": "Seimbang",
+        "performance": "Performa"
+      }
+    },
+    "renderScale": {
+      "label": "Resolusi render"
+    },
+    "sharpen": {
+      "label": "Pertajam",
+      "hint": "Memperjelas tepi dan aspal setelah penskalaan"
+    },
+    "fpsCap": {
+      "label": "Frame rate",
+      "hint": "Tanpa batas mengikuti refresh rate layar. 30 fps mengurangi panas di ponsel",
+      "options": {
+        "full": "Tanpa batas",
+        "fps": "{fps} fps"
+      }
+    },
+    "autoQuality": {
+      "label": "Kualitas otomatis",
+      "hint": "Turun otomatis saat frame rate merosot, tak pernah melebihi pilihan",
+      "hintLowered": "Diturunkan: {what}"
+    },
+    "autoQualityMinScale": {
+      "label": "Resolusi terendah",
+      "hint": "Kualitas otomatis tidak akan menurunkan Resolusi render di bawah nilai ini",
+      "hintLow": "Resolusi tetap; Rendah tidak memiliki efek untuk dimatikan",
+      "hintEffects": "Resolusi tetap; hanya efek yang diturunkan",
+      "off": "Memerlukan Kualitas otomatis aktif"
+    },
+    "driverBody": {
+      "label": "Tubuh pembalap",
+      "hint": "Di tampilan dari dalam mobil. Dari luar, di tayangan ulang, dan di TV Sisi Trek, pembalap selalu terlihat."
+    },
+    "carMirrors": {
+      "label": "Spion",
+      "hint": "Spion bawaan mobil. Saat mati, spion digambar sebagai kaca polos dan menghemat satu tahap render, membantu di ponsel. Spion HUD punya pengaturannya sendiri"
+    },
+    "hudScale": {
+      "label": "Ukuran"
+    },
+    "deltaBar": {
+      "label": "Bilah delta"
+    },
+    "lapSummary": {
+      "label": "Ringkasan lap"
+    },
+    "virtualMirror": {
+      "label": "Spion",
+      "hint": "Otomatis: muncul saat ada mobil lain di trek (balapan, ruang daring), di tampilan yang tidak memperlihatkan spion mobilmu, dan di tampilan chase selama balapan.",
+      "options": {
+        "auto": "Otomatis",
+        "always": "Selalu",
+        "off": "Mati"
+      }
+    },
+    "radar": {
+      "label": "Radar jarak"
+    },
+    "showPlayerNames": {
+      "label": "Nama pemain di atas mobil"
+    },
+    "preRaceShow": {
+      "label": "Tayangan prabalapan karier",
+      "hint": "Sebelum tiap ronde karier: sirkuit, cuaca, ban, dan grid dengan musik. Space untuk lewati, Enter untuk mulai."
+    },
+    "fullPodium": {
+      "label": "Podium layar penuh",
+      "hint": "Setelah balapan AI: tiga besar di podium, sepuluh besar, dan lap tercepat, sebelum hasil. Tombol apa pun menutupnya."
+    },
+    "raceEventCards": {
+      "label": "Kartu momen balapan",
+      "hint": "Di Balapan AI: kartu pembalap saat mobil menang, memimpin, mencetak lap tercepat, pit stop, atau gagal finis, dan strip duel ketat beserta prakiraannya."
+    },
+    "noticeSize": {
+      "label": "Notifikasi balapan",
+      "hint": "Ringkas menampilkan notifikasi batas trek, bendera, dan penalti dalam satu baris tipis, tanpa baris detail.",
+      "options": {
+        "full": "Penuh",
+        "compact": "Ringkas"
+      }
+    },
+    "raceMessages": {
+      "label": "Pesan balapan",
+      "hint": "Penalti saja menyembunyikan notifikasi bendera kuning dan hijau, \"Trek aman\", serta notifikasi keluar trek. Penalti, peringatan, bendera biru, dan diskualifikasi selalu ditampilkan.",
+      "options": {
+        "all": "Semua",
+        "penalties": "Penalti saja"
+      }
+    },
+    "boardWidget": {
+      "label": "Papan waktu lap",
+      "options": {
+        "lapEnd": "Di akhir lap",
+        "open": "Terbuka",
+        "closed": "Tertutup"
+      }
+    },
+    "engineeringTelemetry": {
+      "label": "Telemetri suspensi & aero",
+      "hint": "Data langsung: cengkeraman roda, jarak main bumpstop, tinggi suspensi, keseimbangan aero, dan penguncian diferensial"
+    },
+    "inputTrace": {
+      "label": "Grafik input"
+    },
+    "towerGaps": {
+      "label": "Gap menara waktu",
+      "options": {
+        "interval": "Interval",
+        "leader": "Ke pemimpin"
+      }
+    },
+    "mapMode": {
+      "label": "Mode peta",
+      "options": {
+        "full": "Satu lap penuh",
+        "local": "Diperbesar"
+      }
+    },
+    "splitGaps": {
+      "label": "Selisih waktu sektor"
+    },
+    "mfdAutoCollapse": {
+      "label": "Lipat MFD otomatis"
+    },
+    "camera": {
+      "label": "Tampilan bawaan",
+      "hint": "Tombol {key}"
+    },
+    "cockpitFovDeg": {
+      "label": "Bidang pandang",
+      "hintCarOwn": "Menggunakan bawaan masing-masing mobil",
+      "hintCarDefault": "Bawaan mobil: {degrees}°",
+      "valueCar": "{value}° (mobil)",
+      "offTrueFov": "Diatur oleh Bidang pandang nyata di Layar"
+    },
+    "headMovement": {
+      "label": "Gerakan kepala",
+      "options": {
+        "natural": "Alami",
+        "static": "Terkunci"
+      }
+    },
+    "wheelScreen": {
+      "label": "Layar setir",
+      "hint": "Halaman di setir LC26 dan LC25",
+      "options": {
+        "standard": "Standar",
+        "blue": "Biru"
+      },
+      "offCar": "Hanya LC26 dan LC25",
+      "offCopy": "Hanya di librecorsa.org dan di aplikasi"
+    },
+    "helmetCam": {
+      "label": "Kamera helm",
+      "hint": "Kepala bergerak saat mengerem, menikung, dan melewati gundukan; di kokpit terbuka juga bergetar di kecepatan tinggi. Bisa membuat mual",
+      "offLocked": "Memerlukan Gerakan kepala Alami"
+    },
+    "helmetCamStrength": {
+      "label": "Kekuatan kamera helm",
+      "off": "Memerlukan Kamera helm"
+    },
+    "language": {
+      "label": "Bahasa",
+      "options": {
+        "auto": "Otomatis"
+      },
+      "details": {
+        "auto": "Bahasa browser kamu"
+      }
+    },
+    "speedUnit": {
+      "label": "Kecepatan"
+    },
+    "temperatureUnit": {
+      "label": "Suhu"
+    },
+    "pressureUnit": {
+      "label": "Tekanan ban"
+    },
+    "uiScale": {
+      "label": "Ukuran antarmuka"
+    },
+    "palette": {
+      "label": "Palet buta warna",
+      "options": {
+        "standard": "Standar",
+        "protan": "Lemah merah",
+        "deutan": "Lemah hijau",
+        "tritan": "Lemah biru"
+      },
+      "details": {
+        "protan": "Protanopia dan protanomali",
+        "deutan": "Deuteranopia dan deuteranomali",
+        "tritan": "Tritanopia dan tritanomali"
+      }
+    },
+    "volume": {
+      "label": "Volume utama"
+    },
+    "kerbs": {
+      "label": "Kerb"
+    },
+    "muted": {
+      "label": "Bisukan",
+      "hint": "Tombol {key}"
+    },
+    "drsBeep": {
+      "label": "Bip DRS"
+    },
+    "drsCloseBeep": {
+      "label": "Isyarat DRS menutup"
+    },
+    "shiftBeep": {
+      "label": "Bip pindah gigi"
+    },
+    "spotter": {
+      "label": "Spotter",
+      "hint": "Suara memberi tahu mobil di sampingmu (bahasa Inggris): car left, car right, three wide, clear",
+      "off": "Spotter mati"
+    },
+    "spotterVolume": {
+      "label": "Volume spotter"
+    },
+    "spotterVoice": {
+      "label": "Suara spotter"
+    },
+    "spotterRadio": {
+      "label": "Suara radio",
+      "hint": "Spotter terdengar seperti radio tim, dengan bunyi klik sebelum tiap panggilan"
+    },
+    "musicOn": {
+      "label": "Musik"
+    },
+    "menuMusic": {
+      "label": "Musik menu"
+    },
+    "raceMusicOn": {
+      "label": "Musik saat mengemudi"
+    },
+    "raceMusic": {
+      "label": "Musik balapan",
+      "hint": "Lewati lagu: {key}",
+      "off": "Musik saat mengemudi mati"
+    },
+    "replayMusic": {
+      "label": "Musik hasil & tayangan ulang"
+    },
+    "uiSound": {
+      "label": "Suara antarmuka",
+      "hint": "Suara lembut saat kamu menjelajahi menu. Tidak pernah saat mengemudi.",
+      "off": "Suara antarmuka mati"
+    },
+    "uiSoundSet": {
+      "label": "Set suara",
+      "options": {
+        "felt": "Piano lembut",
+        "desk": "Meja",
+        "marimba": "Marimba",
+        "synth": "Synth"
+      },
+      "details": {
+        "felt": "Piano tegak asli, dimainkan dengan lembut",
+        "desk": "Ketukan, klik, dan sakelar, tanpa nada",
+        "marimba": "Marimba asli dengan pemukul lembut",
+        "synth": "Lonceng kaca lembut, dibuat oleh game sendiri"
+      }
+    },
+    "uiSoundVolume": {
+      "label": "Volume antarmuka"
+    },
+    "autoUpload": {
+      "label": "Unggah otomatis lap terbaik"
+    },
+    "anonymousUsage": {
+      "label": "Bagikan statistik penggunaan anonim",
+      "hint": "Menghitung sirkuit, mobil, waktu berkendara, dan tab terbuka sebagai total gabungan. Tidak ada nama, akun, atau ID yang dikirim."
+    },
+    "telemetryOut": {
+      "label": "Telemetri UDP",
+      "hint": "Mengirim telemetri langsung ke bridge lokal (dasbor, bass shaker)"
+    },
+    "practiceDamage": {
+      "label": "Kerusakan latihan",
+      "hints": {
+        "off": "Tanpa kerusakan di latihan atau Time Trial",
+        "reduced": "Kerusakan dikurangi setengah; mobil yang hancur memulai ulang flying lap dalam kondisi diperbaiki",
+        "full": "Kerusakan balapan; mobil yang hancur memulai ulang flying lap dalam kondisi diperbaiki"
+      }
+    },
+    "screensMode": {
+      "label": "Layar",
+      "hint": "Tiga layar berdampingan masing-masing menampilkan tampilannya sendiri, dengan menu dan HUD di layar tengah. Bentangkan game ke ketiga layar dengan NVIDIA Surround atau AMD Eyefinity.",
+      "options": {
+        "single": "Satu",
+        "triple": "Tiga"
+      }
+    },
+    "screenSize": {
+      "label": "Ukuran layar",
+      "hint": "Diagonal gambar satu layar, seperti saat dijual",
+      "value": "{value} inci"
+    },
+    "screenDistance": {
+      "label": "Jarak ke layar",
+      "hint": "Dari matamu ke layar tengah, diukur lurus"
+    },
+    "screenBezel": {
+      "label": "Bezel",
+      "hint": "Bingkai satu layar di samping gambarnya. 0 jika Surround atau Eyefinity sudah mengoreksi bingkai, di bawah 0 untuk strip yang menyembunyikannya"
+    },
+    "sideAngle": {
+      "label": "Sudut layar samping",
+      "hint": "Seberapa miring layar samping mengarah ke dalam dari layar tengah. Pada {degrees}°, bagian tengahnya menghadap matamu",
+      "valueFacing": "{value}° (menghadapmu)"
+    },
+    "eyeHeight": {
+      "label": "Tinggi mata",
+      "hint": "Matamu di atas (+) atau di bawah (−) bagian tengah layar"
+    },
+    "trueFov": {
+      "label": "Bidang pandang nyata",
+      "hint": "Tampilan pembalap menunjukkan persis yang dibingkai layarmu dari tempat dudukmu. Mati: Bidang pandang di Kamera"
+    },
+    "sideScale": {
+      "label": "Resolusi layar samping",
+      "hint": "Detail lebih rendah di layar samping, tempat matamu menangkap lebih sedikit, untuk lebih banyak frame per detik"
+    },
+    "screens": {
+      "tripleOnly": "Hanya dengan tiga layar"
+    },
+    "speedFov": {
+      "label": "Bidang pandang saat cepat",
+      "hint": "Memperlebar pandangan saat makin cepat, hingga {degrees}° lebih lebar di kecepatan puncak."
+    },
+    "speedVignette": {
+      "label": "Vinyet saat cepat",
+      "hint": "Menggelapkan sudut gambar pada kecepatan tinggi."
+    },
+    "radialBlur": {
+      "label": "Blur radial",
+      "hint": "Mengaburkan tepi gambar dari tengah ke luar pada kecepatan tinggi."
+    },
+    "cameraShake": {
+      "label": "Guncangan kamera",
+      "hint": "Menambah guncangan dari kecepatan, kerb, dan gundukan di atas gerakan mobil sendiri."
+    },
+    "cameraFeelOutside": {
+      "label": "Juga di kamera kejar",
+      "hint": "Gunakan juga di kamera kejar. Jika mati, hanya tampilan di mobil yang memakainya."
+    },
+    "roadDetailBlur": {
+      "label": "Blur detail jalan",
+      "hint": "Melembutkan butiran halus jalan searah laju pada kecepatan tinggi, agar tidak tampak meluncur mundur."
+    },
+    "displayTimePose": {
+      "label": "Prediksi waktu tampil",
+      "hint": "Menggambar mobil di posisinya saat frame sampai di layar. Hanya tampilan: berkendara dan waktu lap tidak berubah."
+    },
+    "lowLatencyCanvas": {
+      "label": "Kanvas latensi rendah",
+      "hint": "Mengirim frame ke layar lebih cepat di Chrome. Bisa terjadi tearing. Berlaku saat sirkuit berikutnya dimuat.",
+      "offUltra": "Tidak tersedia di Ultra"
+    },
+    "maxVisibleCars": {
+      "label": "Maks. mobil terlihat",
+      "hint": "Hanya mobil terdekat dengan kamera yang digambar. Lainnya tetap balapan, dan mobil di sekitarmu selalu digambar. Jumlah lebih sedikit membantu perangkat lebih lambat di balapan besar.",
+      "options": {
+        "autoAll": "Otomatis (semua)",
+        "autoCount": "Otomatis ({count})",
+        "all": "Semua",
+        "count": "{count} mobil"
+      }
+    },
+    "gamepadEvents": {
+      "label": "Event input kontroler",
+      "hint": "Membaca kontroler dari event input Chrome jika tersedia (di balik flag atau uji coba). Nilai sama, terkadang lebih baru."
+    },
+    "showFps": {
+      "label": "Penghitung frame rate",
+      "hint": "Frame per detik di pojok kanan atas saat mengemudi"
+    },
+    "gtLike": {
+      "order": {
+        "label": "Urutan balapan",
+        "hint": "Posisimu dan mobil di sekitarmu, dengan tiap selisih, bilah untuk besarnya, dan panah apakah selisih itu menyempit atau melebar sejak lap terakhir. Saat online, koneksi tiap pembalap."
+      },
+      "timer": {
+        "label": "Pengatur waktu lap"
+      },
+      "chimes": {
+        "label": "Bunyi sektor terbaik",
+        "hint": "Bunyi singkat saat kamu mencetak sektor atau lap terbaikmu, dan bunyi lebih nyaring untuk yang terbaik di sesi."
+      },
+      "map": {
+        "label": "Peta sirkuit"
+      },
+      "lapList": {
+        "label": "Daftar lap"
+      },
+      "cluster": {
+        "label": "Kecepatan dan putaran"
+      },
+      "revCounter": {
+        "label": "Takometer",
+        "hint": "Otomatis memberi mobil jalan raya dan klasik dial bundar, dan mobil balap bilah digital.",
+        "options": {
+          "auto": "Otomatis",
+          "digital": "Digital",
+          "analog": "Analog"
+        }
+      },
+      "pedals": {
+        "label": "Bilah pedal"
+      },
+      "tyres": {
+        "label": "Ban",
+        "hint": "Suhu dan keausan pita dalam, tengah, dan luar tiap ban."
+      },
+      "tyrePressure": {
+        "label": "Tekanan ban"
+      },
+      "damage": {
+        "label": "Kerusakan",
+        "options": {
+          "auto": "Saat rusak",
+          "always": "Selalu",
+          "off": "Mati"
+        }
+      },
+      "aids": {
+        "label": "Lampu bantuan",
+        "hint": "ABS, kontrol traksi, bantuan setir, limiter pit, lampu, dan peringatan: redup saat mati, menyala saat aktif, terang saat bekerja."
+      },
+      "blindSpot": {
+        "label": "Busur titik buta",
+        "hint": "Busur di tepi layar selama ada mobil di sampingmu, makin penuh makin besar tumpang tindihnya. Jika dimatikan, radar jarak tampil sebagai gantinya."
+      },
+      "mfdRadar": {
+        "label": "Halaman radar di MFD"
+      },
+      "overtake": {
+        "label": "Kartu menyalip",
+        "hint": "Setelah kamu menyalip mobil dalam balapan: gambar, model, dan pembalapnya selama beberapa detik."
+      },
+      "startCamera": {
+        "label": "Kamera start",
+        "hint": "Saat offline, kamera mengitari mobilmu selama grid menunggu start diam. Kamera kembali ke tampilanmu sebelum lampu."
+      },
+      "countdown": {
+        "label": "Hitung mundur start"
+      },
+      "countdownBeeps": {
+        "label": "Bunyi hitung mundur"
+      },
+      "pitPanel": {
+        "label": "Panel pit lane",
+        "hint": "Di pit lane: limiter, kecepatanmu dibanding batas, jarak ke box-mu, dan pit stop yang direncanakan."
+      },
+      "session": {
+        "label": "Info sesi",
+        "hint": "Jam sesi, waktu, dan cuaca."
+      },
+      "brakeCue": {
+        "label": "Tanda pengereman",
+        "hint": "\"Rem\" berkedip sebelum tiap titik pengereman."
+      }
+    },
+    "gtSim": {
+      "timing": {
+        "label": "Panel waktu",
+        "hint": "Posisi, lap berjalan dengan deltanya, terbaik, terakhir, dan prediksi."
+      },
+      "session": {
+        "label": "Bilah sesi",
+        "hint": "Lap atau sisa waktu, sesi, dan jam."
+      },
+      "banner": {
+        "label": "Pesan balapan",
+        "hint": "Bendera, penalti, batas lintasan, dan panggilan pit di bawah bilah sesi. Mati menampilkannya seperti tata letak lain, termasuk pit stop."
+      },
+      "relative": {
+        "label": "Daftar relatif",
+        "hint": "Hanya saat balapan."
+      },
+      "list": {
+        "label": "Daftar menampilkan",
+        "hint": "Relatif: mobil terdekat denganmu di lintasan. Klasemen: pemimpin dan posisi di sekitar posisimu.",
+        "keyHint": "{key} menggantinya saat mengemudi.",
+        "options": {
+          "relative": "Relatif",
+          "standings": "Klasemen"
+        }
+      },
+      "radar": {
+        "label": "Radar",
+        "hint": "Radar jarak juga harus menyala."
+      },
+      "radarSize": {
+        "label": "Ukuran radar",
+        "hint": "Ukuran HUD juga ikut menskalakannya; di layar kecil ukurannya dibatasi agar tidak menabrak panel lain.",
+        "options": {
+          "small": "Kecil",
+          "medium": "Sedang",
+          "large": "Besar"
+        }
+      },
+      "cluster": {
+        "label": "Instrumen",
+        "hint": "Gigi, putaran mesin, kecepatan, BBM, pedal, bantuan mengemudi, dan baterai."
+      },
+      "tyres": {
+        "label": "Ban",
+        "hint": "Suhu tapak, rem, tekanan, dan keausan."
+      },
+      "damage": {
+        "label": "Kerusakan",
+        "hint": "Muncul saat ada yang rusak."
+      },
+      "pit": {
+        "label": "Panel pit lane",
+        "hint": "Hanya di pit lane."
+      }
+    },
+    "tinyPedal": {
+      "list": {
+        "label": "Daftar balapan",
+        "hint": "Tampilkan mobil di sekitarmu di trek (Relatif), urutan balapan (Klasemen), keduanya ditumpuk, atau tidak keduanya.",
+        "options": {
+          "relative": "Relatif",
+          "standings": "Klasemen",
+          "both": "Keduanya",
+          "off": "Mati"
+        }
+      },
+      "radarSize": {
+        "label": "Ukuran radar",
+        "hint": "Diameter radar jarak konsentris TinyPedal di tengah layar.",
+        "options": {
+          "small": "Kecil",
+          "medium": "Sedang",
+          "large": "Besar"
+        }
+      },
+      "session": {
+        "label": "Bilah sesi",
+        "hint": "Mode sesi, jam, jumlah lap, posisi, dan pelanggaran batas trek."
+      },
+      "timing": {
+        "label": "Waktu & sektor latihan",
+        "hint": "Waktu lap sesi, terbaik, sebelumnya, dan saat ini, catatan sektor, serta riwayat lap."
+      },
+      "deltabest": {
+        "label": "Bilah Deltabest",
+        "hint": "Bilah delta langsung dan perkiraan waktu lap."
+      },
+      "flag": {
+        "label": "Bilah bendera",
+        "hint": "Pit limiter, bendera, VSC, bahan bakar tipis, dan peringatan finis."
+      },
+      "gear": {
+        "label": "Bilah gigi, kecepatan & RPM",
+        "hint": "Gigi, kecepatan, peringatan ganti gigi, RPM, dan bilah baterai."
+      },
+      "rpmLed": {
+        "label": "LED ganti gigi RPM",
+        "hint": "Deretan lampu gigi di atas indikator gigi dan pedal."
+      },
+      "trailing": {
+        "label": "Grafik telemetri jejak",
+        "hint": "Jejak langsung 5 detik untuk pedal, FFB, roda mengunci, dan slip."
+      },
+      "pedal": {
+        "label": "Bilah pedal & FFB",
+        "hint": "Bilah FFB, kopling, rem, dan gas dengan tingkat mentah dan terfilter."
+      },
+      "steeringWheel": {
+        "label": "Setir",
+        "hint": "Setir yang berputar di samping pedal."
+      },
+      "onboard": {
+        "label": "Elektronik mobil",
+        "hint": "TC, ABS, brake bias, migrasi rem, peta mesin, ERS, dan aero aktif."
+      },
+      "fuel": {
+        "label": "Kalkulator bahan bakar",
+        "hint": "Sisa bahan bakar, konsumsi per lap, perkiraan lap, dan margin pit."
+      },
+      "tyreTemp": {
+        "label": "Suhu ban (I/M/O)",
+        "hint": "Suhu ban bagian dalam, tengah, dan luar beserta kompon."
+      },
+      "tyreWear": {
+        "label": "Keausan ban",
+        "hint": "Sisa tapak ban untuk tiap roda."
+      },
+      "brakeTemp": {
+        "label": "Suhu rem",
+        "hint": "Suhu cakram rem untuk tiap roda."
+      },
+      "trackMap": {
+        "label": "Peta sirkuit",
+        "hint": "Peta sirkuit dengan garis start, mobilmu, pemimpin, dan mobil tertinggal lap."
+      },
+      "weather": {
+        "label": "Bilah cuaca",
+        "hint": "Suhu udara dan trek, hujan, kebasahan, jam, dan lampu depan."
+      },
+      "radar": {
+        "label": "Radar jarak",
+        "hint": "Mobil di sekitar dan peringatan sejajar berdampingan."
+      },
+      "damage": {
+        "label": "Diagram kerusakan mobil",
+        "hint": "Kondisi bodi, suspensi, dan ban bocor (ditampilkan saat rusak)."
+      },
+      "frictionCircle": {
+        "label": "Lingkaran gesek & G-force",
+        "hint": "Plot G-force dengan cengkeraman puncak serta G lateral dan longitudinal langsung."
+      },
+      "tyrePressure": {
+        "label": "Tekanan ban",
+        "hint": "Tekanan ban langsung dan selisih masing-masing dari target."
+      },
+      "brakePressure": {
+        "label": "Tekanan rem",
+        "hint": "Tekanan rem per roda dengan pelepasan ABS."
+      },
+      "electricMotor": {
+        "label": "Motor listrik & baterai",
+        "hint": "Daya baterai, penyaluran dan regenerasi motor, daya total, dan mode ERS."
+      },
+      "steeringMeter": {
+        "label": "Meter sudut kemudi",
+        "hint": "Bilah kemudi dengan sudut roda depan dalam derajat."
+      },
+      "wheelTelemetry": {
+        "label": "Beban & slip roda",
+        "hint": "Pembagian beban vertikal dan sudut slip untuk tiap roda."
+      },
+      "suspension": {
+        "label": "Tinggi suspensi & rake",
+        "hint": "Tinggi suspensi dalam milimeter dan rake aerodinamika."
+      },
+      "pitEstimate": {
+        "label": "Estimasi pit stop",
+        "hint": "Panggilan box, perkiraan waktu pit stop, dan kompon ban berikutnya."
+      },
+      "navigation": {
+        "label": "Navigasi tikungan",
+        "hint": "Sektor saat ini, nomor dan nama tikungan, serta kemiringan jalan."
+      }
+    }
+  },
+  "driving": {
+    "drivingAids": "Bantuan mengemudi",
+    "lineOptions": "Opsi racing line",
+    "lineOptionsHide": "Sembunyikan opsi racing line",
+    "pedalHelp": "Bantuan pedal",
+    "onTrack": "Di trek",
+    "keyboardSteering": "Kemudi keyboard",
+    "controllerSteering": "Kemudi kontroler"
+  },
+  "controls": {
+    "activeDevice": "Perangkat aktif",
+    "quickSetup": "Penyiapan cepat",
+    "runSetupWizard": "Jalankan panduan penyiapan",
+    "runSetup": "Jalankan penyiapan",
+    "touch": "Sentuh",
+    "tilt": {
+      "title": "Kemudi kemiringan",
+      "resetWhat": "kemudi kemiringan",
+      "meter": "Kemudi",
+      "straight": "Posisi lurus",
+      "hintAuto": "Pegang layar seperti saat menyetir, lalu ketuk. Sebelum itu, posisi lurus diambil dari cara Anda memegangnya saat mulai menyetir",
+      "hintSaved": "Tersimpan di perangkat ini. Pegang layar seperti saat menyetir, lalu ketuk untuk mengubahnya",
+      "recentre": "Pusatkan ulang",
+      "allowMotion": "Ketuk Pusatkan ulang untuk mengizinkan gerak",
+      "blocked": "Akses gerak nonaktif. Izinkan untuk situs ini di pengaturan browser",
+      "noSensor": "Tanpa sensor miring"
+    },
+    "touchPlacement": {
+      "title": "Ukuran dan posisi",
+      "resetWhat": "ukuran dan posisi kontrol sentuh",
+      "preview": "Kontrol sentuh di layar ini",
+      "fits": "Layar ini muat hingga {size}",
+      "placed": "Kontrol yang kamu pindahkan di editor tata letak tetap di tempatnya. “Ukuran”, “Jarak dari tepi”, dan “Tinggi” memindahkan sisanya.",
+      "edit": "Pindahkan dan ubah ukuran",
+      "editHint": "Seret pedal, kemudi, dan tombol berkendara ke mana saja di layar langsung.",
+      "editButton": "Edit tata letak"
+    },
+    "drivingHelp": {
+      "title": "Bantuan mengemudi",
+      "resetWhat": "bantuan mengemudi"
+    }
+  },
+  "display": {
+    "layout": {
+      "title": "Tata letak",
+      "resetWhat": "tata letak HUD"
+    },
+    "placement": {
+      "title": "Ukuran dan posisi",
+      "resetWhat": "ukuran HUD dan posisi panel di tata letak ini",
+      "edit": "Posisi panel",
+      "editHint": "Pindahkan dan ubah ukuran panel tata letak ini langsung di HUD.",
+      "editButton": "Edit tata letak"
+    },
+    "graphics": {
+      "title": "Grafis",
+      "vr": "VR",
+      "vrOff": "Memerlukan headset WebXR",
+      "experimental": "Eksperimental",
+      "inVr": "Dalam VR",
+      "enterVr": "Masuk VR",
+      "vrUltra": "VR berjalan di Tinggi atau lebih rendah, bukan di Ultra",
+      "ultraWaiting": "Ultra menunggu untuk aktif",
+      "ultraWaitingHint": "Game masih digambar dengan WebGL. Ganti sekarang memulai ulang sesi ini dengan Ultra.",
+      "ultraWaitingLater": "Game masih digambar dengan WebGL. Ultra aktif setelah kamu keluar dari mobil.",
+      "ultraLeaving": "Masih memakai Ultra",
+      "ultraLeavingHint": "Ganti sekarang memulai ulang sesi ini dengan WebGL.",
+      "ultraLeavingLater": "Tingkat baru aktif dengan WebGL setelah kamu keluar dari mobil.",
+      "switchNow": "Ganti sekarang",
+      "ultraOnWebGL": "Ultra berjalan sebagai Tinggi",
+      "ultraOnWebGLHint": "WebGPU baru saja gagal di browser ini, jadi game digambar dengan WebGL.",
+      "tryAgain": "Coba lagi"
+    },
+    "hud": {
+      "title": "Yang ditampilkan HUD",
+      "gtLikeTitle": "Tata letak GT-Like",
+      "gtLikeDescription": "Yang ditampilkan tata letak GT-Like. Tiap bagian yang dimatikan tidak ditampilkan."
+    },
+    "camera": {
+      "title": "Kamera",
+      "freeCamera": "Kamera bebas",
+      "freeCameraHint": "Seret lihat · WASD terbang · Q/E tinggi · Gulir kecepatan · R reset",
+      "freeCameraUnbound": "Belum diatur",
+      "tvCamera": "TV Sisi Trek",
+      "tvCameraUnbound": "Belum diatur",
+      "adjustSeat": "Atur kursi",
+      "adjustSeatHint": "Tahan {key} atau {button} di trek",
+      "adjustSeatOff": "Tersedia saat mengemudi (tahan {key} atau {button})",
+      "adjust": "Atur",
+      "resetSeats": "Reset posisi kursi",
+      "resetSeatsOff": "Sudah di bawaan",
+      "resetSeatsButton": "Reset",
+      "resetSeatsTitle": "Reset posisi kursi?",
+      "resetSeatsConfirm": "Reset semua",
+      "resetSeatsBody": "Mengembalikan offset kursi kokpit dan dasbor untuk semua mobil.",
+      "speedTitle": "Saat cepat",
+      "speedDescription": "Efek untuk tampilan di mobil. Mati di 0, dan tidak pernah di VR atau tiga layar.",
+      "speedOffTriple": "Mati di tiga layar"
+    },
+    "interface": {
+      "language": "Bahasa",
+      "units": "Satuan",
+      "sizeColour": "Ukuran dan warna"
+    },
+    "screens": {
+      "title": "Layar",
+      "viewTitle": "Tampilan",
+      "diagramTitle": "Tampak dari atas",
+      "diagramLabel": "Layarmu dilihat dari atas, beserta tampilan tiap layar",
+      "picture": "Satu layar: {width} × {height} cm",
+      "trueFov": "Bidang pandang nyata: {degrees}°",
+      "total": "Di ketiga layar: {degrees}°",
+      "useFov": "Pakai {degrees}°",
+      "useFovHint": "Mengatur Bidang pandang sesuai yang dibingkai layarmu dari tempat dudukmu",
+      "fovNow": "Bidang pandang saat ini: {degrees}°",
+      "notWide": "Jendela ini tidak selebar tiga layar. Bentangkan game ke ketiga layar (NVIDIA Surround atau AMD Eyefinity, lalu layar penuh) agar tiap layar punya tampilannya sendiri.",
+      "looksTriple": "Jendela ini tampak seperti tiga layar berdampingan. Pilih Tiga agar tiap layar punya tampilannya sendiri."
+    },
+    "gtSim": {
+      "title": "Elemen ACC-Like"
+    },
+    "tinyPedal": {
+      "title": "Widget TinyPedal",
+      "description": "Aktifkan atau matikan tiap bilah utama TinyPedal secara terpisah, atau pilih tampilan daftar balapan dan radar.",
+      "extraTitle": "TinyPedal · Telemetri & sasis",
+      "extraDescription": "Widget teknis opsional untuk G-force, tekanan ban, beban roda, suspensi, tenaga hibrida, dan pit stop."
+    }
+  },
+  "audio": {
+    "sound": "Suara",
+    "interfaceSound": "Suara antarmuka",
+    "music": "Musik",
+    "musicSource": "Semua musiknya adalah rekaman musik klasik domain publik (CC0 atau karya pemerintah AS), jadi kamu bisa tetap memutarnya saat streaming dan membuat video. Pemeriksaan hak cipta otomatis tetap bisa salah mengira sebuah lagu sebagai rekaman lain dari karya yang sama.",
+    "menuTracks": "Lagu menu",
+    "raceTracks": "Lagu balapan",
+    "resultsTracks": "Lagu hasil dan tayangan ulang",
+    "cockpitCues": "Isyarat kokpit"
+  },
+  "profile": {
+    "driver": {
+      "title": "Pembalap",
+      "name": "Nama",
+      "code": "Kode",
+      "colour": "Warna",
+      "colourGroup": "Warna",
+      "otherColour": "Warna lain",
+      "colours": {
+        "red": "Merah",
+        "teal": "Teal",
+        "orange": "Oranye",
+        "blue": "Biru",
+        "racingGreen": "Hijau balap",
+        "navy": "Biru dongker",
+        "silver": "Perak",
+        "lime": "Hijau limau"
+      }
+    },
+    "stats": {
+      "title": "Statistik",
+      "note": "Semua sesimu dijumlahkan. Hanya kamu yang bisa melihatnya.",
+      "timeDriven": "Waktu mengemudi",
+      "distance": "Jarak",
+      "races": "Balapan",
+      "wins": "Kemenangan",
+      "podiums": "Podium",
+      "fastestLaps": "Lap tercepat",
+      "averageFinish": "Rata-rata finis",
+      "retirements": "Gagal finis",
+      "mostDrivenCar": "Mobil paling sering dikemudikan",
+      "mostDrivenCircuit": "Sirkuit paling sering dipakai",
+      "none": "Belum ada",
+      "hoursMinutes": "{hours} j {minutes} mnt",
+      "minutes": "{minutes} mnt",
+      "km": "{km} km"
+    },
+    "data": {
+      "driverKey": "Kunci pembalap",
+      "identityKey": "Kunci identitas",
+      "identityKeyHint": "Menandatangani lap daring. Cadangkan untuk dipakai di browser lain",
+      "save": "Simpan",
+      "load": "Muat",
+      "privacy": "Privasi",
+      "telemetry": "Telemetri",
+      "udpPort": "Port UDP",
+      "udpPortField": "Port UDP",
+      "portConflict": "Port {port} bentrok dengan {app} (bawaan {defaultPort})",
+      "portOff": "Memerlukan Telemetri UDP",
+      "reset": "Reset",
+      "resetAll": "Reset semua pengaturan",
+      "resetAllHint": "Mengembalikan kontrol, bantuan, tampilan, dan audio ke bawaan",
+      "resetAllButton": "Reset",
+      "resetAllTitle": "Reset semua pengaturan?",
+      "resetAllConfirm": "Reset semua",
+      "resetAllBody": "Mengembalikan semua pengaturan, penetapan tombol, dan kalibrasi ke bawaan. Profil, setup, dan waktu lap tetap aman.",
+      "clear": "Hapus data tersimpan",
+      "clearHint": "Menghapus pengaturan lokal, kunci pembalap, lap, ghost, dan setup",
+      "clearButton": "Hapus",
+      "clearTitle": "Hapus data tersimpan?",
+      "clearConfirm": "Hapus semuanya",
+      "clearBody": "Menghapus secara permanen semua pengaturan, kunci pembalap, lap, ghost, dan setup dari browser ini, lalu memuat ulang. Perangkat yang sudah masuk dikeluarkan dari akunnya lebih dulu; akun dan simpanan cloud-nya tetap ada.",
+      "steam": "Steam",
+      "steamLibrary": "Pustaka Steam",
+      "steamHint": "Menambahkan LibreCorsa ke pustaka Steam-mu sebagai permainan non-Steam, lengkap dengan sampul, latar, logo, dan ikonnya.",
+      "steamAdd": "Tambahkan ke Steam",
+      "steamInLibrary": "LibreCorsa sudah ada di pustaka Steam-mu. “Perbarui gambar” memasang kembali sampul, latar, logo, dan ikonnya.",
+      "steamUpdateArt": "Perbarui gambar",
+      "steamOtherCopy": "Pustaka Steam-mu berisi LibreCorsa dari folder lain. “Perbarui di Steam” mengarahkannya ke sini, lengkap dengan gambarnya.",
+      "steamUpdateEntry": "Perbarui di Steam",
+      "steamAdded": "Ditambahkan. Buka Steam untuk menemukan LibreCorsa di pustakamu.",
+      "steamUpdated": "Diperbarui di Steam, lengkap dengan gambarnya.",
+      "steamRunning": "Keluar dari Steam sepenuhnya dulu, lalu tekan lagi: Steam menulis ulang pustakanya saat ditutup.",
+      "steamFailed": "LibreCorsa tidak dapat ditambahkan ke Steam: {error}",
+      "steamMoveApp": "Pindahkan LibreCorsa ke Aplikasi dulu: sampai saat itu, macOS menjalankannya dari salinan sementara yang nanti hilang.",
+      "identityKeyHintApp": "Menandatangani lap daring. Pernah mengemudi di librecorsa.org? Pilih Simpan semua di bagian Data di sana, lalu muat file-nya di sini dengan Muat",
+      "saveAllLabel": "Pengaturan dan progres",
+      "saveAllHint": "Pengaturan, setup, livery, karier, dan riwayat balapan, beserta kunci pembalapmu, dalam satu file. Muat membukanya di aplikasi desktop atau browser lain",
+      "saveAll": "Simpan semua",
+      "loadAllTitle": "Muat simpanan ini?",
+      "loadAllConfirm": "Muat dan mulai ulang",
+      "loadAllBody": "Mengganti pengaturan, setup, livery, karier, dan riwayat balapan di sini dengan yang ada di file, beserta kunci pembalapnya, lalu memulai ulang game. Lap dan ghost tetap ada.",
+      "dataFolder": "Folder data",
+      "dataFolderLabel": "Tempat LibreCorsa menyimpan datanya",
+      "dataFolderHint": "{dir} ({size}). Simpanan, pengaturan, serta sirkuit dan mobil yang kamu unduh tersimpan di sini.",
+      "dataFolderOpen": "Buka",
+      "dataFolderChange": "Ubah",
+      "dataFolderFixed": "{dir}. Ditentukan oleh --data saat LibreCorsa dijalankan, jadi ubah di sana.",
+      "dataFolderLastError": "Perubahan terakhir tidak berhasil: {error}",
+      "dataFolderFailed": "Gagal dilakukan: {error}",
+      "dataFolderRestarting": "LibreCorsa menutup game sekarang, mengubah folder, lalu membuka game kembali. Memindahkan banyak data dapat memakan beberapa menit.",
+      "dataFolderProfileHint": "Browser kamu menyimpan data simpanan game di foldernya sendiri, {dir}. Data itu tidak ikut pindah bersama folder data.",
+      "dataFolderPath": "Folder",
+      "dataFolderPathHint": "Ketik jalur lengkap folder, misalnya D:\\Games. Folder LibreCorsa akan dibuat di dalamnya.",
+      "dataFolderCheck": "Periksa",
+      "dataFolderNew": "Folder data baru",
+      "dataFolderMoveHint": "Memindahkan akan menyalin {size} ke sana, lalu menghapusnya dari {dir}. Alat konverter akan diunduh lagi saat kamu mengonversi berikutnya.",
+      "dataFolderMove": "Pindahkan dataku",
+      "dataFolderFresh": "Mulai baru di sana",
+      "dataFolderUseThere": "Pakai data di sana",
+      "dataFolderCancel": "Batal",
+      "dataProblemNotAbsolute": "Masukkan jalur lengkap folder, misalnya D:\\Games.",
+      "dataProblemSame": "Datamu sudah berada di folder ini.",
+      "dataProblemNested": "Pilih folder di luar folder tempat datamu berada sekarang ({dir}).",
+      "dataProblemLauncher": "LibreCorsa atau sistem memakai folder itu untuk dirinya sendiri. Pilih yang lain.",
+      "dataProblemNotFolder": "Sudah ada file dengan nama itu. Pilih folder lain.",
+      "dataProblemNotWritable": "Aku tidak bisa menulis ke folder itu. Pilih yang lain, atau periksa izinnya.",
+      "dataProblemHasData": "Folder itu sudah berisi data LibreCorsa. Pakai apa adanya, atau pilih folder kosong untuk memindahkan datamu.",
+      "dataProblemNotEmpty": "Folder itu berisi file. Datamu hanya bisa dipindahkan ke folder kosong atau baru, tapi kamu bisa mulai baru di sana.",
+      "dataProblemNoSpace": "Drive itu memiliki ruang kosong {free}, sedangkan datamu memerlukan {need}."
+    }
+  },
+  "hudPicker": {
+    "label": "Tata letak HUD",
+    "thirdParty": "Pihak ketiga",
+    "thirdPartyNote": "Dibuat ulang dari proyek HUD sumber terbuka lainnya, dengan kredit kepada pembuatnya.",
+    "touchNote": "Ponsel selalu menggunakan Touch HUD.",
+    "description": "{detail}. Oleh {author}",
+    "descriptionSite": "{detail}. Oleh {author} · {site}",
+    "sourceLink": "Sumber {layout}, oleh {author} (dibuka di tab baru)",
+    "siteLink": "{site}, situs {author} (dibuka di tab baru)"
+  },
+  "account": {
+    "checking": "Memeriksa akunmu",
+    "unavailable": "Akun sedang tidak tersedia. Coba lagi nanti.",
+    "deleted": "Akun sudah dihapus.",
+    "deletedLaps": "Akun beserta lap-nya sudah dihapus.",
+    "page": {
+      "intro": "Akun bersifat opsional. Akun menyimpan nama pembalap dan simpananmu di semua perangkat, tanpa mengumpulkan email. Masuk di sini untuk melihat isi akunmu, atau untuk menghapusnya.",
+      "privacy": "Data yang disimpan akun ada di <link>halaman privasi</link>."
+    },
+    "signedOut": {
+      "titlePage": "Masuk",
+      "title": "Akun",
+      "description": "Masuk untuk menyimpan nama pembalap dan simpananmu di semua perangkat. Tanpa mengumpulkan email.",
+      "codeLabel": "Pakai kode dari perangkat lain",
+      "codeHint": "Di perangkat yang sudah masuk, pilih Tampilkan kode, lalu ketik di sini",
+      "enterCode": "Masukkan kode",
+      "signInWith": "Masuk dengan",
+      "oauthHint": "Membuka halaman masuk mereka, lalu kembali ke sini",
+      "passkeyHint": "Passkey di perangkat ini, ponsel, atau kunci keamanan",
+      "passkey": "Passkey",
+      "createLabel": "Buat akun dengan passkey",
+      "createHint": "Tanpa cara masuk lain",
+      "create": "Buat",
+      "needsBrowserCode": "Masuk dengan {providers} membutuhkan browser. Masuk di librecorsa.org/account, pilih Tampilkan kode, lalu ketik di sini.",
+      "needsBrowser": "Masuk dengan {providers} membutuhkan browser."
+    },
+    "signedIn": {
+      "yourAccount": "Akunmu",
+      "signedInWith": "Masuk dengan {ways}",
+      "combineLabel": "Simpanan yang perlu digabungkan",
+      "combineHint": "Perangkat ini dan akun sama-sama punya simpanan",
+      "choose": "Pilih",
+      "save": "Simpanan",
+      "syncing": "Sedang menyinkronkan",
+      "synced": "Tersinkron {ago}",
+      "cloudWritten": "Simpanan cloud ditulis {ago}",
+      "notSynced": "Belum tersinkron",
+      "syncNow": "Sinkronkan",
+      "signOut": "Keluar",
+      "signOutHint": "Perangkat ini tetap menyimpan datanya. Lap dikirim lagi dengan namamu setelah kamu masuk",
+      "lastWay": "Cara masuk terakhir tidak bisa dihapus. Hapus akunnya saja."
+    },
+    "names": {
+      "title": "Nama pembalap",
+      "description": "Setiap perangkat di akun ini bisa mengirim lap dengan nama-nama ini. Nama tetap milikmu selama akun ada.",
+      "lastLap": "Lap terakhir {ago}",
+      "noLaps": "Belum ada lap",
+      "none": "Belum ada nama pembalap. Nama yang kamu pakai untuk mengirim lap pertamamu akan masuk ke akun.",
+      "elsewhere": "{count, plural, other {{names} ada di akun lain.}} Untuk menggabungkan keduanya, tambahkan cara masuk akun itu di bawah."
+    },
+    "ways": {
+      "title": "Cara masuk",
+      "description": "Hanya id akun di masing-masing layanan yang disimpan: tanpa email, nama pengguna, atau foto.",
+      "added": "Ditambahkan {date}",
+      "addedUsed": "Ditambahkan {date}, dipakai {ago}",
+      "notAdded": "Belum ditambahkan",
+      "remove": "Hapus",
+      "add": "Tambah",
+      "passkeyName": "Passkey ditambahkan {date}",
+      "used": "Dipakai {ago}",
+      "addPasskey": "Tambah passkey",
+      "addPasskeyHint": "Masuk dengan kunci layar perangkat ini, ponsel, atau kunci keamanan",
+      "combinePasskey": "Gabungkan dengan akun yang punya passkey",
+      "combinePasskeyHint": "Nama, perangkat, dan simpanannya masuk ke akun ini",
+      "usePasskey": "Pakai passkey",
+      "desktopOthers": "Cara masuk lain bisa ditambahkan di librecorsa.org/account lewat browser."
+    },
+    "devices": {
+      "title": "Perangkat",
+      "description": "Browser dan aplikasi yang masuk ke akun ini.",
+      "thisBrowser": "Browser ini",
+      "notJoined": "Perangkat yang belum bergabung",
+      "thisDevice": "Perangkat ini",
+      "seen": "Masuk {date}, terakhir terlihat {ago}",
+      "signOut": "Keluar"
+    },
+    "keys": {
+      "title": "Kunci pembalap",
+      "description": "Setiap perangkat menandatangani lap-nya dengan kunci pembalapnya sendiri. Semua kunci di sini boleh mengirim dengan nama-nama akun.",
+      "fallback": "Kunci pembalap {id}",
+      "added": "Ditambahkan {date}",
+      "addedLap": "Ditambahkan {date}, lap terakhir {ago}",
+      "none": "Belum ada kunci pembalap. Perangkat menambahkan kuncinya saat bergabung ke akun."
+    },
+    "remove": {
+      "identityTitle": "Hapus cara masuk {provider}?",
+      "identityBody": "{provider} tidak lagi bisa dipakai masuk ke akun ini. Kamu bisa menambahkannya lagi nanti.",
+      "passkeyTitle": "Hapus passkey ini?",
+      "passkeyBody": "Passkey ini tidak lagi bisa dipakai masuk ke akun ini. Kamu juga bisa menghapusnya dari perangkat atau pengelola sandi yang menyimpannya.",
+      "keyTitle": "Hapus kunci pembalap ini?",
+      "keyBody": "Lap dari {label} tidak lagi dikirim dengan nama-nama akun. Lap-nya yang sudah ada di papan tetap di sana.",
+      "confirm": "Hapus"
+    },
+    "delete": {
+      "title": "Hapus akun",
+      "label": "Hapus akun ini",
+      "hint": "Menghapus cara masuk dan simpanan cloud-nya. Kamu yang memilih apakah lap-mu tetap ada",
+      "button": "Hapus",
+      "question": "Hapus akun ini?",
+      "confirm": "Hapus akun",
+      "body": "Ini menghapus akun, cara masuknya, dan simpanan cloud-nya. Data yang tersimpan di perangkat ini tetap ada.",
+      "lapsGo": "Nama pembalapmu dihapus dari papan beserta lap, hasil balapan, dan lencananya, lalu bebas dipakai siapa pun.",
+      "lapsStay": "Nama pembalap dan lap-mu tetap ada di papan. Tanpa akun, sebuah nama kedaluwarsa setelah enam bulan tanpa lap.",
+      "tick": "Hapus juga lap dan hasil balapanku dari papan"
+    },
+    "join": {
+      "notNow": "Nanti saja",
+      "join": "Gabung",
+      "joining": "Bergabung… Simpanan perangkat ini sedang disinkronkan dengan akun. Mungkin perlu waktu sebentar.",
+      "body": "Nama pembalap dan simpanan perangkat ini menjadi bagian dari akun itu. Nanti saja akan mengeluarkan perangkat ini.",
+      "codeBody": "Nama pembalap dan simpanan perangkat ini menjadi bagian dari akun itu."
+    },
+    "firstSync": {
+      "title": "Gabungkan kedua simpanan?",
+      "combine": "Gabungkan",
+      "useCloud": "Pakai simpanan cloud",
+      "keepLocal": "Pertahankan simpanan perangkat ini",
+      "notNow": "Nanti saja",
+      "intro": "Perangkat ini dan akun sama-sama punya simpanan.",
+      "thisDevice": "Perangkat ini",
+      "cloud": "Simpanan cloud",
+      "bestLaps": "{count, plural, other {<n>#</n> lap terbaik}}",
+      "setups": "{count, plural, other {<n>#</n> setup tersimpan}}",
+      "races": "{count, plural, other {<n>#</n> balapan}}",
+      "savedAgoOn": "Disimpan {ago} di {device}",
+      "savedAgo": "Disimpan {ago}",
+      "savedOn": "Disimpan di {device}",
+      "combineExplain": "<b>Gabungkan.</b> Keduanya dipertahankan. Jika keduanya mengubah hal yang sama, perubahan yang lebih baru yang dipakai.",
+      "cloudExplain": "<b>Pakai simpanan cloud.</b> Perangkat ini memakai pengaturan, setup, dan riwayat balapan akun. Milik perangkat ini diganti.",
+      "localExplain": "<b>Pertahankan simpanan perangkat ini.</b> Akun memakai pengaturan, setup, dan riwayat balapan perangkat ini. Perangkat lain mendapatkannya saat dimulai berikutnya.",
+      "bestLapsKept": "Lap terbaik dari keduanya selalu dipertahankan."
+    },
+    "code": {
+      "title": "Pakai kode dari perangkat lain",
+      "how": "Di perangkat yang sudah masuk, buka Pengaturan, lalu Profil dan data, lalu Akun, dan pilih Tampilkan kode.",
+      "label": "Kode",
+      "continue": "Lanjutkan",
+      "format": "Kode terdiri dari 8 huruf dan angka, seperti ABCD-EFGH"
+    },
+    "showCode": {
+      "label": "Tampilkan kode untuk perangkat lain",
+      "hint": "Memasukkan perangkat lain ke akun ini, misalnya aplikasi desktop",
+      "hide": "Sembunyikan",
+      "new": "Kode baru",
+      "show": "Tampilkan kode",
+      "aria": "Kode {code}",
+      "left": "{minutes, plural, =0 {Kurang dari semenit lagi. Hanya bisa dipakai sekali.} other {# menit lagi. Hanya bisa dipakai sekali.}}",
+      "expired": "Kode ini sudah kedaluwarsa. Pilih Kode baru untuk membuat yang lain.",
+      "how": "Di perangkat satunya, buka Pengaturan, lalu Profil dan data, lalu Akun. Pilih Pakai kode dari perangkat lain dan ketik kode ini."
+    }
+  }
+}

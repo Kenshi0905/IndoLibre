@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "Sirkuit dan mobil LibreCorsa, termasuk RISE Motordrome serta prototipe LC26 dan LC25, hanya disajikan di librecorsa.org: salinan repositori tidak memuatnya.",
+    "read": "Mainkan game ini di <site>librecorsa.org</site>. Untuk mengembangkannya, <code>npm run dev</code> menjalankan RISE Motordrome, LC26, dan LC25 dengan file yang diambil dari sana; README menjelaskan lebih lanjut."
+  },
+  "notice": {
+    "back": "Kembali ke beranda",
+    "notFound": {
+      "title": "Halaman tidak ditemukan",
+      "body": "Tidak ada apa pun di alamat ini. Tautan mungkin sudah kedaluwarsa atau salah ketik."
+    },
+    "error": {
+      "title": "Terjadi kesalahan",
+      "body": "Halaman ini berhenti karena terjadi kesalahan."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "Beranda",
+      "circuits": "Sirkuit",
+      "cars": "Mobil",
+      "laps": "Waktu Lap",
+      "whatsNew": "Yang baru",
+      "download": "Unduh",
+      "about": "Tentang"
+    },
+    "unread": "(pembaruan belum dibaca)",
+    "sections": "Bagian",
+    "skip": "Lewati ke konten",
+    "heading": "LibreCorsa: simulator balap sumber terbuka gratis di browser",
+    "drive": "Mengemudi",
+    "prompts": {
+      "move": "Pindah",
+      "select": "Pilih",
+      "back": "Kembali",
+      "switchSection": "Ganti bagian",
+      "page": "Halaman waktu lap",
+      "drive": "Mengemudi"
+    },
+    "length": "{distance} {unit}, {turns, plural, other {# tikungan}}",
+    "classYear": "{class}, {year}",
+    "footer": "{venue}, {car}",
+    "driveTile": {
+      "label": "Mengemudi: {venue}, {layout}, dengan {car}",
+      "title": "Mengemudi",
+      "detail": "{venue}, {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "Ganti sirkuit: {venue}, {layout}",
+      "more": "Ganti sirkuit",
+      "map": "Peta {venue}, {layout}",
+      "onLine": "di racing line"
+    },
+    "carTile": {
+      "label": "Ganti mobil: {car}",
+      "more": "Ganti mobil"
+    },
+    "includedWithPermission": "Disertakan dengan izin dari {author}",
+    "press": {
+      "title": "Pers & media",
+      "label": "Pers & media: {count, plural, other {{n} artikel dan video}}, beserta press kit",
+      "count": "{count, plural, other {{n} artikel & video}}",
+      "onPlatform": "{outlet} di {platform}",
+      "more": "Liputan dan press kit"
+    },
+    "careerTile": {
+      "title": "Karier",
+      "hint": "Naik dari balap klub hingga Grand Prix",
+      "label": "Karier: buka game di mode karier, dari balap klub hingga Grand Prix"
+    },
+    "donateTile": {
+      "title": "Donasi",
+      "hint": "Agar LibreCorsa tetap gratis dan servernya tetap jalan",
+      "label": "Donasi: dukung LibreCorsa lewat formulir tip Buy Me a Coffee, yang terbuka di atas halaman ini"
+    },
+    "whatsNew": {
+      "intro": "Catatan patch dan pembaruan terbaru.",
+      "commitLog": "Log commit di GitHub",
+      "empty": "Belum ada catatan patch.",
+      "commits": "{count, plural, other {# commit}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "Hapus filter",
+    "venueFilters": {
+      "type": {
+        "label": "Jenis",
+        "all": "Semua jenis"
+      },
+      "country": {
+        "label": "Lokasi",
+        "all": "Semua lokasi"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "Semua modder"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "Kelas",
+        "all": "Semua kelas"
+      },
+      "physics": {
+        "label": "Fisika",
+        "all": "Semua fisika"
+      },
+      "modder": {
+        "label": "Modder",
+        "all": "Semua modder"
+      }
+    },
+    "circuits": {
+      "filter": "Filter sirkuit",
+      "shown": "{shown} dari {total} sirkuit",
+      "empty": "Tidak ada sirkuit yang cocok dengan filter ini.",
+      "personalBest": "Rekor pribadi",
+      "oldPhysics": "Fisika lama",
+      "carOldPhysics": "{car} · Lama"
+    },
+    "cars": {
+      "filter": "Filter mobil",
+      "shown": "{shown} dari {total} mobil",
+      "empty": "Tidak ada mobil yang cocok dengan filter ini."
+    },
+    "about": {
+      "lead": "Simulator balap browser gratis dan sumber terbuka.",
+      "addMod": "Tambahkan mod milikmu",
+      "addModText": "Kamu sudah membuat mod mobil atau sirkuit dan ingin melihatnya di LibreCorsa? Kirimi aku email di <mail>{email}</mail> beserta tautannya. Setiap modder akan dicantumkan namanya di dalam game.",
+      "modders": "Para modder",
+      "moddersText": "Sirkuit dan mobil adalah karya mereka. Bagian Kredit menyebutkan bagaimana masing-masing disertakan: dengan izin pembuatnya, di bawah lisensi yang menyertai rilisnya, atau tanpa lisensi yang dinyatakan. Jika kamu menyukai salah satunya, kamu bisa berterima kasih langsung kepada pembuatnya.",
+      "contributors": "Kontributor kode",
+      "contributorsText": "Kode mereka menjadi bagian dari game ini. Terima kasih.",
+      "links": {
+        "download": "Unduh aplikasi",
+        "press": "Semua liputan dan press kit",
+        "stats": "Statistik publik",
+        "docs": "Dokumentasi",
+        "controls": "Kontrol",
+        "faq": "FAQ",
+        "privacy": "Privasi",
+        "terms": "Ketentuan",
+        "support": "Donasi"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "Fisika",
+        "text": "Disimulasikan 500 kali per detik, dengan suhu ban, aero aktif, dan tenaga hibrida"
+      },
+      "racing": {
+        "label": "Balapan",
+        "text": "Hot lap, balapan lawan AI, ruang multipemain, dan papan waktu lap daring"
+      },
+      "controls": {
+        "label": "Kontrol",
+        "text": "Keyboard, kontroler, sentuh, atau setir force feedback"
+      },
+      "platforms": {
+        "label": "Berjalan di",
+        "text": "Browser modern mana saja: komputer, ponsel, atau tablet"
+      },
+      "conditions": {
+        "label": "Kondisi",
+        "text": "Cuaca dan waktu hari sesuai pilihanmu"
+      },
+      "price": {
+        "label": "Harga",
+        "text": "Gratis. Tanpa perlu akun dan tanpa iklan; donasi bersifat opsional dan tidak membuka konten apa pun"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "Memuat waktu lap…",
+    "offline": "Waktu lap sedang offline saat ini.",
+    "unreachable": "Papan peringkat tidak terjangkau. Mencoba lagi…"
+  },
+  "boards": {
+    "board": "Papan",
+    "allLaps": "Semua lap",
+    "challenge": "Tantangan mingguan",
+    "timeTrials": "Time Trial",
+    "hallOfFame": "Hall of Fame",
+    "lapTimesTitle": "Waktu Lap",
+    "challengeTitle": "Tantangan mingguan",
+    "timeTrialsTitle": "Time Trial",
+    "week": "Minggu",
+    "trialPicker": "Time Trial",
+    "thisWeek": "Minggu ini · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "Tersisa {timeLeft}",
+    "permanent": "Setup seragam",
+    "ran": "Berlangsung {dates}",
+    "rules": "Aturan",
+    "emptyThisWeek": "Belum ada waktu yang dicatatkan minggu ini.",
+    "emptyPermanent": "Belum ada waktu yang dicatatkan.",
+    "emptyPastWeek": "Tidak ada waktu yang tercatat untuk minggu ini."
+  },
+  "layoutPicker": {
+    "chosen": "Tata letak {venue}: {layout} ({index} dari {count})",
+    "closed": "{venue}: {count, plural, other {# tata letak}}",
+    "count": "{count, plural, other {# tata letak}}",
+    "list": "Tata letak {venue}"
+  },
+  "liveryPicker": {
+    "custom": "Cat Kustom",
+    "chosen": "Livery {car}: {livery} ({index} dari {count})",
+    "chosenCustom": "Livery {car}: Cat Kustom ({count, plural, other {# preset}})",
+    "closed": "{car}: {count, plural, other {# livery}}",
+    "count": "{count, plural, other {# livery}}",
+    "list": "Livery {car}"
+  },
+  "downloads": {
+    "introApps": "Aplikasi desktop untuk Windows, macOS, dan Linux yang bisa dimainkan offline dan mendukung mod, serta aplikasi untuk Android. Saat daring, keduanya menjalankan game versi live sehingga pembaruan datang tanpa perlu memasang ulang.",
+    "directLink": "Tautan langsung",
+    "platforms": "Platform",
+    "installed": "Terpasang",
+    "comingSoon": "Segera hadir",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}, {size})",
+    "detailSized": "{detail}, {size}",
+    "installCommand": "Perintah pemasangan {platform}",
+    "allReleases": "Semua rilis di GitHub",
+    "signingPolicy": "Kebijakan penandatanganan kode",
+    "appGuide": "Panduan aplikasi"
+  }
+}

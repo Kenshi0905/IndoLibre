@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "حلبات LibreCorsa وسياراتها، ومنها RISE Motordrome ونموذجا LC26 وLC25، متاحة على librecorsa.org فقط: نسخة المستودع لا تتضمنها.",
+    "read": "العب اللعبة على <site>librecorsa.org</site>. وللعمل عليها، يشغّل <code>npm run dev</code> حلبة RISE Motordrome وسيارتي LC26 وLC25 مع جلب ملفاتها من هناك؛ وفي ملف README المزيد."
+  },
+  "notice": {
+    "back": "العودة إلى الرئيسية",
+    "notFound": {
+      "title": "الصفحة غير موجودة",
+      "body": "لا يوجد شيء في هذا العنوان. ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ."
+    },
+    "error": {
+      "title": "حدث خطأ ما",
+      "body": "توقفت هذه الصفحة بسبب خطأ."
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "الرئيسية",
+      "circuits": "الحلبات",
+      "cars": "السيارات",
+      "laps": "أزمنة اللفات",
+      "whatsNew": "الجديد",
+      "download": "التنزيل",
+      "about": "حول"
+    },
+    "unread": "(تحديثات غير مقروءة)",
+    "sections": "الأقسام",
+    "skip": "تخطّ إلى المحتوى",
+    "heading": "LibreCorsa: محاكي سباقات مجاني ومفتوح المصدر في متصفحك",
+    "drive": "القيادة",
+    "prompts": {
+      "move": "تنقّل",
+      "select": "اختيار",
+      "back": "رجوع",
+      "switchSection": "تبديل القسم",
+      "page": "صفحة أزمنة اللفات",
+      "drive": "القيادة"
+    },
+    "length": "{distance} {unit}، {turns, plural, zero {0 منعطفات} one {منعطف واحد} two {منعطفان} few {# منعطفات} many {# منعطفًا} other {# منعطف}}",
+    "classYear": "{class}، {year}",
+    "footer": "{venue}، {car}",
+    "driveTile": {
+      "label": "القيادة: {venue}، {layout}، بسيارة {car}",
+      "title": "القيادة",
+      "detail": "{venue}، {layout}. {car}."
+    },
+    "circuitTile": {
+      "label": "تغيير الحلبة: {venue}، {layout}",
+      "more": "تغيير الحلبة",
+      "map": "خريطة {venue}، {layout}",
+      "onLine": "على خط السباق"
+    },
+    "carTile": {
+      "label": "تغيير السيارة: {car}",
+      "more": "تغيير السيارة"
+    },
+    "includedWithPermission": "مُضمّن بإذن من {author}",
+    "press": {
+      "title": "الصحافة والإعلام",
+      "label": "الصحافة والإعلام: {count, plural, zero {لا مقالات أو فيديوهات} one {مادة واحدة من المقالات والفيديوهات} two {مادتان من المقالات والفيديوهات} few {{n} من المقالات والفيديوهات} many {{n} من المقالات والفيديوهات} other {{n} من المقالات والفيديوهات}}، والملف الصحفي",
+      "count": "{count, plural, zero {لا مقالات أو فيديوهات} one {مقال أو فيديو واحد} two {مادتان من المقالات والفيديوهات} few {{n} من المقالات والفيديوهات} many {{n} من المقالات والفيديوهات} other {{n} من المقالات والفيديوهات}}",
+      "onPlatform": "{outlet} على {platform}",
+      "more": "التغطية الإعلامية والملف الصحفي"
+    },
+    "careerTile": {
+      "title": "المسيرة المهنية",
+      "hint": "اصعد من سباقات الأندية إلى الجائزة الكبرى",
+      "label": "المسيرة المهنية: افتح اللعبة على وضع المسيرة المهنية، من سباقات الأندية إلى الجائزة الكبرى"
+    },
+    "donateTile": {
+      "title": "تبرّع",
+      "hint": "لتبقى LibreCorsa مجانية وتبقى خوادمها تعمل",
+      "label": "تبرّع: ادعم LibreCorsa عبر نموذج التبرع من Buy Me a Coffee، الذي يُفتح فوق هذه الصفحة"
+    },
+    "whatsNew": {
+      "intro": "ملاحظات الإصدارات وآخر التحديثات.",
+      "commitLog": "سجل التعديلات على GitHub",
+      "empty": "لا توجد ملاحظات إصدار بعد.",
+      "commits": "{count, plural, zero {لا تعديلات} one {تعديل واحد} two {تعديلان} few {# تعديلات} many {# تعديلًا} other {# تعديل}}"
+    },
+    "filterOption": "{option} ({count})",
+    "clearFilters": "مسح الفلاتر",
+    "venueFilters": {
+      "type": {
+        "label": "النوع",
+        "all": "كل الأنواع"
+      },
+      "country": {
+        "label": "الموقع",
+        "all": "كل المواقع"
+      },
+      "modder": {
+        "label": "صانع الإضافة",
+        "all": "كل صنّاع الإضافات"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "الفئة",
+        "all": "كل الفئات"
+      },
+      "physics": {
+        "label": "الفيزياء",
+        "all": "أي فيزياء"
+      },
+      "modder": {
+        "label": "صانع الإضافة",
+        "all": "كل صنّاع الإضافات"
+      }
+    },
+    "circuits": {
+      "filter": "تصفية الحلبات",
+      "shown": "{shown} من {total} حلبة",
+      "empty": "لا توجد حلبة تطابق هذه الفلاتر.",
+      "personalBest": "أفضل زمن شخصي",
+      "oldPhysics": "فيزياء قديمة",
+      "carOldPhysics": "{car} · قديمة"
+    },
+    "cars": {
+      "filter": "تصفية السيارات",
+      "shown": "{shown} من {total} سيارة",
+      "empty": "لا توجد سيارة تطابق هذه الفلاتر."
+    },
+    "about": {
+      "lead": "محاكي سباقات مجاني ومفتوح المصدر يعمل في المتصفح.",
+      "addMod": "أضف إضافتك",
+      "addModText": "صممت إضافة لسيارة أو حلبة وتريد رؤيتها في LibreCorsa؟ راسلني على <mail>{email}</mail> مع رابط لها. يُذكر اسم كل صانع إضافة في اللعبة.",
+      "modders": "صنّاع الإضافات",
+      "moddersText": "الحلبات والسيارات من إبداعهم. يوضّح قسم فريق العمل كيف أُدرج كلٌّ منها: بإذن صانعه، أو بموجب الترخيص الذي نُشر به، أو دون ترخيص مذكور. إذا أعجبك أحد الأعمال، يمكنك شكر صانعه مباشرة.",
+      "contributors": "المساهمون في الشيفرة",
+      "contributorsText": "شيفرتهم جزء من اللعبة. شكرًا لهم.",
+      "links": {
+        "download": "تنزيل التطبيقات",
+        "press": "جميع التغطيات والملف الصحفي",
+        "stats": "الإحصاءات العامة",
+        "docs": "التوثيق",
+        "controls": "التحكم",
+        "faq": "الأسئلة الشائعة",
+        "privacy": "الخصوصية",
+        "terms": "الشروط",
+        "support": "تبرّع"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "الفيزياء",
+        "text": "محاكاة 500 مرة في الثانية، مع حرارة الإطارات والانسيابية النشطة والطاقة الهجينة"
+      },
+      "racing": {
+        "label": "السباقات",
+        "text": "لفات سريعة وسباقات ضد الذكاء الاصطناعي وغرف متعددة اللاعبين وأزمنة لفات عبر الإنترنت"
+      },
+      "controls": {
+        "label": "التحكم",
+        "text": "لوحة المفاتيح أو وحدة التحكم أو اللمس أو عجلة قيادة برد فعل قسري"
+      },
+      "platforms": {
+        "label": "يعمل على",
+        "text": "أي متصفح حديث: حاسوب أو هاتف أو جهاز لوحي"
+      },
+      "conditions": {
+        "label": "الظروف",
+        "text": "اختيارك للطقس ووقت اليوم"
+      },
+      "price": {
+        "label": "السعر",
+        "text": "مجاني. لا حاجة إلى حساب ولا إعلانات؛ التبرعات اختيارية ولا تفتح أي مزايا إضافية"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "جارٍ تحميل أزمنة اللفات…",
+    "offline": "أزمنة اللفات غير متاحة حاليًا.",
+    "unreachable": "تعذر الوصول إلى لوحة الأزمنة. جارٍ إعادة المحاولة…"
+  },
+  "boards": {
+    "board": "لوحة الأزمنة",
+    "allLaps": "كل اللفات",
+    "challenge": "التحدي الأسبوعي",
+    "timeTrials": "تجارب الزمن",
+    "hallOfFame": "قاعة المشاهير",
+    "lapTimesTitle": "أزمنة اللفات",
+    "challengeTitle": "التحدي الأسبوعي",
+    "timeTrialsTitle": "تجارب الزمن",
+    "week": "الأسبوع",
+    "trialPicker": "تجربة الزمن",
+    "thisWeek": "هذا الأسبوع · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "متبقٍ {timeLeft}",
+    "permanent": "إعداد موحّد",
+    "ran": "أُقيم في {dates}",
+    "rules": "القوانين",
+    "emptyThisWeek": "لم تُسجّل أي أزمنة هذا الأسبوع بعد.",
+    "emptyPermanent": "لم تُسجّل أي أزمنة بعد.",
+    "emptyPastWeek": "لم تُسجّل أي أزمنة لهذا الأسبوع."
+  },
+  "layoutPicker": {
+    "chosen": "مسار {venue}: {layout} ({index} من {count})",
+    "closed": "{venue}: {count, plural, zero {لا مسارات} one {مسار واحد} two {مساران} few {# مسارات} many {# مسارًا} other {# مسار}}",
+    "count": "{count, plural, zero {لا مسارات} one {مسار واحد} two {مساران} few {# مسارات} many {# مسارًا} other {# مسار}}",
+    "list": "مسارات {venue}"
+  },
+  "liveryPicker": {
+    "custom": "طلاء مخصص",
+    "chosen": "طلاء {car}: {livery} ({index} من {count})",
+    "chosenCustom": "طلاء {car}: طلاء مخصص ({count, plural, zero {لا طلاءات جاهزة} one {طلاء جاهز واحد} two {طلاءان جاهزان} few {# طلاءات جاهزة} many {# طلاءً جاهزًا} other {# طلاء جاهز}})",
+    "closed": "{car}: {count, plural, zero {لا طلاءات} one {طلاء واحد} two {طلاءان} few {# طلاءات} many {# طلاءً} other {# طلاء}}",
+    "count": "{count, plural, zero {لا طلاءات} one {طلاء واحد} two {طلاءان} few {# طلاءات} many {# طلاءً} other {# طلاء}}",
+    "list": "طلاءات {car}"
+  },
+  "downloads": {
+    "introApps": "تطبيق لسطح المكتب على Windows وmacOS وLinux يعمل دون اتصال أيضًا ويقبل المودات، وتطبيق لنظام Android. عند الاتصال يشغّل التطبيقان اللعبة الحية، فتصل التحديثات دون إعادة التثبيت.",
+    "directLink": "رابط مباشر",
+    "platforms": "المنصات",
+    "installed": "مثبّت",
+    "comingSoon": "قريبًا",
+    "artifact": "{label}: {platform} ({detail})",
+    "artifactSized": "{label}: {platform} ({detail}، {size})",
+    "detailSized": "{detail}، {size}",
+    "installCommand": "أمر تثبيت {platform}",
+    "allReleases": "جميع الإصدارات على GitHub",
+    "signingPolicy": "سياسة توقيع الشيفرة",
+    "appGuide": "دليل التطبيقات"
+  }
+}

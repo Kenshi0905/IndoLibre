@@ -1,0 +1,497 @@
+{
+ "set": "felt",
+ "label": "Felt piano",
+ "description": "A real upright piano played softly, in E, in a small studio room",
+ "formats": [
+  "ogg",
+  "mp3"
+ ],
+ "made_with": "earshot 1.0 (MIT); renders free for any use, from CC0 / public-domain sources",
+ "cues": {
+  "move": [
+   {
+    "name": "move-1",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 0,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 77,
+    "lufs": -33.0,
+    "peak_dbfs": -19.0,
+    "bytes": {
+     "ogg": 1083,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-2",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 1,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -19.2,
+    "bytes": {
+     "ogg": 1091,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-3",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 2,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -18.8,
+    "bytes": {
+     "ogg": 1082,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-4",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 3,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -18.9,
+    "bytes": {
+     "ogg": 1097,
+     "mp3": 2420
+    }
+   }
+  ],
+  "tick": [
+   {
+    "name": "tick-1",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 0,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 82,
+    "lufs": -30.0,
+    "peak_dbfs": -14.7,
+    "bytes": {
+     "ogg": 1308,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-2",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 1,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 82,
+    "lufs": -30.0,
+    "peak_dbfs": -15.0,
+    "bytes": {
+     "ogg": 1325,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-3",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 2,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 82,
+    "lufs": -30.0,
+    "peak_dbfs": -14.7,
+    "bytes": {
+     "ogg": 1309,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-4",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 3,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 82,
+    "lufs": -30.0,
+    "peak_dbfs": -14.5,
+    "bytes": {
+     "ogg": 1298,
+     "mp3": 2900
+    }
+   }
+  ],
+  "holdProgress": [
+   {
+    "name": "holdProgress",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 4,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 82,
+    "lufs": -29.0,
+    "peak_dbfs": -13.3,
+    "bytes": {
+     "ogg": 1307,
+     "mp3": 2900
+    }
+   }
+  ],
+  "toggleOn": [
+   {
+    "name": "toggleOn",
+    "design": "toggle/up",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "toggle/up",
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.38,
+    "audible_ms_20db": 234,
+    "lufs": -27.0,
+    "peak_dbfs": -13.4,
+    "bytes": {
+     "ogg": 2843,
+     "mp3": 4340
+    }
+   }
+  ],
+  "toggleOff": [
+   {
+    "name": "toggleOff",
+    "design": "toggle/down",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "toggle/down",
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.389,
+    "audible_ms_20db": 228,
+    "lufs": -27.5,
+    "peak_dbfs": -13.6,
+    "bytes": {
+     "ogg": 2648,
+     "mp3": 4580
+    }
+   }
+  ],
+  "tab": [
+   {
+    "name": "tab",
+    "design": "next/step",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "next/step",
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.452,
+    "audible_ms_20db": 262,
+    "lufs": -26.0,
+    "peak_dbfs": -15.7,
+    "bytes": {
+     "ogg": 3096,
+     "mp3": 5060
+    }
+   }
+  ],
+  "confirm": [
+   {
+    "name": "confirm",
+    "design": "success/fifth",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/fifth",
+     "dur": 0.75,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.75,
+    "audible_ms_20db": 688,
+    "lufs": -21.5,
+    "peak_dbfs": -9.8,
+    "bytes": {
+     "ogg": 5517,
+     "mp3": 8180
+    }
+   }
+  ],
+  "back": [
+   {
+    "name": "back",
+    "design": "notify/pair",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "notify/pair",
+     "dur": 0.7,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.7,
+    "audible_ms_20db": 609,
+    "lufs": -23.0,
+    "peak_dbfs": -14.7,
+    "bytes": {
+     "ogg": 5518,
+     "mp3": 7700
+    }
+   }
+  ],
+  "refuse": [
+   {
+    "name": "refuse",
+    "design": "error/double",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "error/double",
+     "dur": 0.45,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.45,
+    "audible_ms_20db": 398,
+    "lufs": -25.5,
+    "peak_dbfs": -15.7,
+    "bytes": {
+     "ogg": 3037,
+     "mp3": 5060
+    }
+   }
+  ],
+  "open": [
+   {
+    "name": "open",
+    "design": "open/lift",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "open/lift",
+     "dur": 0.8,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 720,
+    "lufs": -23.5,
+    "peak_dbfs": -14.3,
+    "bytes": {
+     "ogg": 5664,
+     "mp3": 8660
+    }
+   }
+  ],
+  "close": [
+   {
+    "name": "close",
+    "design": "close/drop",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "close/drop",
+     "dur": 0.7,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.697,
+    "audible_ms_20db": 633,
+    "lufs": -24.0,
+    "peak_dbfs": -15.8,
+    "bytes": {
+     "ogg": 4598,
+     "mp3": 7700
+    }
+   }
+  ],
+  "notify": [
+   {
+    "name": "notify",
+    "design": "notify/single",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "notify/single",
+     "dur": 0.8,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 413,
+    "lufs": -23.0,
+    "peak_dbfs": -12.8,
+    "bytes": {
+     "ogg": 6103,
+     "mp3": 8660
+    }
+   }
+  ],
+  "start": [
+   {
+    "name": "start",
+    "design": "success/triad",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/triad",
+     "dur": 0.9,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.793,
+    "audible_ms_20db": 723,
+    "lufs": -16.5,
+    "peak_dbfs": -7.4,
+    "bytes": {
+     "ogg": 5421,
+     "mp3": 8660
+    }
+   }
+  ],
+  "holdDone": [
+   {
+    "name": "holdDone",
+    "design": "success/done",
+    "recording": null,
+    "made_from": "a figure of notes played on a real upright piano, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/done",
+     "dur": 0.8,
+     "theme": {
+      "base": "felt",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 598,
+    "lufs": -19.0,
+    "peak_dbfs": -9.5,
+    "bytes": {
+     "ogg": 5209,
+     "mp3": 8660
+    }
+   }
+  ]
+ }
+}

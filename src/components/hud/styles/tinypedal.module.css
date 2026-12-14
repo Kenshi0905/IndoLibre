@@ -1,0 +1,97 @@
+/*
+ * TinyPedal layout palette (https://github.com/TinyPedal/TinyPedal, GPL-3.0-or-later):
+ * Copyright (C) 2022-2026 TinyPedal developers.
+ *
+ * Crisp flat square bars on #222222 / #2A2A2A / #333333 at 90% opacity, #777777 caption strips,
+ * inverted light-grey player rows (#DDDDDD / #CCCCCC / #BBBBBB with #000000 ink), and bold monospace
+ * telemetry figures. Semantic states (gain, loss, best, caution, info) remain the game's tokens
+ * where appropriate so colour-blind palettes still apply.
+ */
+.palette {
+  /* Core flat cell surfaces (TinyPedal default_widget.py, opacity 0.9) */
+  --tpd-bg: rgb(34 34 34 / 0.92);
+  --tpd-bg-alt: rgb(42 42 42 / 0.92);
+  --tpd-bg-dark: rgb(51 51 51 / 0.92);
+  --tpd-bg-deep: rgb(17 17 17 / 0.92);
+  --tpd-bg-muted: rgb(102 102 102 / 0.92);
+  --tpd-bg-trace: rgb(34 34 34 / 0.84);
+  --tpd-caption-bg: rgb(119 119 119 / 0.94);
+  --tpd-caption-fg: #e0e0e0;
+
+  /* Text hierarchy */
+  --tpd-ink: #ffffff;
+  --tpd-ink-soft: #dddddd;
+  --tpd-ink-dim: #aaaaaa;
+  --tpd-ink-on: #000000;
+  --tpd-ink-on-soft: #555555;
+
+  /* Inverted player row in Relative / Standings (relative.py) */
+  --tpd-player-pos: rgb(221 221 221 / 0.96);
+  --tpd-player-bg: rgb(204 204 204 / 0.96);
+  --tpd-player-alt: rgb(187 187 187 / 0.96);
+  --tpd-player-ink: #000000;
+
+  /* Session bar & timing highlights (session.py, timing.py, relative.py) */
+  --tpd-session-time: rgb(136 0 136 / 0.92);
+  --tpd-session-laps: rgb(0 136 136 / 0.92);
+  --tpd-nearest-bg: rgb(170 34 170 / 0.94);
+  --tpd-laps-ahead: #ff44cc;
+  --tpd-laps-behind: #00ccff;
+  --tpd-timing-session: #44ddff;
+  --tpd-timing-current: #88ff88;
+  --tpd-timing-est: #ffff88;
+  --tpd-timing-pb: #ee77ff;
+  --tpd-timing-invalid: #ff6600;
+  --tpd-sector-gain-bg: rgb(0 136 0 / 0.92);
+  --tpd-sector-loss-bg: rgb(136 119 0 / 0.92);
+
+  /* Gear & RPM shift zones (gear.py) */
+  --tpd-rpm-bar: #ffffff;
+  --tpd-rpm-safe: rgb(255 34 0 / 0.94);
+  --tpd-rpm-redline: rgb(0 255 255 / 0.94);
+  --tpd-rpm-overrev: rgb(255 0 255 / 0.94);
+  --tpd-limiter-bg: #ff2200;
+  --tpd-limiter-fg: #111111;
+
+  /* Pedals, FFB & Trailing channels (pedal.py, trailing.py) */
+  --tpd-throttle: #77ff00;
+  --tpd-brake: #ff2200;
+  --tpd-clutch: #00c2f2;
+  --tpd-ffb: #888888;
+  --tpd-ffb-clip: #ffaa00;
+  --tpd-wheel-lock: #ffff00;
+  --tpd-wheel-slip: #ff00ff;
+  --tpd-steer-mark: #dd2200;
+  --tpd-ref-line: rgb(102 102 102 / 0.55);
+
+  /* Fuel calculator (fuel.py) */
+  --tpd-fuel-ok: rgb(0 153 0 / 0.92);
+  --tpd-fuel-low: rgb(255 34 0 / 0.94);
+  --tpd-fuel-used-bg: rgb(255 255 255 / 0.95);
+  --tpd-fuel-start-mark: #ff4400;
+
+  /* Onboard aids, DRS, Battery, Pit badges */
+  --tpd-tc-active: #ffaa00;
+  --tpd-abs-active: #0088ff;
+  --tpd-ers-bg: rgb(34 102 204 / 0.92);
+  --tpd-batt-deploy: #00ccff;
+  --tpd-batt-regen: #44ff00;
+  --tpd-batt-high: #ff44ff;
+  --tpd-batt-low: #ff2200;
+  --tpd-drs-open: #44ff00;
+  --tpd-drs-armed: #00ccff;
+  --tpd-pit-bg: #00ccee;
+  --tpd-wear-ok: #22cc22;
+  --tpd-wear-low: #ff2200;
+
+  /* Track map & radar (track_map.py, radar.py) */
+  --tpd-car-player: #ff4422;
+  --tpd-car-leader: #88ff00;
+  --tpd-radar-grid: #888888;
+  --tpd-radar-near: #ffff00;
+  --tpd-radar-crit: #ff6600;
+
+  color: var(--tpd-ink);
+  font-family: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}

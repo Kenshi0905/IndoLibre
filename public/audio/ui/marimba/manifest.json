@@ -1,0 +1,497 @@
+{
+ "set": "marimba",
+ "label": "Marimba",
+ "description": "A real marimba played softly with soft mallets, in E, in a small studio room",
+ "formats": [
+  "ogg",
+  "mp3"
+ ],
+ "made_with": "earshot 1.0 (MIT); renders free for any use, from CC0 / public-domain sources",
+ "cues": {
+  "move": [
+   {
+    "name": "move-1",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 0,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 77,
+    "lufs": -33.0,
+    "peak_dbfs": -18.2,
+    "bytes": {
+     "ogg": 1025,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-2",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 1,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -17.9,
+    "bytes": {
+     "ogg": 1019,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-3",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 2,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -18.1,
+    "bytes": {
+     "ogg": 1022,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-4",
+    "design": "hover/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "hover/tone",
+     "seed": 3,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.183,
+    "audible_ms_20db": 76,
+    "lufs": -33.0,
+    "peak_dbfs": -18.1,
+    "bytes": {
+     "ogg": 1832,
+     "mp3": 2420
+    }
+   }
+  ],
+  "tick": [
+   {
+    "name": "tick-1",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 0,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 86,
+    "lufs": -30.0,
+    "peak_dbfs": -14.6,
+    "bytes": {
+     "ogg": 1228,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-2",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 1,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 90,
+    "lufs": -30.0,
+    "peak_dbfs": -14.8,
+    "bytes": {
+     "ogg": 1261,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-3",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 2,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 91,
+    "lufs": -30.0,
+    "peak_dbfs": -14.6,
+    "bytes": {
+     "ogg": 1213,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-4",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 3,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 88,
+    "lufs": -30.0,
+    "peak_dbfs": -14.5,
+    "bytes": {
+     "ogg": 1217,
+     "mp3": 2900
+    }
+   }
+  ],
+  "holdProgress": [
+   {
+    "name": "holdProgress",
+    "design": "tap/tone",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "tap/tone",
+     "seed": 4,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 86,
+    "lufs": -29.0,
+    "peak_dbfs": -13.0,
+    "bytes": {
+     "ogg": 1215,
+     "mp3": 2900
+    }
+   }
+  ],
+  "toggleOn": [
+   {
+    "name": "toggleOn",
+    "design": "toggle/up",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "toggle/up",
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.381,
+    "audible_ms_20db": 222,
+    "lufs": -27.0,
+    "peak_dbfs": -13.2,
+    "bytes": {
+     "ogg": 2218,
+     "mp3": 4340
+    }
+   }
+  ],
+  "toggleOff": [
+   {
+    "name": "toggleOff",
+    "design": "toggle/down",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "toggle/down",
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.355,
+    "audible_ms_20db": 214,
+    "lufs": -27.5,
+    "peak_dbfs": -13.4,
+    "bytes": {
+     "ogg": 2197,
+     "mp3": 4100
+    }
+   }
+  ],
+  "tab": [
+   {
+    "name": "tab",
+    "design": "next/step",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "next/step",
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.422,
+    "audible_ms_20db": 237,
+    "lufs": -26.0,
+    "peak_dbfs": -12.9,
+    "bytes": {
+     "ogg": 2444,
+     "mp3": 4820
+    }
+   }
+  ],
+  "confirm": [
+   {
+    "name": "confirm",
+    "design": "success/fifth",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/fifth",
+     "dur": 0.75,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.75,
+    "audible_ms_20db": 507,
+    "lufs": -21.5,
+    "peak_dbfs": -13.8,
+    "bytes": {
+     "ogg": 5862,
+     "mp3": 8180
+    }
+   }
+  ],
+  "back": [
+   {
+    "name": "back",
+    "design": "notify/pair",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "notify/pair",
+     "dur": 0.7,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.7,
+    "audible_ms_20db": 541,
+    "lufs": -23.0,
+    "peak_dbfs": -13.3,
+    "bytes": {
+     "ogg": 4503,
+     "mp3": 7700
+    }
+   }
+  ],
+  "refuse": [
+   {
+    "name": "refuse",
+    "design": "error/double",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "error/double",
+     "dur": 0.45,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.45,
+    "audible_ms_20db": 399,
+    "lufs": -25.5,
+    "peak_dbfs": -18.2,
+    "bytes": {
+     "ogg": 2950,
+     "mp3": 5060
+    }
+   }
+  ],
+  "open": [
+   {
+    "name": "open",
+    "design": "open/lift",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "open/lift",
+     "dur": 0.8,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 734,
+    "lufs": -23.5,
+    "peak_dbfs": -15.4,
+    "bytes": {
+     "ogg": 5370,
+     "mp3": 8660
+    }
+   }
+  ],
+  "close": [
+   {
+    "name": "close",
+    "design": "close/drop",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "close/drop",
+     "dur": 0.7,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.7,
+    "audible_ms_20db": 637,
+    "lufs": -24.0,
+    "peak_dbfs": -16.7,
+    "bytes": {
+     "ogg": 5165,
+     "mp3": 7700
+    }
+   }
+  ],
+  "notify": [
+   {
+    "name": "notify",
+    "design": "notify/single",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "notify/single",
+     "dur": 0.8,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 440,
+    "lufs": -23.0,
+    "peak_dbfs": -12.5,
+    "bytes": {
+     "ogg": 5693,
+     "mp3": 8660
+    }
+   }
+  ],
+  "start": [
+   {
+    "name": "start",
+    "design": "success/triad",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/triad",
+     "dur": 0.9,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.756,
+    "audible_ms_20db": 691,
+    "lufs": -16.5,
+    "peak_dbfs": -7.1,
+    "bytes": {
+     "ogg": 5682,
+     "mp3": 8180
+    }
+   }
+  ],
+  "holdDone": [
+   {
+    "name": "holdDone",
+    "design": "success/done",
+    "recording": null,
+    "made_from": "a figure of notes played on a real marimba, learned note by note from public-domain recordings",
+    "request": {
+     "sound": "success/done",
+     "dur": 0.8,
+     "theme": {
+      "base": "soft",
+      "key": "E",
+      "space": "studio"
+     }
+    },
+    "seconds": 0.8,
+    "audible_ms_20db": 736,
+    "lufs": -19.0,
+    "peak_dbfs": -10.7,
+    "bytes": {
+     "ogg": 5296,
+     "mp3": 8660
+    }
+   }
+  ]
+ }
+}

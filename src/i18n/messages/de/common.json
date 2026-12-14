@@ -1,0 +1,181 @@
+{
+  "newTab": "(öffnet in neuem Tab)",
+  "confirm": {
+    "cancel": "Abbrechen",
+    "busy": "Warte, bis es fertig ist"
+  },
+  "toggle": {
+    "on": "An",
+    "off": "Aus"
+  },
+  "disclosure": {
+    "more": "Mehr",
+    "less": "Weniger"
+  },
+  "select": {
+    "placeholder": "Wählen",
+    "labelValue": "{label}: {value}"
+  },
+  "settingRow": {
+    "changed": "Vom Standard abweichend",
+    "resetNamed": "{setting} auf Standard zurücksetzen",
+    "resetThis": "Diese Einstellung auf Standard zurücksetzen",
+    "reset": "Auf Standard zurücksetzen"
+  },
+  "mediaTile": {
+    "chosen": "Gewählt"
+  },
+  "keys": {
+    "up": "Hoch",
+    "down": "Runter",
+    "left": "Links",
+    "right": "Rechts",
+    "wheelButton": "Taste {button}"
+  },
+  "pad": {
+    "namedButton": "Taste {name}",
+    "shapeButton": "{shape, select, cross {Kreuz-Taste} circle {Kreis-Taste} square {Quadrat-Taste} other {Dreieck-Taste}}",
+    "faceButton": "{position, select, bottom {Untere Aktionstaste} right {Rechte Aktionstaste} left {Linke Aktionstaste} other {Obere Aktionstaste}}",
+    "dpad": "D-Pad",
+    "dpadDirection": "{direction, select, up {D-Pad hoch} down {D-Pad runter} left {D-Pad links} right {D-Pad rechts} horizontal {D-Pad links und rechts} other {D-Pad hoch und runter}}",
+    "shoulder": "{button, select, lb {Linke Schultertaste} rb {Rechte Schultertaste} lt {Linker Trigger} other {Rechter Trigger}} ({name})",
+    "touchpad": "Touchpad",
+    "stick": "{side, select, left {Linker Stick} other {Rechter Stick}}",
+    "stickPress": "{side, select, left {Linker Stick gedrückt} other {Rechter Stick gedrückt}} ({name})",
+    "stickDirection": "{side, select, left {Linker Stick} other {Rechter Stick}} {direction, select, up {hoch} down {runter} left {links} right {rechts} horizontal {links und rechts} other {hoch und runter}}"
+  },
+  "badges": {
+    "you": "Du",
+    "ai": "KI",
+    "position": "Position {position}",
+    "qualityDescription": ": {description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, one {# Platz gutgemacht} other {# Plätze gutgemacht}}",
+    "placesLost": "{places, plural, one {# Platz verloren} other {# Plätze verloren}}",
+    "placesHeld": "Unverändert",
+    "medal": "{place, select, 1 {Goldmedaille} 2 {Silbermedaille} other {Bronzemedaille}}",
+    "locked": "Gesperrt",
+    "medalLocked": "{place, select, 1 {Goldmedaille, gesperrt} 2 {Silbermedaille, gesperrt} other {Bronzemedaille, gesperrt}}",
+    "achievementLocked": "<title></title><sr>, gesperrt</sr>",
+    "fastestLap": "Schnellste Runde",
+    "streakHistory": "{kept} der letzten {total} gehalten",
+    "progress": "{done} von {total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {Gleichauf} faster {{seconds} Sekunden schneller} other {{seconds} Sekunden langsamer}}{best, select, yes {, Bestzeit} other {}}",
+    "best": "Beste"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "Durchfahrtsstrafe",
+    "warning": "Verwarnung",
+    "trackLimits": "Streckenlimits {strikes}/{of}",
+    "disqualified": "Disqualifiziert"
+  },
+  "flags": {
+    "green": "Grüne Flagge",
+    "yellow": "Gelbe Flagge",
+    "doubleYellow": "Doppelgelb",
+    "blue": "Blaue Flagge",
+    "red": "Rote Flagge",
+    "white": "Weiße Flagge",
+    "black": "Schwarze Flagge",
+    "blackWhite": "Schwarz-Weiß",
+    "chequered": "Zielflagge"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "Supersoft",
+      "soft": "Soft",
+      "medium": "Medium",
+      "hard": "Hart",
+      "intermediate": "Intermediate",
+      "wet": "Regen"
+    },
+    "short": {
+      "supersoft": "S-Soft",
+      "soft": "Soft",
+      "medium": "Med",
+      "hard": "Hart",
+      "intermediate": "Inter",
+      "wet": "Regen"
+    },
+    "long": {
+      "supersoft": "Supersoft-Reifen",
+      "soft": "Soft-Reifen",
+      "medium": "Medium-Reifen",
+      "hard": "Harte Reifen",
+      "intermediate": "Intermediate-Reifen (nasse Strecke)",
+      "wet": "Regenreifen (stehendes Wasser)"
+    },
+    "tyres": {
+      "supersoft": "Supersoft-Reifen",
+      "soft": "Soft-Reifen",
+      "medium": "Medium-Reifen",
+      "hard": "Harte Reifen",
+      "intermediate": "Intermediate-Reifen",
+      "wet": "Regenreifen"
+    }
+  },
+  "carClass": {
+    "openWheel": "Formel",
+    "gt3": "GT",
+    "hypercar": "Hypercar",
+    "proto": "Proto",
+    "stock": "Stock Car",
+    "classic": "Klassiker",
+    "road": "Straße",
+    "formulaStudent": "Formula Student"
+  },
+  "session": {
+    "practice": "Training",
+    "race": "Rennen",
+    "timeAttack": "Zeitfahren",
+    "hillClimb": "Bergrennen",
+    "online": "Online",
+    "offline": "Offline",
+    "host": "Host"
+  },
+  "state": {
+    "new": "Neu",
+    "beta": "Beta",
+    "wip": "WIP",
+    "experimental": "Experimentell",
+    "downloaded": "Heruntergeladen",
+    "downloading": "Wird heruntergeladen",
+    "updateAvailable": "Update verfügbar",
+    "inUse": "In Benutzung"
+  },
+  "surface": {
+    "dry": "Trocken",
+    "damp": "Feucht",
+    "wet": "Nass",
+    "flooded": "Überflutet"
+  },
+  "dialog": {
+    "close": "Schließen"
+  },
+  "tooltip": {
+    "about": "Info zu {label}"
+  },
+  "modderWork": {
+    "physics": "{title} (Physik)",
+    "tyres": "{title} (Reifen)",
+    "engineSound": "{title} (Motorsound)",
+    "sound": "{title} (Sound)"
+  },
+  "notifications": {
+    "region": "Benachrichtigungen",
+    "promptsRegion": "Hinweise",
+    "screenRegion": "Meldungen auf diesem Bildschirm",
+    "dismiss": "Schließen",
+    "notNow": "Nicht jetzt",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, one {einmal} other {#-mal}}"
+  },
+  "hold": {
+    "again": "Zum Bestätigen noch einmal drücken",
+    "spoken": "Zum Bestätigen gedrückt halten oder zweimal drücken."
+  }
+}

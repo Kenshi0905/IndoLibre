@@ -1,0 +1,181 @@
+{
+  "newTab": "(يفتح في علامة تبويب جديدة)",
+  "confirm": {
+    "cancel": "إلغاء",
+    "busy": "انتظر حتى يكتمل"
+  },
+  "toggle": {
+    "on": "مفعّل",
+    "off": "معطّل"
+  },
+  "disclosure": {
+    "more": "المزيد",
+    "less": "أقل"
+  },
+  "select": {
+    "placeholder": "اختر",
+    "labelValue": "{label}: {value}"
+  },
+  "settingRow": {
+    "changed": "معدّل عن الافتراضي",
+    "resetNamed": "إعادة تعيين {setting} إلى الافتراضي",
+    "resetThis": "إعادة تعيين هذا الإعداد إلى الافتراضي",
+    "reset": "إعادة تعيين إلى الافتراضي"
+  },
+  "mediaTile": {
+    "chosen": "مختار"
+  },
+  "keys": {
+    "up": "أعلى",
+    "down": "أسفل",
+    "left": "يسار",
+    "right": "يمين",
+    "wheelButton": "زر {button}"
+  },
+  "pad": {
+    "namedButton": "زر {name}",
+    "shapeButton": "{shape, select, cross {زر X} circle {زر الدائرة} square {زر المربع} other {زر المثلث}}",
+    "faceButton": "{position, select, bottom {الزر السفلي} right {الزر الأيمن} left {الزر الأيسر} other {الزر العلوي}}",
+    "dpad": "أزرار الاتجاهات",
+    "dpadDirection": "{direction, select, up {أزرار الاتجاهات للأعلى} down {أزرار الاتجاهات للأسفل} left {أزرار الاتجاهات لليسار} right {أزرار الاتجاهات لليمين} horizontal {أزرار الاتجاهات يمينًا ويسارًا} other {أزرار الاتجاهات أعلى وأسفل}}",
+    "shoulder": "{button, select, lb {الزر العلوي الأيسر} rb {الزر العلوي الأيمن} lt {الزناد الأيسر} other {الزناد الأيمن}} ({name})",
+    "touchpad": "لوحة اللمس",
+    "stick": "{side, select, left {العصا اليسرى} other {العصا اليمنى}}",
+    "stickPress": "{side, select, left {ضغط العصا اليسرى} other {ضغط العصا اليمنى}} ({name})",
+    "stickDirection": "{side, select, left {العصا اليسرى} other {العصا اليمنى}} {direction, select, up {للأعلى} down {للأسفل} left {لليسار} right {لليمين} horizontal {يمينًا ويسارًا} other {أعلى وأسفل}}"
+  },
+  "badges": {
+    "you": "أنت",
+    "ai": "AI",
+    "position": "المركز {position}",
+    "qualityDescription": ": {description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, zero {لم يتقدّم} one {تقدّم مركزًا واحدًا} two {تقدّم مركزين} few {تقدّم # مراكز} many {تقدّم # مركزًا} other {تقدّم # مركز}}",
+    "placesLost": "{places, plural, zero {لم يتراجع} one {تراجع مركزًا واحدًا} two {تراجع مركزين} few {تراجع # مراكز} many {تراجع # مركزًا} other {تراجع # مركز}}",
+    "placesHeld": "دون تغيير",
+    "medal": "{place, select, 1 {ميدالية ذهبية} 2 {ميدالية فضية} other {ميدالية برونزية}}",
+    "locked": "مقفل",
+    "medalLocked": "{place, select, 1 {ميدالية ذهبية، مقفلة} 2 {ميدالية فضية، مقفلة} other {ميدالية برونزية، مقفلة}}",
+    "achievementLocked": "<title></title><sr>، مقفل</sr>",
+    "fastestLap": "أسرع لفة",
+    "streakHistory": "{kept} من آخر {total} دون انقطاع",
+    "progress": "{done} من {total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {متساوٍ} faster {أسرع بـ {seconds} ثانية} other {أبطأ بـ {seconds} ثانية}}{best, select, yes {، الأفضل} other {}}",
+    "best": "الأفضل"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "مرور بحارة الصيانة",
+    "warning": "تحذير",
+    "trackLimits": "حدود الحلبة {strikes}/{of}",
+    "disqualified": "مستبعد"
+  },
+  "flags": {
+    "green": "علم أخضر",
+    "yellow": "علم أصفر",
+    "doubleYellow": "علم أصفر مزدوج",
+    "blue": "علم أزرق",
+    "red": "علم أحمر",
+    "white": "علم أبيض",
+    "black": "علم أسود",
+    "blackWhite": "علم أبيض وأسود",
+    "chequered": "علم الشطرنج"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "فائق النعومة",
+      "soft": "ناعم",
+      "medium": "متوسط",
+      "hard": "صلب",
+      "intermediate": "وسيط",
+      "wet": "مبلل"
+    },
+    "short": {
+      "supersoft": "فائق النعومة",
+      "soft": "ناعم",
+      "medium": "متوسط",
+      "hard": "صلب",
+      "intermediate": "وسيط",
+      "wet": "مبلل"
+    },
+    "long": {
+      "supersoft": "إطارات فائقة النعومة",
+      "soft": "إطارات ناعمة",
+      "medium": "إطارات متوسطة",
+      "hard": "إطارات صلبة",
+      "intermediate": "إطارات وسيطة (مسار مبلل)",
+      "wet": "إطارات مبللة بالكامل (مياه راكدة)"
+    },
+    "tyres": {
+      "supersoft": "إطارات فائقة النعومة",
+      "soft": "إطارات ناعمة",
+      "medium": "إطارات متوسطة",
+      "hard": "إطارات صلبة",
+      "intermediate": "إطارات وسيطة",
+      "wet": "إطارات مبللة"
+    }
+  },
+  "carClass": {
+    "openWheel": "عجلات مكشوفة",
+    "gt3": "GT",
+    "hypercar": "هايبركار",
+    "proto": "نماذج أولية",
+    "stock": "ستوك كار",
+    "classic": "كلاسيكية",
+    "road": "طرقية",
+    "formulaStudent": "فورمولا ستيودنت"
+  },
+  "session": {
+    "practice": "تدريب",
+    "race": "سباق",
+    "timeAttack": "تجربة الزمن",
+    "hillClimb": "تسلق الهضاب",
+    "online": "عبر الإنترنت",
+    "offline": "دون اتصال",
+    "host": "المضيف"
+  },
+  "state": {
+    "new": "جديد",
+    "beta": "تجريبي",
+    "wip": "قيد التطوير",
+    "experimental": "اختباري",
+    "downloaded": "تم التنزيل",
+    "downloading": "جارٍ التنزيل",
+    "updateAvailable": "يتوفر تحديث",
+    "inUse": "قيد الاستخدام"
+  },
+  "surface": {
+    "dry": "جاف",
+    "damp": "رطب",
+    "wet": "مبلل",
+    "flooded": "مغمور بالمياه"
+  },
+  "dialog": {
+    "close": "إغلاق"
+  },
+  "tooltip": {
+    "about": "حول {label}"
+  },
+  "modderWork": {
+    "physics": "{title} (الفيزياء)",
+    "tyres": "{title} (الإطارات)",
+    "engineSound": "{title} (صوت المحرك)",
+    "sound": "{title} (الصوت)"
+  },
+  "notifications": {
+    "region": "الإشعارات",
+    "promptsRegion": "التلميحات",
+    "screenRegion": "الرسائل في هذه الشاشة",
+    "dismiss": "إغلاق",
+    "notNow": "ليس الآن",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, zero {لا مرة} one {مرة واحدة} two {مرتان} few {# مرات} many {# مرة} other {# مرة}}"
+  },
+  "hold": {
+    "again": "اضغط مرة أخرى للتأكيد",
+    "spoken": "اضغط مطولًا للتأكيد، أو اضغط مرتين."
+  }
+}

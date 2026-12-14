@@ -1,0 +1,181 @@
+{
+  "newTab": "(s’ouvre dans un nouvel onglet)",
+  "confirm": {
+    "cancel": "Annuler",
+    "busy": "Attendez la fin de l’opération"
+  },
+  "toggle": {
+    "on": "Activé",
+    "off": "Désactivé"
+  },
+  "disclosure": {
+    "more": "Plus",
+    "less": "Moins"
+  },
+  "select": {
+    "placeholder": "Choisir",
+    "labelValue": "{label} : {value}"
+  },
+  "settingRow": {
+    "changed": "Modifié par rapport à la valeur par défaut",
+    "resetNamed": "Réinitialiser {setting} à la valeur par défaut",
+    "resetThis": "Réinitialiser ce réglage à la valeur par défaut",
+    "reset": "Réinitialiser à la valeur par défaut"
+  },
+  "mediaTile": {
+    "chosen": "Sélectionné"
+  },
+  "keys": {
+    "up": "Haut",
+    "down": "Bas",
+    "left": "Gauche",
+    "right": "Droite",
+    "wheelButton": "Btn {button}"
+  },
+  "pad": {
+    "namedButton": "Bouton {name}",
+    "shapeButton": "{shape, select, cross {Bouton Croix} circle {Bouton Rond} square {Bouton Carré} other {Bouton Triangle}}",
+    "faceButton": "{position, select, bottom {Bouton du bas} right {Bouton de droite} left {Bouton de gauche} other {Bouton du haut}}",
+    "dpad": "Croix directionnelle",
+    "dpadDirection": "{direction, select, up {Croix directionnelle haut} down {Croix directionnelle bas} left {Croix directionnelle gauche} right {Croix directionnelle droite} horizontal {Croix directionnelle gauche et droite} other {Croix directionnelle haut et bas}}",
+    "shoulder": "{button, select, lb {Gâchette supérieure gauche} rb {Gâchette supérieure droite} lt {Gâchette gauche} other {Gâchette droite}} ({name})",
+    "touchpad": "Pavé tactile",
+    "stick": "{side, select, left {Stick gauche} other {Stick droit}}",
+    "stickPress": "{side, select, left {Appui sur le stick gauche} other {Appui sur le stick droit}} ({name})",
+    "stickDirection": "{side, select, left {Stick gauche} other {Stick droit}} {direction, select, up {vers le haut} down {vers le bas} left {vers la gauche} right {vers la droite} horizontal {à gauche et à droite} other {vers le haut et le bas}}"
+  },
+  "badges": {
+    "you": "Vous",
+    "ai": "IA",
+    "position": "Position {position}",
+    "qualityDescription": ": {description}"
+  },
+  "standings": {
+    "placesGained": "{places, plural, one {# place gagnée} other {# places gagnées}}",
+    "placesLost": "{places, plural, one {# place perdue} other {# places perdues}}",
+    "placesHeld": "Inchangé",
+    "medal": "{place, select, 1 {Médaille d’or} 2 {Médaille d’argent} other {Médaille de bronze}}",
+    "locked": "Verrouillé",
+    "medalLocked": "{place, select, 1 {Médaille d’or, verrouillée} 2 {Médaille d’argent, verrouillée} other {Médaille de bronze, verrouillée}}",
+    "achievementLocked": "<title></title><sr>, verrouillé</sr>",
+    "fastestLap": "Tour le plus rapide",
+    "streakHistory": "{kept} sur les {total} derniers sans briser la série",
+    "progress": "{done} sur {total}"
+  },
+  "delta": {
+    "spoken": "{trend, select, level {Égal} faster {{seconds} secondes plus rapide} other {{seconds} secondes plus lent}}{best, select, yes {, meilleur} other {}}",
+    "best": "Meilleur"
+  },
+  "penalty": {
+    "time": "+{seconds} s",
+    "driveThrough": "Passage par les stands",
+    "warning": "Avertissement",
+    "trackLimits": "Limites de piste {strikes}/{of}",
+    "disqualified": "Disqualifié"
+  },
+  "flags": {
+    "green": "Drapeau vert",
+    "yellow": "Drapeau jaune",
+    "doubleYellow": "Double jaune",
+    "blue": "Drapeau bleu",
+    "red": "Drapeau rouge",
+    "white": "Drapeau blanc",
+    "black": "Drapeau noir",
+    "blackWhite": "Noir et blanc",
+    "chequered": "Drapeau à damier"
+  },
+  "compounds": {
+    "name": {
+      "supersoft": "Supertendre",
+      "soft": "Tendre",
+      "medium": "Medium",
+      "hard": "Dur",
+      "intermediate": "Intermédiaire",
+      "wet": "Pluie"
+    },
+    "short": {
+      "supersoft": "S.Tendre",
+      "soft": "Tendre",
+      "medium": "Med",
+      "hard": "Dur",
+      "intermediate": "Inter",
+      "wet": "Pluie"
+    },
+    "long": {
+      "supersoft": "Pneus supertendres",
+      "soft": "Pneus tendres",
+      "medium": "Pneus medium",
+      "hard": "Pneus durs",
+      "intermediate": "Pneus intermédiaires (piste mouillée)",
+      "wet": "Pneus pluie (eau stagnante)"
+    },
+    "tyres": {
+      "supersoft": "Pneus supertendres",
+      "soft": "Pneus tendres",
+      "medium": "Pneus medium",
+      "hard": "Pneus durs",
+      "intermediate": "Pneus intermédiaires",
+      "wet": "Pneus pluie"
+    }
+  },
+  "carClass": {
+    "openWheel": "Monoplace",
+    "gt3": "GT",
+    "hypercar": "Hypercar",
+    "proto": "Proto",
+    "stock": "Stock-car",
+    "classic": "Classique",
+    "road": "Route",
+    "formulaStudent": "Formula Student"
+  },
+  "session": {
+    "practice": "Essais libres",
+    "race": "Course",
+    "timeAttack": "Contre-la-montre",
+    "hillClimb": "Course de côte",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "host": "Hôte"
+  },
+  "state": {
+    "new": "Nouveau",
+    "beta": "Bêta",
+    "wip": "WIP",
+    "experimental": "Expérimental",
+    "downloaded": "Téléchargé",
+    "downloading": "Téléchargement",
+    "updateAvailable": "Mise à jour disponible",
+    "inUse": "Utilisé"
+  },
+  "surface": {
+    "dry": "Sèche",
+    "damp": "Humide",
+    "wet": "Mouillée",
+    "flooded": "Inondée"
+  },
+  "dialog": {
+    "close": "Fermer"
+  },
+  "tooltip": {
+    "about": "À propos de {label}"
+  },
+  "modderWork": {
+    "physics": "{title} (physique)",
+    "tyres": "{title} (pneus)",
+    "engineSound": "{title} (son moteur)",
+    "sound": "{title} (son)"
+  },
+  "notifications": {
+    "region": "Notifications",
+    "promptsRegion": "Suggestions",
+    "screenRegion": "Messages de cet écran",
+    "dismiss": "Fermer",
+    "notNow": "Pas maintenant",
+    "countShort": "×{count}",
+    "countSpoken": "{count, plural, one {# fois} other {# fois}}"
+  },
+  "hold": {
+    "again": "Appuyez à nouveau pour confirmer",
+    "spoken": "Maintenez pour confirmer, ou appuyez deux fois."
+  }
+}

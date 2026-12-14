@@ -1,0 +1,389 @@
+{
+ "set": "desk",
+ "label": "Desk",
+ "description": "Real hand actions: a fingertip on wood, a trackpad's click, rocker switches, a key, a page, a drawer",
+ "formats": [
+  "ogg",
+  "mp3"
+ ],
+ "made_with": "earshot 1.0 (MIT); renders free for any use, from CC0 / public-domain sources",
+ "cues": {
+  "move": [
+   {
+    "name": "move-1",
+    "design": "hover/fingertip",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "hover/fingertip",
+     "seed": 0
+    },
+    "seconds": 0.184,
+    "audible_ms_20db": 72,
+    "lufs": -33.0,
+    "peak_dbfs": -14.7,
+    "bytes": {
+     "ogg": 1011,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-2",
+    "design": "hover/fingertip",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "hover/fingertip",
+     "seed": 1
+    },
+    "seconds": 0.184,
+    "audible_ms_20db": 71,
+    "lufs": -33.0,
+    "peak_dbfs": -14.6,
+    "bytes": {
+     "ogg": 1024,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-3",
+    "design": "hover/fingertip",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "hover/fingertip",
+     "seed": 2
+    },
+    "seconds": 0.184,
+    "audible_ms_20db": 70,
+    "lufs": -33.0,
+    "peak_dbfs": -15.2,
+    "bytes": {
+     "ogg": 1025,
+     "mp3": 2420
+    }
+   },
+   {
+    "name": "move-4",
+    "design": "hover/fingertip",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "hover/fingertip",
+     "seed": 3
+    },
+    "seconds": 0.184,
+    "audible_ms_20db": 69,
+    "lufs": -33.0,
+    "peak_dbfs": -14.8,
+    "bytes": {
+     "ogg": 1047,
+     "mp3": 2420
+    }
+   }
+  ],
+  "tick": [
+   {
+    "name": "tick-1",
+    "design": "click/trackpad",
+    "recording": "recording 1 of 2",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "click/trackpad",
+     "seed": 0
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 43,
+    "lufs": -30.0,
+    "peak_dbfs": -10.4,
+    "bytes": {
+     "ogg": 1230,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-2",
+    "design": "click/trackpad",
+    "recording": "recording 2 of 2",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "click/trackpad",
+     "seed": 1
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 39,
+    "lufs": -30.0,
+    "peak_dbfs": -13.7,
+    "bytes": {
+     "ogg": 1147,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-3",
+    "design": "click/trackpad",
+    "recording": "recording 1 of 2",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "click/trackpad",
+     "seed": 2
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 41,
+    "lufs": -30.0,
+    "peak_dbfs": -11.2,
+    "bytes": {
+     "ogg": 1234,
+     "mp3": 2900
+    }
+   },
+   {
+    "name": "tick-4",
+    "design": "click/trackpad",
+    "recording": "recording 2 of 2",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "click/trackpad",
+     "seed": 3
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 36,
+    "lufs": -30.0,
+    "peak_dbfs": -12.7,
+    "bytes": {
+     "ogg": 1171,
+     "mp3": 2900
+    }
+   }
+  ],
+  "holdProgress": [
+   {
+    "name": "holdProgress",
+    "design": "click/trackpad",
+    "recording": "recording 1 of 2",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "click/trackpad",
+     "seed": 4
+    },
+    "seconds": 0.223,
+    "audible_ms_20db": 41,
+    "lufs": -29.0,
+    "peak_dbfs": -10.3,
+    "bytes": {
+     "ogg": 1218,
+     "mp3": 2900
+    }
+   }
+  ],
+  "toggleOn": [
+   {
+    "name": "toggleOn",
+    "design": "toggle/rocker_on",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "toggle/rocker_on"
+    },
+    "seconds": 0.216,
+    "audible_ms_20db": 40,
+    "lufs": -27.0,
+    "peak_dbfs": -8.8,
+    "bytes": {
+     "ogg": 1860,
+     "mp3": 2900
+    }
+   }
+  ],
+  "toggleOff": [
+   {
+    "name": "toggleOff",
+    "design": "toggle/rocker_off",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "toggle/rocker_off"
+    },
+    "seconds": 0.248,
+    "audible_ms_20db": 57,
+    "lufs": -27.5,
+    "peak_dbfs": -10.7,
+    "bytes": {
+     "ogg": 1455,
+     "mp3": 3140
+    }
+   }
+  ],
+  "tab": [
+   {
+    "name": "tab",
+    "design": "slide/paper",
+    "recording": "recording 1 of 1",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "slide/paper"
+    },
+    "seconds": 0.228,
+    "audible_ms_20db": 183,
+    "lufs": -26.0,
+    "peak_dbfs": -11.8,
+    "bytes": {
+     "ogg": 1458,
+     "mp3": 2900
+    }
+   }
+  ],
+  "confirm": [
+   {
+    "name": "confirm",
+    "design": "toggle/key_down",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "toggle/key_down"
+    },
+    "seconds": 0.236,
+    "audible_ms_20db": 65,
+    "lufs": -21.5,
+    "peak_dbfs": -4.3,
+    "bytes": {
+     "ogg": 1517,
+     "mp3": 2900
+    }
+   }
+  ],
+  "back": [
+   {
+    "name": "back",
+    "design": "back/turn",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "back/turn"
+    },
+    "seconds": 0.407,
+    "audible_ms_20db": 241,
+    "lufs": -23.0,
+    "peak_dbfs": -6.4,
+    "bytes": {
+     "ogg": 2343,
+     "mp3": 4580
+    }
+   }
+  ],
+  "refuse": [
+   {
+    "name": "refuse",
+    "design": "thump/soft",
+    "recording": "recording 3 of 8",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "thump/soft"
+    },
+    "seconds": 0.086,
+    "audible_ms_20db": 33,
+    "lufs": -25.5,
+    "peak_dbfs": -7.7,
+    "bytes": {
+     "ogg": 593,
+     "mp3": 1460
+    }
+   }
+  ],
+  "open": [
+   {
+    "name": "open",
+    "design": "open/drawer",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "open/drawer"
+    },
+    "seconds": 0.435,
+    "audible_ms_20db": 222,
+    "lufs": -23.5,
+    "peak_dbfs": -12.8,
+    "bytes": {
+     "ogg": 2504,
+     "mp3": 5060
+    }
+   }
+  ],
+  "close": [
+   {
+    "name": "close",
+    "design": "close/drawer",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "close/drawer"
+    },
+    "seconds": 0.4,
+    "audible_ms_20db": 201,
+    "lufs": -24.0,
+    "peak_dbfs": -7.3,
+    "bytes": {
+     "ogg": 2297,
+     "mp3": 4580
+    }
+   }
+  ],
+  "notify": [
+   {
+    "name": "notify",
+    "design": "notify/knock",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "notify/knock"
+    },
+    "seconds": 0.394,
+    "audible_ms_20db": 177,
+    "lufs": -23.0,
+    "peak_dbfs": -8.1,
+    "bytes": {
+     "ogg": 2330,
+     "mp3": 4580
+    }
+   }
+  ],
+  "start": [
+   {
+    "name": "start",
+    "design": "switch/industrial",
+    "recording": "recording 2 of 3",
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "switch/industrial"
+    },
+    "seconds": 0.9,
+    "audible_ms_20db": 280,
+    "lufs": -16.5,
+    "peak_dbfs": -1.5,
+    "bytes": {
+     "ogg": 4902,
+     "mp3": 9620
+    }
+   }
+  ],
+  "holdDone": [
+   {
+    "name": "holdDone",
+    "design": "success/click",
+    "recording": null,
+    "made_from": "learned from public-domain recordings",
+    "request": {
+     "sound": "success/click"
+    },
+    "seconds": 0.306,
+    "audible_ms_20db": 124,
+    "lufs": -19.0,
+    "peak_dbfs": -3.3,
+    "bytes": {
+     "ogg": 2058,
+     "mp3": 3620
+    }
+   }
+  ]
+ }
+}

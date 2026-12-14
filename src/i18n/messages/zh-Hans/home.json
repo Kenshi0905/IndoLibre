@@ -1,0 +1,227 @@
+{
+  "hostedOnly": {
+    "lead": "LibreCorsa 的赛道和赛车（包括 RISE Motordrome 以及 LC26 和 LC25 原型车）仅在 librecorsa.org 上提供：代码仓库的副本不包含它们。",
+    "read": "请在 <site>librecorsa.org</site> 上游玩。如需参与开发，<code>npm run dev</code> 会从该网站获取文件，运行 RISE Motordrome、LC26 和 LC25；详情见 README。"
+  },
+  "notice": {
+    "back": "返回首页",
+    "notFound": {
+      "title": "找不到页面",
+      "body": "此网址没有任何内容，链接可能已失效或输入有误。"
+    },
+    "error": {
+      "title": "发生错误",
+      "body": "此页面因错误而停止加载。"
+    }
+  },
+  "hub": {
+    "tabs": {
+      "home": "首页",
+      "circuits": "赛道",
+      "cars": "车辆",
+      "laps": "圈速纪录",
+      "whatsNew": "更新信息",
+      "download": "下载",
+      "about": "关于"
+    },
+    "unread": "（有未读更新）",
+    "sections": "页面分区",
+    "skip": "跳至主要内容",
+    "heading": "LibreCorsa：免费开源的浏览器模拟赛车游戏",
+    "drive": "开始驾驶",
+    "prompts": {
+      "move": "移动",
+      "select": "选择",
+      "back": "返回",
+      "switchSection": "切换分页",
+      "page": "切换圈速页码",
+      "drive": "开始驾驶"
+    },
+    "length": "{distance} {unit}，{turns, plural, other {# 个弯道}}",
+    "classYear": "{class}，{year}",
+    "footer": "{venue}，{car}",
+    "driveTile": {
+      "label": "开始驾驶：{venue}（{layout}），驾驶 {car}",
+      "title": "开始驾驶",
+      "detail": "{venue}，{layout}。{car}。"
+    },
+    "circuitTile": {
+      "label": "更换赛道：{venue}，{layout}",
+      "more": "更换赛道",
+      "map": "{venue}（{layout}）赛道地图",
+      "onLine": "理想赛车线车速"
+    },
+    "carTile": {
+      "label": "更换车辆：{car}",
+      "more": "更换车辆"
+    },
+    "includedWithPermission": "经 {author} 授权收录",
+    "press": {
+      "title": "媒体与报导",
+      "label": "媒体与报导：{count, plural, other {{n} 篇报导与视频}}，以及媒体素材包",
+      "count": "{count, plural, other {{n} 篇报导与视频}}",
+      "onPlatform": "{outlet}（{platform}）",
+      "more": "相关报导与媒体素材包"
+    },
+    "careerTile": {
+      "title": "生涯模式",
+      "hint": "从俱乐部赛一路挑战到大奖赛",
+      "label": "生涯模式：以生涯模式打开游戏，从俱乐部赛一路挑战到大奖赛"
+    },
+    "donateTile": {
+      "title": "赞助",
+      "hint": "让 LibreCorsa 保持免费、服务器持续运作",
+      "label": "赞助：通过在本页上方打开的 Buy Me a Coffee 赞助表单支持 LibreCorsa"
+    },
+    "whatsNew": {
+      "intro": "更新日志与近期变动。",
+      "commitLog": "GitHub 提交纪录",
+      "empty": "尚无更新日志。",
+      "commits": "{count, plural, other {# 笔提交}}"
+    },
+    "filterOption": "{option}（{count}）",
+    "clearFilters": "清除筛选",
+    "venueFilters": {
+      "type": {
+        "label": "类型",
+        "all": "所有类型"
+      },
+      "country": {
+        "label": "地点",
+        "all": "所有地点"
+      },
+      "modder": {
+        "label": "模组作者",
+        "all": "所有模组作者"
+      }
+    },
+    "carFilters": {
+      "class": {
+        "label": "组别",
+        "all": "所有组别"
+      },
+      "physics": {
+        "label": "物理",
+        "all": "所有物理"
+      },
+      "modder": {
+        "label": "模组作者",
+        "all": "所有模组作者"
+      }
+    },
+    "circuits": {
+      "filter": "筛选赛道",
+      "shown": "显示 {shown}／{total} 条赛道",
+      "empty": "没有符合这些筛选条件的赛道。",
+      "personalBest": "个人最佳",
+      "oldPhysics": "旧版物理",
+      "carOldPhysics": "{car} · 旧版"
+    },
+    "cars": {
+      "filter": "筛选车辆",
+      "shown": "显示 {shown}／{total} 辆赛车",
+      "empty": "没有符合这些筛选条件的车辆。"
+    },
+    "about": {
+      "lead": "免费、开源的浏览器模拟赛车游戏。",
+      "addMod": "投稿你的模组",
+      "addModText": "制作了车辆或赛道模组，想在 LibreCorsa 中登场吗？欢迎附上链接寄信给我：<mail>{email}</mail>。每位模组作者都会在游戏内署名致谢。",
+      "modders": "模组作者群",
+      "moddersText": "这些赛道和车辆都是他们的作品。制作群中写明了每一项的收录方式：经作者许可、依照其发布时附带的许可证，或未注明许可证。如果你喜欢某个作品，可以直接向它的作者致谢。",
+      "contributors": "代码贡献者",
+      "contributorsText": "他们的代码已成为游戏的一部分，谢谢他们。",
+      "links": {
+        "download": "下载应用程序",
+        "press": "所有媒体报导与素材包",
+        "stats": "统计数据",
+        "docs": "说明文件",
+        "controls": "控制方式",
+        "faq": "常见问题",
+        "privacy": "隐私权",
+        "terms": "条款",
+        "support": "赞助"
+      }
+    },
+    "facts": {
+      "physics": {
+        "label": "物理",
+        "text": "每秒 500 次物理模拟，涵盖轮胎温度、主动空力与混合动力系统"
+      },
+      "racing": {
+        "label": "赛事模式",
+        "text": "单圈计时、AI 赛事、多人联机房间与线上圈速榜"
+      },
+      "controls": {
+        "label": "控制方式",
+        "text": "支持键盘、控制器、触控屏幕或力反馈方向盘"
+      },
+      "platforms": {
+        "label": "支持平台",
+        "text": "任何现代浏览器：电脑、手机或平板皆可游玩"
+      },
+      "conditions": {
+        "label": "赛道条件",
+        "text": "自由选择天气与时段"
+      },
+      "price": {
+        "label": "价格",
+        "text": "完全免费。免注册账号、无广告；赞助纯属自愿，不解锁任何内容"
+      }
+    }
+  },
+  "lapTimes": {
+    "loading": "正在加载圈速纪录……",
+    "offline": "圈速纪录目前离线。",
+    "unreachable": "无法连接至圈速榜，正在重试……"
+  },
+  "boards": {
+    "board": "圈速榜分类",
+    "allLaps": "所有单圈",
+    "challenge": "每周挑战",
+    "timeTrials": "计时赛",
+    "hallOfFame": "名人堂",
+    "lapTimesTitle": "圈速纪录",
+    "challengeTitle": "每周挑战",
+    "timeTrialsTitle": "计时赛",
+    "week": "周次",
+    "trialPicker": "计时赛",
+    "thisWeek": "本周 · {circuit}",
+    "middleGearOption": "Middle Gear Lap Board · {circuit}",
+    "pastWeek": "{dates} · {circuit}",
+    "timeLeft": "剩余 {timeLeft}",
+    "permanent": "固定调校",
+    "ran": "举办期间：{dates}",
+    "rules": "规则",
+    "emptyThisWeek": "本周尚无圈速纪录。",
+    "emptyPermanent": "尚无圈速纪录。",
+    "emptyPastWeek": "该周没有圈速纪录。"
+  },
+  "layoutPicker": {
+    "chosen": "{venue} 赛道布局：{layout}（第 {index}／{count} 项）",
+    "closed": "{venue}：{count, plural, other {# 种布局}}",
+    "count": "{count, plural, other {# 种布局}}",
+    "list": "{venue} 赛道布局列表"
+  },
+  "liveryPicker": {
+    "custom": "自定义涂装",
+    "chosen": "{car} 涂装：{livery}（第 {index}／{count} 项）",
+    "chosenCustom": "{car} 涂装：自定义涂装（{count, plural, other {# 款默认}}）",
+    "closed": "{car}：{count, plural, other {# 款涂装}}",
+    "count": "{count, plural, other {# 款涂装}}",
+    "list": "{car} 涂装列表"
+  },
+  "downloads": {
+    "introApps": "提供适用于 Windows、macOS 与 Linux 的桌面应用程序（支持离线游玩与模组），以及 Android 应用程序。连接时两者皆直接执行线上最新版本，无需重新安装即可获得更新。",
+    "directLink": "直接链接",
+    "platforms": "支持平台",
+    "installed": "已安装",
+    "comingSoon": "即将推出",
+    "artifact": "{label}：{platform}（{detail}）",
+    "artifactSized": "{label}：{platform}（{detail}，{size}）",
+    "detailSized": "{detail}，{size}",
+    "installCommand": "{platform} 安装指令",
+    "allReleases": "GitHub 所有发行版本",
+    "signingPolicy": "代码签名政策",
+    "appGuide": "应用程序指南"
+  }
+}
