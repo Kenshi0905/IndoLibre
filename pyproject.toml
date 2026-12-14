@@ -1,0 +1,12 @@
+[project]
+name = "indolibre-tools"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+pbf = ["osmium>=4.1"]
+media = ["Pillow>=11.3", "soundfile>=0.13"]
+
+[tool.uv]
+package = false

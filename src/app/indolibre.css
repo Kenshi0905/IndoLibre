@@ -1,0 +1,682 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+html,
+body {
+  margin: 0;
+  background: #081314;
+}
+.il,
+.il * {
+  box-sizing: border-box;
+}
+.il {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  min-height: 300px;
+  background: #081314;
+  color: #f8f8ec;
+  font:
+    500 16px/1.35 Arial,
+    Helvetica,
+    sans-serif;
+  --hi: #d9fb6b;
+  --line: #d6f2e53d;
+  --pad: clamp(20px, 5.3vw, 116px);
+  user-select: none;
+}
+.il * {
+  font-family: inherit;
+}
+.il button,
+.il select,
+.il input,
+.il textarea,
+.il a {
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.il button {
+  border: 0;
+  background: none;
+  padding: 10px 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  touch-action: manipulation;
+}
+.il button:focus-visible,
+.il a:focus-visible,
+.il select:focus-visible,
+.il input:focus-visible,
+.il textarea:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 3px;
+}
+.il button:hover,
+.il a:hover {
+  color: var(--hi);
+}
+.il button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+.il-stage,
+.il-garage,
+.il-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.il-stage {
+  display: block;
+}
+.il-garage {
+  background:
+    linear-gradient(90deg, #031213ec 0%, #041419bb 22%, transparent 61%),
+    linear-gradient(#03161990 0%, transparent 24%, transparent 66%, #041317dc);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 4.4vh, 60px) var(--pad) 4.5vh;
+}
+.il header,
+.il footer,
+.il-logo,
+.il nav,
+.il-kicker,
+.il-tabs,
+.il-go,
+.il-drive,
+.il-top,
+.il-cars,
+.il-actions,
+.il-touch {
+  display: flex;
+  align-items: center;
+}
+.il header,
+.il footer,
+.il-go {
+  justify-content: space-between;
+}
+.il-logo {
+  font-style: italic;
+  font-size: clamp(16px, 1.64vw, 32px);
+  font-weight: 1000;
+  letter-spacing: -0.065em;
+  gap: 0.45em;
+}
+.il-logo svg {
+  color: var(--hi);
+  width: 2em;
+}
+.il nav {
+  gap: clamp(3px, 1vw, 24px);
+  font-size: 14px;
+}
+.il nav button:last-child {
+  padding-right: 0;
+}
+.il-selection {
+  width: clamp(315px, 29vw, 520px);
+  margin-top: -1vh;
+}
+.il-kicker,
+.il small,
+.il-menu-label,
+.il footer,
+.il-help,
+.il-cars span,
+.il-dial,
+.il-osm,
+.il-fine {
+  font:
+    500 12px/1.4 'Cascadia Code',
+    Consolas,
+    monospace;
+}
+.il-kicker,
+.il small,
+.il-menu-label,
+.il footer {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.il-kicker {
+  color: var(--hi);
+  gap: 14px;
+}
+.il-kicker b {
+  opacity: 0.5;
+}
+.il-kicker i {
+  width: 26px;
+  height: 9px;
+  background: repeating-linear-gradient(115deg, var(--hi) 0 4px, transparent 4px 7px);
+}
+.il h1,
+.il h2 {
+  font-weight: 1000;
+  font-style: italic;
+  line-height: 1;
+  margin: 0.1em 0 0.34em;
+  letter-spacing: -0.075em;
+}
+.il h1 {
+  font-size: clamp(66px, min(7.4vw, 13vh), 166px);
+  transform: scaleX(0.87);
+  transform-origin: left;
+}
+.il h1 span {
+  color: var(--hi);
+}
+.il-tabs {
+  gap: 2em;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(12px, 3.6vh, 40px);
+}
+.il-tabs button {
+  padding: 10px 0 13px;
+  color: #e3eee699;
+  font-size: clamp(15px, 1.35vw, 24px);
+  border-bottom: 3px solid transparent;
+}
+.il-tabs button[aria-pressed='true'] {
+  border-color: var(--hi);
+  color: var(--hi);
+}
+.il-menu-label {
+  display: block;
+  color: #c5d4cf;
+  font-size: 11px;
+}
+.il select,
+.il input,
+.il textarea {
+  border: 1px solid var(--line);
+  background: #0c2021b5;
+  font-size: 15px;
+  padding: 12px 14px;
+  border-radius: 4px;
+}
+.il select {
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: normal;
+  appearance: auto;
+}
+.il select option {
+  background: #122324;
+  color: white;
+}
+.il-menu-label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.il .il-fine {
+  color: #c5d5d1;
+  font:
+    400 12px/1.45 Arial,
+    sans-serif;
+  margin: 9px 0 3.5vh;
+}
+.il-drive {
+  gap: 24px;
+}
+.il-drive a {
+  font-size: 14px;
+  text-decoration: none;
+}
+.il button.il-go {
+  padding: 16px 20px;
+  width: max-content;
+  min-width: 196px;
+  background: var(--hi);
+  color: #112013;
+  letter-spacing: -0.03em;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.il button.il-go:hover {
+  background: #ecffa9;
+}
+.il-cars {
+  position: absolute;
+  bottom: 13%;
+  left: 68%;
+  transform: translateX(-50%);
+  gap: 2vw;
+  min-width: 310px;
+  justify-content: center;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+.il-cars > div {
+  min-width: 185px;
+}
+.il-cars small,
+.il-cars strong,
+.il-cars span,
+.il-top small,
+.il-timer > * {
+  display: block;
+}
+.il-cars small {
+  white-space: pre;
+  color: var(--hi);
+}
+.il-cars strong {
+  font-size: clamp(21px, 2.1vw, 42px);
+  letter-spacing: -0.05em;
+  font-style: italic;
+  font-weight: 900;
+}
+.il-cars span {
+  color: #c6d3d2;
+}
+.il-cars button,
+.il-top button,
+.il-actions button,
+.il-touch button,
+.il-overlay button:not(.il-go) {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #0c191cc9;
+}
+.il-cars button {
+  font-size: 26px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  padding: 0 0 4px;
+}
+.il footer {
+  color: #bdd1ca;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.il footer a {
+  text-transform: none;
+  letter-spacing: 0;
+  font: 13px Arial;
+  text-decoration: none;
+}
+.il-osm,
+.il-credit {
+  position: absolute;
+  bottom: 4px;
+  left: var(--pad);
+  font-size: 10px;
+  color: white;
+  text-shadow: 0 1px 3px black;
+}
+.il-credit {
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+}
+.il-overlay {
+  display: grid;
+  place-items: center;
+  background: #020c10bb;
+  backdrop-filter: blur(10px);
+  z-index: 5;
+  padding: 18px;
+}
+.il-overlay > section {
+  position: relative;
+  max-height: 90dvh;
+  overflow: auto;
+  width: min(465px, 95vw);
+  padding: 30px;
+  background: #0c1a1d;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.il-overlay h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+.il-overlay p,
+.il-overlay label {
+  color: #ccdad7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.il-overlay label {
+  display: block;
+  margin-bottom: 14px;
+}
+.il-overlay textarea,
+.il-overlay input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  cursor: text;
+  user-select: text;
+}
+.il-overlay textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.il-overlay .il-x {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  font-size: 18px;
+  padding: 6px 12px;
+}
+.il-overlay code {
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--hi);
+  user-select: text;
+}
+.il-overlay a {
+  color: var(--hi);
+}
+.il-prefs label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  margin: 0;
+}
+.il-prefs select {
+  padding: 8px 12px;
+}
+.il input[type='checkbox'] {
+  accent-color: var(--hi);
+  width: 18px;
+  height: 18px;
+  appearance: auto;
+}
+.il-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.il-error {
+  position: absolute;
+  bottom: 6%;
+  left: 5%;
+  right: 5%;
+  margin: auto;
+  padding: 10px 18px;
+  max-width: 620px;
+  border: 1px solid #ff9e70;
+  background: #311c15;
+  z-index: 9;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.il-top,
+.il-dial,
+.il-map,
+.il-timer,
+.il-help {
+  position: absolute;
+  background: #061719d9;
+  box-shadow: 0 3px 18px #0816181a;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+.il-top {
+  top: 3vh;
+  left: 3vw;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.il-top small,
+.il-timer small {
+  font-size: 10px;
+  color: var(--hi);
+  margin-top: 4px;
+}
+.il-top button {
+  font-size: 12px;
+}
+.il-map {
+  bottom: 5vh;
+  left: 3vw;
+  width: clamp(155px, 15vw, 255px);
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.il-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: crosshair;
+}
+.il-map small {
+  padding: 1px 0 10px;
+  display: block;
+  font-size: 10px;
+}
+.il-dial {
+  right: 3vw;
+  bottom: 5vh;
+  padding: 8px 20px 15px;
+  font-weight: 800;
+}
+.il-dial b {
+  font-size: 26px;
+  background: var(--hi);
+  color: #061716;
+  display: inline-block;
+  vertical-align: 8px;
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+.il-dial strong {
+  display: inline-block;
+  font: italic 900 55px/1.1 Arial;
+  text-align: right;
+  letter-spacing: -0.06em;
+  width: 1.95em;
+}
+.il-dial div {
+  background: #eef4f53d;
+  margin-top: 7px;
+}
+.il-dial i {
+  display: block;
+  height: 5px;
+  background: var(--hi);
+}
+.il-help {
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  text-align: center;
+  padding: 9px 14px;
+}
+.il-timer {
+  right: 3vw;
+  top: 3vh;
+  padding: 10px 18px;
+  text-align: right;
+}
+.il-timer strong {
+  font:
+    700 28px/1.2 Consolas,
+    monospace;
+}
+.il-touch {
+  display: none;
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  gap: 10px;
+}
+.il-touch button {
+  min-height: 68px;
+  touch-action: none;
+}
+.il-touch .il-stick {
+  margin-right: auto;
+  width: 36%;
+  background:
+    radial-gradient(circle at calc(50% + var(--shift, 0%)) center, #d9fb6ba3 0 15px, transparent 16px), #0b1a1ed9;
+}
+.il-touch .il-gas {
+  color: #101e1b;
+  background: var(--hi);
+  min-width: 74px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .il-help {
+    display: none;
+  }
+  .il-touch {
+    display: flex;
+  }
+  .il-map,
+  .il-dial {
+    bottom: 96px;
+    transform-origin: bottom left;
+    transform: scale(0.75);
+  }
+  .il-dial {
+    transform-origin: bottom right;
+  }
+  .il-top {
+    padding: 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .il-top button {
+    padding: 8px;
+  }
+  .il-timer {
+    padding: 7px 11px;
+  }
+  .il-timer strong {
+    font-size: 21px;
+  }
+}
+@media (max-aspect-ratio: 1.12) {
+  .il-garage {
+    background: linear-gradient(#061819aa, transparent 31%, transparent 46%, #061519fa 67%);
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+  .il header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .il nav {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .il nav button {
+    padding: 6px;
+  }
+  .il-selection {
+    width: 100%;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    bottom: 7vh;
+  }
+  .il-kicker,
+  .il h1 {
+    position: fixed;
+    top: 13vh;
+    left: var(--pad);
+  }
+  .il h1 {
+    top: 15vh;
+    font-size: min(14vw, 9vh);
+  }
+  .il-tabs {
+    margin-bottom: 10px;
+  }
+  .il-tabs button {
+    padding: 8px 0;
+  }
+  .il .il-fine {
+    margin: 6px 0 12px;
+  }
+  .il button.il-go {
+    padding: 12px 16px;
+  }
+  .il-cars {
+    left: 50%;
+    bottom: calc(7vh + 231px);
+    gap: 4vw;
+  }
+  .il footer {
+    font-size: 9px;
+  }
+  .il footer a {
+    font-size: 11px;
+  }
+  .il-cars small,
+  .il-cars span {
+    font-size: 10px;
+  }
+  .il-top {
+    left: 3vw;
+    right: 3vw;
+    justify-content: space-between;
+  }
+  .il-timer {
+    top: 100px;
+  }
+}
+@media (max-height: 580px) and (min-aspect-ratio: 1.12) {
+  .il-garage {
+    padding-top: 8px;
+    padding-bottom: 14px;
+  }
+  .il h1 {
+    font-size: 9vh;
+    margin: 0;
+  }
+  .il-kicker,
+  .il footer span,
+  .il-cars span,
+  .il-menu-label {
+    font-size: 10px;
+  }
+  .il-tabs {
+    margin: 0 0 7px;
+  }
+  .il-tabs button {
+    padding: 6px 0;
+  }
+  .il-menu-label select {
+    padding: 6px 8px;
+    margin-top: 3px;
+  }
+  .il .il-fine {
+    margin: 5px 0 10px;
+  }
+  .il button.il-go {
+    padding: 9px 14px;
+  }
+  .il-cars {
+    bottom: 8%;
+  }
+  .il-selection {
+    width: 40%;
+  }
+  .il-map {
+    transform: scale(0.62);
+  }
+  .il-dial {
+    transform: scale(0.68);
+  }
+}
