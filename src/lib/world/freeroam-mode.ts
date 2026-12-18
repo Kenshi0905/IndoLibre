@@ -329,7 +329,7 @@ export function createDrive(
       }
       log = ['tick,x_m,y_m,z_m,speed_kmh,rpm,gear,steer,throttle,brake'];
       lastLog = -Infinity;
-      send({ type: 'init', spawn, car: options.car, assist: options.assist });
+      send({ type: 'init', spawn, car: options.car, assist: options.assist, mode: options.mode });
       setTimeout(() => {
         if (!signal.aborted && status === 'loading')
           fail('No collider coverage at this spawn. Check the world build.');
@@ -425,7 +425,10 @@ export function createDrive(
         )
       ) {
         e.preventDefault();
-        keys.add(e.code);
+        if (!keys.has(e.code)) {
+          keys.add(e.code);
+          controls();
+        }
       }
       if (e.repeat) return;
       if (e.code === 'KeyR') reset();
@@ -433,7 +436,9 @@ export function createDrive(
     },
     listen,
   );
-  window.addEventListener('keyup', (e) => keys.delete(e.code), listen);
+  window.addEventListener('keyup', (e) => {
+    if (keys.delete(e.code) && status === 'drive') controls();
+  }, listen);
   window.addEventListener(
     'deviceorientation',
     (e) => {
@@ -500,6 +505,7 @@ export function createDrive(
     press(key: string, down: boolean) {
       if (down) buttons.add(key);
       else buttons.delete(key);
+      if (status === 'drive') controls();
     },
     setTraffic(on: boolean) {
       if (options) options.traffic = on;

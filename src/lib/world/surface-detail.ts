@@ -148,7 +148,8 @@ export function detailSurface(mesh: T.Mesh, material: T.Material) {
     material.roughness = 0.99;
   } else if (/^(Terrain|City_Ground|Verge|Park|Green_\w+|Track_Surface_Grass(_\d+)?)$/.test(name)) {
     planar(geometry, 50);
-    material.color.set(vegetationColors[name.replace(/^Green_/, '').toLowerCase()] ?? 0x9da563);
+    if (name === 'Terrain' && geometry.hasAttribute('color')) material.color.setRGB(1, 1, 1);
+    else material.color.set(vegetationColors[name.replace(/^Green_/, '').toLowerCase()] ?? 0x9da563);
     material.map = detail('ground', material);
     material.roughness = 0.98;
   } else if (name === 'Water') {

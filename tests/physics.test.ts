@@ -145,3 +145,47 @@ test('contact counters distinguish terrain fallback and a missed bridge deck bet
   assert.equal(reset.nonRoadTicks, 0);
   assert.equal(reset.lostContactTicks, 0);
 });
+
+test('casual free roam launches faster without changing trial engines, and keyboard taps turn and release', () => {
+  for (const car of ['road', 'gt3'] as const) {
+    const run = (mode: 'trial' | 'roam', direction: number) => {
+      const session = new DriveSession();
+      session.command({type: 'tile', ...tile()});
+      session.command({type: 'init', car, mode, assist: 'casual', spawn: {x: 200, y: 0, z: 250, heading: 0}});
+      const drive = (steer: number) =>
+        session.command({type: 'controls', source: 'keyboard', throttle: 1, brake: 0, steer});
+      drive(0);
+      for (let i = 0; i < 20; i++) session.advance(100);
+      const speed = session.snapshot()!.speedKmh;
+      for (let i = 0; i < 5; i++) session.advance(100);
+      drive(direction);
+      session.advance(100);
+      const turn = session.snapshot()!.steer * direction;
+      drive(0);
+      for (let i = 0; i < 3; i++) session.advance(100);
+      assert.ok(turn > (car === 'gt3' ? 0.06 : 0.1), 'short tap should register');
+      assert.ok(Math.abs(session.snapshot()!.steer) < 0.04, 'released steering should centre');
+      return speed;
+    };
+    const before = run('trial', 1);
+    assert.ok(run('roam', -1) > before + 1);
+    assert.equal(run('trial', 1), before);
+  }
+});
+
+test('pausing clears a partial reverse request and holding S again selects reverse', () => {
+  const session = new DriveSession();
+  session.command({type: 'tile', ...tile()});
+  session.command({type: 'init', car: 'road', spawn: {x: 200, y: 0, z: 250, heading: 0}});
+  const brake = () => session.command({type: 'controls', source: 'keyboard', steer: 0, throttle: 0, brake: 1});
+  brake();
+  session.advance(100);
+  session.command({type: 'pause', paused: true});
+  session.command({type: 'pause', paused: false});
+  brake();
+  session.advance(100);
+  session.advance(50);
+  assert.equal(session.snapshot()!.gear, 1);
+  session.advance(100);
+  assert.equal(session.snapshot()!.gear, -1);
+});

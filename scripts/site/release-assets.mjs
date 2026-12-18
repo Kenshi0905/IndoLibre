@@ -80,6 +80,14 @@ export function releaseAssets(directory) {
       ...worlds.flatMap(({ id }) => {
         const m = json('world/' + id + '/world_manifest.json');
         return [id + '/road_graph.json', 'OSM snapshot ' + m.osmSource.timestamp,
+          ...(m.satellite ? [
+            'Additional footprints from Google Open Buildings v3 (ODbL 1.0), filtered and projected.',
+            'https://sites.research.google/gr/open-buildings/',
+            'Ground colour and water screening adapted from Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200.',
+            '© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021).',
+            'https://doi.org/10.5281/zenodo.7254221 · https://creativecommons.org/licenses/by/4.0/',
+            'Satellite layer SHA-256 ' + m.sha256.satellite,
+          ] : []),
           'Graph SHA-256 ' + m.roadGraphSha256, 'OSM SHA-256 ' + m.sha256.osm, 'DEM SHA-256 ' + m.sha256.dem, ''];
       }),
       'Elevation from Mapzen Terrain Tiles (Skadi). SRTM and GMTED2010 data courtesy of USGS.',

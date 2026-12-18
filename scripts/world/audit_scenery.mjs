@@ -176,7 +176,10 @@ export function sceneryAudit(graph, manifest, degree) {
   if (graph.osmCounts) {
     assert.deepEqual(manifest.osmCounts, graph.osmCounts, 'Stale OSM counts');
     assert.equal(graph.osmCounts.roadWays, new Set(graph.edges.map((e) => String(e.way).split(':')[0])).size, 'Road way count');
-    assert.equal(graph.osmCounts.buildingFootprints, buildings.size, 'Building footprint count');
+    const detected = graph.features.filter(f => f.kind === 'building' && f.source === 'Google Open Buildings v3');
+    assert.deepEqual(manifest.satellite, graph.satellite);
+    assert.equal(graph.satellite?.buildings ?? 0, detected.length);
+    assert.equal(graph.osmCounts.buildingFootprints + detected.length, buildings.size, 'Building footprint count');
     assert.equal(graph.osmCounts.greenPolygons, graph.features.filter((f) => f.kind === 'park').length);
   }
 

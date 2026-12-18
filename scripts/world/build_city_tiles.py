@@ -171,27 +171,43 @@ def prepare_features(features, audit):
 
 @lru_cache(maxsize=2)
 def facade_png(emissive):
-    """Generate a 4 x 4 bay plaster, sill & window atlas and lit-window mask."""
+    """Generate a Four bays per floor, with recessed entries and shutters on the bottom row."""
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
 
     pixels = bytearray()
-    for y in range(128):
+    for y in range(256):
         pixels.append(0)
         for x in range(128):
             u, v = x % 32, y % 32
-            glass = 7 <= u <= 24 and 6 <= v <= 21 and u not in (15, 16)
-            lit = (x//32*13 + y//32*7) % 5 < 2
+            bay, floor = x//32, y//32
+            entrance = floor == 7 and bay in (0, 2)
+            shutter = floor == 7 and bay == 3
+            balcony = floor != 7 and (floor + bay) % 3 == 0
+            left = (9, 5, 7, 4)[bay]
+            bottom = 28 if entrance or balcony else 20
+            glass = left <= u < 32-left and 7 <= v <= bottom and u not in (15, 16) and v != 11
+            lit = (bay*13 + floor*7) % 5 < 2
             if emissive:
-                color = (255, 195, 123) if glass and lit else (0, 0, 0)
+                color = (255, 195, 123) if glass and lit and not shutter else (0, 0, 0)
+            elif v < 3 or v >= 30:
+                color = (175, 165, 149) if v != 2 else (120, 112, 101)
+            elif shutter and 3 <= u <= 28 and v >= 6:
+                color = (101, 118, 119) if v % 3 else (69, 78, 87)
+            elif balcony and 2 <= u <= 29 and (v in (18, 19, 27, 28) or (19 < v < 27 and u % 3 == 0)):
+                color = (76, 73, 66)
+            elif left-3 <= u <= 34-left and v in (4, 5, 6):
+                color = (236, 225, 205) if v == 4 else (133, 124, 110)
             elif glass:
                 color = (64+v, 79+v, 92+v) if lit else (42+v, 58+v, 78+v)
-            elif v >= 29 or (5 <= u <= 26 and 4 <= v <= 23):
-                color = (147, 145, 144) if v < 22 else (210, 210, 205)
+            elif left-1 <= u <= 32-left and 7 <= v <= bottom+1:
+                color = (96, 86, 76)
+            elif v == bottom+2 and left-2 <= u <= 33-left:
+                color = (251, 241, 217)
             else:
                 color = (226, 225, 219)
             pixels.extend(color)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 128, 8, 2, 0, 0, 0))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 256, 8, 2, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
 
 
@@ -341,8 +357,15 @@ def building(batch, feature, lod, seed):
                 batch.wall(quad)
             else:
                 if not lod:
-                    a, b = max(1, round(math.hypot(x-u, z-w)/3.5))/4, max(1, round(height/3.15))/4
-                    quad = [(*p, *uv) for p, uv in zip(quad, ((0,b), (a,b), (a,0), (0,0)))]
+                    # Anchor the entry row to the base, including the buried foundation.
+                    bays = max(1, round(math.hypot(x-u, z-w)/3.5))
+                    floors = max(1, round((top-base)/3.2))
+                    left = ((seed+i) % 4)/4
+                    right = left + bays/4
+                    upper = 1 - floors/8
+                    lower = 1 + (base-y0)*floors/(8*(top-base))
+                    uv = ((left, lower), (right, lower), (right, upper), (left, upper))
+                    quad = [(*p, *coord) for p, coord in zip(quad, uv)]
                 batch.face(facade, quad, FACADES[style])
                 if not lod and height >= 2.5:
                     for key, low, high, color in (
@@ -488,6 +511,20 @@ def dem(grid, x, z):
     k = j*cols+i
     return ((h[k]*(1-a)+h[k+1]*a)*(1-b)
             + (h[k+cols]*(1-a)+h[k+cols+1]*a)*b)
+
+
+# ESA WorldCover v200 classes. Linear RGB, interpolated on the shared terrain lattice.
+LAND_COLORS = {
+    10: (.073, .17, .057), 20: (.163, .235, .093), 30: (.228, .303, .135),
+    40: (.313, .344, .12), 50: (.36, .315, .259), 60: (.53, .425, .287),
+    80: (.034, .115, .132), 90: (.105, .192, .126), 95: (.068, .155, .093),
+}
+
+
+def land_color(cover, x, z):
+    i = round((x-cover["x"])/cover["step"])
+    j = round((z-cover["z"])/cover["step"])
+    return LAND_COLORS.get(cover["classes"][j*cover["cols"]+i], LAND_COLORS[30])
 
 
 def terrain(batch, grid, cuts, lod):
@@ -1039,7 +1076,7 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
                     estimatedElevation=graph.get("estimatedElevation", False), propPlacement=site.counts,
                     attribution=graph["attribution"], spawn=choose_spawn(graph), geometry=audit,
                     glbBudgetBytes=GLB_BUDGET, tiles={})
-    for key in ("landmarks", "sha256", "sources", "osmSource", "bounds", "demAudit", "estimatedNodeIds", "osmCounts"):
+    for key in ("satellite", "landmarks", "sha256", "sources", "osmSource", "bounds", "demAudit", "estimatedNodeIds", "osmCounts"):
         if key in graph:
             manifest[key] = graph[key]
     if graph_sha256:
@@ -1055,6 +1092,11 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
         batch = Batch(origin, bounds, name == "collider")
         batch.clearance = site
         terrain(batch, grid, cuts, lod)
+        if not batch.physics and "landCover" in graph:
+            verts, idx, uv, _, opts = batch.groups[GROUND]
+            opts["colors"] = [land_color(graph["landCover"], origin[0]+u, origin[2]+v)
+                              for u, _, v in verts]
+            batch.groups[GROUND] = verts, idx, uv, (1., 1., 1.), opts
         plant(batch, plants.get((x,z)), lod)
         for segment in roads[x,z]:
             segment.emit(batch, lod)

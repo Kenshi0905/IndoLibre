@@ -29,6 +29,7 @@ const DAYLIGHT = [
   ['morning', 'Morning'], ['noon', 'Noon'], ['golden', 'Golden Hour'], ['night', 'Night'],
 ] as const;
 type World = { id: string; name: string; synthetic: boolean; estimated: boolean;
+  footprints?: number;
   starts?: { key: string; name: string }[] };
 type Course = {
   id: string;
@@ -336,7 +337,9 @@ export default function Home() {
                 ? 'Synthetic test course · fictional roads'
                 : estimated
                   ? 'Historical roads · estimated heights and scenery'
-                  : 'OSM roads · terrain model'}
+                  : roam && world?.footprints
+                    ? `OSM roads · ${world.footprints.toLocaleString('en-IN')} buildings · estimated heights`
+                    : 'OSM roads · terrain model'}
             </p>
             <div className="il-drive">
               <button
@@ -531,6 +534,13 @@ export default function Home() {
                         buildings are estimates.</>}
                       {synthetic && ' The selected course is fictional.'}
                     </p>
+                    {!synthetic && !estimated && (roam ? world : worlds.find(w => w.id === 'cuttack'))?.footprints && (
+                      <p>
+                        Additional outlines from <a href="https://sites.research.google/gr/open-buildings/">Google Open Buildings v3</a> (ODbL).
+                        Ground cover adapted from <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021</a> (CC BY 4.0).
+                        Satellite detections can be incomplete. Building heights and façades are modelled where details are unavailable.
+                      </p>
+                    )}
                       {!synthetic && !estimated && !packed() && (
                         <p>
                           The derived map database is available under ODbL 1.0.{' '}

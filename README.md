@@ -4,7 +4,24 @@ Drive a compact sedan or a V8 GT3 in Cuttack, Odisha. The portable client runs n
 
 **[Powered by LibreCorsa](https://librecorsa.org)** · [Pinned upstream source](https://github.com/librecorsa/librecorsa/tree/0bdfa57556955762ab7c17e377fd7f44c5199a3a) · [Architecture](docs/cuttack-architecture.md)
 
-## Play the verified build from GitHub
+## Updated Cuttack map
+
+The current source build combines 1,084 OpenStreetMap footprints with 23,094 satellite detections. ESA WorldCover supplies land cover. The separate Barabati map contains 2,385 buildings. See [data sources and limitations](docs/geodata.md#satellite-layers).
+
+![Updated Cuttack at the park approach](docs/cuttack-satellite.png)
+
+To rebuild from a fresh clone with the matching inputs, install the dependencies described below and run these commands at the project root. Use Python 3.11 or later.
+
+```sh
+python scripts/site/unpack_release.py --map-inputs
+npm run barabati
+npm run city
+npm run dev
+```
+
+## Play the original verified build from GitHub
+
+The numbered ZIP parts below preserve the original release. They predate the additional buildings and terrain colours.
 
 The [Cuttack release](releases/cuttack/manifest.json) includes both cars, both street circuits and their rivals, all city and Barabati tiles, the source, map inputs and browser evidence. GitHub stores this 165 MB ZIP in numbered parts. From a clone or extracted GitHub source download, use Python 3.11 or newer to verify, join and extract them.
 
@@ -45,7 +62,7 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/) in a WebGL2 browser. On Windows, `
 
 Distances use a WGS84 local frame in metres. The full city and Barabati use two crops of the 13 December 2026 Geofabrik Eastern Zone snapshot. Both use the N20E085 elevation grid. The road and feature databases are available from Credits under ODbL 1.0. See [Geodata](docs/geodata.md) for source hashes and coverage limits, [Tiles](docs/tiles.md) for memory estimates and [Architecture](docs/cuttack-architecture.md) for test evidence.
 
-Building outlines and water coverage depend on OpenStreetMap. Roof heights, unspecified road widths and bridge decks are modelled. A 1.385 km stretch of Kathajodi has a mapped river line but lacks mapped banks. No building infill is used. The city has 1,084 mapped building footprints. Its 5,421 trees and 1,535 shrubs are placed inside mapped green polygons because the extract has no individual tree nodes or rows within the city. This is a driving simulation and is unsuitable for navigation.
+The original release uses OpenStreetMap for building outlines and water coverage. Roof heights, unspecified road widths and bridge decks are modelled. A 1.385 km stretch of Kathajodi has a mapped river line but lacks mapped banks. No building infill is used. The city has 1,084 mapped building footprints. Its 5,421 trees and 1,535 shrubs are placed inside mapped green polygons because the extract has no individual tree nodes or rows within the city. This is a driving simulation and is unsuitable for navigation.
 
 The portable client has a non-contact AI ghost. The full Next.js export also builds the upstream race client under `/play`. Live racing, wheel hardware and Google imagery are separate from the city checks.
 

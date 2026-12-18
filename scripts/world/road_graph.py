@@ -734,6 +734,12 @@ def main():
             parser.error("Provide --dem with --osm, or explicitly opt into --flat-preview for testing")
         graph = compile_graph(args.osm, args.dem, BOUNDS[args.region],
                               args.osm_sha256, args.dem_sha256)
+        if args.dem and args.region in ("cuttack", "barabati"):
+            if __package__:
+                from .cuttack_layers import attach
+            else:
+                from cuttack_layers import attach
+            attach(graph, args.region)
         print(json.dumps({k: graph[k] for k in ("sha256", "demAudit", "landmarks", "osmCounts") if k in graph}))
     args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_text(json.dumps(graph, separators=(",", ":"), allow_nan=False), encoding="utf8")

@@ -51,9 +51,22 @@ def assemble():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract", action="store_true", help="Unpack into a new IndoLibre-Cuttack folder")
+    parser.add_argument("--map-inputs", action="store_true", help="Restore missing OSM and DEM inputs under data/")
     options = parser.parse_args()
     archive = assemble()
     print("Verified", archive)
+    if options.map_inputs:
+        (ROOT / "data").mkdir(exist_ok=True)
+        with ZipFile(archive) as z:
+            for name in ("data/N20E085.hgt", "data/barabati.osm.json", "data/cuttack.osm.json"):
+                target = ROOT / name
+                if target.exists():
+                    print("Keeping existing", target)
+                    continue
+                data = z.read(name)
+                with target.open("xb") as output:
+                    output.write(data)
+                print("Restored", target)
     if options.extract:
         dest = archive.with_suffix("")
         if dest.exists():
