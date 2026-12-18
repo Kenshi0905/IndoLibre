@@ -27,7 +27,7 @@ export interface ColliderTile {
 
 export type Assist = 'casual' | 'standard' | 'full';
 export type DriveCommand =
-  | { type: 'init'; car: 'road' | 'gt3'; spawn: Spawn; assist?: Assist }
+  | { type: 'init'; car: 'road' | 'gt3'; spawn: Spawn; assist?: Assist; mode?: 'roam' | 'trial' }
   | ({ type: 'tile' } & ColliderTile)
   | { type: 'unload'; id: string }
   | {

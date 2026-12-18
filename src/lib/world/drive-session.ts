@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { CatmullRomCurve3, Quaternion, Vector3 } from 'three';
 import { createTrackSampleBuffer, type BuiltTrackData } from '../track-data';
-import { createSuzukiLianaSim } from '../sim/road/SuzukiLianaSim';
-import { createLcGt3Sim } from '../sim/gt3/LcGt3Sim';
+import { F12026CarSim } from '../sim/f12026-car/F12026CarSim';
+import { keyboardRampScales } from '../input/keyboard-steer';
+import { SUZUKI_LIANA_SIM_PROFILE } from '../sim/road/SuzukiLianaSim';
+import { LC_GT3_SIM_PROFILE } from '../sim/gt3/LcGt3Sim';
 import { VehiclePhysics } from '../sim/f12026-car/VehiclePhysics';
 import { createGroundHit } from '../sim/f12026-car/TrackColliderQuery';
 import { SpatialChunkColliderRegistry } from '../sim/f12026-car/SpatialChunkColliderRegistry';
@@ -14,7 +16,7 @@ const MAX_BACKLOG_MS = 100;
 const HALF_TURN = new Quaternion(0, 1, 0, 0);
 const PRESET = { casual: 'assisted', standard: 'semi_pro', full: 'pro' } as const;
 type Controls = Extract<DriveCommand, { type: 'controls' }>;
-type Sim = ReturnType<typeof createSuzukiLianaSim>;
+type Sim = F12026CarSim;
 const RELEASED: Controls = { type: 'controls', steer: 0, throttle: 0, brake: 0 };
 
 /**
@@ -81,6 +83,7 @@ export class DriveSession {
   private spawn?: Spawn;
   private car: 'road' | 'gt3' = 'road';
   private assist: Assist = 'standard';
+  private quickLaunch = false;
   private controls: Controls = RELEASED;
   private paused = false;
   private waiting = true;
@@ -96,6 +99,7 @@ export class DriveSession {
       case 'init':
         this.car = msg.car;
         this.assist = msg.assist ?? 'standard';
+        this.quickLaunch = msg.mode === 'roam' && this.assist === 'casual';
         this.paused = false;
         this.ticks = 0;
         this.reset(msg.spawn);
@@ -121,7 +125,10 @@ export class DriveSession {
       case 'pause':
         this.paused = msg.paused;
         this.budgetMs = 0;
-        if (msg.paused) this.controls = RELEASED;
+        if (msg.paused) {
+          this.controls = RELEASED;
+          this.reverseHold = 0;
+        }
         break;
     }
   }
@@ -140,7 +147,24 @@ export class DriveSession {
 
   private place(spawn: Spawn): void {
     const track = reference(spawn);
-    const sim = this.car === 'road' ? createSuzukiLianaSim(track) : createLcGt3Sim(track);
+    const profile = this.car === 'road' ? SUZUKI_LIANA_SIM_PROFILE : LC_GT3_SIM_PROFILE;
+    const { config } = profile;
+    // Casual free roam gets more low-end torque. Fade it out before peak power
+    // and leave the shared car data and competitive time trials untouched.
+    const gain = this.car === 'road' ? 0.42 : 0.16;
+    const sim = new F12026CarSim(track, null, this.quickLaunch ? {
+      ...profile,
+      config: {
+        ...config,
+        engine: {
+          ...config.engine,
+          powerCurve: config.engine.powerCurve.map(([rpm, kw]): [number, number] =>
+            [rpm, kw * (1 + gain * clamp((5000 - rpm) / 2500))]),
+        },
+      },
+    } : profile);
+    const settings = sim.steeringAssist.settings;
+    settings.keyboard = { ...settings.keyboard, ...keyboardRampScales(0.17, 0.10, 1.4) };
     sim.assistPreset = PRESET[this.assist];
     sim.vehicle.setGround(this.chunks);
     sim.vehicle.setWalls(this.chunks);
@@ -164,7 +188,7 @@ export class DriveSession {
     const stopped = sim.vehicle.speedMs < 0.4;
     this.reverseHold = stopped && !backing && brake > 0.2 && throttle < 0.05 ? this.reverseHold + DT : 0;
     const changeToDrive = backing && stopped && throttle > 0.05;
-    const selectGear = changeToDrive ? 1 : this.reverseHold >= 0.35 ? -1 : undefined;
+    const selectGear = changeToDrive ? 1 : this.reverseHold >= 0.20 ? -1 : undefined;
     const reverse = selectGear !== undefined ? selectGear < 0 : backing;
 
     // Keep the engine's emergency rescue reference on a recent supported pose,
