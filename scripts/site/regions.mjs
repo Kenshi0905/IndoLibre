@@ -20,6 +20,7 @@ for (const id of readdirSync('public/world').sort()) {
     .filter(key => m.landmarks?.[key])
     .map(key => ({ key, name: m.landmarks[key].name }));
   list.push({ id, name, synthetic: m.synthetic, estimated: !!(m.estimatedElevation || m.estimatedScenery),
+    ...(m.satellite ? { footprints: m.osmCounts.buildingFootprints + m.satellite.buildings } : {}),
     ...(starts.length ? { starts } : {}) });
 }
 if (!list.length) throw Error('Build the world first (npm run fixture)');

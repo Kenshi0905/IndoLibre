@@ -106,7 +106,7 @@ class GLB:
              extras=None, mode=4, translation=None, rotation=None, parent=None,
              normals=None, uvs=None, metallic=0., roughness=.9, double_sided=False,
              emissive=None, material_name=None, material_extras=None, texture=None,
-             emissive_texture=None):
+             emissive_texture=None, colors=None):
         """Write a mesh node. Color is linear RGB(A). Pass normals=False to omit."""
         vertices, indices = list(vertices), list(indices)
         if indices and hasattr(indices[0], "__iter__"):
@@ -118,7 +118,7 @@ class GLB:
         attrs = {"POSITION": self._attribute(vertices, 3, bounds=True)}
         if normals is None and mode == 4:
             normals = _normals(vertices, indices)
-        for attr, values, size in (("NORMAL", normals, 3), ("TEXCOORD_0", uvs, 2)):
+        for attr, values, size in (("NORMAL", normals, 3), ("TEXCOORD_0", uvs, 2), ("COLOR_0", colors, 3)):
             if values is not None and values is not False:
                 if len(values) != len(vertices):
                     raise ValueError(f"Mismatched {attr} length for {name}")

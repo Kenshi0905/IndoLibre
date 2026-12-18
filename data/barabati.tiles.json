@@ -4,7 +4,8 @@
   "estimatedScenery": false,
   "sources": {
     "osm": "2c39d94e03aab5be6ca64cfbd3d85ccdbbfb003069106a4ea6100cc8c03816a4",
-    "dem": "17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59"
+    "dem": "17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59",
+    "satellite": "fcc159a20c371bf6d7fbd485375ef365d0e79df1d4be1365334bb7f4fc0cbf3c"
   },
   "osmSource": {
     "file": "eastern-zone-261213.osm.pbf",
@@ -21,40 +22,40 @@
     "url": "https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf",
     "reader": "IndoLibre pyosmium crop"
   },
-  "graphSha256": "d52a356019b0e8708ba4a0ac91895ef2e804a1a91c29bd197155a6695012c284",
-  "manifestSha256": "86a56d0ac0c031e1a57b2aafdb1795347934f4f0b688034305cb3145b7302560",
-  "glbsSha256": "fa6ed6288498fc89fe4156938b07030b7a9f4fb42e5a42ebb384293f7ad510ff",
+  "graphSha256": "421171c6783e707f197a8ebda09fbc59b9131d6e4cdf8dff5b900fb2aadd3649",
+  "manifestSha256": "a3d55fbe91423f41bd8a9ac6e73996c033a8a16159d7f8327c89ea3248d21891",
+  "glbsSha256": "70cca66d01075bf6a349590739f876324200975e622cba41e39c23515fbf01cc",
   "tiles": 42,
   "glbs": 126,
-  "glbBytes": 15660128,
-  "totalBytes": 19190847,
-  "diskBytes": 19190847,
+  "glbBytes": 20743976,
+  "totalBytes": 24971930,
+  "diskBytes": 24971930,
   "extraGlbs": 0,
-  "maxGlbBytes": 555620,
+  "maxGlbBytes": 760688,
   "stats": {
     "lod0": {
-      "bytes": 11764356,
-      "maxBytes": 555620,
-      "maxFile": "tile_-4_-5/visual_lod0.glb",
-      "triangles": 394460,
-      "decodedBytes": 23387824,
-      "maxDecodedBytes": 1101680
+      "bytes": 14725460,
+      "maxBytes": 760688,
+      "maxFile": "tile_-6_-5/visual_lod0.glb",
+      "triangles": 462361,
+      "decodedBytes": 35068662,
+      "maxDecodedBytes": 1617732
     },
     "lod1": {
-      "bytes": 1842612,
-      "maxBytes": 144124,
-      "maxFile": "tile_-4_-5/visual_lod1.glb",
-      "triangles": 46399,
-      "decodedBytes": 2661034,
-      "maxDecodedBytes": 202220
+      "bytes": 3288068,
+      "maxBytes": 176432,
+      "maxFile": "tile_-6_-5/visual_lod1.glb",
+      "triangles": 73214,
+      "decodedBytes": 4342780,
+      "maxDecodedBytes": 244262
     },
     "collider": {
-      "bytes": 2053160,
-      "maxBytes": 97156,
+      "bytes": 2730448,
+      "maxBytes": 156828,
       "maxFile": "tile_-6_-5/collider.glb",
-      "triangles": 141646,
-      "decodedBytes": 3320964,
-      "maxDecodedBytes": 161892
+      "triangles": 162244,
+      "decodedBytes": 3938904,
+      "maxDecodedBytes": 218112
     }
   },
   "budgets": {
@@ -67,26 +68,26 @@
     {
       "radius": 1,
       "bias": 1,
-      "bytes": 2670844,
-      "center": "tile_-2_-3"
+      "bytes": 3723442,
+      "center": "tile_-5_-4"
     },
     {
       "radius": 2,
       "bias": 1,
-      "bytes": 3669472,
-      "center": "tile_-3_-3"
+      "bytes": 5519124,
+      "center": "tile_-4_-3"
     },
     {
       "radius": 2,
       "bias": 0,
-      "bytes": 9357182,
-      "center": "tile_-3_-3"
+      "bytes": 13408474,
+      "center": "tile_-5_-4"
     },
     {
       "radius": 3,
       "bias": 0,
-      "bytes": 10047966,
-      "center": "tile_-3_-3"
+      "bytes": 14352114,
+      "center": "tile_-5_-4"
     }
   ],
   "seamPairs": 71,
@@ -126,8 +127,8 @@
     }
   },
   "propPlacement": {
-    "streetlights": 1808,
-    "rejectedLamps": 25,
+    "streetlights": 1803,
+    "rejectedLamps": 30,
     "treeNodes": 0,
     "treeRows": 0,
     "rejectedTreeNodes": 0,
@@ -139,7 +140,7 @@
   },
   "scenery": {
     "buildings": {
-      "checked": 195,
+      "checked": 2385,
       "verifiedLayers": [
         "lod0",
         "lod1",
@@ -192,9 +193,9 @@
       "shoulderM": 1.5,
       "roadTriangles": 23190,
       "junctions": 568,
-      "propVertices": 79620,
+      "propVertices": 79400,
       "crowns": 4036,
-      "lamps": 1808,
+      "lamps": 1803,
       "intersections": 0
     }
   },
@@ -216,16 +217,16 @@
     "Prop_3_Steel": 38,
     "Prop_3_Light": 38,
     "Water": 26,
+    "Facade_3": 35,
+    "Building_Plinth": 40,
+    "Building_Cornice": 40,
+    "Roof_Slab": 40,
+    "Facade_4": 37,
+    "Facade_0": 34,
+    "Facade_2": 39,
+    "Facade_1": 34,
     "Bridge_Parapet": 8,
     "Bridge_Deck": 8,
-    "Facade_2": 15,
-    "Building_Plinth": 25,
-    "Building_Cornice": 25,
-    "Roof_Slab": 25,
-    "Facade_1": 14,
-    "Facade_3": 11,
-    "Facade_4": 15,
-    "Facade_0": 12,
     "Track_Surface_Gravel_73": 2,
     "Track_Surface_Road_96": 2,
     "Green_pitch": 6,

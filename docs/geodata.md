@@ -124,3 +124,31 @@ Long road segments receive samples every 12 m or less. Grade envelopes smooth hi
 ## Distribution
 
 Display [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) alongside the map and retain the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) notice and applicable database obligations for derived map data. Keep geodata licensing separate from the application's source license. Credit Mapzen Terrain Tiles, USGS for SRTM and GMTED2010, and NOAA for ETOPO1. Review the [full terrain source credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) for the selected region before redistributing a world build.
+
+## Satellite layers
+
+The current source build adds two layers to the original 13 December OSM snapshot. These are observations and estimates, without municipal certification. The original ZIP and its screenshots describe the earlier OSM-only build.
+
+| Region | OSM outlines | Added detections | Total |
+| --- | ---: | ---: | ---: |
+| Cuttack | 1,084 | 23,094 | 24,178 |
+| Barabati | 195 | 2,190 | 2,385 |
+
+Barabati overlaps the city. Do not sum the rows. The compiler keeps the original road network, mapped heights, levels, roof tags and terrain. The tile audit checks wall perimeters, roof areas and peaks against the graph and verifies wall collisions. These checks establish agreement with the inputs, not accuracy on the ground.
+
+[Google Research Open Buildings v3](https://sites.research.google/gr/open-buildings/) supplies machine-detected polygons from tile 3a19 under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The importer retains complete valid outlines of at least 20 m² and confidence 0.82, projects coordinates into the game frame and excludes overlaps with buffered roads, mapped polygons and higher-priority detections. The confidence threshold is a selection rule, not a measured accuracy rate. Roof outlines may merge adjacent properties or miss buildings. Heights for these detections use one, two or three 3.2 m storeys, with area thresholds of 55 and 180 m². The graph labels them with `heightSource=areaEstimate`. Windows, doors, shutters, balconies and colours are visual approximations.
+
+Ground colours and water screening are adapted from [Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021). The importer rejects detections centred on permanent water, wetland or mangrove pixels. The terrain samples classes on a 20 m lattice and interpolates colours between vertices. Seasonal riverbanks and later construction may differ. This layer changes neither driving grip nor river collision geometry.
+
+### Reproduction
+
+The CLI automatically attaches the compressed layers in `scripts/world` only for matching region bounds and OSM and DEM digests. Restore the pinned inputs with `python scripts/site/unpack_release.py --map-inputs` before the road graph commands above. This leaves any existing inputs intact. Each manifest records original satellite hashes under `satellite` and a digest of the packaged layer under `sha256.satellite`.
+
+To regenerate a layer, install Shapely 2 and Rasterio 1.4 or newer. Download the [footprints](https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/3a19_buildings.csv.gz) and [land cover](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif) into data/. Use the original graphs from the extracted release or a new unaugmented snapshot. Run from the project root.
+
+```sh
+python scripts/world/cuttack_layers.py IndoLibre-Cuttack/dist/world/cuttack/road_graph.json data/3a19_buildings.csv.gz data/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif cuttack
+python scripts/world/cuttack_layers.py IndoLibre-Cuttack/dist/world/barabati_real/road_graph.json data/3a19_buildings.csv.gz data/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif barabati
+```
+
+Rebuild the graphs, tiles and circuits after changing the layers.
