@@ -470,6 +470,7 @@ async function main() {
   await immutableChecks();
   await modChecks();
   await shellChecks();
+  await portableCacheChecks();
 
   if (failed) {
     console.log(`\n${failed} check(s) failed`);
@@ -659,6 +660,43 @@ async function shellChecks(): Promise<void> {
   const page = await lost.get("/play", { navigate: true }).catch(() => null);
   const again = await lost.get("/_next/static/chunks/a.js").catch(() => null);
   check("Without Cache Storage, scripts and pages still come from the server (again and again)", textOf(script ?? {}) === "console.log('a')" && textOf(page ?? {}) === "<html>play v2</html>" && textOf(again ?? {}) === "console.log('a')");
+}
+
+async function portableCacheChecks() {
+  const site = new Site();
+  const box = new FakeStorage();
+  const sw = startWorker(site, box);
+  const script = "/_next/static/sim.js";
+  const leaves = "/surface/cuttack/leaves.webp";
+  const deploy = (build: string) => {
+    host(site, "/offline-manifest.json", JSON.stringify({build, files:[script,leaves]}), build);
+    host(site, script, "script-" + build, build);
+    host(site, leaves, "leaves-" + build, build);
+  };
+  deploy("first");
+  await sw.message({type:"librecorsa:sync-shell"});
+  const mark = site.log.length;
+  check("Street textures load from the verified shell without a second request",
+    textOf(await sw.get(leaves)) === "leaves-first" && site.since(mark).requests === 0);
+  deploy("second");
+  check("Returning players get the new portable script even before the next sync",
+    textOf(await sw.get(script)) === "script-second");
+  await sw.message({type:"librecorsa:sync-shell"});
+  site.mode = "offline";
+  const restarted = startWorker(site,box);
+  check("The next offline launch retains the new script and leaves",
+    textOf(await restarted.get(script)) === "script-second" &&
+    textOf(await restarted.get(leaves)) === "leaves-second");
+  const original = site.fetch;
+  site.mode = "up";
+  let attempts = 0;
+  site.fetch = async (...args) => {
+    if (!attempts++) throw new TypeError("Connection failed");
+    return original(...args);
+  };
+  const cold = startWorker(site, new FakeStorage());
+  check("A first-load dropped surface connection recovers on the second request",
+    textOf(await cold.get(leaves)) === "leaves-second" && attempts === 2);
 }
 
 main().catch((err) => {

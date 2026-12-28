@@ -1,6 +1,7 @@
 // Independent readback of the decoded, tile-local glTF, including invisible colliders.
 // All distance and area checks below use the metre-based world XZ plane.
 import assert from 'node:assert/strict';
+import { inflateSync } from 'node:zlib';
 
 const GRID = 16;
 const SHOULDER = 1.5;
@@ -116,12 +117,13 @@ export class RoadClearance {
       const bx = x0 + pos[b], bz = z0 + pos[b + 2];
       const cx = x0 + pos[c], cz = z0 + pos[c + 2];
       this.insert(Math.min(ax, bx, cx) - r, Math.min(az, bz, cz) - r,
-        Math.max(ax, bx, cx) + r, Math.max(az, bz, cz) + r, [ax, az, bx, bz, cx, cz, r]);
+        Math.max(ax, bx, cx) + r, Math.max(az, bz, cz) + r,
+        [ax, az, bx, bz, cx, cz, Math.max(pos[a+1], pos[b+1], pos[c+1]), r]);
       if (structural) this.checks.roadTriangles++;
     }
   }
 
-  verify(x, z, radius, label) {
+  verify(x, z, radius, label, crownBase) {
     if (radius > 0) this.checks.crowns++;
     else this.checks.propVertices++;
     for (let i = Math.floor((x - radius) / GRID); i <= Math.floor((x + radius) / GRID); i++)
@@ -130,11 +132,16 @@ export class RoadClearance {
           const junction = item.length === 3;
           const dist2 = junction ? sq(x - item[0]) + sq(z - item[1]) : triangleDistance2(x, z, item);
           const pad = item.at(-1);
-          if (dist2 === 0 || dist2 < sq(Math.max(0, radius + pad - EPS))) {
+          // Only high-canopy instances have a narrow lower trunk. Check
+          // every road triangle below the foliage, including bridge decks.
+          const low = crownBase === undefined ? radius : .14 * radius;
+          if (dist2 === 0 || dist2 < sq(Math.max(0, low + pad - EPS))) {
             const hit = junction ? 'junction' : pad ? '1.5 m road shoulder' : 'Track_Collider_Road';
             throw Error(label + ' intersects ' + hit + ' at XZ ' + [x, z] + ', clearance ' +
-              (Math.sqrt(dist2) - radius - pad).toFixed(4) + ' m');
+              (Math.sqrt(dist2) - low - pad).toFixed(4) + ' m');
           }
+          if (!junction && crownBase !== undefined && dist2 < sq(radius))
+            assert.ok(crownBase - item[6] >= 5.5, label + ' insufficient overhead clearance');
         }
       }
   }
@@ -151,10 +158,25 @@ export function sceneryAudit(graph, manifest, degree) {
       if (degree.get(k) >= 3) junctions.set(k, Math.max(junctions.get(k) ?? 0, e.width / 2));
   for (const [k, r] of junctions) clearance.junction(graph.nodes[k].x, graph.nodes[k].z, r);
   const props = [], buildings = new Map(), vegetation = new Map(), greens = new Map();
+  const land = new Map();
   const counts = { lod0: {}, lod1: {} };
   const lods = Object.keys(counts);
   for (const lod of lods) counts[lod] = { treeNodes: 0, treeRows: 0, polygonTrees: 0, shrubs: 0, totalVegetation: 0 };
+  if (graph.landCover) for (const lod of lods)
+    Object.assign(counts[lod], { coverTrees: 0, coverShrubs: 0, roadsideCanopies: 0 });
   const instances = { lod0: new Map(), lod1: new Map() };
+  if (manifest.geometry?.landcover) {
+    for (const f of [...graph.urbanParcels ?? [], ...graph.exclusionZones ?? []]) {
+      const type = f.tags?.natural || f.tags?.landuse;
+      if (!['residential','retail','industrial','commercial','sand','beach','wetland','urban','crop','barren'].includes(type)) continue;
+      if (!land.has(type)) land.set(type, { polygons: 0, area: 0, lod0: 0, lod1: 0 });
+      const entry = land.get(type);
+      entry.area += footprint(f).area;
+      entry.polygons++;
+    }
+    for (const [type, entry] of land)
+      assert.equal(manifest.geometry.landcover[type], entry.polygons, 'Missing ' + type + ' landcover');
+  }
   for (const f of graph.features) {
     if (f.estimated) continue;
     if (f.kind === 'building') {
@@ -176,13 +198,60 @@ export function sceneryAudit(graph, manifest, degree) {
   if (graph.osmCounts) {
     assert.deepEqual(manifest.osmCounts, graph.osmCounts, 'Stale OSM counts');
     assert.equal(graph.osmCounts.roadWays, new Set(graph.edges.map((e) => String(e.way).split(':')[0])).size, 'Road way count');
-    const detected = graph.features.filter(f => f.kind === 'building' && f.source === 'Google Open Buildings v3');
-    assert.deepEqual(manifest.satellite, graph.satellite);
-    assert.equal(graph.satellite?.buildings ?? 0, detected.length);
-    assert.equal(graph.osmCounts.buildingFootprints + detected.length, buildings.size, 'Building footprint count');
-    assert.equal(graph.osmCounts.greenPolygons, graph.features.filter((f) => f.kind === 'park').length);
+    const merge = graph.buildingMerge;
+    if (merge) {
+      assert.deepEqual(manifest.buildingMerge, merge, 'Stale footprint merge');
+      assert.equal(graph.osmCounts.buildingFootprints, merge.osmFootprints, 'OSM footprint count');
+      assert.equal(merge.osmFootprints + merge.externalFootprints, merge.mergedFootprints, 'Merged footprint total');
+    }
+    assert.equal(merge?.mergedFootprints ?? graph.osmCounts.buildingFootprints, buildings.size, 'Building footprint count');
+    const parks = graph.features.filter((f) => f.kind === 'park');
+    const extra = parks.filter((f) => f.source === 'overture').length;
+    assert.equal(graph.osmCounts.greenPolygons, parks.length - extra);
+    assert.equal(graph.overture?.added.greenPolygons ?? 0, extra);
   }
 
+  function* ranges(extras, file) {
+    const spans = extras?.roofSpanZlib ?? extras?.buildingSpanData;
+    if (!spans) {
+      yield* extras?.buildingRanges ?? [];
+      return;
+    }
+    const raw = Buffer.from(spans, 'base64');
+    assert.ok(!extras.buildingRanges && raw.toString('base64') === spans, file + ' malformed building spans');
+    const bytes = extras.roofSpanZlib
+      ? inflateSync(raw, { maxOutputLength: graph.features.length * 15 })
+      : raw;
+    let i = 0, index = 0, end = 0;
+    function read() {
+      let n = 0;
+      for (let mul = 1; i < bytes.length && mul <= 2**28; mul *= 128) {
+        const b = bytes[i++];
+        n += (b & 127) * mul;
+        if (b < 128) return n;
+      }
+      throw Error(file + ' malformed building span at byte ' + i);
+    }
+    while (i < bytes.length) {
+      const delta = read(), firstTriangle = end + read(), triangleCount = read();
+      index += delta % 2 ? -(delta+1)/2 : delta/2;
+      end = firstTriangle + triangleCount;
+      const f = graph.features[index];
+      assert.ok(Number.isInteger(index) && f?.kind === 'building' && !f.estimated,
+        file + ' span references a missing building at ' + index);
+      yield { id: f.id, name: f.name ?? '', height: f.height, roofShape: f.roofShape ?? f.tags?.['roof:shape'] ?? 'flat',
+        firstTriangle, triangleCount };
+    }
+  }
+
+  let lattice;
+  const grounded = new Set();
+  function terrainY(x,z) {
+    const i=Math.min(24,Math.floor(x/20)), j=Math.min(24,Math.floor(z/20));
+    const u=x/20-i, v=z/20-j;
+    const k=i+j*26;
+    return lattice[k]*(1-Math.max(u,v))+lattice[k+27]*Math.min(u,v)+lattice[k+(u>v?1:26)]*Math.abs(u-v);
+  }
   function checkBuildings(file, lod, x0, z0, name, ranges, pos, ids) {
     const roof = name.startsWith('Roof_');
     const collider = name === 'Track_Collider_Wall';
@@ -197,6 +266,18 @@ export function sceneryAudit(graph, manifest, degree) {
       assert.equal(range.name, f.name ?? '', label + ' name');
       assert.equal(range.height, f.height, label + ' height');
       assert.equal(range.roofShape, f.roofShape ?? f.tags?.['roof:shape'] ?? 'flat', label + ' roof:shape');
+      const openRoof = f.buildingType === 'roof' && range.roofShape === 'flat';
+      if (manifest.inventoryCounts && !roof && lod==='lod0' && !openRoof) {
+        assert.ok(lattice, file+' lacks foundation reference');
+        let bottom=Infinity;
+        for (let i=3*first;i<3*(first+n);i++) bottom=Math.min(bottom,pos[3*ids[i]+1]);
+        for (let i=3*first;i<3*(first+n);i++) {
+          const k=3*ids[i];
+          assert.ok(bottom<=terrainY(pos[k],pos[k+2])+.002, label+' floating foundation');
+        }
+        grounded.add(id);
+      }
+      const roofBase = openRoof ? Math.min(...f.points.map(p => p[1])) + f.height - .2 : null;
       assert.ok(Number.isInteger(first) && Number.isInteger(n) && n > 0 &&
         first >= last && (first + n) * 3 <= ids.length, label + ' invalid triangle range');
       if (complete) assert.equal(first, last, label + ' unassigned faces');
@@ -206,6 +287,8 @@ export function sceneryAudit(graph, manifest, degree) {
         const ax = x0 + pos[a], az = z0 + pos[a + 2];
         const bx = x0 + pos[b], bz = z0 + pos[b + 2];
         const cx = x0 + pos[c], cz = z0 + pos[c + 2];
+        if (openRoof) assert.ok(Math.min(pos[a + 1], pos[b + 1], pos[c + 1]) >= roofBase - EPS,
+          label + ' closes the space under an open canopy');
         if (roof) {
           const x = (ax + bx + cx) / 3, z = (az + bz + cz) / 3;
           if (!inside(x, z, rings[0]) || rings.slice(1).some((r) => inside(x, z, r)))
@@ -229,15 +312,25 @@ export function sceneryAudit(graph, manifest, degree) {
       if (name === 'Track_Collider_Road' && extras.surface !== 'grass') clearance.road(pos, ids, x0, z0, true);
       if (name.startsWith('Track_Surface_') && name !== 'Track_Surface_Kerb') clearance.road(pos, ids, x0, z0, false);
     }
-    if (name.startsWith('Prop_')) props.push({ file, x0, z0, name, pos, ids });
+    // Projecting architecture can reach beyond the building or even its
+    // tile. Validate its decoded positions against the same global shoulder
+    // and junction index that protects poles and full vegetation crowns.
+    if (name==='Terrain' && lod==='lod0') {
+      lattice=new Float64Array(26*26).fill(NaN);
+      for(let i=0;i<pos.length;i+=3) lattice[(pos[i]+26*pos[i+2])/20]=pos[i+1];
+      assert.ok(lattice.every(Number.isFinite), file+' incomplete terrain grid');
+    }
+    if (/^(Prop_|Landmark_Fort|Landmark_Stadium_(Mast|Flood)|Building_(Shutter|Awning|Balcony|Sign_Trim|Tank))/.test(name))
+      props.push({ file, x0, z0, name, pos, ids });
     if (name.startsWith('Facade_') || name.startsWith('Roof_') || name === 'Track_Collider_Wall')
-      checkBuildings(file, lod, x0, z0, name, extras?.buildingRanges, pos, ids);
-    if (name.startsWith('Green_') || name === 'Park') {
-      const green = greens.get(name === 'Park' ? 'park' : name.slice(6));
-      assert.ok(green, file + ' ' + name + ' has no mapped ground polygons');
+      checkBuildings(file, lod, x0, z0, name, ranges(extras, file), pos, ids);
+    const patch = name.startsWith('Land_') && !['Land_service','Land_path','Land_works'].includes(name);
+    if (name.startsWith('Green_') || name === 'Park' || patch) {
+      const layer = patch ? land.get(name.slice(5)) : greens.get(name === 'Park' ? 'park' : name.slice(6));
+      assert.ok(layer, file + ' ' + name + ' has no mapped ground polygons');
       for (let i = 0; i < ids.length; i += 3) {
         const a = ids[i] * 3, b = ids[i + 1] * 3, c = ids[i + 2] * 3;
-        green[lod] += Math.abs(orient(pos[a], pos[a + 2], pos[b], pos[b + 2], pos[c], pos[c + 2])) / 2;
+        layer[lod] += Math.abs(orient(pos[a], pos[a + 2], pos[b], pos[b + 2], pos[c], pos[c + 2])) / 2;
       }
     }
   }
@@ -248,12 +341,23 @@ export function sceneryAudit(graph, manifest, degree) {
       const label = file + ' ' + kind + ' source ' + source;
       assert.ok([u, y, v, h, r, seed].every(Number.isFinite) && r > 0 && h > 0 &&
         u >= 0 && v >= 0 && u <= manifest.tileSizeM && v <= manifest.tileSizeM, label + ' invalid instance');
-      assert.ok(['tree', 'palm', 'shrub'].includes(kind), label + ' unknown vegetation kind');
+      const canopy = kind === 'canopy';
+      assert.ok(['tree', 'palm', 'shrub'].includes(kind) || (canopy && source === 'wc10'),
+        label + ' unknown vegetation kind');
       const x = x0 + u, z = z0 + v;
       const f = vegetation.get(source);
-      assert.ok(f || manifest.estimatedScenery, label + ' has no source');
+      assert.ok(f || source === 'wc10' || manifest.estimatedScenery, label + ' has no source');
       const tally = counts[lod];
-      if (f?.kind === 'tree') {
+      if (source === 'wc10') {
+        const land = graph.landCover;
+        assert.ok(land, label + ' missing WorldCover');
+        const i = Math.round((x - land.x) / land.step), j = Math.round((z - land.z) / land.step);
+        assert.ok(i >= 0 && i < land.cols && land.classes[j * land.cols + i] === 10,
+          label + ' outside WorldCover tree cover');
+        if (kind === 'shrub') tally.coverShrubs++;
+        else tally.coverTrees++;
+        if (canopy) tally.roadsideCanopies++;
+      } else if (f?.kind === 'tree') {
         assert.ok(Math.hypot(x - f.points[0][0], z - f.points[0][2]) <= 0.002, label + ' displaced tree');
         tally.treeNodes++;
       } else if (f?.kind === 'tree_row') {
@@ -270,7 +374,8 @@ export function sceneryAudit(graph, manifest, degree) {
       tally.totalVegetation++;
       const key = JSON.stringify([source, x, z]);
       assert.ok(!instances[lod].has(key), label + ' duplicate placement');
-      instances[lod].set(key, { x, z, r, label, explicit: f?.kind === 'tree' || f?.kind === 'tree_row' });
+      instances[lod].set(key, { x, z, r, label, crownBase: canopy ? y + .46*h : undefined,
+        explicit: f?.kind === 'tree' || f?.kind === 'tree_row' });
     }
     // InstancedMesh uses a mat4 plus RGB per instance. Geometry and materials are shared.
     return rows.length * 19 * 4;
@@ -292,7 +397,7 @@ export function sceneryAudit(graph, manifest, degree) {
           f.id + ' ' + layer + ' wall perimeter ' + actual + ' m, expected ' + perimeter);
       }
     }
-    for (const [type, { area, ...entry }] of greens)
+    for (const [type, { area, ...entry }] of [...greens, ...land])
       for (const lod of lods)
         assert.ok(entry[lod] > 0 && Math.abs(area - entry[lod]) <= Math.max(0.02, area * 0.00001),
           type + ' ' + lod + ' area ' + entry[lod] + ' m², expected ' + area);
@@ -302,10 +407,10 @@ export function sceneryAudit(graph, manifest, degree) {
     const lamps = lampCount(props);
     if (placement.streetlights !== undefined) assert.equal(lamps, placement.streetlights, 'Decoded lamp count');
     for (const lod of lods) {
-      for (const [key, { x, z, r, label, explicit }] of instances[lod]) {
+      for (const [key, { x, z, r, label, explicit, crownBase }] of instances[lod]) {
         if (lod === 'lod1') assert.ok(instances.lod0.has(key), label + ' missing from near LOD');
         if (explicit) assert.ok(instances.lod1.has(key), label + ' missing from far LOD');
-        clearance.verify(x, z, r, label);
+        clearance.verify(x, z, r, label, crownBase);
       }
     }
     if (!manifest.estimatedScenery) {
@@ -313,8 +418,9 @@ export function sceneryAudit(graph, manifest, degree) {
       if (graph.osmCounts) assert.equal(counts.lod0.treeNodes + placement.rejectedTreeNodes, graph.osmCounts.treeNodes);
     }
     return {
-      buildings: { checked: buildings.size, verifiedLayers: ['lod0', 'lod1', 'collider'] },
+      buildings: { checked: buildings.size, grounded: grounded.size, verifiedLayers: ['lod0', 'lod1', 'collider'] },
       greenAreasM2: Object.fromEntries(greens),
+      landAreasM2: Object.fromEntries(land),
       vegetation: counts,
       clearance: { ...clearance.checks, lamps, intersections: 0 },
     };

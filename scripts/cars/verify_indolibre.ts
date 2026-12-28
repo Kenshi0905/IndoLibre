@@ -6,10 +6,13 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "meshoptimizer";
 import { cleanPortedCarMaterial } from "../../src/lib/render/ported-car-materials";
+import { prepareCar } from "../../src/lib/world/scene-assets";
+import { finishCar } from "../../src/lib/world/vehicle-lighting";
+import type { WheelPoses } from "../../src/lib/world/drive-protocol";
 
 async function run() {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  for (const id of ["liana", "lc-gt3"]) {
+  for (const id of ["liana", "lc-gt3"] as const) {
     const path = join(process.argv[2] ?? "public/cars", id, "model", id + ".glb");
     const bytes = readFileSync(path);
     const { scene } = await loader.parseAsync(new Uint8Array(bytes).buffer, "");
@@ -42,6 +45,25 @@ async function run() {
       }
     }
     assert(Object.keys(car.userData.cameras).length >= 6);
+    const animate = prepareCar(scene);
+    const finish = finishCar(scene, id);
+    const corners: WheelPoses = [[1, -.24, -.03], [2, -.19, .02], [3, 0, -.02], [4, .001, .03]];
+    animate(.3, 0, 0, corners);
+    finish.update(true, 0, false, true, corners);
+    assert(scene.getObjectByName("Reverse lamps")?.visible && !finish.brakeLights);
+    for (const [i, side] of ["RF", "LF", "RR", "LR"].entries()) {
+      const name = "WHEEL_" + side;
+      const hub: THREE.Object3D = car.getObjectByName(name)!;
+      const [spin, yaw, height] = corners[i];
+      assert.equal(hub.rotation.y, yaw);
+      assert(Math.abs(hub.position.y - car.userData.tyreRadius[side] - height) < 1e-5);
+      for (const suffix of ["_RIM", "_TYRE", "_DISC"])
+        assert.equal(hub.getObjectByName(name + suffix)!.rotation.x, spin);
+    }
+    animate(0, 0);
+    finish.update(false, 1);
+    assert(!scene.getObjectByName("Reverse lamps")?.visible && finish.brakeLights);
+    assert(Math.abs(car.getObjectByName("WHEEL_RF")!.position.y - car.userData.tyreRadius.RF) < 1e-5);
     console.log(id, "loaded with", materials.size, "materials and four independent wheels");
   }
 }

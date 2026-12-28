@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { CatmullRomCurve3, Quaternion, Vector3 } from 'three';
 import { createTrackSampleBuffer, type BuiltTrackData } from '../track-data';
-import { F12026CarSim } from '../sim/f12026-car/F12026CarSim';
+import { F12026CarSim as Sim } from '../sim/f12026-car/F12026CarSim';
 import { keyboardRampScales } from '../input/keyboard-steer';
 import { SUZUKI_LIANA_SIM_PROFILE } from '../sim/road/SuzukiLianaSim';
 import { LC_GT3_SIM_PROFILE } from '../sim/gt3/LcGt3Sim';
 import { VehiclePhysics } from '../sim/f12026-car/VehiclePhysics';
 import { createGroundHit } from '../sim/f12026-car/TrackColliderQuery';
 import { SpatialChunkColliderRegistry } from '../sim/f12026-car/SpatialChunkColliderRegistry';
-import type { Assist, DriveCommand, DriveState, Spawn } from './drive-protocol';
+import { DriveProfile } from './drive-profile';
+import type { Assist, DriveCommand, DriveState, Spawn, WheelPose } from './drive-protocol';
 
 const DT = VehiclePhysics.FIXED_DT;
 const DT_MS = DT * 1000;
@@ -16,7 +17,6 @@ const MAX_BACKLOG_MS = 100;
 const HALF_TURN = new Quaternion(0, 1, 0, 0);
 const PRESET = { casual: 'assisted', standard: 'semi_pro', full: 'pro' } as const;
 type Controls = Extract<DriveCommand, { type: 'controls' }>;
-type Sim = F12026CarSim;
 const RELEASED: Controls = { type: 'controls', steer: 0, throttle: 0, brake: 0 };
 
 /**
@@ -71,9 +71,15 @@ function clamp(value: number, min = 0): number {
   return Number.isFinite(value) ? Math.min(1, Math.max(min, value)) : 0;
 }
 
+function wheelPose(sim: Sim, corner: number): WheelPose {
+  // The adapter and models put the right wheel first on each axle, the rigid body puts the left first.
+  const tyre = sim.tyreVisuals[corner];
+  return [tyre.spinRad ?? sim.wheelRotationRad, sim.vehicle.wheels[corner ^ 1].steerRad, tyre.contactInCar?.y ?? 0];
+}
+
 /** Synchronous worker core, also used in the headless regression tests. */
 export class DriveSession {
-  readonly chunks = new SpatialChunkColliderRegistry();
+  constructor(readonly chunks = new SpatialChunkColliderRegistry()) {}
   private readonly ground = createGroundHit();
   private readonly forward = new Vector3();
   private readonly body = new Vector3();
@@ -83,8 +89,11 @@ export class DriveSession {
   private spawn?: Spawn;
   private car: 'road' | 'gt3' = 'road';
   private assist: Assist = 'standard';
-  private quickLaunch = false;
+  private mode?: 'roam' | 'trial';
   private controls: Controls = RELEASED;
+  // The simulator reads the packet synchronously. Reuse the adapter object
+  // across fixed steps, including multi-step wakes on busy browsers.
+  private readonly input: Parameters<Sim['step']>[1] = {};
   private paused = false;
   private waiting = true;
   private ticks = 0;
@@ -93,27 +102,35 @@ export class DriveSession {
   private nonRoadTicks = 0;
   private budgetMs = 0;
   private reverseHold = 0;
+  private spawnHold = false;
+  private profile?: DriveProfile;
 
   command(msg: DriveCommand): void {
     switch (msg.type) {
       case 'init':
         this.car = msg.car;
         this.assist = msg.assist ?? 'standard';
-        this.quickLaunch = msg.mode === 'roam' && this.assist === 'casual';
+        this.mode = msg.mode;
         this.paused = false;
         this.ticks = 0;
         this.reset(msg.spawn);
+        this.profile = msg.diagnostics ? new DriveProfile() : undefined;
         break;
-      case 'tile':
+      case 'tile': {
+        const start = this.profile ? performance.now() : 0;
         this.chunks.install(msg);
+        if (this.profile) this.profile.tile(performance.now() - start);
         break;
+      }
       case 'unload':
         this.chunks.unload(msg.id);
         break;
       case 'reset':
         this.reset(msg.spawn ?? this.spawn);
+        if (this.profile) this.profile = new DriveProfile();
         break;
       case 'controls':
+        if (this.paused) break;
         this.controls = {
           ...msg,
           steer: clamp(msg.steer, -1),
@@ -124,6 +141,7 @@ export class DriveSession {
         break;
       case 'pause':
         this.paused = msg.paused;
+        if (this.profile) this.profile.pauseRemainderMs += Math.max(0, this.budgetMs);
         this.budgetMs = 0;
         if (msg.paused) {
           this.controls = RELEASED;
@@ -142,17 +160,19 @@ export class DriveSession {
     this.waiting = true;
     this.groundedWheels = this.lostContactTicks = this.nonRoadTicks = 0;
     this.budgetMs = this.reverseHold = 0;
+    this.spawnHold = this.mode === 'roam';
     this.controls = RELEASED;
   }
 
   private place(spawn: Spawn): void {
+    const start = this.profile ? performance.now() : 0;
     const track = reference(spawn);
     const profile = this.car === 'road' ? SUZUKI_LIANA_SIM_PROFILE : LC_GT3_SIM_PROFILE;
     const { config } = profile;
-    // Casual free roam gets more low-end torque. Fade it out before peak power
-    // and leave the shared car data and competitive time trials untouched.
+    // Only casual free roam gets extra launch torque. Fade it out before peak
+    // power and leave the shared engine tables and trial sessions untouched.
     const gain = this.car === 'road' ? 0.42 : 0.16;
-    const sim = new F12026CarSim(track, null, this.quickLaunch ? {
+    const sim = new Sim(track, null, this.mode === 'roam' && this.assist === 'casual' ? {
       ...profile,
       config: {
         ...config,
@@ -163,8 +183,10 @@ export class DriveSession {
         },
       },
     } : profile);
-    const settings = sim.steeringAssist.settings;
-    settings.keyboard = { ...settings.keyboard, ...keyboardRampScales(0.17, 0.10, 1.4) };
+    if (this.mode === 'roam') {
+      const settings = sim.steeringAssist.settings;
+      settings.keyboard = { ...settings.keyboard, ...keyboardRampScales(0.17, 0.10, 1.4) };
+    }
     sim.assistPreset = PRESET[this.assist];
     sim.vehicle.setGround(this.chunks);
     sim.vehicle.setWalls(this.chunks);
@@ -180,16 +202,46 @@ export class DriveSession {
     }
     this.track = track;
     this.sim = sim;
+    if (this.profile) this.profile.placementMs = performance.now() - start;
+  }
+
+  /** The real-time worker starts its clock after this one-off cold construction.
+   * Headless replays may still place lazily from their explicit time budget. */
+  prepare(prime = false): boolean {
+    if (this.sim || !this.spawn || this.paused || !this.chunks.covers(this.spawn.x, this.spawn.z))
+      return false;
+    // Moving tyres and the drivetrain exercise different paths from a
+    // stationary car. Compile them before the first real-time wake. Only
+    // the read-only collider index is shared with the disposable car.
+    if (prime) {
+      const cold = new DriveSession(this.chunks);
+      cold.command({type:'init', car:this.car, mode:this.mode, assist:this.assist, spawn:this.spawn});
+      cold.command({type:'controls', source:'pad', throttle:.58, steer:.025, brake:0});
+      for (let j=0; j<16; ++j) cold.advance(100);
+    }
+    this.place(this.spawn);
+    if (this.profile) this.profile.waitingMs += this.budgetMs;
+    this.budgetMs = 0;
+    return true;
   }
 
   private step(sim: Sim): void {
     const { source, steer, throttle, brake, handbrake } = this.controls;
     const backing = sim.vehicle.gear < 0;
     const stopped = sim.vehicle.speedMs < 0.4;
+    // On a graded spawn, keep the service brakes applied until the first
+    // pedal input. Space alone cannot hold a GT3 without a handbrake.
+    // Keep automatic braking out of the driver's reverse request.
+    if (throttle > 0.01 || brake > 0.01) this.spawnHold = false;
     this.reverseHold = stopped && !backing && brake > 0.2 && throttle < 0.05 ? this.reverseHold + DT : 0;
     const changeToDrive = backing && stopped && throttle > 0.05;
-    const selectGear = changeToDrive ? 1 : this.reverseHold >= 0.20 ? -1 : undefined;
+    const selectGear = changeToDrive ? 1 : this.reverseHold >= (this.mode === 'trial' ? 0.35 : 0.20) ? -1 : undefined;
     const reverse = selectGear !== undefined ? selectGear < 0 : backing;
+    // A pedal and Space may overlap during a hill start. Release only the
+    // extra service brake on throttle demand, preserving the native handbrake.
+    const drivePedal = reverse ? brake : throttle;
+    const parked = this.spawnHold ||
+      (this.mode === 'roam' && stopped && drivePedal <= 0.01 && (handbrake ?? 0) > 0.5);
 
     // Keep the engine's emergency rescue reference on a recent supported pose,
     // including the DEM's local elevation instead of the altitude at session start.
@@ -199,16 +251,16 @@ export class DriveSession {
       p.tangent.set(0, 0, 1).applyQuaternion(sim.worldQuaternion);
     }
 
-    sim.step(DT, {
-      throttle: reverse ? brake : throttle,
-      brake: reverse ? throttle : brake,
-      handbrake,
-      selectGear,
-      kbSteer: source === 'keyboard' ? steer : undefined,
-      padSteer: source === 'pad' || !source ? steer : undefined,
-      analogSteer: source === 'wheel' ? steer : undefined,
-      steerRim: source === 'wheel',
-    });
+    const input = this.input;
+    input.throttle = drivePedal;
+    input.brake = parked ? 1 : reverse ? throttle : brake;
+    input.handbrake = handbrake;
+    input.selectGear = selectGear;
+    input.kbSteer = source === 'keyboard' ? steer : undefined;
+    input.padSteer = source === 'pad' || !source ? steer : undefined;
+    input.analogSteer = source === 'wheel' ? steer : undefined;
+    input.steerRim = source === 'wheel';
+    sim.step(DT, input);
     // Probe hits alone can include terrain below a deck or an unloaded tyre.
     // Count every 2 ms integration step, even if no pose is published this step.
     let contacts = 0, nonRoad = false;
@@ -225,21 +277,33 @@ export class DriveSession {
   /** Time comes exclusively from the worker's monotonic clock. */
   advance(elapsedMs: number): void {
     if (!this.spawn || this.paused) return;
-    this.budgetMs = Math.min(MAX_BACKLOG_MS, this.budgetMs + Math.max(0, elapsedMs));
+    const profile = this.profile;
+    const requested = this.budgetMs + Math.max(0, elapsedMs);
+    this.budgetMs = Math.min(MAX_BACKLOG_MS, requested);
+    if (profile) profile.wake(Math.max(0, elapsedMs), requested - this.budgetMs);
     while (this.budgetMs + 1e-8 >= DT_MS) {
       const p = this.sim?.vehicle.position ?? this.spawn;
       this.waiting = !this.chunks.covers(p.x, p.z);
       if (this.waiting) {
+        if (profile) profile.waitingMs += this.budgetMs;
         this.budgetMs = 0;
         return;
       }
       if (!this.sim) this.place(this.spawn);
+      const start = profile ? performance.now() : 0;
       this.step(this.sim!);
+      if (profile) profile.tick(performance.now() - start, DT_MS);
       this.budgetMs -= DT_MS;
     }
   }
 
   snapshot(): DriveState | undefined {
+    const state = this.pose();
+    if (state && this.profile) state.timing = this.profile.snapshot();
+    return state;
+  }
+
+  private pose(): DriveState | undefined {
     const spawn = this.spawn;
     if (!spawn) return;
     const sim = this.sim;
@@ -278,6 +342,7 @@ export class DriveSession {
       gear: sim.vehicle.gear,
       steer: sim.steerAngleNorm,
       wheelSpin: sim.wheelRotationRad,
+      wheels: [wheelPose(sim, 0), wheelPose(sim, 1), wheelPose(sim, 2), wheelPose(sim, 3)],
       tick: this.ticks,
       groundedWheels: this.groundedWheels,
       lostContactTicks: this.lostContactTicks,

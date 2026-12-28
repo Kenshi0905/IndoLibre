@@ -149,9 +149,14 @@ class Clearance:
                 return False
         return True
 
-    def clear_zones(self, x, z, radius, *, all_zones=False, exclude_pitch=False):
+    def clear_zones(self, x, z, radius, *, all_zones=False, exclude_pitch=False, ignore=None,
+                    allow_water=False):
         for f in self.zones.query(square(x,z,radius)):
+            if f is ignore:
+                continue
             k = f["kind"]
+            if allow_water and k == "water":
+                continue
             if not all_zones:
                 if k in ("tree","tree_row"):
                     continue
@@ -202,7 +207,7 @@ def row_points(pts, spacing):
         yield pts[-1][0], pts[-1][2]
 
 
-def vegetation(site, features, size):
+def vegetation(site, features, size, graph=None):
     """Resolve every placement once, even for multipolygons spanning many tiles."""
     result = defaultdict(list)
     stats = site.counts
@@ -266,7 +271,91 @@ def vegetation(site, features, size):
                     if habitat=="orchard":
                         height = rng.uniform(4.6,6.2)
                     put(f,x,z,height,style,rng.getrandbits(30),"shrubs" if shrub else "polygonTrees",f)
+    if graph and graph.get("landCover"):
+        forest(site, graph, result, size)
     return result
+
+
+def forest(site, graph, result, size):
+    """Sample WorldCover tree cover after OSM. The centres are estimates.
+
+    The grid holds point samples, so use a half-step in each direction.
+    Keep individual buildings, parks, playing fields, paths, and water clear.
+    All offsets and species are seeded in absolute space, including at seams.
+    """
+    cover, grid = graph["landCover"], graph["terrain"]
+    left, top, step = cover["x"], cover["z"], cover["step"]
+    cols, classes = cover["cols"], cover["classes"]
+    x0,z0 = grid["x"],grid["z"]
+    x1,z1 = x0 + (grid["cols"]-1)*grid["step"], z0 + (grid["rows"]-1)*grid["step"]
+    if step <= 0 or cols <= 0 or not classes or len(classes)%cols:
+        raise ValueError("Invalid land cover lattice")
+    rows = len(classes)//cols
+    stats = site.counts
+    stats.update(coverTrees=0, coverShrubs=0, roadsideCanopies=0)
+    for area in graph.get("exclusionZones", ()):
+        if area.get("tags",{}).get("landuse") in ("railway", "farmland"):
+            site.add_zone(dict(area,kind="reserved"))
+
+    def place(x,z,rng,kind):
+        x,z = round(x,2),round(z,2)
+        if not (x0 <= x <= x1 and z0 <= z <= z1):
+            return
+        u,v = math.floor((x-left)/step+.5), math.floor((z-top)/step+.5)
+        if not (0<=u<cols and 0<=v<rows and classes[v*cols+u]==10):
+            return
+        # Draw all variations before testing clearance. Rejections in one
+        # part of a cell must not move its remaining candidate positions.
+        height = round(rng.uniform(*ranges[kind][0]),2)
+        radius = round(height*rng.uniform(*ranges[kind][1]),2)
+        seed = rng.getrandbits(30)
+        roadside = kind=="canopy"
+        trunk = radius*.14 if roadside else radius
+        if not (site.vacant(x,z,radius*.71) and site.clear_disk(x,z,trunk) and
+                site.clear_zones(x,z,radius+.1,all_zones=True)):
+            return
+        i,j = math.floor(x/size), math.floor(z/size)
+        row = [round(x-i*size,2),0.,round(z-j*size,2),height,radius,kind,seed,"wc10"]
+        if roadside:
+            # The entire low trunk stays in the verge. Check the highest
+            # physical deck touched by the crown, including neighbouring tiles.
+            decks = [max(p[1] for p in physical)
+                     for _,_,physical in site.ribbons.query(square(x,z,radius+.2))
+                     if disk_relation(physical,x,z,radius+.2)>=0]
+            if not decks:
+                return
+            row.extend((0,max(decks)))
+            stats["roadsideCanopies"] += 1
+        site.reserve(x,z,radius*.71)
+        category = "coverShrubs" if kind=="shrub" else "coverTrees"
+        result[i,j].append((row,category))
+        stats[category] += 1
+        stats["totalVegetation"] += 1
+
+    ranges = {"canopy": ((12.8,16.4), (.43,.50)), "tree": ((9.5,15.7), (.33,.44)),
+              "palm": ((10.4,15.1), (.21,.26)), "shrub": ((1.1,3.2), (.57,.76))}
+    # Give the verges first choice of space. Never populate an unclassified
+    # stretch just because the next road segment has a wooded pixel.
+    for seg in site.segments:
+        e = seg.edge
+        if e.get("bridge") or e.get("layer") or e.get("tunnel"):
+            continue
+        start = seg.start_m
+        for station in range(math.ceil(start/9)*9, math.ceil(start+seg.length),9):
+            t = (station-start)/seg.length
+            for side in (-1,1):
+                rng = random.Random(zlib.crc32(f"{e['way']}:{station}:{side}".encode()))
+                x,_,z = seg.point(t, side*(seg.r+rng.uniform(3.,4.1)))
+                place(x,z,rng,"canopy")
+    for index, code in enumerate(classes):
+        if code != 10:
+            continue
+        x,z = left+(index%cols)*step, top+(index//cols)*step
+        rng = random.Random(zlib.crc32(f"stand:{x}:{z}".encode()))
+        # Two staggered broadleaf/palm candidates and intermittent understory.
+        for n in range(3 if rng.random()<.35 else 2):
+            kind = "shrub" if n==2 else "palm" if rng.random()<.08 else "tree"
+            place(x+step*rng.uniform(-.49,.49), z+step*rng.uniform(-.49,.49),rng,kind)
 
 
 def occupied_parcel(parcel, building):

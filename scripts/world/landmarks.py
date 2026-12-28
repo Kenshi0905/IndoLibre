@@ -11,9 +11,20 @@ else:
 # Coordinates are search hints, never car positions. Keep these independent of
 # way IDs, which change when OpenStreetMap editors split or join carriageways.
 LANDMARKS = {
+    "jobra_barrage": ("Jobra Barrage", 20.48151, 85.90182),
+    "college_square": ("College Square", 20.46614, 85.89677),
+    "choudhury_bazaar": ("Choudhury Bazaar", 20.4678, 85.8707),
+    "chandi_temple": ("Chandi Temple", 20.47758, 85.86251),
+    "netaji_museum": ("Netaji Birthplace Museum", 20.46989, 85.86654),
     "barabati_stadium": ("Barabati Stadium", 20.48082, 85.86860),
     "mahanadi_ring_road": ("Mahanadi Ring Road", 20.48543, 85.87047),
     "badambadi": ("Badambadi", 20.458454, 85.882427),
+    # Source anchors in the local OSM extract: Chandralaya Hospital's Buxi
+    # Bazar Road address (node 7210922180), Sector 6 Park (way 466640527)
+    # and the NH16 northbound Mahanadi span (way 44946872).
+    "buxi_bazaar": ("Buxi Bazaar", 20.472754, 85.873491),
+    "cda_residential": ("CDA Sector 6", 20.477873, 85.841082),
+    "mahanadi_bridge": ("Mahanadi Bridge", 20.47530, 85.90942),
 }
 
 # Search the paved approaches facing the parks. The coordinates are hints.
@@ -141,17 +152,17 @@ def landmark_starts(graph):
     """Select launch corridors on pavement with room for both vehicle types.
 
     Omit anything outside the extract or without a safe match. The real-world
-    audit and worker tests require all three Cuttack landmarks on a full build.
+    audit and worker tests require the original Cuttack starts on a full build.
     """
     if graph.get("synthetic"):
         return {}
     south, west, north, east = graph["bounds"]
     anchors = {key: project(lat, lon)[::2] for key, (_, lat, lon) in LANDMARKS.items()
                if south <= lat <= north and west <= lon <= east}
-    if not anchors:
-        return {}
     parks = {k: (*project(lat,lon)[::2],direction) for k, (_,lat,lon,direction) in PARK_VIEWS.items()
              if south <= lat <= north and west <= lon <= east}
+    if not anchors and not parks:
+        return {}
     nodes = graph["nodes"]
     links = defaultdict(list)
     for e in graph["edges"]:
@@ -175,6 +186,13 @@ def landmark_starts(graph):
             for key, (cx, cz) in anchors.items():
                 meters = math.hypot(cx-x, cz-z)
                 if meters < 350:
+                    if key == "mahanadi_bridge" and not (e["bridge"] and e.get("highway") == "trunk"
+                            and "NH16" in e.get("ref","").replace(" ","").split(";") and dz < 0):
+                        continue
+                    if key == "cda_residential" and e.get("highway") != "residential":
+                        continue
+                    if key == "buxi_bazaar" and e.get("highway") not in ("primary","secondary","tertiary"):
+                        continue
                     penalty = (150 if key == "mahanadi_ring_road" and
                                "ring" not in e["name"].lower() else 0)
                     scores[key] = meters + penalty

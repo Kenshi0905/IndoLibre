@@ -25,9 +25,13 @@ GREEN = {
     "landuse": ("grass", "meadow", "recreation_ground", "forest", "orchard"),
     "leisure": ("park", "pitch", "garden", "stadium", "common", "recreation_ground"),
 }
-PARCELS = ("residential", "commercial", "retail")
+PARCELS = ("residential", "commercial", "retail", "industrial")
 RESERVED = ("cemetery", "allotments", "farmland", "farmyard", "railway", "military", "construction")
-AMENITIES = ("bus_station", "hospital", "university", "school", "college", "courthouse", "place_of_worship")
+AMENITIES = ("bus_station", "hospital", "university", "school", "college", "courthouse",
+             "place_of_worship", "townhall")
+POI_KEYS = ("shop", "amenity", "office", "craft", "tourism", "historic")
+STOREFRONTS = ("cafe", "restaurant", "fast_food", "pharmacy", "bank", "marketplace", "clinic",
+               "doctors", "dentist", "post_office", "ice_cream", "bar", "pub")
 
 
 def fetch_archived_roads(path):
@@ -48,13 +52,23 @@ def query(bounds, date=None):
     return f"""[out:json][timeout:240]{time_filter}[bbox:{box}];
 (
   way[highway];
+  node[highway~"^(crossing|traffic_signals)$"];
+  node[crossing];
+  nwr[barrier];
+  nwr[craft];
+  nwr[tourism];
+  nwr[historic];
+  nwr[amenity];
+  nwr[shop];
+  nwr[office];
+  nwr[amenity~"^({'|'.join(STOREFRONTS)})$"];
   way[building];
   relation[building];
   wr[natural=water];
   wr[natural~"^({'|'.join(GREEN['natural'])})$"];
-  way[waterway~"^(riverbank|river|canal)$"];
-  relation[type=multipolygon][waterway~"^(riverbank|river|canal)$"];
-  wr[leisure~"^({'|'.join(GREEN['leisure'])})$"];
+  way[waterway~"^(riverbank|river|canal|stream|ditch|drain|tidal_channel)$"];
+  relation[type=multipolygon][waterway~"^(riverbank|river|canal|stream|ditch|drain|tidal_channel)$"];
+  wr[leisure~"^({'|'.join(GREEN['leisure'])}|swimming_pool|sports_centre)$"];
   wr[landuse~"^({'|'.join(GREEN['landuse'] + PARCELS + RESERVED)}|reservoir|basin)$"];
   wr[amenity~"^({'|'.join(AMENITIES)}|grave_yard|parking)$"];
   wr[natural~"^(wetland|sand|beach)$"];
@@ -64,7 +78,7 @@ def query(bounds, date=None):
   wr[historic];
   node[historic][~"^name(:en)?$"~"."];
   nwr[tourism~"^(attraction|museum|viewpoint)$"][~"^name(:en)?$"~"."];
-  node[amenity~"^({'|'.join(AMENITIES)})$"][~"^name(:en)?$"~"."];
+  node[amenity~"^({'|'.join(AMENITIES)})$"];
   node[leisure=stadium][~"^name(:en)?$"~"."];
 );
 out geom qt;
@@ -77,6 +91,10 @@ def _save(path, parsed, snapshot):
     if not any(e.get("type") == "way" and e.get("tags", {}).get("highway")
                and e.get("nodes") and e.get("geometry") for e in parsed["elements"]):
         raise ValueError("No OSM ways with road references and geometry returned")
+    # Traverse the complete response before replacing a working dataset. A
+    # successful HTTP response alone cannot establish referential integrity.
+    for _ in _snapshot_elements(parsed):
+        pass
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(snapshot)
     print(f"{hashlib.sha256(snapshot).hexdigest()}  {path}")
@@ -92,7 +110,9 @@ def fetch(path, bounds, endpoint=ENDPOINT, date=None):
 
 def _rings(parts):
     """Join unordered, potentially reversed ways in a multipolygon outer ring."""
-    parts = [p for p in parts if len(p) > 1]
+    if any(len(p) < 2 for p in parts):
+        raise ValueError("Missing way geometry in multipolygon")
+    parts = list(parts)
     while parts:
         chain = parts.pop()[:]
         while chain[-1][1:] != chain[0][1:]:
@@ -106,9 +126,10 @@ def _rings(parts):
                 parts.pop(i)
                 break
             else:
-                break
-        if len(chain) >= 4 and chain[-1][1:] == chain[0][1:]:
-            yield chain
+                raise ValueError("Unclosed multipolygon ring")
+        if len(chain) < 4:
+            raise ValueError("Degenerate multipolygon ring")
+        yield chain
 
 
 class Polygon(list):
@@ -135,6 +156,8 @@ def _polygons(members, ways, points):
         if m["type"] == "way" and role in parts:
             parts[role].append(points(m if m.get("geometry") else ways.get(m.get("ref"), {})))
     polygons = [Polygon(o) for o in _rings(parts["outer"])]
+    if not polygons:
+        raise ValueError("Missing multipolygon outer ring")
     for hole in _rings(parts["inner"]):
         containing = [p for p in polygons if _inside(hole[0], p)]
         if containing:
@@ -143,28 +166,40 @@ def _polygons(members, ways, points):
             def area(ring):
                 return abs(sum(a[1]*b[2] - a[2]*b[1] for a, b in zip(ring, ring[1:])))
             min(containing, key=area).holes.append(hole)
+        else:
+            raise ValueError("Orphan inner ring outside multipolygon")
     return polygons
 
 
 def _point_of_interest(tags):
-    return (tags.get("natural") == "tree" or
-            ((tags.get("name") or tags.get("name:en")) and (
-                tags.get("historic") or tags.get("leisure") == "stadium" or
-                tags.get("tourism") in ("attraction", "museum", "viewpoint") or
-                tags.get("amenity") in AMENITIES)))
+    return (tags.get("natural") == "tree" or any(k in tags for k in POI_KEYS) or
+            (tags.get("leisure") == "stadium" and (tags.get("name") or tags.get("name:en"))))
 
 
 def _reserved(tags):
     return (tags.get("landuse") in RESERVED or tags.get("amenity") in (*AMENITIES, "grave_yard", "parking")
-            or tags.get("natural") in ("wetland", "sand", "beach") or "historic" in tags)
+            or tags.get("natural") in ("wetland", "sand", "beach") or "historic" in tags
+            or tags.get("leisure") == "sports_centre" or tags.get("office") == "government")
+
+
+def _road_node(tags):
+    return tags.get("highway") in {"crossing", "traffic_signals"} or "crossing" in tags
 
 
 def _wanted(tags):
-    return ("highway" in tags or "building" in tags or tags.get("natural") in ("water", "tree_row")
-            or tags.get("waterway") in ("riverbank", "river", "canal")
+    return ("highway" in tags or "building" in tags or "barrier" in tags or tags.get("natural") in ("water", "tree_row")
+            or tags.get("waterway") in ("riverbank", "river", "canal", "stream", "ditch", "drain", "tidal_channel")
             or any(tags.get(k) in values for k, values in GREEN.items())
             or tags.get("landuse") in (*PARCELS, "reservoir", "basin")
-            or tags.get("man_made") == "embankment" or _reserved(tags) or _point_of_interest(tags))
+            or tags.get("man_made") == "embankment" or tags.get("leisure") == "swimming_pool"
+            or _reserved(tags) or _point_of_interest(tags))
+
+
+def _element_summary(items):
+    """Bind a crop's inventory to its geometry, including member order and tags."""
+    content = json.dumps(items, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return dict(counts=dict(Counter(e["type"] for e in items)),
+                sha256=hashlib.sha256(content.encode()).hexdigest())
 
 
 def _pbf_snapshot(source, bounds, source_url=None):
@@ -180,8 +215,9 @@ def _pbf_snapshot(source, bounds, source_url=None):
         raise RuntimeError("Install osmium>=4.1 or use uv run --with osmium") from exc
     south, west, north, east = bounds
     filt = osm.filter
-    poi = ("natural", "historic", "tourism", "amenity", "leisure")
-    keys = (*poi, "highway", "building", "landuse", "man_made", "waterway")
+    poi = ("natural", "historic", "tourism", "amenity", "leisure", "highway", "crossing",
+           "barrier", "shop", "office", "craft")
+    keys = (*poi, "building", "landuse", "man_made", "waterway")
 
     def record(obj):
         return dict(type={"w": "way", "r": "relation", "n": "node"}[obj.type_str()],
@@ -209,38 +245,55 @@ def _pbf_snapshot(source, bounds, source_url=None):
     # (target tag OR supporting member) as the inverse of two negative filters.
     stream.with_filter(filt.InvertFilter(filt.InvertFilter(filt.KeyFilter(*keys)),
                        filt.InvertFilter(filt.IdFilter(member_ids))).enable_for(osm.osm.WAY))
-    elements, local = [], {}
+    elements, local, member_boxes = [], {}, {}
     for obj in stream:
         if obj.is_node():
-            if south <= obj.lat <= north and west <= obj.lon <= east and _point_of_interest(obj.tags):
+            if (south <= obj.lat <= north and west <= obj.lon <= east
+                    and (_point_of_interest(obj.tags) or _road_node(obj.tags) or "barrier" in obj.tags)):
                 elements.append(dict(**record(obj), lat=obj.lat, lon=obj.lon))
             continue
         refs = obj.nodes
         if len(refs) < 2 or not refs[0].location.valid():
+            if any(n.location.valid() and south <= n.lat <= north and west <= n.lon <= east for n in refs):
+                raise ValueError(f"Incomplete local way {obj.id}")
             continue
-        # A way cannot reach the box from its first vertex if even its entire
-        # length falls short. 100 km/degree underestimates either axis here.
-        # libosmium computes length in C++ without allocating Python node lists.
+        # Fast path for non-members. 90 km/degree is a conservative lower
+        # bound for this eastern India extract.
         first = refs[0]
         gap = max(south-first.lat, first.lat-north, west-first.lon, first.lon-east)
-        if gap > 0:
+        if gap > 0 and obj.id not in member_ids:
             try:
-                if gap * 100000 > osm.geom.haversine_distance(refs):
+                if gap * 90000 > osm.geom.haversine_distance(refs):
                     continue
             except osm.InvalidLocationError:
+                if any(n.location.valid() and south <= n.lat <= north and west <= n.lon <= east for n in refs):
+                    raise ValueError(f"Missing node reference on local way {obj.id}")
                 continue
         if not all(n.location.valid() for n in refs):
+            if any(n.location.valid() and south <= n.lat <= north and west <= n.lon <= east for n in refs):
+                raise ValueError(f"Missing node reference on local way {obj.id}")
             continue
         coords = [dict(lat=n.lat, lon=n.lon) for n in refs]
-        if (max(p["lat"] for p in coords) < south or min(p["lat"] for p in coords) > north
-                or max(p["lon"] for p in coords) < west or min(p["lon"] for p in coords) > east):
+        box = (min(p["lat"] for p in coords), min(p["lon"] for p in coords),
+               max(p["lat"] for p in coords), max(p["lon"] for p in coords))
+        if obj.id in member_ids:
+            member_boxes[obj.id] = box
+        if box[2] < south or box[0] > north or box[3] < west or box[1] > east:
             continue
         if obj.id in member_ids:
             local[obj.id] = coords
         if _wanted(obj.tags):
             elements.append(dict(**record(obj), geometry=coords, nodes=[n.ref for n in refs]))
 
-    selected = [(rel, members) for rel, members in relations if any(ref in local for ref, _ in members)]
+    def intersects(members):
+        # A multi-way shell can enclose the entire map with no member way
+        # touching the crop. Test the aggregate bbox before completing rings.
+        boxes = [member_boxes[ref] for ref, role in members if ref in member_boxes and role != "inner"]
+        return any(ref in local for ref, _ in members) or (
+            boxes and min(b[0] for b in boxes) <= north and max(b[2] for b in boxes) >= south
+            and min(b[1] for b in boxes) <= east and max(b[3] for b in boxes) >= west)
+
+    selected = [(rel, members) for rel, members in relations if intersects(members)]
     missing = {ref for _, members in selected for ref, _ in members if ref not in local}
     if missing:
         cache = stream.node_location_storage
@@ -259,7 +312,7 @@ def _pbf_snapshot(source, bounds, source_url=None):
     with source.open("rb") as file:
         digest = hashlib.file_digest(file, "sha256").hexdigest()
     timestamp = header.get("osmosis_replication_timestamp")
-    provenance = dict(file=source.name, sha256=digest, bounds=list(bounds),
+    provenance = dict(file=source.name, sha256=digest, bounds=list(bounds), inventory=_element_summary(elements),
                       generator=header.get("generator"), timestamp=timestamp,
                       sequence=header.get("osmosis_replication_sequence_number"))
     if source_url:
@@ -289,6 +342,11 @@ def _snapshot_elements(data, metadata=None):
         if data.get("generator"):
             metadata["reader"] = data["generator"]
     elements = data["elements"]
+    inventory = data.get("source", {}).get("inventory") if isinstance(data.get("source"), dict) else None
+    if inventory is not None and inventory != _element_summary(elements):
+        raise ValueError("OSM crop inventory mismatch, possible partial or modified extract")
+    if len({(e["type"], e["id"]) for e in elements}) != len(elements):
+        raise ValueError("Duplicate OSM element identifiers in snapshot")
     nodes = {obj["id"]: obj for obj in elements if obj["type"] == "node"}
     ways = {obj["id"]: obj for obj in elements if obj["type"] == "way"}
 
@@ -309,7 +367,10 @@ def _snapshot_elements(data, metadata=None):
         tags = elem.get("tags", {})
         if elem["type"] == "relation" and tags.get("type") == "multipolygon":
             members = elem.get("members", [])
-            rings = _polygons(members, ways, points)
+            try:
+                rings = _polygons(members, ways, points)
+            except ValueError as error:
+                raise ValueError(f"OSM relation {elem['id']}: {error}") from error
             polygons[elem["id"]] = rings
             if rings:
                 # An outer tagged building=yes sometimes belongs to a more
@@ -341,10 +402,15 @@ def _snapshot_elements(data, metadata=None):
         if not tags:
             continue
         kind, ident = elem["type"], str(elem["id"])
-        if kind == "node" and _point_of_interest(tags):
+        if kind == "node" and (_point_of_interest(tags) or _road_node(tags) or "barrier" in tags):
             yield "n" + ident, tags, [(ident, elem["lat"], elem["lon"])]
         elif kind == "way" and elem["id"] not in consumed:
-            yield ident, tags, points(elem)
+            path = points(elem)
+            if _wanted(tags) and len(path) < 2:
+                raise ValueError(f"Incomplete OSM way {ident}")
+            if "highway" in tags and not elem.get("nodes"):
+                raise ValueError(f"Missing OSM node references for highway {ident}")
+            yield ident, tags, path
         elif kind == "relation" and tags.get("type") == "multipolygon":
             for ix, ring in enumerate(polygons[elem["id"]]):
                 yield f"r{ident}-{ix}", relation_tags[elem["id"]], ring

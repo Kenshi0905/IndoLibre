@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from node_deps import has_package
 
 root = Path(__file__).resolve().parents[2]
 
@@ -60,8 +61,12 @@ if __name__ == '__main__':
     target=args.target
     if args.source_url and not args.pbf:
         cli.error('--source-url needs --pbf')
-    if not (root/'node_modules/meshoptimizer').exists():
+    if not has_package('meshoptimizer'):
         cli.error('Install npm dependencies first')
+    if target == 'city':
+        py('site/phase2', '--assets-only', *(['--pbf',args.pbf] if args.pbf else []),
+           *(['--source-url',args.source_url] if args.source_url else []))
+        sys.exit(0)
     if not (root/'public/cars/liana/model/liana.glb').exists() or not (root/'public/cars/lc-gt3/model/lc-gt3.glb').exists():
         py('cars/build_indolibre','--meshopt')
     py('cars/register_indolibre')
@@ -80,8 +85,4 @@ if __name__ == '__main__':
         circuit('cuttack_city',graph,'--request','scripts/circuits/cuttack_legacy.json')
     elif target=='barabati':
         surveyed('barabati', 'barabati_real', args.pbf, args.source_url)
-    else:
-        graph = surveyed('cuttack', 'cuttack', args.pbf, args.source_url)
-        for name in ('cuttack_city', 'barabati_gp'):
-            circuit(name, graph, '--request', f'scripts/circuits/{name}.json')
     run('node','scripts/site/regions.mjs')

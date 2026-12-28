@@ -2,7 +2,7 @@
 /** WGS84 tangent frame. The renderer and the offline compiler use (east, up, -north). */
 export const CUTTACK_ORIGIN = { lat: 20.4625, lon: 85.883, alt: 36 } as const;
 export const BOUNDS = {
-  cuttack: [20.42, 85.8, 20.515, 85.945],
+  cuttack: [20.35, 85.76, 20.52, 85.955],
   bhubaneswar: [20.23, 85.75, 20.42, 85.92],
 } as const;
 export type XYZ = { x: number; y: number; z: number };

@@ -1,125 +1,110 @@
 # City tiles
 
-## Build a world
+## Phase 2 geometry audit, 15 December 2026
 
-Start with [the geodata pipeline](geodata.md). Keep the road graph beside the manifest so the free-roam minimap, routing and road geometry share the same revision. The Python generator uses the standard library. Production compression requires Node 24 and the project's `meshoptimizer` dependency.
+The two regional manifests describe overlapping extracts. Cuttack is the full driving area. Barabati is a smaller standalone region. The totals below use the repaired near meshes. The [architecture guide](cuttack-architecture.md) explains the runtime, recording conditions and limits of this evidence.
 
-For a self-contained development course, run the following from the repository root. The fictional roads, heights and scenery are isolated from the city build.
+| Region | 500 m tiles | GLBs | GLB bytes | Total bytes | Distinct footprints |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cuttack | 682 | 2,046 | 185,211,412 | 234,538,873 | 44,286 |
+| Barabati | 42 | 126 | 19,787,052 | 25,923,412 | 8,079 |
 
-```sh
-python scripts/world/road_graph.py --fixture --out public/world/test_district/road_graph.json
-python scripts/world/build_city_tiles.py --graph public/world/test_district/road_graph.json --out public/world/test_district
-```
+Each total includes the GLBs, attributed road graph, navigation index and manifest. Terrain-only cells count as tiles. Vehicles, textures loaded separately by the renderer, source extracts and time-trial circuits are outside these totals.
 
-For the local Barabati preview, use the archived road input described in [geodata.md](geodata.md). Check the data-source and attribution notes there before distributing map assets.
+The following QA paths are relative to `INDOLIBRE_ASSETS_DIR`. Open `qa/geography-cuttack.json` and `qa/geography-barabati_real.json` for the decoded inventories. The [input audit](geodata.md) records the source and road graph digests. Check both the manifest and the GLB inventory when comparing exports. The shoulder repair left both regional manifests unchanged.
 
-```sh
-python scripts/world/road_graph.py --osm data/cuttack-roads.geojson --region barabati --flat-preview --out public/world/barabati/road_graph.json
-python scripts/world/build_city_tiles.py --graph public/world/barabati/road_graph.json --out public/world/barabati --infill
-```
+| Region | Manifest SHA-256 | SHA-256 of GLBs in audit order |
+| --- | --- | --- |
+| Cuttack | `4231d965c4801625b41e9ef6a217352ebde27f5dc8ad2256cbec699363f980c3` | `def703654ebbcdf80e1d1ccc9492c906dcba79b41baadfa0aa8cc6f8b1197b69` |
+| Barabati | `b7d9e6a0636974e3003a12105200a41b85ccb88c9630dec64ba117c67bfaea2a` | `e9f9615e447c0d18a49d432b12ec3085d4f88ad650de240a19c39ca8db78d772` |
 
-This preview uses the road export, reconstructed junctions and a constant 36 m input height with modeled bridge transitions. The manifest reports `synthetic: false` for the road layout, `estimatedElevation: true` and `estimatedScenery: true`. The optional `--infill` switch draws deterministic trees and blocks set back from the road on a roads-only graph. Those proxy buildings have no collision walls. For the normal city build, use an OSM extract with features, supply a real DEM at graph compilation and omit `--infill`.
+The auditor sorts tile IDs lexically. For each ID it processes LOD0, LOD1 and collider files in that order. For each file it appends the relative path, a null byte, the lowercase SHA-256 of the file and a newline. The final digest hashes those UTF-8 bytes. The manifest digest uses the original file bytes.
 
-The wider local preview uses the same source and limitations as Barabati. These commands keep both earlier regions intact.
+### Geometry repairs
 
-```sh
-python scripts/world/road_graph.py --osm data/cuttack-roads.geojson --region cuttack --flat-preview --out public/world/cuttack_legacy/road_graph.json
-python scripts/world/build_city_tiles.py --graph public/world/cuttack_legacy/road_graph.json --out public/world/cuttack_legacy --infill
-```
+Blender's first import dropped 393 repeated shoulder triangles on the near stadium tile and 666 on the near Buxi tile. The source index buffers contained exactly that many repeated triples. The subsequent repair targeted the high-detail visual layer only.
 
-For local inspection, `--no-compress` skips the Node pass. The default encoder processes up to 32 tiles at a time and checks each compressed accessor by decoding it and comparing its bytes to the source. It preserves positions, indices and the order of line segments. Textures stay embedded PNGs and retain their own byte ranges.
+| Region | Changed LOD0 tiles | Repeated faces removed | Triangles with repaired UVs |
+| --- | ---: | ---: | ---: |
+| Cuttack | 441 | 126,125 | 4,424 |
+| Barabati | 41 | 14,130 | 542 |
+
+The audit in `qa/geometry-repair/changes.json` lists the previous and revised file hashes. All 482 revised files matched the hashes in the installed build. The separate `qa/blender-assets.json` import then passed on the stadium near, far and collider files, the Buxi near file and both cars. Blender checks only those samples and cannot evaluate the browser's projected materials, atmospheric effects or lighting.
+
+### File budgets and streaming
+
+| Per-file maximum | Cuttack bytes | Barabati bytes | Budget in bytes |
+| --- | ---: | ---: | ---: |
+| `visual_lod0.glb` | 961,256 | 671,092 | 2,097,152 |
+| `visual_lod1.glb` | 151,800 | 146,552 | 262,144 |
+| `collider.glb` | 193,988 | 131,496 | 1,048,576 |
+
+Both audits reported zero excess files and zero budget overruns. The largest city file is `tile_-9_-3/visual_lod0.glb`. The city has 7,416,934 near visual triangles, 1,810,491 distant visual triangles and 2,388,210 collider triangles across all tiles. The streamer selects one visual level for each requested tile and colliders within one tile of the car.
+
+| Visual radius | LOD bias | Peak Cuttack bytes | Peak Barabati bytes |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 8,659,022 | 6,564,626 |
+| 2 | 1 | 9,953,736 | 8,025,506 |
+| 2 | 0 | 14,967,510 | 11,896,670 |
+| 3 | 0 | 16,580,980 | 12,725,078 |
+
+These are peak sums of decoded mesh payloads across all possible streaming centres. Bias 1 still promotes adjacent tiles within 100 m of an edge, including the four tiles meeting at a corner. Actual memory use also includes textures, worker buffers, shader programs, temporary overlap during a level change, driver allocations and JavaScript objects.
+
+## Decoded coverage
+
+| Region | Adjacent tile pairs | Launch probes | Road midpoints | Bridge midpoints | Seam sides | Levelled junctions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cuttack | 1,311 | 65 | 99,877 | 2,411 | 4,676 | 5,046 |
+| Barabati | 71 | 25 | 10,845 | 18 | 476 | 568 |
+
+The terrain clearance check covers all 102,288 Cuttack and 10,863 Barabati road and bridge midpoints at **each** visual level. Minimum gaps measured 0.1404 m and 0.1414 m respectively. The solver permits a nominal 6% maximum grade and the audit allows millimetre rounding. Both regions had zero grade violations, off-plane junction approaches, invalid polygons or rejected polygon IDs.
+
+The city audit tested 6,418 water samples across both visual levels on 75 tiles along the Mahanadi, Kathajodi and Birupa. Sample spacing was at most 10 m. The largest height discrepancy against the model was below 0.005 mm. This is a consistency check against the generated surface. Water levels and shoreline geometry remain approximate.
+
+### Building and prop placement
+
+Every retained footprint had references in both visual layers and the collider. This checks whether the building was emitted. It cannot establish how much of each wall a driver sees. Parts of the ground floor can be hidden where the DEM, pavement and building base disagree. See `qa/terrain-building-check.json` and the [driving observations](cuttack-architecture.md#remaining-limits).
+
+| Region | Lights | Lamp candidates rejected | Modelled trees | Shrubs | Prop vertices checked | Canopy disks across both LODs | Road intrusions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cuttack | 16,698 | 1,054 | 5,193 | 1,501 | 985,300 | 10,161 | 0 |
+| Barabati | 1,713 | 120 | 1,944 | 541 | 121,188 | 3,728 | 0 |
+
+Placement uses an absolute-coordinate spatial index before clipping. The clearance checks consider the reach of lamp arms and lenses, canopy disks, junctions and a 1.5 m road shoulder. The city test used 218,753 structural road triangles and the Barabati test used 23,282. The measured zero applies to the tested prop classes. It does not cover every building setback or pavement transition.
+
+The OSM crop lacked individual tree points and rows. The compiler generated all trees and shrubs inside mapped polygons. Each visual level retains all building outlines. The city near level includes 139 modelled shopfronts and 7,971 balconies. Building appearance comes from tags, district context, parcel usage, nearby points of interest or dimensions. The compiler used no proxy buildings in either region.
 
 ## Runtime contract
 
-Coordinates are metres, with +X east, +Y up and +Z south. The tile covering a point has integer indices `floor(x/500)` and `floor(z/500)`. Its key is `tile_<x>_<z>`. All files contain tile-local vertex positions, including negative-index tiles. Place the scene and worker tile at `(500*x, 0, 500*z)` before applying any visual origin offset. The manifest stores spawn heading clockwise from north in radians and preserves graph attribution.
+Coordinates are metres with +X east, +Y up and +Z south. The tile covering a point has indices `floor(x/500)` and `floor(z/500)`. Its key is `tile_<x>_<z>`. All files contain tile-local positions, including negative-index tiles. Place the scene and worker tile at `(500*x, 0, 500*z)` before applying a visual origin offset. Spawn heading is clockwise from north in radians.
 
-| File | Geometry | Runtime use |
+| File | Contents | Consumer |
 | --- | --- | --- |
-| `visual_lod0.glb` | Road ribbons, lane markings, kerbs, bridge parapets, terrain, building facades and roofs, water, parks, trees and lighting props | Near draw ring |
-| `visual_lod1.glb` | Coarser terrain stitched to the near boundary, all surveyed facades and roofs, reduced generated vegetation, roads and green surfaces | Far draw ring |
-| `collider.glb` | Structural roadway, separately tagged road and terrain contact layers, surveyed footprint walls and bridge barriers where available | Near worker ring |
+| `world_manifest.json` | Origin, launch points, flags, attribution, graph digest, navigation descriptor and relative tile paths | Region loader |
+| `road_graph.json` | Attributed geometry and feature data, way identifiers, elevations and tags | Compiler, route QA and source inspection |
+| `navigation.bin` | Projected nodes, directions and widths | Minimap and visual traffic |
+| `visual_lod0.glb` | Road ribbons, lane markings, kerbs, bridges, terrain, buildings, water, plants and lighting props | Near draw ring |
+| `visual_lod1.glb` | Coarser terrain stitched to the near boundary, building outlines and roofs, reduced vegetation, roads and green surfaces | Far draw ring |
+| `collider.glb` | Structural roads, surface and terrain contact layers, walls and bridge barriers where available | Near worker ring |
 
-The builder bins geometry by bounds, clips faces to the tile square and interpolates elevation and texture coordinates at cuts. Ordinary bends share a bisector. Lane stripes follow distance along a way. A global 20 m DEM lattice keeps edge samples consistent between adjacent tiles. The compiler lowers terrain beneath at-grade roads and leaves overpass terrain available for lower roads. At more complex intersections, strips overlap at a common node height. Review very tight bends and grade-separated crossings before racing.
+The 2,430,324-byte city navigation index covers 100,238 nodes and 102,288 edges. Barabati uses 258,204 bytes for 10,653 nodes and 10,863 edges. The browser validates the binary structure and checks the digest when Web Crypto is available.
 
-The hidden `Track_Collider_Road` band extends 1.6 m beyond the road edges. Surface layers retain `surface` and `grip`. Terrain-only tiles supply a grass-tagged structural layer. `Track_Collider_Wall` is emitted where the source has collision geometry. In the portable circuit worker, `circuitChunks()` splits the separate single-GLB course into these same tile coordinates and keeps empty neighbours available within the 4 m vehicle footprint. It leaves the original circuit scene and buffers intact.
+The builder clips faces to the tile square, interpolating elevation and texture coordinates at cuts. A global 20 m DEM lattice keeps edge samples consistent. The compiler lowers terrain under at-grade roads and preserves lower roads beneath overpasses. It keeps detailed triangles under road ribbons in the far visual. Overlapping intersection strips share a node height.
 
-Facade materials use a generated four-by-four bay texture and emissive mask. The `nightEmissive` material metadata carries separate day and night intensities. Roof profiles approximate the source shape. Lighting uses four stable `Prop_<n>_` groups. Trees and shrubs use deterministic instance batches with pinned point trees. Water is visual. There is no buoyancy model or automatic surveying of shorelines.
+The hidden `Track_Collider_Road` band extends 1.6 m beyond the road edges. Surface layers retain `surface` and `grip`. Terrain-only tiles supply a grass-tagged structural layer. The worker uses `Track_Collider_Wall` where available. The portable circuit worker splits its separate course GLB into the same tile coordinates, including empty neighbours within the 4 m vehicle margin.
 
-## Measured Cuttack visual build
+Per-mesh `buildingRanges` map source indices to triangles. A stable per-building seed carries appearance across tile cuts and distance changes. `scene.extras.vegetation` stores positions, sizes, species groups and stable seeds. Lighting uses four `Prop_<n>_` groups. Water is visual and has no buoyancy model.
 
-The [December 2026 inputs](geodata.md) produce `public/world/barabati_real/` and `public/world/cuttack/`. Each manifest has `synthetic`, `estimatedElevation` and `estimatedScenery` set to `false`. Counts include terrain-only cells. Byte totals exclude the input extracts, cars and separate race circuits.
+## Verify a local installation
 
-| Area | 500 m tiles | GLBs | Compressed GLB bytes | Total bytes with graph and manifest |
-| --- | ---: | ---: | ---: | ---: |
-| Barabati | 42 | 126 | 15,660,128 | 19,190,847 |
-| Cuttack | 682 | 2,046 | 176,945,100 | 211,010,113 |
+Use the [Windows build instructions](cuttack-architecture.md#reproduce-on-windows) for full regeneration. Run the following from the checkout in PowerShell to inspect already generated tiles. These commands print fresh reports without replacing release evidence.
 
-| File or file set | SHA-256 |
-| --- | --- |
-| Barabati graph | `d52a356019b0e8708ba4a0ac91895ef2e804a1a91c29bd197155a6695012c284` |
-| Barabati manifest | `86a56d0ac0c031e1a57b2aafdb1795347934f4f0b688034305cb3145b7302560` |
-| Barabati GLB inventory | `fa6ed6288498fc89fe4156938b07030b7a9f4fb42e5a42ebb384293f7ad510ff` |
-| Cuttack graph | `a026c8427a673a29e75118cfef4faabe83002a868d8699da4ce607434e40ac34` |
-| Cuttack manifest | `709d8351d24c0230ad761b55dde35617c00e07b044afe79933d14957843c65b8` |
-| Cuttack GLB inventory | `9ab3dfb608a17ba62e73205840083f733d9c1ef31e8fe86fe2a0293cd5e5a3f0` |
-
-The GLB inventory digest sorts tile IDs lexically. For each ID in order, append the relative path, a null byte, the lowercase SHA-256 of the file and a newline for LOD0, LOD1 and collider in that order. Hash the resulting UTF-8 bytes with SHA-256. The individual graph and manifest hashes use unmodified file bytes.
-
-| Per-file maximum | Barabati bytes | Cuttack bytes | Budget in bytes |
-| --- | ---: | ---: | ---: |
-| Detailed visual | 555,620 | 1,032,268 | 2,097,152 |
-| Distant visual | 144,124 | 169,348 | 262,144 |
-| Collider | 97,156 | 178,940 | 1,048,576 |
-
-The largest city file is `tile_-13_-5/visual_lod0.glb`. No tile crossed its budget. The distant meshes total 24,095,000 bytes, so the build required no additional simplification. The following estimates sum decoded mesh payloads for each possible streaming centre. They exclude textures, driver allocations, worker copies and JavaScript overhead and cannot predict a device's total RAM or VRAM use.
-
-| Radius | LOD bias | Peak Barabati bytes | Peak Cuttack bytes |
-| ---: | ---: | ---: | ---: |
-| 1 | 1 | 2,670,844 | 4,718,102 |
-| 2 | 1 | 3,669,472 | 5,761,244 |
-| 2 | 0 | 9,357,182 | 15,149,214 |
-| 3 | 0 | 10,047,966 | 16,725,550 |
-
-### Decoded geometry checks
-
-```sh
-node scripts/world/audit_tiles.mjs public/world/barabati_real --real --json data/barabati.tiles.json
-node scripts/world/audit_tiles.mjs public/world/cuttack --real --json data/cuttack.tiles.json
+```powershell
+$env:INDOLIBRE_ASSETS_DIR = 'D:\IndoLibre\IndoLibre-Assets'
+$worlds = Join-Path $env:INDOLIBRE_ASSETS_DIR 'build\public\world'
+node scripts/world/audit_tiles.mjs "$worlds\barabati_real" --real
+node scripts/world/audit_tiles.mjs "$worlds\cuttack" --real
+node --import tsx scripts/verify/facade-staging.ts --world "$worlds\cuttack"
 ```
 
-| Area | Adjacent tile pairs | Launch probes | Road midpoints | Bridge midpoints | Seam sides | Levelled junctions |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Barabati | 71 | 20 | 10,798 | 20 | 476 | 568 |
-| Cuttack | 1,311 | 50 | 99,897 | 2,415 | 4,676 | 5,046 |
-
-Both audits passed with zero invalid or rejected polygons, missing road coverage, degenerate collider faces or grade violations after millimetre rounding. The city audit also checked 6,418 points across both visual levels on 75 tiles along Mahanadi, Kathajodi and Birupa. Samples are at most 10 m apart. The largest measured water surface error was below 0.005 mm. These checks test generated mesh consistency with mapped geometry. See [the worker and driving results](cuttack-architecture.md) for the physics and browser tests.
-
-### Vegetation and prop clearance
-
-| Region | Lights placed | Unsafe or occupied lamp sites rejected | Generated trees | Shrubs | LOD0 prop vertices checked | Canopy disks in both LODs | Road intersections |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Barabati | 1,808 | 25 | 2,111 | 579 | 79,620 | 4,036 | 0 |
-| Cuttack | 17,395 | 357 | 5,421 | 1,535 | 766,128 | 10,547 | 0 |
-
-Placement uses an absolute-coordinate spatial index before clipping. Every lamp includes the reach of its arm and lens. Every tree includes the crown radius. The exclusion covers the actual road collider, all asphalt strips with a 1.5 m shoulder, bevels and junctions. Both verges and lamp bases continue down to the cut terrain. A post can move to the other side of the road or farther out, then gets dropped if both sites are unsafe. Explicit tree coordinates stay fixed. Incompatible points are counted and rejected.
-
-`scene.extras.vegetation` stores local XYZ, height, radius, species group, stable seed, source ID and an optional pinned bit. Instance roots follow the local terrain triangles. Both LODs retain all mapped building outlines. Per-mesh `buildingRanges` link each source ID to the triangles actually written. The auditor decodes them to verify areas, elevations, facade lengths and collision walls. It checks all 218,788 structural road triangles and 5,046 junctions in the full city. Standalone grass fallback cells are excluded from the road footprint.
-
-For an optional visual experiment only, add `--smart-infill` to `build_city_tiles.py` with a separate output directory. The smallest containing mapped urban parcel must be empty of buildings. A separately mapped empty lot can qualify inside a larger residential district. Even then, the complete proxy must stay 120 m from surveyed buildings and clear of roads, existing features, tree sites and protected areas. The proxies have no wall colliders. A build that emits proxies sets `estimatedScenery`. The verified release has zero proxy buildings.
-
-The [separate infill audit](cuttack-infill-audit.json) checked 136 optional footprints on three empty lots in the 13 December extract. The closest was 129.396 m from a mapped building. The audit also compared the footprints with 140 private, restricted or nonmotor ways outside the driving graph. No footprint overlapped any of those buffers. This result applies to this snapshot only. Recheck the omitted ways when importing new data.
-
-## Historical fixture checks
-
-```sh
-python -m unittest discover -s tests -p test_tiles.py -v
-node --import tsx --test tests/circuit-chunks.test.ts tests/barabati.test.ts tests/physics-fixture.test.ts
-```
-
-| Checked region | Tiles | GLBs | GLBs on disk |
-| --- | ---: | ---: | ---: |
-| Synthetic course | 16 | 48 | 1.76 MB |
-| Barabati road preview | 42 | 126 | 12.12 MB |
-| Cuttack historical road preview | 682 | 2,046 | 129.87 MB |
-
-The historical preview takes 152.43 MB including the graph and manifest. The tile count includes terrain-only areas where the archive has no roads. GPU memory, loading latency and frame pacing depend on the browser and device.
+The normal pipeline uses Node 24 and Meshopt compression. For a new snapshot, rerun the source inventory, decoded geometry checks and worker replays. Uncompressed development tiles, the synthetic fixture, the historical road-only preview and the [optional infill experiment](cuttack-infill-audit.json) are separate from the verified geography.

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import * as T from 'three';
+import { toPhysical } from '../render/to-physical';
+import type { WheelPoses } from './drive-protocol';
 
 const skid = new T.Color(0x090b0c);
 
@@ -7,19 +9,20 @@ const skid = new T.Color(0x090b0c);
 // tyre shadows stay under their actual axle centres even on the Low preset.
 function tyreShadow(axles: T.Vector4) {
   const shadow = new T.Mesh(new T.PlaneGeometry(3.4, 5.8), new T.ShaderMaterial({
-    uniforms: { axles: { value: axles }, shade: { value: skid } },
+    uniforms: { axles: { value: axles }, shade: { value: skid }, road: { value: new T.Vector3() } },
     transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3,
     vertexShader: `varying vec2 p;
+      uniform vec3 road;
       void main(){
         p = position.xy;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, dot(road, vec3(p, 1.)), 1.);
       }`,
     fragmentShader: `varying vec2 p;
       uniform vec4 axles;
       uniform vec3 shade;
       void main(){
         vec2 q = abs(p);
-        float halfTrack = p.y < 0. ? axles.y : axles.x;
+        float halfTrack = p.y < 0. ? axles.x : axles.y;
         vec2 tyre = (q - vec2(halfTrack, axles.z)) / vec2(axles.w, 0.54);
         float footprint = exp(-2.2 * dot(tyre, tyre));
         vec2 halo = q / vec2(halfTrack + .67, 2.73);
@@ -64,18 +67,26 @@ function haloes(positions: number[], color: number, diameter: number) {
 export function finishCar(model: T.Group, id: 'liana' | 'lc-gt3') {
   const gt = id === 'lc-gt3';
   const fronts = new Set<T.MeshStandardMaterial>(), rears = new Set<T.MeshStandardMaterial>();
+  const physical = new Map<T.Material, T.MeshPhysicalMaterial>();
+  function upgrade(mat: T.Material) {
+    if (!(mat instanceof T.MeshStandardMaterial) || mat instanceof T.MeshPhysicalMaterial ||
+        (mat.name !== 'Window_Glass' && mat.name !== 'Carpaint')) return mat;
+    if (!physical.has(mat)) physical.set(mat, toPhysical(mat));
+    return physical.get(mat)!;
+  }
   const front = model.getObjectByName('WHEEL_RF')!.position;
   const rear = model.getObjectByName('WHEEL_RR')!.position;
   const axles = new T.Vector4(Math.abs(front.x), Math.abs(rear.x), Math.abs(front.z), gt ? 0.34 : 0.26);
   model.traverse((part) => {
     if (!(part instanceof T.Mesh)) return;
+    part.material = Array.isArray(part.material) ? part.material.map(upgrade) : upgrade(part.material);
     for (const mat of [part.material].flat()) {
       if (!(mat instanceof T.MeshStandardMaterial)) continue;
       if (mat.name === 'Carpaint' && mat instanceof T.MeshPhysicalMaterial) {
-        mat.clearcoat = gt ? 0.47 : 0.36;
-        mat.clearcoatRoughness = 0.19;
+        mat.clearcoat = gt ? 0.67 : 0.58;
+        mat.clearcoatRoughness = 0.14;
         mat.metalness = gt ? 0.26 : 0.21;
-        mat.roughness = 0.32;
+        mat.roughness = 0.29;
         // The underside of each arch receives little skylight. Apply a
         // soft ambient occlusion falloff in the baked body coordinate frame.
         const p = part.geometry.getAttribute('position');
@@ -91,10 +102,24 @@ export function finishCar(model: T.Group, id: 'liana' | 'lc-gt3') {
         mat.vertexColors = true;
         mat.needsUpdate = true;
       }
-      if (mat.name === 'Window_Glass') {
-        mat.roughness = 0.12;
-        mat.envMapIntensity = 0.78;
+      if (mat.name === 'Window_Glass' && mat instanceof T.MeshPhysicalMaterial) {
+        // Preserve the glTF tint and opacity. A dielectric Fresnel lobe
+        // reflects the sky at grazing angles without a transmission pass.
+        mat.metalness = 0;
+        mat.ior = 1.49;
+        mat.roughness = 0.075;
+        mat.envMapIntensity = 1.1;
+        mat.depthWrite = !mat.transparent;
       }
+      if (mat.name === 'Brake_Disc') {
+        mat.metalness = .86;
+        mat.roughness = .34;
+      }
+      if (mat.name === 'Rim_Alloy') {
+        mat.metalness = .76;
+        mat.roughness = .24;
+      }
+      if (mat.name === 'Headlight' || mat.name === 'Taillight') part.layers.enable(13);
       if (mat.name === 'Headlight') fronts.add(mat);
       if (mat.name === 'Taillight') rears.add(mat);
     }
@@ -104,24 +129,63 @@ export function finishCar(model: T.Group, id: 'liana' | 'lc-gt3') {
   nightRig.visible = false;
   const tail: number[] = [];
   const tint: number[] = [];
+  const beams: T.SpotLight[] = [];
   const beamY = gt ? 0.49 : 0.69;
+  const offset = gt ? 0.62 : 0.52;
   for (const side of [-1, 1]) {
-    const x = side * (gt ? 0.62 : 0.52);
+    const x = side * offset;
     const beam = new T.SpotLight(0xe4f0ff, 430, 43, 0.37, 0.75, 1.58);
     beam.position.set(x, beamY, gt ? 2.23 : 2.16);
     beam.target.position.set(x * 2, -0.25, 19);
     nightRig.add(beam, beam.target);
+    beams.push(beam);
     tint.push(...beam.position.toArray());
     tail.push(side * (gt ? 0.56 : 0.47), gt ? 0.604 : 0.745, gt ? -2.121 : -2.271);
   }
   nightRig.add(haloes(tail, 0xff2414, 218), haloes(tint, 0xe4f0ff, 340));
-  model.add(tyreShadow(axles), nightRig);
+  const shadow = tyreShadow(axles);
+  const road = shadow.material.uniforms.road.value as T.Vector3;
+  // Match the central GT lens and the two silver inserts in the road car's
+  // lamp clusters. No extra light source or draw calls in forward gear.
+  const reverse = new T.Group();
+  reverse.name = 'Reverse lamps';
+  const lens = new T.PlaneGeometry(gt ? .122 : .105, gt ? .027 : .047);
+  const white = new T.MeshBasicMaterial({ color: 0xe8f6ff, toneMapped: false });
+  for (const x of gt ? [0] : [-.591, .591]) {
+    const lamp = new T.Mesh(lens, white);
+    lamp.rotation.y = Math.PI;
+    lamp.position.set(x, gt ? .587 : .699, gt ? -2.098 : -2.246);
+    lamp.layers.enable(13);
+    reverse.add(lamp);
+  }
+  reverse.visible = false;
+  model.add(shadow, nightRig, reverse);
+  let braking = false;
   return {
     get headlights() { return nightRig.visible && fronts.size > 0; },
-    update(night: boolean, brake: number) {
+    get brakeLights() { return braking && rears.size > 0; },
+    update(night: boolean, brake: number, reduced = false, backing = false, wheels?: WheelPoses) {
+      reverse.visible = backing;
+      if (wheels) {
+        // Fit a local road plane to four tyre heights. The shadow plane's
+        // second axis points towards the rear after its -90° X rotation.
+        const rf = wheels[0][2], lf = wheels[1][2], rr = wheels[2][2], lr = wheels[3][2];
+        road.set(((lf - rf) / axles.x + (lr - rr) / axles.y) / 4,
+          (rr + lr - rf - lf) / (4 * axles.z), (rf + lf + rr + lr) / 4);
+      } else road.set(0, 0, 0);
       nightRig.visible = night;
+      if (night) {
+        // One wider beam on mobile. Keep both lenses illuminated.
+        beams[1].visible = !reduced;
+        beams[0].position.x = reduced ? 0 : -offset;
+        beams[0].target.position.x = 2 * beams[0].position.x;
+        beams[0].angle = reduced ? .43 : .37;
+        beams[0].intensity = reduced ? 680 : 430;
+      }
+      braking = brake > .04;
       for (const light of fronts) light.emissiveIntensity = night ? 5 : 0.18;
-      for (const light of rears) light.emissiveIntensity = brake > 0.04 ? 4.4 : night ? 1.85 : 0.18;
+      const intensity = braking ? 6 + 2 * Math.min(1, brake) : night ? 1.85 : .18;
+      for (const light of rears) light.emissiveIntensity = intensity;
     },
   };
 }
@@ -150,6 +214,7 @@ function lampCentres(mesh: T.Mesh) {
     centres.push(a.x, a.y - 0.04, a.z);
   }
   const glow = haloes(centres, 0xffbe6f, 1160);
+  glow.geometry.computeBoundingSphere();
   mesh.add(glow);
   return glow;
 }
@@ -159,6 +224,8 @@ export class StreetLighting {
   private readonly glow = new WeakMap<T.Mesh, T.Points>();
   private readonly light = [new T.PointLight(0xffc589, 0, 25), new T.PointLight(0xffc589, 0, 25)];
   private readonly p = new T.Vector3();
+  private readonly bounds = new T.Sphere();
+  private active = false;
 
   constructor(scene: T.Scene) {
     for (const bulb of this.light) {
@@ -167,11 +234,12 @@ export class StreetLighting {
     }
   }
 
-  update(night: boolean, props: Map<T.Object3D, number>, car: T.Vector3) {
+  update(night: boolean, props: Map<T.Object3D, number>, car: T.Vector3, pools = true) {
     let first = 625, second = 625;
     const [a, b] = this.light;
-    if (!night && !a.visible) return;
-    a.visible = b.visible = night;
+    if (!night && !this.active) return;
+    this.active = night;
+    a.visible = b.visible = night && pools;
     for (const mesh of props.keys()) {
       if (!(mesh instanceof T.Mesh) || !/^Prop_\d_Light/.test(mesh.name)) continue;
       let sprites = this.glow.get(mesh);
@@ -185,7 +253,10 @@ export class StreetLighting {
         this.glow.set(mesh, sprites);
       }
       sprites.visible = true;
+      if (!pools) continue;
       mesh.updateWorldMatrix(true, false);
+      this.bounds.copy(sprites.geometry.boundingSphere!).applyMatrix4(mesh.matrixWorld);
+      if (this.bounds.distanceToPoint(car) > 25) continue;
       const attr = sprites.geometry.getAttribute('position');
       for (let i = 0; i < attr.count; i++) {
         this.p.fromBufferAttribute(attr, i).applyMatrix4(mesh.matrixWorld);

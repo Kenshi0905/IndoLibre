@@ -1,7 +1,6 @@
 """Street surfaces, bank orientation and per-building geometry in exported tiles."""
 import math
-from pathlib import Path
-import shutil
+from scripts.site.node_deps import has_package
 import unittest
 
 from scripts.world.build_city_tiles import (Batch, WALL, add_scenery, cross,
@@ -51,6 +50,21 @@ class StreetTests(unittest.TestCase):
         self.assertNotIn("Centre_Line", render(roads([((0,0),(20,0),dict(attrs,oneway="yes"))])))
         off = render(roads([((0,0),(20,0),dict(attrs,lane_markings="no"))]))
         self.assertFalse(set(off).intersection(("Centre_Line","Edge_Stripe","Lane_Dashes")))
+
+    def test_centre_markings_and_approaches(self):
+        for kind in ("residential", "living_street", "service"):
+            tags = {"highway":kind}
+            self.assertNotIn("Lane_Dashes",render(roads([((0,0),(24,0),tags)])))
+            tags["lane_markings"] = "yes"
+            self.assertIn("Lane_Dashes",render(roads([((0,0),(24,0),tags)])))
+        c = roads([((0,0),(24,0),{})])
+        c.segments[0].signals = [0,1]
+        bars = render(c)["Zebra_Crossing"][0]
+        self.assertTrue(all(z>0 if x<12 else z<0 for x,_,z in bars))
+        c.segments[0].signals = []
+        c.segments[0].crossings = [(0,{"crossing":"marked"})]
+        for name in ("Lane_Dashes","Edge_Stripe"):
+            self.assertGreater(min(x for x,_,_ in render(c)[name][0]),1.9)
 
     def test_sidewalk_tag_and_bridge_clearance(self):
         line = ((0,0),(25,0))
@@ -133,7 +147,7 @@ class StreetTests(unittest.TestCase):
                                  for n in range(0,len(indices),3))
                 self.assertAlmostEqual(total,100,places=3)
 
-    @unittest.skipUnless(shutil.which("node") and Path("node_modules/three").is_dir(), "Install Three")
+    @unittest.skipUnless(has_package("three"), "Install Three")
     def test_named_courtyard_never_fills_or_loses_inner_walls(self):
         f = dict(building("gabled"),name="Stadium",
                  holes=[[(497,0,12),(503,0,12),(503,0,18),(497,0,18)]])

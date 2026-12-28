@@ -38,10 +38,13 @@ const staticFiles = walk(join(outDir, "_next", "static"))
 const pages = PAGES.filter((p) => existsSync(join(outDir, p)));
 const noise = join(outDir, 'sky', 'blue-noise-128.bin');
 if (existsSync(noise)) staticFiles.push(noise);
+const surfaces = join(outDir, 'surface', 'cuttack');
+if (existsSync(surfaces)) staticFiles.push(...walk(surfaces).filter(f => f.endsWith('.webp')).sort());
 
 const hash = createHash("sha256");
 for (const f of staticFiles) hash.update(`${toUrl(f)}\n`);
 for (const p of pages) hash.update(readFileSync(join(outDir, p)));
+for (const f of staticFiles) if (f === noise || toUrl(f).startsWith('/surface/')) hash.update(readFileSync(f));
 
 const files = [...pages.map(pageUrl), ...staticFiles.map(toUrl)];
 const bytes = pages.reduce((n, p) => n + statSync(join(outDir, p)).size, 0) + staticFiles.reduce((n, f) => n + statSync(f).size, 0);

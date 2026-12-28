@@ -28,10 +28,13 @@ if (!worlds.length || !tracks.length) throw Error('Build the fixture first.');
 for (const w of worlds) tree('/world/' + w.id);
 for (const t of tracks) tree('/tracks/' + t.id);
 for (const id of ['liana', 'lc-gt3']) tree('/cars/' + id);
+tree('/surface/cuttack');
+put('/sky/blue-noise-128.bin', get('/sky/blue-noise-128.bin'));
 put('/tracks/index.json', JSON.stringify(tracks));
 put('/world/index.json', JSON.stringify(worlds));
 put('/source.zip', get('/source.zip'));
 assets['@worker'] = get('/_next/static/drive.js').toString('base64');
+assets['@tiles'] = get('/_next/static/tile-worker.js').toString('base64');
 const css = get('/_next/static/sim.css').toString();
 const js = get('/_next/static/sim.js')
   .toString()

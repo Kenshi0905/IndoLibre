@@ -23,5 +23,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
-  "exclude": ["node_modules", "out", "docs-site", "launcher/dist", "apple/build"]
+  "exclude": ["node_modules", "out", "IndoLibre-Assets", "docs-site", "launcher/dist", "apple/build"]
 }

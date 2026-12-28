@@ -11,12 +11,12 @@ import re
 
 if __package__:
     from .fetch_dem import Elevation
-    from .fetch_osm_cuttack import ARCHIVE, ARCHIVE_DIGEST, GREEN, PARCELS, elements, _point_of_interest, _reserved
+    from .fetch_osm_cuttack import ARCHIVE, ARCHIVE_DIGEST, GREEN, PARCELS, elements, _point_of_interest, _reserved, _road_node
     from .landmarks import landmark_starts
     from .projection import BOUNDS, ORIGIN, project, unproject
 else:
     from fetch_dem import Elevation
-    from fetch_osm_cuttack import ARCHIVE, ARCHIVE_DIGEST, GREEN, PARCELS, elements, _point_of_interest, _reserved
+    from fetch_osm_cuttack import ARCHIVE, ARCHIVE_DIGEST, GREEN, PARCELS, elements, _point_of_interest, _reserved, _road_node
     from landmarks import landmark_starts
     from projection import BOUNDS, ORIGIN, project, unproject
 
@@ -116,6 +116,10 @@ def road_tags(tags):
         extra["sidewalk"] = "both" if sidewalk == "yes" else sidewalk
     if "lit" in tags:
         extra["lit"] = tags["lit"]
+    if "ref" in tags:
+        extra["ref"] = tags["ref"]
+    if "bridge:name" in tags:
+        extra["bridgeName"] = tags["bridge:name"]
     return dict(name=tags.get("name:en") or tags.get("name") or tags.get("ref", ""), highway=road,
                 width=round(width, 2), lanes=lanes or max(1, round(width / 3.25)),
                 oneway=direction in {"yes", "true", "1", "-1", "reverse"},
@@ -162,6 +166,42 @@ def _clip_area(points, bounds):
                 polygon.append(cur)
             prev = cur
     return polygon
+
+
+def _clipped_lines(points, bounds, ident, position):
+    """Keep disjoint pieces separate when a linear feature exits the region."""
+    row = []
+    for a, b in zip(points, points[1:]):
+        clipped = _clip_segment(a, b, bounds, ident)
+        if not clipped:
+            continue
+        p, q = map(position, clipped)
+        if p == q:
+            continue
+        if row and p != row[-1]:
+            yield row
+            row = []
+        if not row:
+            row.append(p)
+        row.append(q)
+    if row:
+        yield row
+
+
+def _non_drivable(ident, tags, path, bounds, position):
+    """Retain access restrictions and renderable linework outside the driving graph."""
+    kind = tags["highway"]
+    default = {"footway": 1.8, "path": 1.8, "cycleway": 2, "pedestrian": 3, "busway": 3.5}
+    typical = ROAD_WIDTH.get(kind.removesuffix("_link"), default.get(kind, 3.5))
+    if kind.endswith("_link"):
+        typical = 4
+    width = _number(tags.get("width"), typical)
+    bridge = tags.get("bridge", "no") not in {"no", "0", "false"}
+    layer = int(_number(tags.get("layer"), int(bridge)))
+    for piece, row in enumerate(_clipped_lines(path, bounds, ident, position)):
+        yield dict(id=f"{ident}:{piece}", way=ident, tags=tags, points=row,
+                   width=round(width if .2 <= width <= 60 else typical, 2),
+                   bridge=bridge, layer=layer)
 
 
 def _fits_edge_tiles(points, bounds):
@@ -260,7 +300,8 @@ def scenery(ident, tags, points, bounds, position):
     elif tags.get("man_made") == "embankment":
         kind, height = "embankment", _number(tags.get("height"), 2)
     elif (tags.get("natural") == "water" or tags.get("landuse") in {"reservoir", "basin"}
-          or tags.get("waterway") in {"riverbank", "canal", "river"}):
+          or tags.get("leisure") == "swimming_pool"
+          or tags.get("waterway") in {"riverbank", "canal", "river", "stream", "ditch", "drain", "tidal_channel"}):
         kind = "water"
     elif green:
         kind = "park"
@@ -278,23 +319,9 @@ def scenery(ident, tags, points, bounds, position):
     elif kind == "tree_row":
         # Keep row spacing continuous through bends. Never connect two pieces
         # if the source polyline leaves and re-enters the map.
-        row, piece = [], 0
-        for a, b in zip(points, points[1:]):
-            clipped = _clip_segment(a, b, bounds, ident)
-            if not clipped:
-                continue
-            p, q = map(position, clipped)
-            if p == q:
-                continue
-            if row and p != row[-1]:
-                yield dict(**common, id=f"{ident}:{piece}", points=row)
-                row, piece = [], piece + 1
-            if not row:
-                row.append(p)
-            row.append(q)
-        if row:
+        for piece, row in enumerate(_clipped_lines(points, bounds, ident, position)):
             yield dict(**common, id=f"{ident}:{piece}", points=row)
-    elif kind == "embankment" or (kind == "water" and tags.get("waterway") in ("river", "canal")
+    elif kind == "embankment" or (kind == "water" and tags.get("waterway") in ("river", "canal", "stream", "ditch", "drain", "tidal_channel")
                                   and points[0][1:] != points[-1][1:]):
         for index, (a, b) in enumerate(zip(points, points[1:])):
             clipped = _clip_segment(a, b, bounds, ident)
@@ -307,7 +334,7 @@ def scenery(ident, tags, points, bounds, position):
                 length = math.hypot(dx, dz)
                 if length < 0.01:
                     continue
-                half = max(1, min(200, _number(tags.get("width"), 12))) / 2
+                half = max(1, min(200, _number(tags.get("width"), {"drain": 1.5, "ditch": 1, "stream": 3}.get(tags["waterway"], 12)))) / 2
                 sx, sz = -dz * half / length, dx * half / length
                 strip = [[round(x + s * sx, 3), y, round(z + s * sz, 3)]
                          for (x, y, z), s in [(p, 1), (q, 1), (q, -1), (p, -1)]]
@@ -342,7 +369,8 @@ def _grade_envelope(heights, links, grade):
         y, key = heapq.heappop(heap)
         if y > out[key]:
             continue
-        for other, distance in links[key]:
+        # A sub-centimetre clip can leave a surveyed endpoint with no edge.
+        for other, distance in links.get(key, ()):
             value = y + grade * distance
             if value < out[other]:
                 out[other] = value
@@ -428,6 +456,171 @@ def smooth_roads(nodes, edges):
         node["y"] = round(-deck[key], 3)
 
 
+def _road_crossings(nodes, edges):
+    """Find projected centreline intersections across disconnected OSM levels."""
+    def cells(edge):
+        a, b = nodes[edge["a"]], nodes[edge["b"]]
+        x0, x1 = sorted((math.floor(a["x"]/32), math.floor(b["x"]/32)))
+        z0, z1 = sorted((math.floor(a["z"]/32), math.floor(b["z"]/32)))
+        for x in range(x0, x1+1):
+            for z in range(z0, z1+1):
+                yield x, z
+
+    levels = [max(1, e.get("layer", 1)) if e.get("bridge") else e.get("layer", 0) for e in edges]
+    if not levels or min(levels) == max(levels):
+        return
+    index = defaultdict(list)
+    for i, edge in enumerate(edges):
+        for cell in cells(edge):
+            index[cell].append(i)
+    # A short connector within a mouth may split an OSM approach just
+    # before the bridge begins. Treat its intersecting ribbons as one
+    # junction only when connected in topology AND inside both half-widths.
+    mouths = defaultdict(set)
+    for e in edges:
+        u, v = nodes[e["a"]], nodes[e["b"]]
+        if math.hypot(u["x"]-v["x"], u["z"]-v["z"]) < min(2., e.get("width",0)/2):
+            mouths[e["a"]].add(e["b"])
+            mouths[e["b"]].add(e["a"])
+    lowest = min(levels)
+    for i, high in enumerate(edges):
+        if levels[i] == lowest:
+            continue
+        a, b = nodes[high["a"]], nodes[high["b"]]
+        dx, dz = b["x"]-a["x"], b["z"]-a["z"]
+        for j in sorted({j for cell in cells(high) for j in index[cell] if levels[i] > levels[j]}):
+            low = edges[j]
+            if high["a"] in (low["a"],low["b"]) or high["b"] in (low["a"],low["b"]):
+                continue  # A shared OSM node is an approach or a junction.
+            c, d = nodes[low["a"]], nodes[low["b"]]
+            ux, uz = d["x"]-c["x"], d["z"]-c["z"]
+            det = dx*uz-dz*ux
+            if abs(det) < 1e-9:
+                continue
+            x, z = c["x"]-a["x"], c["z"]-a["z"]
+            t, v = (x*uz-z*ux)/det, (x*dz-z*dx)/det
+            if 0 <= t <= 1 and 0 <= v <= 1:
+                near_join = any(
+                    other in mouths[key] and fraction * math.hypot(dx,dz) < high.get("width",0)/2
+                    and left * math.hypot(ux,uz) < low.get("width",0)/2
+                    for key,fraction in ((high["a"],t),(high["b"],1-t))
+                    for other,left in ((low["a"],v),(low["b"],1-v)))
+                if not near_join:
+                    yield high, low, t, v
+
+
+def _separate_decks(graph, links, heights, clearance=5.5):
+    """Keep upper roads above underpasses after DEM smoothing and pad levelling.
+
+    Only lift an approach where necessary. An ordinary edge can drop at most
+    6% over its *unpadded* length. A crossing instead imposes a lower bound
+    from each end of the lower segment to both ends of the upper segment.
+    This also covers pads within the segment and stacked overpasses.
+    """
+    crossings = list(_road_crossings(graph["nodes"], graph["edges"]))
+    if not crossings:
+        return heights
+    result = heights.copy()
+    def minimum(values):
+        def height(edge, t):
+            return (1-t)*values[edge["a"]] + t*values[edge["b"]]
+        return round(min(height(high,t)-height(low,v) for high,low,t,v in crossings), 5)
+
+    def enforce():
+        for _ in range(len(crossings)+1):
+            queue = []
+            for high, low, _, _ in crossings:
+                y = max(result[low["a"]],result[low["b"]]) + clearance
+                for key in (high["a"],high["b"]):
+                    if y > result[key] + 1e-8:
+                        result[key] = y
+                        heapq.heappush(queue,(-y,key))
+            if not queue:
+                return
+            while queue:
+                neg, key = heapq.heappop(queue)
+                if -neg < result[key]:
+                    continue
+                for other, distance in links[key]:
+                    floor = -neg - .060*distance
+                    if floor > result[other] + 1e-8:
+                        result[other] = floor
+                        heapq.heappush(queue,(-floor,other))
+        raise ValueError("OSM decks cannot maintain clearance within the 6% grade limit")
+
+    enforce()
+    # Soften the shoulders of each newly raised profile. Do not slope the
+    # junction pads. Recheck all levels after smoothing an intermediate deck.
+    changed = [k for k in result if result[k] > heights[k] and len(links[k]) == 2]
+    for _ in range(4):
+        updates = {}
+        for k in changed:
+            (a, da), (b, db) = links[k]
+            if min(da, db) > 0:
+                line = (result[a]*db + result[b]*da) / (da+db)
+                updates[k] = max(heights[k], .55*result[k] + .45*line)
+        result.update(updates)
+    enforce()
+    if minimum(result) < clearance:
+        raise ValueError("Overpass elevation constraints were not satisfied")
+    graph["deckAudit"] = dict(crossings=len(crossings), modelClearanceM=clearance,
+                              minimumBeforeM=minimum(heights), minimumAfterM=minimum(result),
+                              adjustedNodes=sum(result[k] > heights[k] + .00001 for k in heights))
+    return result
+
+
+def _transition_lengths(links, pads, ramp=24.):
+    """Integrate an allowed slope that rises linearly from each level junction.
+
+    A 6% grade right up to a pad creates a sudden crest. Use the shortest
+    unpadded path to any junction as distance along the vertical transition.
+    Only the height constraint changes. The original XZ road lengths stay put.
+    """
+    distance = {k: 0. if k in pads else ramp for k in links}
+    queue = [(0., k) for k in pads]
+    heapq.heapify(queue)
+    while queue:
+        d, k = heapq.heappop(queue)
+        if d > distance[k]:
+            continue
+        for other, length in links[k]:
+            if d + length < distance[other]:
+                distance[other] = d + length
+                heapq.heappush(queue, (d + length, other))
+
+    def loss(start, length):
+        # Integral of max(0, 1 - (start + x)/ramp) along one side.
+        n = min(ramp - start, length)
+        return n * (ramp - start - n/2) / ramp
+
+    def equivalent(a, b, length):
+        if not length or min(distance[a], distance[b]) >= ramp:
+            return length
+        # Approaches from opposite junctions meet where both distances agree.
+        left = min(length, max(0., (distance[b] + length - distance[a])/2))
+        return max(0., length - loss(distance[a], left) - loss(distance[b], length-left))
+
+    return {k: [(b, equivalent(k,b,d)) for b,d in adjacent] for k,adjacent in links.items()}
+
+
+def _relax_profile(heights, links):
+    """Diffuse residual slope breaks on uneven samples while retaining the grade envelope."""
+    for _ in range(4):
+        updated = heights.copy()
+        for k, neighbours in links.items():
+            if len(neighbours) != 2:
+                continue
+            (a, da), (b, db) = neighbours
+            if min(da, db) <= 0:
+                continue
+            linear = (heights[a]*db + heights[b]*da) / (da+db)
+            updated[k] = .50*heights[k] + .50*linear
+        heights = updated
+    floor = _grade_envelope(heights, links, .060)
+    ceiling = _grade_envelope({k: -v for k,v in heights.items()}, links, .060)
+    return {k:(floor[k]-ceiling[k])/2 for k in heights}
+
+
 def level_junctions(graph):
     """Keep overlapping intersection strips coplanar, including the shoulders.
 
@@ -449,8 +642,6 @@ def level_junctions(graph):
             half[key] = max(half[key], e["width"]/2 + 1.6)
     # Include the collider shoulder plus clearance for oblique approaches.
     pads = {k: r*1.5 for k, r in half.items() if len(links[k]) >= 3}
-    if not pads:
-        return
     queue = [(-r, k) for k, r in pads.items()]
     heapq.heapify(queue)
     while queue:
@@ -471,11 +662,16 @@ def level_junctions(graph):
             free = 0
         effective[a].append((b, free))
         effective[b].append((a, free))
+    transition = _transition_lengths(effective, pads)
     target = {k: n["y"] for k, n in nodes.items()}
-    floor = _grade_envelope(target, effective, .060)
-    ceiling = _grade_envelope({k: -v for k,v in target.items()}, effective, .060)
+    floor = _grade_envelope(target, transition, .060)
+    ceiling = _grade_envelope({k: -v for k,v in target.items()}, transition, .060)
+    smoothed = _relax_profile({k:(floor[k]-ceiling[k])/2 for k in nodes}, transition)
+    # Some short ramps cannot reach 5.5 m separation under a further slope
+    # reduction. For deck enforcement retain the full 6% unpadded allowance.
+    level = _separate_decks(graph, effective, smoothed)
     for k, n in nodes.items():
-        n["y"] = round((floor[k] - ceiling[k])/2, 5)
+        n["y"] = round(level[k], 5)
 
     split = []
     by_way = defaultdict(list)
@@ -498,7 +694,7 @@ def level_junctions(graph):
         path.append(b)
         for first, last in zip(path, path[1:]):
             split.append(e if len(path) == 2 else dict(e, a=first, b=last))
-            if e["way"] in launch_ways:
+            if e.get("way") in launch_ways:
                 by_way[e["way"]].append((nodes[first], nodes[last]))
     graph["edges"] = split
     # Preserve the selected routes (and genuine seam crossings). Refit only
@@ -515,7 +711,7 @@ def level_junctions(graph):
                 p["y"] = round(a["y"] * (1-t) + b["y"] * t, 5)
 
 
-def osm_counts(edges, features):
+def osm_counts(edges, features, nodes=None, non_drivable=(), parcels=(), reserved=()):
     groups = defaultdict(set)
     green = Counter()
     for f in features:
@@ -528,16 +724,35 @@ def osm_counts(edges, features):
         elif kind in ("tree", "tree_row"):
             groups[kind].add(ident.split(":")[0])
     woods = sum(green[key] for key in ("wood", "scrub", "forest", "orchard"))
-    return dict(roadWays=len({edge["way"].split(":")[0] for edge in edges}),
+    by_type = {edge["way"].split(":")[0]: edge["highway"] for edge in edges}
+    counts = dict(roadWays=len(by_type), roadWaysByType=dict(Counter(by_type.values())),
                 buildingWays=len(groups["way"]), buildingRelations=len(groups["relation"]),
                 buildingFootprints=len(groups["building"]), treeNodes=len(groups["tree"]),
                 treeRows=len(groups["tree_row"]), greenPolygons=green.total(),
                 parkPolygons=green.total()-woods, woodPolygons=woods, greenByType=dict(green))
+    if nodes is not None:
+        lengths = defaultdict(float)
+        for edge in edges:
+            a, b = nodes[edge["a"]], nodes[edge["b"]]
+            lengths[edge["highway"]] += math.hypot(a["x"]-b["x"], a["z"]-b["z"])
+        counts.update(roadKm=round(sum(lengths.values())/1000, 6),
+                      roadKmByType={k: round(v/1000, 6) for k, v in lengths.items()},
+                      bridgeWays=len({e["way"] for e in edges if e["bridge"]}),
+                      roundaboutWays=len({e["way"] for e in edges if e.get("junction") == "roundabout"}),
+                      crossingNodes=sum("crossingTags" in p for p in nodes.values()),
+                      trafficSignals=sum("trafficSignalTags" in p for p in nodes.values()),
+                      nonDrivableWays=len({p["way"] for p in non_drivable}),
+                      landuseByType=dict(Counter(f["tags"]["landuse"] for f in parcels)),
+                      sandPolygons=sum(f["tags"].get("natural") in {"sand", "beach"} for f in reserved),
+                      waterFeatures=sum(f["kind"] == "water" for f in features))
+    return counts
 
 
 def build_graph(raw, elevation, bounds):
     nodes, edges, features, pois = {}, [], [], []
-    parcels, reserved = [], []
+    parcels, reserved, barriers = [], [], []
+    access_lines, marked_nodes = [], {}
+    street_tags = {}
 
     def position(p):
         _, lat, lon = p
@@ -551,6 +766,17 @@ def build_graph(raw, elevation, bounds):
         return key
 
     for ident, tags, path in raw:
+        if tags.get("barrier", "no") != "no":
+            # Preserve the surveyed line, including breaks at the map edge.
+            # A bollard at a crossing can carry independent signal tags.
+            if len(path) == 1:
+                barriers.append(dict(kind="barrier", id=ident, tags=tags, points=[position(path[0])]))
+            else:
+                for i, row in enumerate(_clipped_lines(path, bounds, ident, position)):
+                    barriers.append(dict(kind="barrier", id=f"{ident}:{i}", tags=tags, points=row))
+        if len(path) == 1 and _road_node(tags):
+            marked_nodes[path[0][0]] = tags
+            continue
         for feature in scenery(ident, tags, path, bounds, position):
             dest = {"parcel": parcels, "exclusion": reserved}.get(feature["kind"], features)
             dest.append(feature)
@@ -558,10 +784,13 @@ def build_graph(raw, elevation, bounds):
             lat = (min(p[1] for p in path) + max(p[1] for p in path)) / 2
             lon = (min(p[2] for p in path) + max(p[2] for p in path)) / 2
             if bounds[0] <= lat <= bounds[2] and bounds[1] <= lon <= bounds[3]:
-                pois.append(dict(id=ident, name=tags.get("name:en") or tags["name"],
+                pois.append(dict(id=ident, name=tags.get("name:en") or tags.get("name", ""),
+                                 locationType="node" if len(path) == 1 else "boundsCenter",
                                  tags=tags, point=position((ident, lat, lon))))
         attrs = road_tags(tags)
         if not attrs:
+            if "highway" in tags and len(path) > 1:
+                access_lines.extend(_non_drivable(ident, tags, path, bounds, position))
             continue
         if _oneway(tags) in {"-1", "reverse"}:
             path = list(reversed(path))
@@ -577,6 +806,7 @@ def build_graph(raw, elevation, bounds):
             length = math.hypot(nodes[a]["x"] - nodes[b]["x"], nodes[a]["z"] - nodes[b]["z"])
             if length < 0.01:
                 continue
+            street_tags[ident] = tags
             count = math.ceil(length / 12)
             for i in range(1, count + 1):
                 dest = b if i == count else node((f"sample:{ref}:{i}",
@@ -587,6 +817,14 @@ def build_graph(raw, elevation, bounds):
 
     if not edges:
         raise ValueError("No drivable roads in this extract and region")
+    # Crossing and signal nodes can precede or follow their ways in JSON.
+    # Attach them by ID only. Nearby grade-separated nodes must stay separate.
+    for key, tags in marked_nodes.items():
+        if key in nodes:
+            if tags.get("highway") == "crossing" or "crossing" in tags:
+                nodes[key]["crossingTags"] = tags
+            if tags.get("highway") == "traffic_signals":
+                nodes[key]["trafficSignalTags"] = tags
     smooth_roads(nodes, edges)
     south, west, north, east = bounds
     corners = [project(lat, lon) for lat in (south, north) for lon in (west, east)]
@@ -599,7 +837,9 @@ def build_graph(raw, elevation, bounds):
 
     return {"schema": 1, "synthetic": False, "origin": ORIGIN, "bounds": bounds,
             "nodes": nodes, "edges": edges, "features": features, "pointsOfInterest": pois,
-            "urbanParcels": parcels, "exclusionZones": reserved, "osmCounts": osm_counts(edges, features),
+            "urbanParcels": parcels, "exclusionZones": reserved, "nonDrivableWays": access_lines,
+            "roadWayTags": street_tags, "barriers": barriers,
+            "osmCounts": osm_counts(edges, features, nodes, access_lines, parcels, reserved),
             "terrain": terrain_grid(rectangle, sample),
             "attribution": ("© OpenStreetMap contributors (ODbL 1.0) · Mapzen Terrain Tiles, "
                             "USGS SRTM and GMTED2010, NOAA ETOPO1"),
@@ -644,6 +884,8 @@ def compile_graph(osm_path, dem_path, bounds, expected_osm=None, expected_dem=No
     graph["landmarks"] = landmark_starts(graph)
     if dem_path:
         level_junctions(graph)
+        graph["osmCounts"] = osm_counts(graph["edges"], graph["features"], graph["nodes"],
+                                        graph["nonDrivableWays"], graph["urbanParcels"], graph["exclusionZones"])
     if graph["sha256"]["osm"] == ARCHIVE_DIGEST:
         graph["attribution"] += " · Roads from Almas0596/FLOOD-GIS"
         graph["sources"].append(ARCHIVE)
@@ -725,6 +967,8 @@ def main():
     parser.add_argument("--dem-sha256", help="Require the exact raw HGT digest")
     parser.add_argument("--out", type=Path, default=Path("public/world/cuttack/road_graph.json"))
     args = parser.parse_args()
+    if any(src and src.resolve() == args.out.resolve() for src in (args.osm, args.dem)):
+        parser.error("Choose a separate destination for the compiled graph")
     if args.fixture:
         if args.dem or args.flat_preview or args.osm_sha256 or args.dem_sha256:
             parser.error("The test fixture provides its own heights")
@@ -734,13 +978,8 @@ def main():
             parser.error("Provide --dem with --osm, or explicitly opt into --flat-preview for testing")
         graph = compile_graph(args.osm, args.dem, BOUNDS[args.region],
                               args.osm_sha256, args.dem_sha256)
-        if args.dem and args.region in ("cuttack", "barabati"):
-            if __package__:
-                from .cuttack_layers import attach
-            else:
-                from cuttack_layers import attach
-            attach(graph, args.region)
-        print(json.dumps({k: graph[k] for k in ("sha256", "demAudit", "landmarks", "osmCounts") if k in graph}))
+        print(json.dumps({k: graph[k] for k in ("sha256", "demAudit", "deckAudit", "landmarks", "osmCounts")
+                          if k in graph}))
     args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_text(json.dumps(graph, separators=(",", ":"), allow_nan=False), encoding="utf8")
     print(f"{args.out}: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, "

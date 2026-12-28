@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from scripts.world.audit_osm_coverage import audit
 from scripts.world.fetch_dem import Elevation, SIDE
 from scripts.world.fetch_osm_cuttack import Polygon, crop_pbf, fetch, fetch_archived_roads, query
 from scripts.world.landmarks import LANDMARKS, landmark_starts
@@ -133,7 +134,164 @@ class GeodataTests(unittest.TestCase):
         self.assertEqual(g["features"][0]["points"][0], rows[1]["points"][1])
         self.assertEqual(len(g["urbanParcels"]), 1)
         self.assertEqual(len(g["exclusionZones"]), 2)
-        self.assertEqual(osm_counts(g["edges"], g["features"]), g["osmCounts"])
+        self.assertEqual(osm_counts(g["edges"], g["features"], g["nodes"], g["nonDrivableWays"],
+                                   g["urbanParcels"], g["exclusionZones"]), g["osmCounts"])
+
+    def test_all_public_road_classes_restricted_paths_and_crossings(self):
+        bounds = (20.460, 85.880, 20.465, 85.886)
+        classes = ["residential", "service", "unclassified", "living_street", "track"]
+        for main in ["motorway", "trunk", "primary", "secondary", "tertiary"]:
+            classes.extend([main, main+"_link"])
+        items = []
+        for i, highway in enumerate(classes + ["residential", "footway"]):
+            tags = {"highway":highway}
+            if i == 3:
+                tags.update(junction="roundabout")
+            if i == len(classes):
+                tags.update(access="private")
+            items += [
+                dict(id=2*i+1,type="node",lat=20.461+i*.0001,lon=85.881),
+                dict(id=2*i+2,type="node",lat=20.461+i*.0001,lon=85.885),
+                dict(id=i+1,type="way",nodes=[2*i+1,2*i+2],tags=tags)]
+        items[0]["tags"] = {"highway":"crossing", "crossing":"zebra"}
+        items[1]["tags"] = {"highway":"traffic_signals"}
+        items.extend([
+            dict(type="way",id=100,nodes=[1,2,4,3,1],tags={"natural":"sand"}),
+            dict(type="way",id=101,nodes=[3,4,6,5,3],tags={"landuse":"industrial"}),
+            dict(type="way",id=102,nodes=[5,6,8,7,5],tags={"leisure":"swimming_pool"})])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "urban.json"
+            path.write_text(json.dumps(dict(elements=items)))
+            graph = compile_graph(path, None, bounds)
+        counts = graph["osmCounts"]
+        self.assertEqual(counts["roadWaysByType"], dict.fromkeys(classes, 1))
+        self.assertEqual(counts["roundaboutWays"], 1)
+        self.assertEqual(counts["nonDrivableWays"], 2)
+        self.assertEqual(counts["crossingNodes"], 1)
+        self.assertEqual(counts["trafficSignals"], 1)
+        self.assertEqual(counts["landuseByType"], {"industrial":1})
+        self.assertEqual(counts["waterFeatures"], 1)
+        self.assertEqual(counts["sandPolygons"], 1)
+        self.assertEqual(graph["nodes"]["1"]["crossingTags"]["crossing"], "zebra")
+        self.assertEqual(len(graph["roadWayTags"]), len(classes))
+        self.assertEqual({f["tags"]["highway"] for f in graph["nonDrivableWays"]},
+                         {"residential", "footway"})
+        self.assertAlmostEqual(counts["roadKm"], len(classes)*.41736, delta=.002)
+
+    def test_pbf_barriers_and_unlabelled_shops_survive_cropping(self):
+        try:
+            import osmium as osm
+        except ImportError:
+            self.skipTest("pyosmium required to read a PBF")
+        bounds = (20.460, 85.880, 20.465, 85.886)
+        for selector in ["nwr[barrier]", "nwr[shop]", "nwr[office]", "pharmacy"]:
+            self.assertIn(selector, query(bounds))
+        with tempfile.TemporaryDirectory() as tmp:
+            pbf = Path(tmp) / "barrier.osm.pbf"
+            with osm.SimpleWriter(pbf) as writer:
+                for i, (x, y, tags) in enumerate([
+                    (1, 1, {"barrier":"bollard", "highway":"crossing"}),
+                    (4, 1, {}), (2, 2, {"shop":"books"}), (3, 2, {"office":"government"}),
+                    (1, 3, {"amenity":"pharmacy"}), (7, 3, {}), (7, 4, {}), (1, 4, {})], 1):
+                    writer.add_node(osm.osm.mutable.Node(id=i, location=(85.880+x/1000,20.460+y/1000),tags=tags))
+                writer.add_way(osm.osm.mutable.Way(id=1, nodes=[1,2], tags={"highway":"service"}))
+                writer.add_way(osm.osm.mutable.Way(id=2, nodes=[5,6,7,8], tags={"barrier":"wall"}))
+            g = compile_graph(pbf, None, bounds)
+        self.assertEqual([r["id"] for r in g["barriers"]], ["n1","2:0","2:1"])
+        self.assertEqual([len(r["points"]) for r in g["barriers"]], [1,2,2])
+        self.assertEqual(g["nodes"]["1"]["crossingTags"]["barrier"], "bollard")
+        self.assertEqual([p["id"] for p in g["pointsOfInterest"]], ["n3","n4","n5"])
+        self.assertTrue(all(not p["name"] and p["locationType"]=="node" for p in g["pointsOfInterest"]))
+
+    def test_pbf_inventory_and_enclosing_ring_without_local_vertices(self):
+        try:
+            import osmium as osm
+        except ImportError:
+            self.skipTest("pyosmium optional extra required for PBF round-trip")
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = Path(tmp)/"large.osm.pbf", Path(tmp)/"local.osm.json"
+            with osm.SimpleWriter(source) as writer:
+                for i, point in enumerate([(85.870,20.450),(85.890,20.450),(85.890,20.480),
+                                           (85.870,20.480),(85.881,20.462),(85.884,20.462)],1):
+                    writer.add_node(osm.osm.mutable.Node(id=i,location=point,
+                                    tags={"highway":"crossing"} if i == 5 else {}))
+                for i, ring in enumerate([[1,2],[2,3],[3,4],[4,1]],1):
+                    writer.add_way(osm.osm.mutable.Way(id=i,nodes=ring))
+                writer.add_way(osm.osm.mutable.Way(id=5,nodes=[5,6],tags={"highway":"service"}))
+                writer.add_relation(osm.osm.mutable.Relation(id=6,
+                    tags={"type":"multipolygon","landuse":"residential"},
+                    members=[("w", i, "outer") for i in [4,1,2,3]]))
+            bounds = (20.460,85.880,20.465,85.886)
+            with patch("builtins.print"):
+                crop_pbf(source, output, bounds)
+            graph = compile_graph(output,None,bounds)
+            self.assertEqual(graph["urbanParcels"][0]["id"], "r6-0")
+            self.assertEqual(graph["osmCounts"]["crossingNodes"], 1)
+            items = json.loads(output.read_bytes())
+            self.assertEqual(items["source"]["inventory"]["counts"],
+                             {"node":1,"way":1,"relation":1})
+            items["elements"].pop()
+            output.write_text(json.dumps(items))
+            with self.assertRaisesRegex(ValueError, "inventory mismatch"):
+                compile_graph(output,None,bounds)
+
+    def test_independent_pbf_audit_detects_lost_road_segments_and_features(self):
+        try:
+            import osmium as osm
+            import shapely
+        except ImportError:
+            self.skipTest("PBF and buildings extras required")
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = Path(tmp)/"test.osm.pbf", Path(tmp)/"local.osm.json"
+            with osm.SimpleWriter(source) as writer:
+                for i, point in enumerate([(85.881,20.461),(85.882,20.461),(85.882,20.462),
+                                           (85.881,20.462),(85.879,20.463),(85.887,20.463)], 1):
+                    writer.add_node(osm.osm.mutable.Node(id=i, location=point,
+                                    tags={"natural":"tree"} if i == 2 else {}))
+                writer.add_way(osm.osm.mutable.Way(id=1, nodes=[1,2,3,4,1]))
+                writer.add_way(osm.osm.mutable.Way(id=2, nodes=[5,6], tags={"highway":"residential"}))
+                writer.add_way(osm.osm.mutable.Way(id=3, nodes=[4,3], tags={"highway":"footway"}))
+                writer.add_relation(osm.osm.mutable.Relation(id=4,
+                    tags={"type":"multipolygon","building":"school"}, members=[("w",1,"outer")]))
+            bounds = (20.460,85.880,20.465,85.886)
+            with patch("builtins.print"):
+                crop_pbf(source, output, bounds)
+            graph = compile_graph(output, None, bounds)
+            report = audit(source, graph)
+            self.assertEqual(report["problems"], {})
+            self.assertEqual(report["buildingRelations"], 1)
+            self.assertEqual(report["treeNodes"], 1)
+            self.assertEqual(report["highwayWays"], 2)
+            graph["edges"].pop()
+            graph["features"].clear()
+            graph["nonDrivableWays"].clear()
+            lost = audit(source, graph)["problems"]
+            self.assertEqual(lost["highwayLengthMismatch"], ["2"])
+            self.assertEqual(lost["missingHighways"], ["3"])
+            self.assertEqual(lost["missing_tree"], ["n2"])
+            self.assertEqual(lost["missing_building"], ["r4"])
+
+    def test_partial_geometry_never_replaces_an_existing_crop(self):
+        bounds = (20.460,85.880,20.465,85.886)
+        road = dict(type="way",id=1,tags={"highway":"residential"},nodes=[1,2],
+                    geometry=[dict(lat=20.461,lon=85.881),dict(lat=20.464,lon=85.884)])
+        cases = [
+            (dict(road),"Duplicate OSM"),
+            (dict(road,id=2,geometry=[road["geometry"][0],None]),"Incomplete OSM way"),
+            (dict(type="relation",id=2,tags={"type":"multipolygon","building":"yes"},
+                  members=[dict(type="way",ref=3,role="outer")]),"Missing way geometry"),
+            (dict(type="relation",id=2,tags={"type":"multipolygon","building":"yes"},
+                  members=[dict(type="way",ref=3,role="outer",geometry=road["geometry"])]),
+             "Unclosed multipolygon")]
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.world.fetch_osm_cuttack.urlopen") as remote:
+            path = Path(tmp)/"snap.json"
+            path.write_bytes(b"known-good")
+            for item,error in cases:
+                remote.return_value.__enter__.return_value.read.return_value = json.dumps(
+                    dict(elements=[road,item])).encode()
+                with self.assertRaisesRegex(ValueError,error):
+                    fetch(path,bounds)
+                self.assertEqual(path.read_bytes(),b"known-good")
 
     def test_pbf_crop_versioned_roads_and_complete_relation(self):
         try:
@@ -249,7 +407,7 @@ class GeodataTests(unittest.TestCase):
         grid = Elevation.from_bytes(raw)
         digest = hashlib.sha256(raw).hexdigest()
         report = grid.audit(BOUNDS["cuttack"], digest)
-        self.assertEqual(report["checkedNeighborhoods"], 343*523)
+        self.assertEqual(report["checkedNeighborhoods"], 613*703)
         self.assertEqual(report["emptyNeighborhoods"], 0)
         self.assertEqual(report["sha256"], digest)
         with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
@@ -355,6 +513,24 @@ class GeodataTests(unittest.TestCase):
         self.assertLess(max(heights[17:34]) - min(heights[17:34]), .1)
         self.assertLess(max(abs(b-a) for a, b in zip(slopes, slopes[1:])), .03)
 
+    def test_grade_separated_decks_above_a_high_underpass(self):
+        # The DEM may record the deck surface as the underlying street.
+        # Raising one segment by a fixed offset before grade smoothing can
+        # then leave well under a metre of actual clearance at the crossing.
+        nodes = {i: dict(x=i*10.-155, z=0., y=1.) for i in range(32)}
+        edges = [dict(a=i, b=i+1, width=7, way="1", layer=1, bridge=True)
+                 for i in range(31)]
+        nodes[32], nodes[33] = dict(x=0., z=-5., y=1.), dict(x=0., z=5., y=.8)
+        edges.append(dict(a=32, b=33, width=6, way="2", layer=0, bridge=False))
+        graph = dict(nodes=nodes, edges=edges)
+        level_junctions(graph)
+        self.assertEqual(graph["deckAudit"]["crossings"], 1)
+        self.assertAlmostEqual(graph["deckAudit"]["minimumBeforeM"], .1)
+        self.assertGreaterEqual(graph["deckAudit"]["minimumAfterM"], 5.5)
+        self.assertEqual([nodes[i]["y"] for i in (0, 31, 32, 33)], [1., 1., 1., .8])
+        self.assertGreaterEqual(min(nodes[i]["y"] for i in (15, 16)), 6.5)
+        self.assertTrue(all(abs(nodes[i+1]["y"] - nodes[i]["y"]) <= .60001 for i in range(31)))
+
     def test_shared_junction_pad_eliminates_side_street_step(self):
         points = [(0, 0, 0), (10, -.3, 0), (-10, 0, 0), (0, .04, 2),
                   (0, .3, 10), (6, .2, 2)]
@@ -374,6 +550,32 @@ class GeodataTests(unittest.TestCase):
             self.assertLessEqual(abs(a["y"]-b["y"]), .06*length + .00001)
             if edge["a"] in (0, 3) or edge["b"] in (0, 3):
                 self.assertEqual(a["y"], b["y"])
+
+    def test_vertical_transition_before_level_pad(self):
+        # A 6% crest ending at a flat junction used to unload the GT3 wheels.
+        graph = dict(nodes={str(i): dict(x=i*10., y=i*.6, z=0.) for i in range(-5,6)},
+                     edges=[dict(a=str(i),b=str(i+1),way="1",width=5.5) for i in range(-5,5)])
+        graph["nodes"]["side"] = dict(x=0., y=0., z=10.)
+        graph["edges"].append(dict(a="0", b="side", way="2", width=5.5))
+        level_junctions(graph)
+        approaches = []
+        for edge in graph["edges"]:
+            a, b = (graph["nodes"][edge[key]] for key in ("a","b"))
+            grade = abs(a["y"]-b["y"])/math.hypot(a["x"]-b["x"], a["z"]-b["z"])
+            self.assertLessEqual(grade, .06001)
+            if "0" in (edge["a"],edge["b"]):
+                self.assertEqual(grade, 0)
+            elif any(edge[k].startswith("pad:") for k in ("a","b")):
+                approaches.append(grade)
+        self.assertEqual(len(approaches), 2)
+        self.assertLess(max(approaches), .005)
+
+    def test_isolated_endpoint_of_a_clipped_short_segment_keeps_its_height(self):
+        graph = dict(nodes={"a":dict(x=0., y=0., z=0.), "b":dict(x=10., y=.1, z=0.),
+                            "edge":dict(x=10.001, y=.123, z=0.)},
+                     edges=[dict(a="a", b="b", way="1", width=5.5)])
+        level_junctions(graph)
+        self.assertEqual(graph["nodes"]["edge"]["y"], .123)
 
     def test_launches_require_connected_pavement_and_no_obstacles(self):
         _, lat, lon = LANDMARKS["badambadi"]

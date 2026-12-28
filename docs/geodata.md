@@ -1,24 +1,96 @@
 # From map data to the regional graph
 
-Run these commands at the repository root with Python 3.14 managed by uv. The JSON and elevation paths also run with stock Python 3.11 or newer. Keep downloaded inputs in `data/`. Use separate output directories for different regions or fixtures.
+## Phase 3 additions on 28 December 2026
 
-## Cuttack
+The [expanded city](cuttack-phase3.md) retains the Phase 2 inputs below. The additional Google Open Buildings and ESA WorldCover crops in `scripts/world/*.layers.json.gz` come from the December 18 integration. The loader checks the crop digest, bounds, origin, local OSM digest and elevation grid before performing a fresh spatial join. The final counts are in `data/cuttack.tiles.json` and `data/barabati.tiles.json`.
+
+Reproduce the overhead line crop from the same dated local PBF with `python -B scripts/world/crop_power.py --pbf ../data/eastern-zone-261213.osm.pbf --out qa/power-recreated.json` in a prepared SSD build with a qa directory. Its SHA-256 is `30082dbe6ae0c10e1e1550fbae692c4164766481b9bdaa1fd942c833264f82e5`. The short distribution lines come from the street generator. Only the long spans use this extract.
+
+## Cuttack release inputs
+
+Run `npm run phase2:ssd` at the repository root to work under `INDOLIBRE_ASSETS_DIR`. Paths in the audit below are relative to its `build` directory. The installed Eastern Zone PBF covers the full 20.420-20.515° N, 85.800-85.945° E box. Pass `--pbf PATH` to select a different snapshot. The release path uses Pyosmium, requires an inventoried crop and rejects partial source responses. It reads the original PBF a second time with a separate GEOS-based intersection check. Overpass is available for exploration. The historical FLOOD-GIS export is excluded from the release path.
+
+### 15 December 2026 source audit
+
+| File | SHA-256 |
+| --- | --- |
+| `data/eastern-zone-261213.osm.pbf` | `a44d8e757222ceffa4304604604974118ac200e03efa010204bd0eb525aaabef` |
+| `data/N20E085.hgt` | `17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59` |
+| `data/cuttack.osm.json` | `ae69bbe83402cb093fd47133687f80590bee2b2f93979924c86b02c5aa69f02e` |
+| `data/barabati.osm.json` | `bb04a21f43656f851ed661b329d5444e199ba233f1d06380403b748e6cb28ca3` |
+| `cuttack.base.json` before external buildings, in the build directory | `e2e1f91064230e525357bc3507291782db37c908d8da0af02235c682c2859e08` |
+| Microsoft `dataset-links.csv` | `b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612` |
+| Microsoft `India-123311030.csv.gz` | `15ce8543a906bd7d12a32e3f16b49e0293f2631449359c61818ecb5be72dec68` |
+| `data/cuttack.buildings.geojsonl` | `0e70e796c9cf42f0fdc0fb242e03a74bc01e223350e2916c3c0d562f718d574a` |
+| `public/world/barabati_real/road_graph.json` | `eab49bde2f3ca87868ca37889e0f29b68701601faa1404a967d90428a7a66889` |
+| `public/world/cuttack/road_graph.json` | `dcfd3fab065873297dfc4a68113f27246bdf21c56d226431121ae4e8792fd19d` |
+
+The independent source audit accounted for all 4,377 intersecting highway ways. The 4,237 drivable ways span 920.827297 km, including 3,220 residential ways, 158 service ways and 73 living streets. There are 113 bridge ways and eight roundabouts. The other 140 ways have access restrictions or a non-driving classification. The largest per-way length discrepancy was 9.4 mm. The PBF contains 1,080 building ways, four building relations, 253 water features, 56 green areas and zero individually tagged tree nodes or rows. Trees generated inside mapped polygons are modeled vegetation. The raw source cannot establish every physical street, roof or tree.
+
+The earlier crop omitted barriers and most businesses. The updated crop contains 371 tagged nodes, 5,676 ways and 19 relations. It provides 360 points of interest, up from 183, and 66 barrier records including 63 gates. Only directly mapped point locations contribute a storefront location. Polygon bounding-box centers carry a separate label. The graph also preserves 12 urban parcels and 63 exclusion zones.
+
+The 3,601 × 3,601 DEM passed all 179,389 interpolation neighborhoods with no void pixels in their support. The compiler samples the DEM with cubic B-splines and reserves level areas where roads meet. Abrupt transitions between a flat junction and a 6% grade caused wheel unloading. The compiler now ramps the allowed grade over 24 m of connected road and smooths the remaining grade changes in four passes. Short bridge approaches retain the full 6% allowance when needed to meet deck clearance. In the city graph the number of edges touching a split junction pad with a grade above 2% fell from 10,310 to 28.
+
+The minimum modeled clearance across 57 crossings rose from 0.933 m before deck correction to 5.5 m after adjusting 393 nodes. The graph has 100,238 nodes and 102,288 edges. These deck elevations and the smoothing between sampled heights are engineering estimates.
+
+Four 21-second stress runs replayed the same 45 Hz control samples against both graphs, verified by their input hashes in `stress-before.json` and `stress-after.json`. At 500 Hz the Buxi Bazaar approach previously lost wheel contact for 9 ticks in the Liana and 200 in the GT3. The CDA approach lost 104 and 468 ticks, respectively. All four revised runs recorded zero lost-contact ticks and stayed on the road for all 10,500 ticks per run.
+
+### Supplementary buildings
+
+The [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints) catalogue dated 12 November 2026 lists one intersecting tile, India quadkey `123311030`. The importer checked all 166,864 records in the 13,103,896-byte gzip stream and kept 47,270 candidates in the city box. The crop and its metadata are bound by SHA-256. The outlines are image-derived estimates licensed under [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt). Microsoft supplied no heights or confidence scores for this crop, so all 43,202 retained Microsoft outlines use type-based heights.
+
+| City merge step | Footprints |
+| --- | ---: |
+| Microsoft candidates | 47,270 |
+| Removed for OSM overlap | 429 |
+| Removed for water overlap | 71 |
+| Removed for road overlap or splitting | 3,568 |
+| Retained Microsoft outlines, including 5,186 trimmed at road edges | 43,202 |
+| Retained OSM footprints | 1,084 |
+| **Distinct city footprints** | **44,286** |
+
+The cache in `data/buildings/2026-11-12/` holds the original catalogue and compressed tile. The first command below reconstructs the crop from those files. Omit `--offline` to allow downloads on a fresh checkout.
 
 ```sh
-uv run --python 3.14 scripts/world/fetch_osm_cuttack.py
-uv run --python 3.14 scripts/world/fetch_dem.py
-uv run --python 3.14 scripts/world/road_graph.py --osm data/cuttack.osm.json --dem data/N20E085.hgt --out public/world/cuttack/road_graph.json
+python scripts/world/fetch_buildings.py --offline --out data/phase2/cuttack.buildings.geojsonl
+npm run phase2 -- --buildings data/phase2/cuttack.buildings.geojsonl --local-files
 ```
 
-The first command posts a bounded query to [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL) for roads, buildings, parks, water, embankments and trees. It rejects a service timeout even if the server returns partial JSON with an HTTP 200 status. Use `--endpoint` for another Overpass instance. Use `--date 2026-01-01T00:00:00Z` for a historical snapshot on an instance supporting history. Save the source files for reproducible builds. The graph records their SHA-256 digests. The DEM fetcher accepts a previous uncompressed digest via `--sha256`.
+Alternatively pass `--buildings PATH --provider microsoft` for a local tile. For Overture use `--provider overture`, a local GeoJSON, GeoJSONL or GeoParquet file, and `--snapshot DATE`. Include each applicable `--license SPDX-ID` if the records omit licensing information. Install PyArrow for GeoParquet. Source input digests, contributors, licenses, and crop digests travel with the graph.
 
-For a local Odisha extract, skip the Overpass download. [Pyosmium](https://docs.osmcode.org/pyosmium/latest/reference/File-Processing/) constructs area rings and resolves node references before clipping. A state-sized PBF needs enough memory for a node cache. A pre-cropped extract with complete ways and multipolygons is faster.
+The merger repairs polygons, clips to the study area and gives OSM precedence at 30% intersection over union or 60% containment of the smaller outline. It rejects predictions if road clipping splits a footprint or removes more than 25% of its area. See `buildingMerge.stats` for each region. The independent city gate counted 920.827297 km of roads in 469 half-kilometre cells and 44,286 unique buildings in 432 cells. Both exceed the required minima of 500 km and 40,000 buildings. Barabati is a subset with 195 OSM and 7,884 Microsoft buildings. These counts measure the selected sources and cannot guarantee that every physical structure is mapped.
 
-```sh
-uv run --python 3.14 --with osmium scripts/world/road_graph.py --osm data/odisha.osm.pbf --dem data/N20E085.hgt --out public/world/cuttack/road_graph.json
+The overlap test compares the two source outlines before trimming road edges. Four retained Microsoft outlines in tile `123311030` have a post-trim overlap of 30.01–32.55% IoU with OSM (record numbers 2305, 110650, 114163 and 146779). In the original PBF, OSM ways `576147241` and `576147326` overlap by about 62% IoU. One is a named two-story school administration building and the other has three recorded levels without a name. Both source outlines remain. A footprint count measures distinct geometries and cannot establish the exact number of physical structures.
+
+### Coverage by tile
+
+Run the following in the build tree containing the compiled Cuttack region. The report checks the graph hash, source digests, release gates and each GLB header. It reconciles actual near-detail vegetation instances with the manifest and identifies where the merger rejected 4,068 candidates across 295 tiles.
+
+```powershell
+python scripts/world/tile_coverage.py public/world/cuttack --out "$env:INDOLIBRE_ASSETS_DIR\qa"
 ```
 
-The regional origin is fixed at latitude 20.4625°, longitude 85.8830°, altitude 36 m. Cuttack spans 20.420–20.515° N and 85.800–85.945° E. To compile the southern extent independently, add `--region bhubaneswar` to both the OSM fetch and the graph build, use `--osm data/bhubaneswar.osm.json` and point `--out` at `public/world/bhubaneswar/road_graph.json`. Both use the same N20E085 elevation tile and WGS84 tangent plane. Clip points have local identifiers. Joining the two routing graphs in a future release will require merging common boundary points on the same OSM way.
+`coverage.json` records road length split exactly at each 500 m boundary, non-drivable length, unique building counts by provider, points of interest, rejection reasons, vegetation, triangle counts and GLB sizes. `coverage.svg` shows north-up maps of four measurements. Road occupancy in the original gate uses segment midpoints. The atlas splits length for better spatial resolution. Buildings are counted once by the mean of their exterior vertices. A rejected candidate belongs to the cell containing its footprint centroid. A blank cell means only that the selected data contains no such record.
+
+### Optional Overture snapshot
+
+The 15 December build uses OSM, Microsoft and the Mapzen grid. This host could not resolve the Overture STAC, S3, Azure or PyPI hostnames. The following path was exercised with local fixtures and a simulated download interruption. A live six-layer release remains unverified.
+
+Use the [official CLI](https://github.com/OvertureMaps/overturemaps-py/blob/main/docs/cli.md) via `uvx` or an installed `overturemaps` command. The local compiler needs the project's `pbf`, `buildings` and `parquet` extras. From a shell with the asset and temporary directories set, run the following commands. Replace `RELEASE` with the version printed by the first command.
+
+```powershell
+python scripts/world/overture.py fetch
+npm run phase2:ssd -- --overture-dir "$env:INDOLIBRE_ASSETS_DIR\data\overture\RELEASE" --local-files
+```
+
+The downloader requests only the Cuttack bounding box. It checks the release before and after each new layer, records row counts and SHA-256 digests and resumes verified files. `--format geojson` is available for installations without PyArrow. The six-layer inventory must be complete for both regions. The compiler uses these sources as follows.
+
+* Buildings replace the external Microsoft crop for that run. OSM remains the preferred source for overlaps. Specific class, subtype, roof form, height and floor count pass through when available. Fully underground structures are excluded from above-ground geometry.
+* Transportation segments join to public OSM ways by explicit source ID. Unmatched IDs remain in `unmatchedOvertureRoads` for review. They cannot add drivable length without verified access and connections.
+* Water, land use and land cover fill mapped polygon gaps in that order after clipping and repair. The inventory tracks OSM and Overture green and water counts separately. Only known surface classes are rendered. A barren area does not imply river sand.
+* Places from selected CDLA or CC0 providers contribute category and location information. The importer excludes unrecognized providers and Foursquare records. The graph records source names, counts, licensing links and the inventory hash.
+
+Review [Overture's attribution and source notices](https://docs.overturemaps.org/attribution/) for the selected snapshot before distribution. Land-cover data includes ESA WorldCover and modified Copernicus Sentinel data. Keep the ODbL, CC BY, CDLA and CC0 notices applicable to each layer.
 
 ## Verified inputs for 14 December 2026
 
@@ -31,24 +103,7 @@ The city uses the [Geofabrik Eastern Zone extract](https://download.geofabrik.de
 | `eastern-zone-261213.osm.pbf` | 248,196,791 | `a44d8e757222ceffa4304604604974118ac200e03efa010204bd0eb525aaabef` |
 | `cuttack.osm.json` | 2,982,168 | `1a5b93d0c68a994f64a307b097a266ef384a91ebad9f16021d52e9e4d7887d9b` |
 
-The build host had CPython 3.11.9 and Pyosmium 4.4.0. Direct shell downloads and uv were unavailable. The source files were transferred through the browser. The importer cropped the regional PBF locally. The project archive includes the two bounded JSON extracts and HGT file. Reproduction from those files starts at the DEM verification step. For a new download or a new crop, use the following commands first.
-
-```sh
-python scripts/world/fetch_dem.py
-python scripts/world/fetch_osm_cuttack.py --region barabati --pbf data/eastern-zone-261213.osm.pbf --source-url https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf
-python scripts/world/fetch_osm_cuttack.py --region cuttack --pbf data/eastern-zone-261213.osm.pbf --source-url https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf
-```
-
-```sh
-python scripts/world/fetch_dem.py --verify --region cuttack
-python scripts/world/fetch_dem.py --verify --region barabati
-python scripts/world/road_graph.py --osm data/barabati.osm.json --dem data/N20E085.hgt --region barabati --out public/world/barabati_real/road_graph.json
-python scripts/world/build_city_tiles.py --graph public/world/barabati_real/road_graph.json --out public/world/barabati_real
-node scripts/world/audit_tiles.mjs public/world/barabati_real --real --json data/barabati.tiles.json
-python scripts/world/road_graph.py --osm data/cuttack.osm.json --dem data/N20E085.hgt --region cuttack --out public/world/cuttack/road_graph.json
-python scripts/world/build_city_tiles.py --graph public/world/cuttack/road_graph.json --out public/world/cuttack
-node scripts/world/audit_tiles.mjs public/world/cuttack --real --json data/cuttack.tiles.json
-```
+This table describes the previous release. Its JSON crops predate inventory checks. Use the current importer above for a new build and keep the historical inputs separate.
 
 | Region | DEM neighbourhoods | Empty | Void support pixels | Raw support range | Graph nodes | Directed edges | Buildings | Water | Parks and leisure |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -124,31 +179,3 @@ Long road segments receive samples every 12 m or less. Grade envelopes smooth hi
 ## Distribution
 
 Display [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) alongside the map and retain the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) notice and applicable database obligations for derived map data. Keep geodata licensing separate from the application's source license. Credit Mapzen Terrain Tiles, USGS for SRTM and GMTED2010, and NOAA for ETOPO1. Review the [full terrain source credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) for the selected region before redistributing a world build.
-
-## Satellite layers
-
-The current source build adds two layers to the original 13 December OSM snapshot. These are observations and estimates, without municipal certification. The original ZIP and its screenshots describe the earlier OSM-only build.
-
-| Region | OSM outlines | Added detections | Total |
-| --- | ---: | ---: | ---: |
-| Cuttack | 1,084 | 23,094 | 24,178 |
-| Barabati | 195 | 2,190 | 2,385 |
-
-Barabati overlaps the city. Do not sum the rows. The compiler keeps the original road network, mapped heights, levels, roof tags and terrain. The tile audit checks wall perimeters, roof areas and peaks against the graph and verifies wall collisions. These checks establish agreement with the inputs, not accuracy on the ground.
-
-[Google Research Open Buildings v3](https://sites.research.google/gr/open-buildings/) supplies machine-detected polygons from tile 3a19 under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The importer retains complete valid outlines of at least 20 m² and confidence 0.82, projects coordinates into the game frame and excludes overlaps with buffered roads, mapped polygons and higher-priority detections. The confidence threshold is a selection rule, not a measured accuracy rate. Roof outlines may merge adjacent properties or miss buildings. Heights for these detections use one, two or three 3.2 m storeys, with area thresholds of 55 and 180 m². The graph labels them with `heightSource=areaEstimate`. Windows, doors, shutters, balconies and colours are visual approximations.
-
-Ground colours and water screening are adapted from [Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021). The importer rejects detections centred on permanent water, wetland or mangrove pixels. The terrain samples classes on a 20 m lattice and interpolates colours between vertices. Seasonal riverbanks and later construction may differ. This layer changes neither driving grip nor river collision geometry.
-
-### Reproduction
-
-The CLI automatically attaches the compressed layers in `scripts/world` only for matching region bounds and OSM and DEM digests. Restore the pinned inputs with `python scripts/site/unpack_release.py --map-inputs` before the road graph commands above. This leaves any existing inputs intact. Each manifest records original satellite hashes under `satellite` and a digest of the packaged layer under `sha256.satellite`.
-
-To regenerate a layer, install Shapely 2 and Rasterio 1.4 or newer. Download the [footprints](https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/3a19_buildings.csv.gz) and [land cover](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif) into data/. Use the original graphs from the extracted release or a new unaugmented snapshot. Run from the project root.
-
-```sh
-python scripts/world/cuttack_layers.py IndoLibre-Cuttack/dist/world/cuttack/road_graph.json data/3a19_buildings.csv.gz data/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif cuttack
-python scripts/world/cuttack_layers.py IndoLibre-Cuttack/dist/world/barabati_real/road_graph.json data/3a19_buildings.csv.gz data/ESA_WorldCover_10m_2021_v200_N18E084_Map.tif barabati
-```
-
-Rebuild the graphs, tiles and circuits after changing the layers.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { InstancedMesh, Matrix4, Scene } from "three";
+import { Color, InstancedMesh, Matrix4, Scene } from "three";
 import { createTraffic } from "../src/lib/world/traffic";
 import { createGoogleBackdrop, type BackdropOptions } from "../src/lib/world/google-3d-tiles";
 
@@ -73,4 +73,54 @@ test("synthetic and disabled backdrops return before loading any external render
   const fixture = { enabled: true, synthetic: true } as BackdropOptions;
   assert.equal(await createGoogleBackdrop(disabled), null);
   assert.equal(await createGoogleBackdrop(fixture), null);
+});
+
+test("procedural traffic shares three draws with independent paint, grounded wheels and an open auto", () => {
+  const {scene, traffic, sample} = ready(false);
+  sample();
+  assert.equal(scene.children.length,3);
+  const paints = new Set<number>();
+  for (const mesh of scene.children as InstancedMesh[]) {
+    const auto = mesh.name === 'Traffic_Auto';
+    const {position,paintMask} = mesh.geometry.attributes;
+    assert.equal(position.count,paintMask.count);
+    assert.ok(position.count/3 < 1300);
+    const contacts = new Set<string>();
+    for (let i=0;i<position.count;i++) {
+      if (position.getY(i)<.001)
+        contacts.add([Math.round(position.getX(i)),Math.sign(position.getZ(i))].join(','));
+    }
+    assert.equal(contacts.size,auto ? 3 : 4);
+    assert.equal(contacts.has('0,-1'),auto);
+    for (let i=0;i<mesh.count;i++) {
+      const paint = new Color();
+      mesh.getColorAt(i,paint);
+      paints.add(paint.getHex());
+    }
+  }
+  assert.ok(paints.size>2);
+  traffic.dispose();
+});
+
+test("cars keep a following gap across short edges and changes of traffic cell", () => {
+  const nodes: Record<string, typeof zero> = {}, edges = [];
+  for (let i=0;i<351;i++) {
+    nodes[i] = {x:i*5-800,y:1,z:0};
+    if (i) edges.push({a:String(i-1),b:String(i),width:5.5,oneway:true});
+  }
+  const scene = new Scene(), traffic = createTraffic(scene,{nodes,edges});
+  const matrix = new Matrix4();
+  for (let tick=0;tick<360;tick++) {
+    traffic.update(tick*100,{x:tick,y:1,z:0},zero,1);
+    const positions = [];
+    for (const mesh of scene.children as InstancedMesh[]) for (let i=0;i<mesh.count;i++) {
+      mesh.getMatrixAt(i,matrix);
+      assert.equal(matrix.elements[14],0);
+      positions.push(matrix.elements[12]);
+    }
+    positions.sort((a,b)=>a-b);
+    assert.ok(positions.length>=10);
+    for (let i=1;i<positions.length;i++) assert.ok(positions[i]-positions[i-1] >= 5.39);
+  }
+  traffic.dispose();
 });

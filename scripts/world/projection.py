@@ -4,7 +4,7 @@ from math import atan2, cos, degrees, hypot, radians, sin, sqrt
 
 ORIGIN = {"lat": 20.4625, "lon": 85.883, "alt": 36.0}
 # south, west, north, east (Overpass order)
-BOUNDS = {"cuttack": (20.420, 85.800, 20.515, 85.945),
+BOUNDS = {"cuttack": (20.350, 85.760, 20.520, 85.955),
           "barabati": (20.465, 85.854, 20.487, 85.882),
           "bhubaneswar": (20.230, 85.750, 20.420, 85.920)}
 A = 6378137.0

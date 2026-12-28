@@ -63,8 +63,7 @@ def main():
         if args.source_url:
             flags.extend(['--source-url', args.source_url])
         # Each stage includes a strict decoded geometry audit and real-world worker tests.
-        for name in ['barabati', 'city']:
-            run(name, py, 'scripts/site/assets.py', name, *flags)
+        run('both-regions', py, 'scripts/site/assets.py', 'city', *flags)
     for region, name in [('barabati', 'barabati_real'), ('cuttack', 'cuttack')]:
         if args.verify_only:
             run(region + '-audit', 'node', 'scripts/world/audit_tiles.mjs', 'public/world/' + name,
@@ -73,7 +72,10 @@ def main():
                 run('barabati-worker', *node, '--test', 'tests/cuttack-real.test.ts',
                     env={'INDOLIBRE_WORLD_TEST': name})
         report = json.loads(Path(f'data/{region}.tiles.json').read_bytes())
-        for source, path in [('dem', 'N20E085.hgt'), ('osm', region + '.osm.json')]:
+        inputs = [('dem', 'N20E085.hgt'), ('osm', region + '.osm.json')]
+        if 'buildings' in report['sources']:
+            inputs.append(('buildings','cuttack.buildings.geojsonl'))
+        for source, path in inputs:
             file = Path('data') / path
             if hashlib.sha256(file.read_bytes()).hexdigest() != report['sources'][source]:
                 raise SystemExit(f'{file} differs from the source used to generate {region}')

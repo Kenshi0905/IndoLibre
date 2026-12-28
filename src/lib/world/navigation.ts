@@ -68,6 +68,10 @@ export class NavigatorMap {
     }
     return id;
   }
+  clearTarget() {
+    this.route = [];
+    this.dest = undefined;
+  }
   /** A* on directed edges. Min-heap permits stale records, skipped when popped. */
   setTarget(px: number, py: number, pose: Point) {
     const { nodes, edges } = this.graph;
@@ -120,8 +124,7 @@ export class NavigatorMap {
         queue[i] = [f, next];
       }
     }
-    this.route = [];
-    this.dest = undefined;
+    this.clearTarget();
     if (!done.has(target)) return false;
     for (let id: string | undefined = target; id; id = prev.get(id)) this.route.push(nodes[id]);
     this.dest = nodes[target];

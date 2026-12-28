@@ -22,6 +22,12 @@ export function releaseAssets(directory) {
   if (real) {
     worlds = worlds.filter(w => ['cuttack', 'barabati_real'].includes(w.id));
     const city = json('world/cuttack/world_manifest.json');
+    if (!city.buildingMerge && process.env.INDOLIBRE_VISUAL_PREVIEW !== '1')
+      throw Error('Missing external buildings. Run npm run phase2 before releasing Cuttack.');
+    if (city.buildingMerge && (!city.coverage?.passed || !(city.coverage.roadKm >= 500) ||
+        !(city.coverage.buildings >= 40000) || city.coverage.buildings !== city.buildingMerge.mergedFootprints ||
+        !city.sha256.buildings || city.buildingMerge.sha256 !== city.sha256.buildings))
+      throw Error('Insufficient Cuttack road or footprint coverage');
     if (worlds.some(w => w.synthetic || w.estimated)) throw Error('Unverified region in real build');
     tracks = tracks.filter(t => ['cuttack_city', 'barabati_gp'].includes(t.id));
     if (new Set(tracks.map(t => t.id)).size !== 2) throw Error('Compile both real circuits first');
@@ -32,7 +38,7 @@ export function releaseAssets(directory) {
       const laps = json('tracks/' + t.id + '/rivals.json');
       if (m.id !== t.id || m.synthetic !== false || m.indoLibre?.draft !== false ||
           g?.estimatedScenery !== false || g.estimatedElevation !== false || g.estimatedNodeIds !== false ||
-          !['osm','dem'].every(k => g.sha256[k] === city.sha256[k]) ||
+          !['osm','dem','buildings','satellite','power'].every(k => g.sha256[k] === city.sha256[k]) ||
           laps.trackSha256 !== sha256('public/' + file) || !(laps.road?.lapMs > 0 && laps.gt3?.lapMs > 0))
         throw Error('Missing or stale surveyed circuit or opponents: ' + t.id);
     }
@@ -64,12 +70,17 @@ export function releaseAssets(directory) {
     }
     writeFileSync(join(dest, 'index.json'), JSON.stringify(entries, null, 2) + '\n');
   }
-  for (const name of ['cars', 'sw.js', 'source.zip', 'sky/blue-noise-128.bin']) {
+  for (const name of ['cars', 'sw.js', 'source.zip', 'sky/blue-noise-128.bin', 'surface/cuttack']) {
     cpSync(join('public', name), join(out, name), { recursive: true });
   }
   if (real) {
+    if (worlds.some(w => w.buildingProvider === 'microsoft' ||
+          json('world/' + w.id + '/world_manifest.json').buildingMerge?.license.includes('CDLA-Permissive-2.0')))
+      cpSync('docs/CDLA-Permissive-2.0.txt', join(out, 'world/CDLA-Permissive-2.0.txt'));
     const notice = [
       'IndoLibre Cuttack map data', '',
+      ...(!worlds.find(w => w.id === 'cuttack')?.buildingProvider ?
+        ['Diagnostic preview using earlier OSM-only tiles. Incomplete footprint coverage.', ''] : []),
       '© OpenStreetMap contributors. OpenStreetMap data and the derived regional road and feature',
       'databases are available under the Open Database License 1.0.',
       'https://www.openstreetmap.org/copyright',
@@ -80,15 +91,22 @@ export function releaseAssets(directory) {
       ...worlds.flatMap(({ id }) => {
         const m = json('world/' + id + '/world_manifest.json');
         return [id + '/road_graph.json', 'OSM snapshot ' + m.osmSource.timestamp,
-          ...(m.satellite ? [
-            'Additional footprints from Google Open Buildings v3 (ODbL 1.0), filtered and projected.',
-            'https://sites.research.google/gr/open-buildings/',
-            'Ground colour and water screening adapted from Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200.',
-            '© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021).',
-            'https://doi.org/10.5281/zenodo.7254221 · https://creativecommons.org/licenses/by/4.0/',
-            'Satellite layer SHA-256 ' + m.sha256.satellite,
-          ] : []),
-          'Graph SHA-256 ' + m.roadGraphSha256, 'OSM SHA-256 ' + m.sha256.osm, 'DEM SHA-256 ' + m.sha256.dem, ''];
+          'Graph SHA-256 ' + m.roadGraphSha256, 'OSM SHA-256 ' + m.sha256.osm, 'DEM SHA-256 ' + m.sha256.dem,
+          ...(m.buildingMerge ? [
+            m.buildingMerge.source + ' ' + m.buildingMerge.snapshot, m.buildingMerge.url,
+            m.buildingMerge.license + ' ' + m.buildingMerge.licenseUrl,
+            ...(m.buildingMerge.licenses ?? []).map(l => l.license + ' ' + l.url),
+            ...(m.buildingMerge.contributors ?? []).map(c => 'Source dataset ' + c),
+            ...(m.buildingMerge.satellite ? [
+              m.buildingMerge.satellite.credit, m.buildingMerge.satellite.url,
+              m.buildingMerge.satellite.licenseUrl, m.buildingMerge.satellite.coverUrl,
+              m.buildingMerge.satellite.coverLicenseUrl, 'Regional layer SHA-256 ' + m.sha256.satellite,
+              'Land cover resampled to 20 m. Tree locations, storefront geometry and utility spurs are illustrative. Mapped signs use OpenStreetMap names or categories. Additional procedural signs use invented names.',
+            ] : []),
+            'Footprint crop SHA-256 ' + m.sha256.buildings,
+            'Imagery-derived footprints were clipped, repaired and deduplicated against OSM.',
+            ...(m.buildingMerge.license.includes('CDLA-Permissive-2.0') ? ['See CDLA-Permissive-2.0.txt'] : []),
+          ] : []), ''];
       }),
       'Elevation from Mapzen Terrain Tiles (Skadi). SRTM and GMTED2010 data courtesy of USGS.',
       'ETOPO1 by NOAA. https://github.com/tilezen/joerd/blob/master/docs/attribution.md',

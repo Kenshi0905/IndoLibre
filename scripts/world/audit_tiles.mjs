@@ -23,14 +23,46 @@ const graph = JSON.parse(source),
 const size = 500,
   ext = 'EXT_meshopt_compression';
 const kinds = ['lod0', 'lod1', 'collider'];
+const detailed = !!m.inventoryCounts;
+const layers = detailed ? [...kinds, 'lod2'] : kinds;
+const observed = {roads:new Set(), water:new Set(), green:new Set(), pois:new Set()};
+const poiSource = new Map((graph.mappedPois??[]).map(a=>[a.id,a]));
+let metadataBytes=0, ranges=null;
 const tileName = (x, z) => 'tile_' + x + '_' + z;
 const tiles = Object.entries(m.tiles).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 const budgets = { lod0: 2 << 20, lod1: 256 << 10, collider: 1 << 20 };
+if (detailed) budgets.lod2=256<<10;
 assert.ok(tiles.length && m.version === 1 && m.tileSizeM === size);
 assert.equal(m.synthetic, graph.synthetic);
 assert.deepEqual(m.origin, graph.origin);
 assert.equal(m.attribution, graph.attribution);
 if (m.roadGraphSha256 || values.real) assert.equal(m.roadGraphSha256, hash(source), 'Stale graph in tile build');
+if (m.navigation) {
+  const { file, bytes, nodes, edges, sha256 } = m.navigation;
+  assert.equal(file, 'navigation.bin');
+  const buffer = read(file);
+  assert.equal(hash(buffer), sha256);
+  assert.equal(buffer.length, bytes);
+  assert.equal(buffer.toString('ascii', 0, 4), 'ILN1');
+  assert.equal(buffer.readUInt32LE(4), nodes);
+  assert.equal(buffer.readUInt32LE(8), edges);
+  assert.equal(nodes, Object.keys(graph.nodes).length);
+  assert.equal(edges, graph.edges.length);
+  assert.equal(bytes, (nodes + edges + 1) * 12);
+  function verifyEndpoint(index, point) {
+    assert.ok(index < nodes);
+    const pos = (index + 1) * 12;
+    assert.equal(buffer.readFloatLE(pos), Math.fround(point.x));
+    assert.equal(buffer.readFloatLE(pos + 4), Math.fround(point.y));
+    assert.equal(buffer.readFloatLE(pos + 8), Math.fround(point.z));
+  }
+  for (let i = 0; i < edges; i++) {
+    const e = graph.edges[i], offset = (nodes + i + 1) * 12;
+    verifyEndpoint(buffer.readUInt32LE(offset), graph.nodes[e.a]);
+    verifyEndpoint(buffer.readUInt32LE(offset + 4), graph.nodes[e.b]);
+    assert.equal(buffer.readFloatLE(offset + 8), Math.fround(e.oneway ? -e.width : e.width));
+  }
+}
 const landmarks = m.landmarks ?? {};
 const riverRequests = new Map();
 const riverCoverage = {
@@ -52,6 +84,7 @@ if (values.real) {
   assert.deepEqual(m.sha256, graph.sha256);
   assert.deepEqual(m.osmSource, graph.osmSource);
   assert.deepEqual(m.demAudit, graph.demAudit);
+  assert.deepEqual(m.deckAudit, graph.deckAudit);
   assert.equal(m.geometry?.invalidPolygons, 0, 'Unresolved geometry: ' + JSON.stringify(m.geometry?.rejectedIds));
   assert.equal(m.demAudit.emptyNeighborhoods, 0);
   assert.ok(m.demAudit.checkedNeighborhoods > 0);
@@ -60,8 +93,22 @@ if (values.real) {
   assert.match(m.attribution, /OpenStreetMap contributors/);
   assert.match(m.attribution, /ODbL/);
   assert.match(m.attribution, /SRTM|Mapzen|Skadi/);
-  const full = m.bounds[0] === 20.42;
-  assert.deepEqual(m.bounds, full ? [20.42, 85.8, 20.515, 85.945] : [20.465, 85.854, 20.487, 85.882]);
+  const full = m.bounds[0] === 20.35;
+  if (full || graph.buildingMerge) {
+    assert.ok(m.coverage?.passed && m.buildingMerge?.externalFootprints > 0, 'Missing verified building merge');
+    assert.equal(m.buildingMerge.mergedFootprints, m.coverage.buildings);
+    assert.equal(m.buildingMerge.sha256, m.sha256.buildings);
+    assert.match(m.sha256.buildings, /^[a-f0-9]{64}$/);
+    assert.deepEqual(m.coverage.overture, graph.overture);
+    const added = graph.overture?.added ?? { greenPolygons: 0, waterFeatures: 0 };
+    assert.equal(m.coverage.vegetationFeatures, m.osmCounts.treeNodes + m.osmCounts.treeRows + m.osmCounts.greenPolygons + added.greenPolygons);
+    assert.equal(m.coverage.waterFeatures, m.osmCounts.waterFeatures + added.waterFeatures);
+    if (full) {
+      assert.ok(m.coverage.roadKm >= 500, 'Insufficient drivable roads');
+      assert.ok(m.coverage.buildings >= 40000, 'Insufficient building footprints');
+    }
+  }
+  assert.deepEqual(m.bounds, full ? [20.35, 85.76, 20.52, 85.955] : [20.465, 85.854, 20.487, 85.882]);
   for (const k of ['barabati_stadium', 'mahanadi_ring_road', ...(full ? ['badambadi'] : [])]) {
     assert.ok(landmarks[k], 'Missing launch landmark ' + k);
   }
@@ -94,6 +141,7 @@ if (values.real) {
 // Both sides of every boundary crossing are checked in their own tile frame.
 const requests = new Map(),
   counts = { starts: 0, roadMidpoints: 0, bridgeMidpoints: 0, seamSides: 0 };
+const visibility = { lod0: { checked: 0, minGapM: null }, lod1: { checked: 0, minGapM: null } };
 function probe(key, x, y, z, label) {
   assert.ok([x, y, z].every(Number.isFinite), label + ' has invalid coordinates');
   const i = Math.floor(x / size),
@@ -101,7 +149,7 @@ function probe(key, x, y, z, label) {
     tile = tileName(i, j);
   assert.ok(m.tiles[tile], label + ' outside tile coverage at ' + tile);
   if (!requests.has(tile)) requests.set(tile, []);
-  requests.get(tile).push({ x: x - i * size, y, z: z - j * size, label, hit: false });
+  requests.get(tile).push({ key, x: x - i * size, y, z: z - j * size, label, hit: false });
   counts[key]++;
 }
 for (const [name, p] of Object.entries({ spawn: m.spawn, ...landmarks })) {
@@ -171,7 +219,10 @@ function sampleTriangle(points, a, b, c, probes, channel) {
     const n = ((p.z - z) * (u - x) - (p.x - x) * (v - z)) / det;
     if (m < -0.0001 || n < -0.0001 || m + n > 1.0001) continue;
     const y = points[a + 1] * (1 - m - n) + points[b + 1] * m + points[c + 1] * n;
-    if (channel) p[channel] ??= y;
+    if (channel === 'surface') {
+      // A flyover and a street beneath it can satisfy the same XZ probe.
+      if (p.surface == null || Math.abs(y - p.y) < Math.abs(p.surface - p.y)) p.surface = y;
+    } else if (channel) p[channel] ??= y;
     else if (Math.abs(y - p.y) < 0.25) p.hit = true;
   }
 }
@@ -195,7 +246,7 @@ function edges(pos) {
 }
 
 const stats = Object.fromEntries(
-  kinds.map((k) => [
+  layers.map((k) => [
     k,
     {
       bytes: 0,
@@ -244,9 +295,14 @@ function inspect(file, kind, probes, riverPoints, tile) {
   assert.ok(doc.nodes.every((node, index) => rootsInScene.has(index) &&
     !node.matrix && !node.translation && !node.scale && !node.rotation), file + ' unreachable or transformed tile geometry');
   const plants = doc.scenes[doc.scene].extras?.vegetation ?? [];
-  if (scenery) decoded += scenery.scene(file, kind, x0, z0, plants);
+  if (scenery && kind!=='lod2') decoded += scenery.scene(file, kind, x0, z0, plants);
   const roots = plants.map(([x, y, z]) => ({ x, y, z }));
+  const visible = kind === 'lod2' || kind === 'collider' || !m.geometry?.gradedTerrain ? [] :
+    probes.filter((p) => p.key.endsWith('Midpoints')).map((p) => ({ ...p }));
+  const attributes = new Map();
   function accessor(id) {
+    // Distant walls and roofs can reference a shared position buffer.
+    if (attributes.has(id)) return attributes.get(id);
     const a = doc.accessors[id],
       view = doc.bufferViews[a.bufferView],
       meta = view.extensions[ext];
@@ -268,6 +324,7 @@ function inspect(file, kind, probes, riverPoints, tile) {
     );
     if (Type === Float32Array) assert.ok(result.every(Number.isFinite), file);
     decoded += result.byteLength;
+    attributes.set(id, result);
     return result;
   }
   for (const image of doc.images ?? []) {
@@ -296,6 +353,55 @@ function inspect(file, kind, probes, riverPoints, tile) {
         pos.every((v, i) => i % 3 === 1 || (v >= 0 && v <= size)),
         file + ' is not tile-local',
       );
+      if (kind==='lod2') {
+        assert.equal(name,'Skyline');
+        const colors=accessor(prim.attributes.COLOR_0);
+        assert.equal(colors.length,pos.length);
+        assert.ok(colors.every(v=>v>=0&&v<=1));
+        assert.ok(ids.length>=6);
+        st.triangles += ids.length/3;
+        continue;
+      }
+      if (kind==='lod0' && ranges) {
+        if (name==='Mapped_POI') {
+          assert.deepEqual(extras.mappedPois.map(p=>p.id),ranges.pois,file);
+          const uv=accessor(prim.attributes.TEXCOORD_0);
+          const [cols,rows]=extras.atlas;
+          let end=0;
+          for (const [ix,p] of extras.mappedPois.entries()) {
+            const ref=poiSource.get(p.id);
+            assert.ok(ref && !observed.pois.has(p.id),file+' unknown or duplicate POI '+p.id);
+            assert.deepEqual(p.point,ref.point);
+            assert.deepEqual(p.tags,ref.tags);
+            assert.equal(p.firstTriangle,end);
+            end+=p.triangleCount;
+            assert.ok(p.triangleCount>=2 && end*3<=ids.length && p.label && p.category);
+            const label=[p.tags.name,p.tags['name:en'],p.tags.brand,p.tags.operator].find(v=>v?.trim());
+            assert.equal(p.label,label?.trim()||p.category);
+            for(let k=p.firstTriangle*3;k<p.firstTriangle*3+6;k++){
+              const a=ids[k];
+              assert.equal(Math.floor(uv[2*a]*cols),ix%cols);
+              assert.equal(Math.floor(uv[2*a+1]*rows),Math.floor(ix/cols));
+              assert.ok(Math.hypot(x0+pos[3*a]-p.anchor[0],z0+pos[3*a+2]-p.anchor[2])<p.width+3);
+            }
+            observed.pois.add(p.id);
+          }
+          assert.equal(end*3,ids.length);
+          ranges.pois=[];
+        }
+        for(const key of ['roads','water','green']) {
+          const rows=ranges[key]??[];
+          let end=0;
+          for(const [id,group,first,n] of rows) {
+            if(group!==name) continue;
+            assert.ok(Number.isInteger(first)&&Number.isInteger(n)&&first>=end&&n>0&&(first+n)*3<=ids.length,file+' invalid '+key+' range '+id);
+            assert.ok(key==='water'?name==='Water':key==='green'?name.startsWith('Green_'):/^(Track_Surface_|Land_(service|path|works))/.test(name));
+            end=first+n;
+            observed[key].add(id);
+          }
+          ranges[key]=rows.filter(r=>r[1]!==name);
+        }
+      }
       scenery?.mesh(file, kind, x0, z0, name, extras, pos, ids);
       const road = structuralRoad || name.startsWith('Track_Surface_');
       const wall =
@@ -307,7 +413,22 @@ function inspect(file, kind, probes, riverPoints, tile) {
       if (name === 'Terrain') terrain = edges(pos);
       if (name === 'Terrain' || name.startsWith('Track_Surface_')) signatures[name] = hash(pos) + hash(ids);
       st.triangles += ids.length / 3;
+      const shoulders = name === 'Road_Shoulder' ? new Set() : null;
+      const uv = prim.attributes.TEXCOORD_0 === undefined ? null : accessor(prim.attributes.TEXCOORD_0);
       for (let i = 0; i < ids.length; i += 3) {
+        if (shoulders) {
+          const key = [ids[i], ids[i + 1], ids[i + 2]].sort((a, b) => a - b).join(',');
+          if (shoulders.has(key)) throw Error(file + ': duplicate shoulder triangle at index ' + i);
+          shoulders.add(key);
+        }
+        if (uv) {
+          const a = ids[i] * 2, b = ids[i + 1] * 2, c = ids[i + 2] * 2;
+          const det = (uv[b] - uv[a]) * (uv[c + 1] - uv[a + 1]) - (uv[c] - uv[a]) * (uv[b + 1] - uv[a + 1]);
+          // A constant UV at the centre of a POI colour chip is intentional.
+          const swatch = name==='Mapped_POI' && uv[a]===uv[b] && uv[a]===uv[c] &&
+            uv[a+1]===uv[b+1] && uv[a+1]===uv[c+1] && Math.abs((uv[a+1]*extras.atlas[1]%1)-96/112)<1e-5;
+          if (!swatch && Math.abs(det) < 1e-12) throw Error(file + ': collapsed UV triangle in ' + name + ' at index ' + i);
+        }
         const a = ids[i] * 3,
           b = ids[i + 1] * 3,
           c = ids[i + 2] * 3;
@@ -322,6 +443,8 @@ function inspect(file, kind, probes, riverPoints, tile) {
         if (area2 <= 1e-8 || (road && normalY <= 1e-8))
           throw Error(file + ': degenerate or inverted triangle in ' + name + ' at index ' + i);
         if (structuralRoad && extras.surface !== 'grass') sampleTriangle(pos, a, b, c, probes);
+        if (visible.length && (name === 'Terrain' || (road && name !== 'Track_Surface_Kerb')))
+          sampleTriangle(pos, a, b, c, visible, name === 'Terrain' ? 'terrain' : 'surface');
         if (roots.length && name === 'Terrain') sampleTriangle(pos, a, b, c, roots, name);
         if (water.length && (name === 'Terrain' || name === 'Water'))
           sampleTriangle(pos, a, b, c, water, name);
@@ -336,7 +459,22 @@ function inspect(file, kind, probes, riverPoints, tile) {
       }
     }
   }
+  if(kind==='lod2'){
+    assert.equal(doc.nodes.length,1);
+    assert.equal(doc.meshes.length,1);
+    st.decodedBytes+=decoded;
+    st.maxDecodedBytes=Math.max(st.maxDecodedBytes,decoded);
+    return {decoded};
+  }
   assert.ok(terrain, file + ' lacks terrain');
+  for (const p of visible) {
+    assert.ok(Math.abs(p.surface - p.y) < 0.25, file + ' missing visual road at ' + JSON.stringify(p));
+    const gap = p.surface - p.terrain;
+    // All draped landuse and river skins are at most 35 mm above terrain.
+    assert.ok(gap > .035, file + ' road buried by terrain at ' + JSON.stringify(p));
+    visibility[kind].checked++;
+    visibility[kind].minGapM = Math.min(visibility[kind].minGapM ?? Infinity, gap);
+  }
   for (const p of roots)
     assert.ok(Math.abs(p.y - p.Terrain) < 0.01, file + ' vegetation detached from terrain at ' + JSON.stringify(p));
   for (const p of water) {
@@ -360,9 +498,18 @@ for (const [id, tile] of tiles) {
   assert.equal(id, tileName(tile.x, tile.z));
   const probes = requests.get(id) ?? [];
   const data = {};
-  for (const kind of kinds) {
+  if(detailed) {
+    assert.equal(tile.metadata,id+'/features.json');
+    const file=read(tile.metadata);
+    metadataBytes+=file.length;
+    ranges=JSON.parse(file);
+    assert.deepEqual(ranges.tile,[tile.x,tile.z]);
+  }
+  for (const kind of layers) {
     assert.equal(tile[kind], id + '/' + (kind === 'collider' ? kind : 'visual_' + kind) + '.glb');
-    data[kind] = inspect(tile[kind], kind, probes, riverRequests.get(id) ?? [], tile);
+    data[kind] = inspect(tile[kind], kind, probes, kind==='lod2'?[]:(riverRequests.get(id) ?? []), tile);
+    if(kind==='lod0' && ranges) for(const key of Object.keys(observed))
+      assert.equal(ranges[key]?.length??0,0,id+' unmatched '+key+' metadata');
   }
   const missed = probes.find((p) => !p.hit);
   if (missed) throw Error(id + ': missing structural road at ' + JSON.stringify(missed));
@@ -400,25 +547,30 @@ if (values.real) {
 function worstWindow(radius, bias) {
   let bytes = 0,
     center;
+  // At low quality a car approaching a corner still gets four LOD0 tiles.
+  const positions = bias ? [-1, 0, 1] : [0];
   for (const [id, { x, z }] of tiles) {
-    let total = 0;
-    for (let i = -radius; i <= radius; i++)
-      for (let j = -radius; j <= radius; j++) {
-        const t = memory.get(tileName(x + i, z + j)),
-          d = Math.max(Math.abs(i), Math.abs(j));
-        if (t) total += (d <= 1 ? t.collider : 0) + (d <= 1 - bias ? t.lod0 : t.lod1);
+    for (const nx of positions) for (const nz of positions) {
+      let total = 0;
+      for (let i = -radius; i <= radius; i++)
+        for (let j = -radius; j <= radius; j++) {
+          const t = memory.get(tileName(x + i, z + j)),
+            d = Math.max(Math.abs(i), Math.abs(j));
+          const near = bias ? (!i || i === nx) && (!j || j === nz) : d <= 1;
+          if (t) total += (d <= 1 ? t.collider : 0) + (near ? t.lod0 : t.lod1);
+        }
+      if (total > bytes) {
+        bytes = total;
+        center = id;
       }
-    if (total > bytes) {
-      bytes = total;
-      center = id;
     }
   }
   return { radius, bias, bytes, center };
 }
-const glbBytes = kinds.reduce((sum, k) => sum + stats[k].bytes, 0);
+const glbBytes = layers.reduce((sum, k) => sum + stats[k].bytes, 0);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter((item) => item.isFile());
 const diskBytes = files.reduce((sum, item) => sum + statSync(join(item.parentPath, item.name)).size, 0);
-const extraGlbs = files.filter((f) => f.name.endsWith('.glb')).length - tiles.length * 3;
+const extraGlbs = files.filter((f) => f.name.endsWith('.glb')).length - tiles.length * layers.length;
 const report = {
   synthetic: m.synthetic,
   estimatedElevation: m.estimatedElevation,
@@ -429,21 +581,28 @@ const report = {
   manifestSha256: hash(manifest),
   glbsSha256: digest.digest('hex'),
   tiles: tiles.length,
-  glbs: tiles.length * 3,
+  glbs: tiles.length * layers.length,
   glbBytes,
-  totalBytes: glbBytes + manifest.length + source.length,
+  navigation: m.navigation,
+  totalBytes: metadataBytes + glbBytes + manifest.length + source.length + (m.navigation?.bytes ?? 0),
   diskBytes,
   extraGlbs,
-  maxGlbBytes: Math.max(...kinds.map((k) => stats[k].maxBytes)),
+  metadataBytes,
+  entityIds: detailed?Object.fromEntries(Object.entries(observed).map(([k,v])=>[k,[...v].sort()])):undefined,
+  maxGlbBytes: Math.max(...layers.map((k) => stats[k].maxBytes)),
   stats,
   budgets,
   exceeded,
   peakDecodedPayload: [worstWindow(1, 1), worstWindow(2, 1), worstWindow(2, 0), worstWindow(3, 0)],
   seamPairs,
   checkedProbes: counts,
+  roadVisibility: m.geometry?.gradedTerrain ? visibility : undefined,
   riverCoverage: riverRequests.size ? { ...riverCoverage, tiles: riverRequests.size } : undefined,
   grades,
+  deckAudit: m.deckAudit,
   geometry: m.geometry,
+  coverage: m.coverage,
+  buildingMerge: m.buildingMerge,
   osmCounts: m.osmCounts,
   propPlacement: m.propPlacement,
   scenery: scenery?.finish(),

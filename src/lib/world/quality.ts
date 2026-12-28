@@ -33,6 +33,8 @@ import {
 
 export interface WorldQualityOptions {
   touch: boolean;
+  sharedMemory?: boolean;
+  compactSkyline?: boolean;
   gl?: WebGLRenderingContext | WebGL2RenderingContext;
   weakGpu?: boolean;
   quality?: GraphicsQuality;
@@ -54,12 +56,13 @@ export interface WorldPlan extends RenderPlan {
 }
 
 /** The scenery rung trims the skyline, the far-car rung thins background traffic.
- * Two more steps at the floor first simplify adjacent buildings, then shed the
- * remaining distant ring. The physics ring is independent of all four fields. */
+ * At the floor first simplify buildings beyond the 100 m detail margin,
+ * then shed the remaining distant ring. Neither affects the physics ring. */
 export function worldPlan(plan: RenderPlan, extra: number, gentle: boolean, dpr: number): WorldPlan {
   const trim = gentle || plan.shortScenery;
   return {
     ...plan,
+    shadows: extra >= 2 ? 'off' : plan.shadows,
     pixelRatio: renderSizes(plan, dpr, 2, null).canvasRatio,
     tileRadius: extra >= 2 ? 1 : trim ? 2 : 3,
     lodBias: extra >= 1 ? 1 : 0,
@@ -80,7 +83,9 @@ export class WorldQuality {
   private readonly work = new FrameWorkWindow();
   private readonly automatic: boolean;
   private readonly gentle: boolean;
+  private readonly sharedMemory: boolean;
   private readonly preset: GraphicsQuality;
+  private readonly ultra: boolean;
   private readonly scale: number;
   private readonly opts: PlanOptions;
   private readonly nativeCount: number;
@@ -98,8 +103,12 @@ export class WorldQuality {
     if (name) noteRenderer(name);
     const safety = safeStartPlan(readLossMemory(browserStore(), Date.now()), classifyRenderer(name));
     this.gentle = options.weakGpu ?? safety.gentle;
+    this.sharedMemory = !!options.sharedMemory && !options.compactSkyline;
     this.automatic = options.automatic ?? true;
-    this.preset = options.quality ?? (this.gentle || options.touch ? 'low' : 'medium');
+    // The city uses WebGL2. Don't step through the WebGPU-only effects ladder
+    // before shedding the more expensive shadows and post-processing.
+    this.ultra = options.quality === 'ultra';
+    this.preset = this.ultra ? 'high' : options.quality ?? (this.gentle || options.touch ? 'low' : 'medium');
     this.scale = options.renderScale ?? 1;
     this.opts = {
       touch: options.touch,
@@ -109,7 +118,10 @@ export class WorldQuality {
       skip: optionalEffects.filter((effect) => !options.effects?.includes(effect)),
     };
     this.nativeCount = ladderFor(this.preset, this.scale, this.opts).length;
-    const start = this.automatic ? weakGpuStartLevel(this.preset, this.scale, this.opts) : 0;
+    // Honour an explicit starting preset except after a context loss. The
+    // governor still adapts it during play, including on software renderers.
+    const start = this.automatic && (!options.quality || safety.switchToLow)
+      ? weakGpuStartLevel(this.preset, this.scale, this.opts) : 0;
     this.governor = new QualityGovernor(this.nativeCount + 2, start, { recover: !options.touch });
     this.pacer = new FramePacer(options.capFps ?? 0);
     this.current = this.readPlan();
@@ -124,7 +136,12 @@ export class WorldQuality {
     const level = this.governor.level - this.citySteps.size;
     const base = planAt(this.preset, this.scale, level, this.opts);
     this.dpr = deviceRatio();
-    return worldPlan(base, this.citySteps.size, this.gentle, this.dpr);
+    const plan = worldPlan({ ...base, ultra: this.ultra && this.governor.level === 0 },
+      this.citySteps.size, this.gentle, this.dpr);
+    // Older worlds reuse full building geometry for their outer ring.
+    // Shared-memory GPUs can retain the full 1500 m range with LOD2.
+    if (this.sharedMemory && !plan.ultra && plan.tileRadius === 3) plan.tileRadius = 2;
+    return plan;
   }
 
   setCap(capFps: number): void {

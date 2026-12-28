@@ -13,12 +13,14 @@ const { values } = parseArgs({
   options: {
     fixture: { type: 'boolean' },
     barabati: { type: 'boolean' },
+    district: { type: 'string' },
     dist: { type: 'string', default: 'dist' },
     report: { type: 'string' },
     screenshots: { type: 'string' },
     chrome: { type: 'string' },
     swiftshader: { type: 'boolean' },
     'visual-preview': { type: 'boolean' },
+    'drive-checks': { type: 'boolean' },
     landmark: { type: 'string' },
     'local-files': { type: 'boolean' },
   },
@@ -31,9 +33,14 @@ function json(name) {
   assert(existsSync(file), 'Missing ' + file + '. Build the requested assets before running this check.');
   return JSON.parse(readFileSync(file, 'utf8'));
 }
-const world = fixture ? 'test_district' : values.barabati ? 'barabati_real' : 'cuttack';
 const preview = !!values['visual-preview'];
-assert(!preview || world === 'cuttack', 'A visual preview requires the real Cuttack build');
+const driveChecks = !!values['drive-checks'];
+assert(!driveChecks || (preview && !values.district && !values.barabati && !values.landmark),
+  '--drive-checks is for the previous city in --visual-preview only');
+assert(!values.district || (preview && !values.barabati && ['badambadi', 'park_approach'].includes(values.district)),
+  'District samples require --visual-preview');
+const world = fixture ? 'test_district' : values.district ?? (values.barabati ? 'barabati_real' : 'cuttack');
+assert(!preview || !fixture, 'A visual preview requires a real city or district build');
 assert(!values.landmark || preview, 'Use --visual-preview to inspect an alternative landmark');
 const manifest = json('world/' + world + '/world_manifest.json');
 assert.equal(manifest.synthetic, fixture);
@@ -43,7 +50,17 @@ if (!fixture) {
   for (const key of ['osm', 'dem'])
     assert.match(manifest.sha256?.[key] ?? '', /^[a-f0-9]{64}$/, world + ': ' + key);
 }
-const courses = fixture ? ['cuttack_ring'] : values.barabati || preview ? [] : ['cuttack_city', 'barabati_gp'];
+if (!preview && world === 'cuttack') {
+  const { coverage, buildingMerge, navigation } = manifest;
+  assert(coverage?.passed && coverage.region === world && coverage.roadKm >= 500 && coverage.buildings >= 40000,
+    'Full Cuttack requires 500 km of roads and 40,000 merged building footprints. Use --visual-preview for diagnostics.');
+  assert.equal(buildingMerge?.mergedFootprints, coverage.buildings);
+  assert(buildingMerge.externalFootprints > 0 && coverage.greenPolygons > 0 && coverage.waterFeatures > 0);
+  assert.match(manifest.sha256.buildings, /^[a-f0-9]{64}$/);
+  assert.equal(manifest.sha256.buildings, buildingMerge.sha256);
+  assert(navigation?.file === 'navigation.bin' && navigation.edges > 0, 'Missing city navigation index');
+}
+const courses = fixture ? ['cuttack_ring'] : values.barabati || (preview && !driveChecks) ? [] : ['cuttack_city', 'barabati_gp'];
 if (fixture && json('tracks/index.json').some((t) => t.id === 'cuttack_city' && /estimated/i.test(t.name)))
   courses.push('cuttack_city');
 for (const id of courses) {
@@ -74,6 +91,9 @@ const report = {
   errors: [],
 };
 report.sources = manifest.sha256;
+report.navigation = manifest.navigation;
+report.buildingMerge = manifest.buildingMerge;
+report.coverage = manifest.coverage;
 console.log('Checking', report.mode, 'build:', world, ...courses);
 
 // A fresh port and context avoid stale service workers and HTTP caches. Serve
@@ -88,6 +108,7 @@ const types = {
   '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
 };
@@ -255,11 +276,12 @@ async function framePacing(page, duration = 3000) {
       }
       prev = t;
       if (pose.waiting) held++;
-      const { tileRadius, lodBias, propDensity, shadows, pixelRatio } = quality;
+      const { tileRadius, lodBias, propDensity, shadows, pixelRatio, reflections, bloom, msaa } = quality;
       const previous = plans.at(-1);
       if (!previous || previous.tileRadius !== tileRadius || previous.lodBias !== lodBias ||
+          previous.reflections !== reflections || previous.bloom !== bloom || previous.msaa !== msaa ||
           previous.propDensity !== propDensity || previous.pixelRatio !== pixelRatio || previous.shadows !== shadows) {
-        plans.push({ atMs: t - first, tileRadius, lodBias, propDensity, shadows, pixelRatio, draws });
+        plans.push({ atMs: t - first, tileRadius, lodBias, propDensity, shadows, pixelRatio, reflections, bloom, msaa, draws });
       }
       if (t - first < duration) return;
       clearTimeout(deadline);
@@ -271,6 +293,7 @@ async function framePacing(page, duration = 3000) {
         durationMs: +(t - first).toFixed(1),
         fps: +(intervals.length * 1000 / (t - first)).toFixed(2),
         p50Ms: percentile(.50),
+        p90Ms: percentile(.90),
         p95Ms: percentile(.95),
         p99Ms: percentile(.99),
         maxMs: percentile(1),
@@ -356,9 +379,27 @@ async function drive(page, area, car, trial) {
     [area, car, trial],
   );
   const attribution = await credits(page, area === 'test_district' || area === 'cuttack_ring');
+  if (world === 'cuttack' && manifest.buildingMerge?.provider === 'microsoft') {
+    assert.match(attribution, /Microsoft/);
+    assert.match(attribution, /CDLA/);
+  }
   const before = await pixels(page);
   report.gpu = before.gpu;
+  // Wait for the actual launch neighborhood and sky shaders before attempting
+  // to drive straight. The worker can otherwise outpace a cold shader compile.
+  if (!trial) {
+    await page.keyboard.down('Space');
+    await page.waitForFunction(() => {
+      const f = window.frameInfo;
+      return f.stream.pending === 0 && f.stream.wanted === f.tiles.length &&
+        (!f.lighting.hdrAvailable || !f.quality.reflections || f.lighting.environment === 'pmrem');
+    });
+    await page.keyboard.up('Space');
+  }
   const start = await page.evaluate(() => window.frameInfo.pose);
+  assert.equal(start.lostContactTicks, 0, 'Lost wheel contact before starting the drive');
+  assert.equal(start.nonRoadTicks, 0, 'Launch is not on the drivable surface');
+  console.log('Drive start at tick', start.tick, 'speed', start.speedKmh.toFixed(1));
   const meter = page.getByRole('meter', { name: 'Engine RPM' });
   const idle = Number(await meter.getAttribute('aria-valuenow'));
   let hud;
@@ -385,6 +426,7 @@ async function drive(page, area, car, trial) {
   } finally {
     await page.keyboard.up('w');
   }
+  console.log('Accelerated to',hud.speedKmh,'km/h at',hud.rpm,'RPM');
   const after = await pixels(page);
   assert.notEqual(before.hash, after.hash, 'Driving did not change rendered pixels');
   const pacing = !trial && world === 'cuttack' ? await framePacing(page) : undefined;
@@ -393,7 +435,7 @@ async function drive(page, area, car, trial) {
     mkdirSync(values.screenshots, { recursive: true });
     await page.screenshot({ path: resolve(values.screenshots, area + '-' + car + '.png') });
   }
-  const { pose, tiles, overlay, quality, draws, origin } = await page.evaluate(() => window.frameInfo);
+  const { pose, tiles, stream, memory, overlay, quality, draws, origin } = await page.evaluate(() => window.frameInfo);
   assert(draws > 1 && quality.tileRadius >= 1 && quality.pixelRatio > 0);
   assert(origin.errorM < 1e-6 && Math.hypot(pose.x - origin.x, pose.z - origin.z) < 2000, JSON.stringify(origin));
   assert.equal(pose.groundedWheels, 4);
@@ -420,6 +462,8 @@ async function drive(page, area, car, trial) {
     lostContactTicks: pose.lostContactTicks,
     nonRoadTicks: pose.nonRoadTicks,
     mounted: tiles?.length,
+    stream,
+    memory,
     tileRadius: quality.tileRadius,
     overlay,
     draws,
@@ -436,14 +480,19 @@ async function drive(page, area, car, trial) {
 
 // Run the lighting comparison at a separate survey point. Default spawn,
 // service-worker checks, street circuit and keyboard drives remain independent.
-async function verifyStreetscape(page) {
-  const landmark = values.landmark ?? 'green_corridor';
+async function verifyStreetscape(page, landmark, hours) {
   assert(Object.hasOwn(manifest.landmarks ?? {}, landmark), 'Missing audited launch for ' + landmark);
   const spawn = manifest.landmarks[landmark];
+  const inner = Object.entries(manifest.tiles).filter(([, tile]) =>
+    Math.abs(tile.x - Math.floor(spawn.x / 500)) <= 1 &&
+    Math.abs(tile.z - Math.floor(spawn.z / 500)) <= 1).map(([id]) => id);
+  assert(inner.length >= (world === 'cuttack' ? 9 : 4), 'Missing spawn neighborhood: ' + landmark);
   const route = '/?diagnostics=1&landmark=' + encodeURIComponent(landmark);
-  const viewport = { width: 1440, height: 900 };
+  const viewport = { width: 1920, height: 1080 };
   const shots = {};
-  report.streetscape = { landmark, spawn, route, viewport, shots };
+  const survey = { landmark, spawn, route, viewport, shots };
+  if (hours) report.landmarks[landmark] = survey;
+  else report.streetscape = survey;
   await page.setViewportSize(viewport);
   await page.goto(origin + route);
   const button = (name) => page.getByRole('button', { name, exact: true });
@@ -455,29 +504,37 @@ async function verifyStreetscape(page) {
   // The park approach has a real DEM slope. Use the same handbrake control
   // as a player so the lighting comparison stays at the original location.
   await page.keyboard.down('Space');
-  await page.waitForFunction(() => {
+  await page.waitForFunction(([world, inner]) => {
     const f = window.frameInfo;
-    if (f?.area !== 'cuttack' || f.pose.waiting || f.pose.tick < 500) return false;
-    return f.tiles.filter(k => k.endsWith('/collider')).length >= 9 &&
-      f.tiles.filter(k => /\/lod\d$/.test(k)).length >= 9;
-  });
+    if (f?.area !== world || f.pose.waiting || f.pose.tick < 500) return false;
+    return inner.every(id => f.tiles.includes(id + '/collider') &&
+      ['lod0','lod1','lod2'].some(kind => f.tiles.includes(id + '/' + kind))) &&
+      f.stream.pending === 0 && f.tiles.length === f.stream.wanted;
+  }, [world, inner]);
   report.gpu = (await pixels(page)).gpu;
   await page.waitForFunction(() => {
     const lighting = window.frameInfo.lighting;
-    return lighting?.preset === 'low' || (lighting?.physical && lighting.clouds);
+    return (lighting.skyQuality ?? lighting.preset) === 'low' ||
+      (!lighting.hdrAvailable || lighting.physical) && lighting.clouds;
   });
   const start = await page.evaluate(() => ({ pose: window.firstPose, lighting: window.frameInfo.lighting }));
   assert(Math.hypot(start.pose.x - spawn.x, start.pose.z - spawn.z) < 2,
     'The streetscape comparison did not launch at the selected OSM point');
   assert.equal(start.lighting?.timeOfDay, 'noon');
-  report.streetscape.attribution = await credits(page, false);
+  survey.attribution = await credits(page, false);
+  survey.preset = start.lighting.hdrAvailable ? 'high' : 'auto';
   const choices = [
     ['morning', 'Morning'], ['noon', 'Noon'], ['golden', 'Golden Hour'], ['night', 'Night'],
-  ];
+  ].filter(([id]) => !hours || hours.includes(id));
   for (const [id, label] of choices) {
     console.log('Inspecting', label, 'at', landmark);
     await page.keyboard.press('Escape');
     await page.keyboard.up('Space');
+    if (id === choices[0][0]) {
+      const settings = page.getByRole('combobox', { name: 'Graphics quality' });
+      await settings.selectOption(survey.preset);
+      assert.equal(await settings.inputValue(), survey.preset);
+    }
     const panel = page.getByRole('group', { name: 'Time of day' });
     const option = panel.getByRole('button', { name: label, exact: true });
     await option.click();
@@ -490,24 +547,56 @@ async function verifyStreetscape(page) {
     await page.keyboard.down('Space');
     await page.waitForFunction(([id, previousTick]) => {
       const f = window.frameInfo;
-      return f.lighting?.timeOfDay === id && !f.pose.waiting && f.pose.tick > previousTick + 50;
+      return f.lighting?.timeOfDay === id && !f.pose.waiting && f.pose.tick > previousTick + 50 &&
+        f.stream.pending === 0 && f.tiles.length === f.stream.wanted &&
+        (f.lighting.environment !== 'pmrem' || f.lighting.environmentTime === id);
     }, [id, previousTick]);
+    if (survey.preset === 'high' && id === choices[0][0]) {
+      const hd = await page.evaluate(() => window.frameInfo.lighting);
+      assert.equal(hd.preset, 'high');
+      assert(hd.physical && hd.hdr && hd.bloom && hd.shadowSize > 0 && hd.environment === 'pmrem',
+        'High preset did not render HDR, bloom, shadows and PMREM: ' + JSON.stringify(hd));
+      survey.high = hd;
+    }
     await page.mouse.move(1, 1);
     const pacing = await framePacing(page);
+    await page.waitForFunction(() => {
+      const { stream, tiles } = window.frameInfo;
+      return stream.pending === 0 && stream.retry === 0 && tiles.length === stream.wanted;
+    });
     const image = await pixels(page);
     report.gpu = image.gpu;
     const { frame, geometry } = await page.evaluate(() => ({
       frame: window.frameInfo, geometry: window.inspectCity(),
     }));
-    const { pose, lighting, origin: offset, car } = frame;
-    const file = 'cuttack-' + label.toLowerCase().replace(' ', '-') + '.png';
-    shots[id] = { file, image, car, lighting, geometry, pacing,
+    const { pose, lighting, origin: offset, car, stream, memory, tiles, quality } = frame;
+    const prefix = hours || values.landmark || values.barabati || values.district ? landmark.replaceAll('_', '-') : 'cuttack';
+    const file = prefix + '-' + label.toLowerCase().replace(' ', '-') + '.png';
+    const lod0 = tiles.filter(t => t.endsWith('/lod0')).length;
+    const lod1 = tiles.filter(t => t.endsWith('/lod1')).length;
+    const lod2 = tiles.filter(t => t.endsWith('/lod2')).length;
+    shots[id] = { file, image, car, lighting, geometry, pacing, memory, quality, stream, lod0, lod1, lod2,
       position: { x: pose.x, y: pose.y, z: pose.z }, tick: pose.tick,
       groundedWheels: pose.groundedWheels, lostContactTicks: pose.lostContactTicks,
       nonRoadTicks: pose.nonRoadTicks, rebaseErrorM: offset.errorM };
     if (values.screenshots) {
       mkdirSync(values.screenshots, { recursive: true });
-      await page.screenshot({ path: resolve(values.screenshots, file) });
+      const png = await page.screenshot({ path: resolve(values.screenshots, file) });
+      assert.equal(png.readUInt32BE(16), viewport.width);
+      assert.equal(png.readUInt32BE(20), viewport.height);
+      const { createHash } = await import('node:crypto');
+      shots[id].pngSha256 = createHash('sha256').update(png).digest('hex');
+    }
+    assert.equal(stream.pending, 0);
+    assert.equal(stream.retry, 0);
+    assert(lod0 > 0 && lod0 + lod1 + lod2 >= inner.length);
+    assert(tiles.includes('tile_' + Math.floor(pose.x / 500) + '_' + Math.floor(pose.z / 500) + '/lod0'));
+    assert(geometry.roads > 0, 'No street surfaces in the camera frustum at ' + landmark);
+    assert(lighting.fogDensity > 0 && lighting.toneMapping === 'ACES');
+    if (lighting.environment === 'pmrem') assert.equal(lighting.environmentTime, id);
+    if (lighting.hdr) {
+      assert.equal(lighting.bloom, quality.bloom);
+      if (quality.reflections) assert.equal(lighting.environment, 'pmrem');
     }
     assert.equal(pose.groundedWheels, 4);
     assert.equal(pose.lostContactTicks, 0);
@@ -517,25 +606,34 @@ async function verifyStreetscape(page) {
     assert.equal(lighting.timeOfDay, id);
     assert(Number.isFinite(lighting.sunElevation));
     assert.equal(typeof lighting.clouds, 'boolean');
-    if (lighting.preset !== 'low') {
-      assert(lighting.physical && lighting.clouds, 'Atmosphere or cloud layer did not render on ' + lighting.preset);
+    if ((lighting.skyQuality ?? lighting.preset) !== 'low') {
+      assert((!lighting.hdrAvailable || lighting.physical) && lighting.clouds,
+        'Atmosphere or cloud layer did not render on ' + lighting.preset);
     }
   }
   // Keep all four screenshots if the selected survey location or its
   // lighting is wrong. A visually blank map must not pass on frame count.
   const { noon, golden, night } = shots;
-  assert(noon.geometry.trees > 0 && noon.geometry.greenSurfaces > 0 && noon.geometry.facades > 0,
-    'The survey view must frame instanced trees, green ground and real facades: ' + JSON.stringify(noon.geometry));
+  if (landmark === 'green_corridor')
+    assert(noon.geometry.trees > 0 && noon.geometry.greenSurfaces > 0 && noon.geometry.facades > 0,
+      'The survey view must frame instanced trees, green ground and real facades: ' + JSON.stringify(noon.geometry));
+  if (landmark === 'badambadi' && manifest.buildingMerge)
+    assert(noon.geometry.buildings > 0 && noon.geometry.nearbyBuildings >= 10,
+      'Central Cuttack is missing mapped buildings: ' + JSON.stringify(noon.geometry));
   assert.equal(new Set(Object.values(shots).map(s => s.image.hash)).size, choices.length);
-  assert(noon.lighting.sunElevation > golden.lighting.sunElevation &&
-    golden.lighting.sunElevation > night.lighting.sunElevation, 'Sun elevation did not follow the selected time');
-  assert.equal(noon.lighting.headlights, false);
-  assert.equal(night.lighting.headlights, true);
-  assert(night.lighting.windows > 0 && night.lighting.lamps > 0, 'Missing emissive windows or streetlights');
-  assert(night.image.luminance < noon.image.luminance * .8, 'Night scene stayed too bright');
-  assert(night.image.upperBandLuminance < noon.image.upperBandLuminance * .7, 'Night sky stayed too bright');
-  const warmth = s => s.image.meanRGB[0] - s.image.meanRGB[2];
-  assert(warmth(golden) > warmth(noon) + 3, 'Golden Hour did not warm the rendered scene');
+  if (noon && night) {
+    assert.equal(noon.lighting.headlights, false);
+    assert.equal(night.lighting.headlights, true);
+    assert(night.lighting.windows > 0 && night.lighting.lamps > 0, 'Missing emissive windows or streetlights');
+    assert(night.image.luminance < noon.image.luminance * .8, 'Night scene stayed too bright');
+    assert(night.image.upperBandLuminance < noon.image.upperBandLuminance * .7, 'Night sky stayed too bright');
+  }
+  if (noon && golden && night) {
+    assert(noon.lighting.sunElevation > golden.lighting.sunElevation &&
+      golden.lighting.sunElevation > night.lighting.sunElevation, 'Sun elevation did not follow the selected time');
+    const warmth = s => s.image.meanRGB[0] - s.image.meanRGB[2];
+    assert(warmth(golden) > warmth(noon) + 3, 'Golden Hour did not warm the rendered scene');
+  }
   await page.keyboard.press('Escape');
   await page.keyboard.up('Space');
   await button('Garage').click();
@@ -572,6 +670,9 @@ async function verifyCache(page, context) {
   const required = [
     '/world/' + world + '/world_manifest.json',
     '/world/' + world + '/' + tile.collider,
+    '/world/' + world + '/' + tile.lod0,
+    ...(manifest.navigation ? ['/world/' + world + '/' + manifest.navigation.file] : []),
+    ...(!fixture ? ['/surface/cuttack/asphalt-albedo.webp', '/surface/cuttack/asphalt-nre.webp'] : []),
     '/cars/liana/model/liana.glb',
     '/cars/lc-gt3/model/lc-gt3.glb',
     ...courses.map((id) => '/tracks/' + id + '/rivals.json'),
@@ -671,16 +772,29 @@ try {
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.reload();
   await page.locator('.il-go:enabled').waitFor();
-  if (!preview) {
+  if (!preview || driveChecks) {
     for (const car of ['liana', 'lc-gt3']) await drive(page, world, car, false);
     for (const [i, course] of courses.entries()) await drive(page, course, i % 2 ? 'liana' : 'lc-gt3', true);
   }
-  if (world === 'cuttack') await verifyStreetscape(page);
+  if (values.district) {
+    await verifyStreetscape(page, values.landmark ?? (values.district === 'badambadi' ? 'badambadi' : 'green_corridor'));
+  } else if (values.barabati && preview) {
+    await verifyStreetscape(page, values.landmark ?? 'barabati_stadium');
+  } else if (world === 'cuttack' && !driveChecks) {
+    await verifyStreetscape(page, values.landmark ?? 'green_corridor');
+    if (!values.landmark) {
+      report.landmarks = {};
+      await verifyStreetscape(page, 'barabati_stadium', ['noon']);
+      await verifyStreetscape(page, 'mahanadi_ring_road', ['golden']);
+      await verifyStreetscape(page, 'badambadi', ['noon', 'night']);
+    }
+  }
   report.qualityReplay = await verifyQuality(page);
-  report.offline = preview ? [] : await verifyCache(page, context);
+  report.offline = preview && !driveChecks ? [] : await verifyCache(page, context);
   if (local) assert(report.localResponses > 0);
   assert.deepEqual(report.errors, []);
-  const timings = [...report.runs, ...Object.values(report.streetscape?.shots ?? {})].map(s => s.pacing).filter(Boolean);
+  const surveys = [report.streetscape, ...Object.values(report.landmarks ?? {})].filter(Boolean);
+  const timings = [...report.runs, ...surveys.flatMap(s => Object.values(s.shots))].map(s => s.pacing).filter(Boolean);
   report.timedHardwareWindows = timings.filter(s => s.hardware).length;
   for (const timing of timings) {
     if (timing.hardware)

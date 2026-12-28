@@ -23,6 +23,17 @@ test('decoded clearance checks both shoulder and collider, including crowns acro
   roads.verify(47.01, 60, 2, 'clear canopy');
 });
 
+test('decoded storefronts, barriers and venue ornaments cannot intrude on a neighbouring collider', () => {
+  for (const name of ['Prop_MappedBarrier', 'Prop_Bollard', 'Landmark_Fort_Gate', 'Landmark_Stadium_Mast',
+    'Landmark_Stadium_Flood', 'Building_Awning_1', 'Building_Balcony_Rail', 'Building_Shutter',
+    'Building_Sign_Trim', 'Building_Tank']) {
+    const audit = sceneryAudit({ features: [], edges: [] }, { propPlacement: empty, tileSizeM: 500 }, new Map())!;
+    audit.mesh('west', 'lod0', 0, 0, name, {}, [500, 4, 1, 499, 4, 1, 499, 3, 1], tri);
+    audit.mesh('east', 'collider', 500, 0, 'Track_Collider_Road', {}, [0, 0, 0, 0, 0, 6, 6, 0, 0], tri);
+    assert.throws(() => audit.finish(), new RegExp(name + ' intersects Track_Collider_Road'));
+  }
+});
+
 test('a green area excludes holes and overhanging crowns and a tree row stays on its surveyed line', () => {
   const green = { id: 'park', kind: 'park', points: square(0, 40), holes: [square(12, 18)] };
   const row = { id: 'alley:0', kind: 'tree_row', points: [[0, 0, 3], [30, 0, 3]] };

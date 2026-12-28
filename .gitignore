@@ -1,4 +1,5 @@
 node_modules/
+/IndoLibre-Assets/
 *.tsbuildinfo
 .next/
 out/

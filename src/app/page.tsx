@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { createDrive, Options } from '../lib/world/freeroam-mode';
-import type { DriveState } from '../lib/world/drive-protocol';
+import type { DriveState, Spawn } from '../lib/world/drive-protocol';
 import type { TrialState } from '../lib/world/time-trial';
 import { downloadCircuitRequest } from '../lib/circuits/ai-circuit-builder';
 import { asset, packed } from '../lib/world/bundled';
@@ -29,8 +29,9 @@ const DAYLIGHT = [
   ['morning', 'Morning'], ['noon', 'Noon'], ['golden', 'Golden Hour'], ['night', 'Night'],
 ] as const;
 type World = { id: string; name: string; synthetic: boolean; estimated: boolean;
-  footprints?: number;
-  starts?: { key: string; name: string }[] };
+  buildingProvider?: string;
+  satellite?: boolean;
+  starts?: { key: string; name: string; pose?: Spawn }[] };
 type Course = {
   id: string;
   name: string;
@@ -72,7 +73,7 @@ export default function Home() {
   const [worlds, regions] = useState<World[]>([]),
     [tracks, courses] = useState<Course[]>([]);
   const [hud, update] = useState<{ p: DriveState; t?: TrialState; reference?: number }>();
-  const [prompt, describe] = useState('4.5 km high-speed loop around Barabati Stadium with a long main straight');
+  const [prompt, describe] = useState('4.5 km high-speed loop around the stadium in Barabati with a long main straight');
   const [route, setRoute] = useState(''),
     [width, setWidth] = useState('8.5');
   const world = worlds.find((w) => w.id === cfg.region),
@@ -83,6 +84,10 @@ export default function Home() {
   // Older portable exports identified their source in the course title.
   const estimated = roam ? world?.estimated : track?.estimated ?? /estimated/i.test(track?.name ?? '');
   const synthetic = roam ? world?.synthetic : track?.synthetic ?? /synthetic/i.test(track?.name ?? '');
+  const buildingProvider = !synthetic && !estimated &&
+    (roam ? world : worlds.find(w => w.id === 'cuttack'))?.buildingProvider;
+  const satellite = (roam ? world : worlds.find(w => w.id === 'cuttack'))?.satellite;
+  const microsoft = buildingProvider === 'microsoft';
   useEffect(() => {
     let gone = false;
     const stop = new AbortController();
@@ -193,17 +198,6 @@ export default function Home() {
           ))}
         </div>
       </fieldset>
-      {garage && roam && world?.starts?.length ? (
-        <label>
-          Starting point
-          <select
-            value={cfg.startAt || world.starts[0].key}
-            onChange={(e) => set({ ...cfg, startAt: e.target.value })}
-          >
-            {world.starts.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
-          </select>
-        </label>
-      ) : null}
       {garage && (
         <label>
           Assists
@@ -217,6 +211,23 @@ export default function Home() {
           </select>
         </label>
       )}
+      <label>
+        Graphics quality
+        <select
+          value={cfg.graphics ?? 'auto'}
+          onChange={(e) => {
+            const graphics = e.target.value === 'auto' ? undefined : e.target.value as Options['graphics'];
+            set({ ...cfg, graphics });
+            api?.setGraphics(graphics);
+          }}
+        >
+          <option value="auto">Automatic</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </label>
       <label>
         Frame limit
         <select
@@ -332,14 +343,21 @@ export default function Home() {
                 </select>
               )}
             </label>
+            {roam && world?.starts?.length ? (
+              <label className="il-menu-label">
+                Starting point
+                <select aria-label="Starting point" value={cfg.startAt || world.starts[0].key}
+                  onChange={(e) => set({ ...cfg, startAt: e.target.value })}>
+                  {world.starts.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+                </select>
+              </label>
+            ) : null}
             <p className="il-fine">
               {synthetic
                 ? 'Synthetic test course · fictional roads'
                 : estimated
                   ? 'Historical roads · estimated heights and scenery'
-                  : roam && world?.footprints
-                    ? `OSM roads · ${world.footprints.toLocaleString('en-IN')} buildings · estimated heights`
-                    : 'OSM roads · terrain model'}
+                  : satellite ? 'Mapped streets · Local landmarks' : 'OSM roads · terrain model'}
             </p>
             <div className="il-drive">
               <button
@@ -347,7 +365,8 @@ export default function Home() {
                 disabled={!ready}
                 onClick={() => {
                   update(undefined);
-                  void api?.start(cfg);
+                  const startPose = world?.starts?.find(s => s.key === cfg.startAt)?.pose;
+                  void api?.start({ ...cfg, startPose });
                 }}
               >
                 {ready ? (roam ? 'Start driving' : 'Start trial') : 'Loading garage'} {arrow}
@@ -435,6 +454,7 @@ export default function Home() {
           </div>
           <div className="il-help">
             <span>WASD / Arrows · Drive</span>
+            <span>Hold S at rest · Reverse</span>
             <span>Space · Handbrake</span>
             <span>R · Reset</span>
             <span>C · Camera</span>
@@ -456,9 +476,11 @@ export default function Home() {
             >
               ◀　　　 ▶
             </button>
-            <button {...press('KeyS')}>Brake</button>
+            <button {...press('KeyS')} title="Hold at rest to reverse">
+              {hud?.p.gear === -1 ? 'Reverse' : 'Brake'}
+            </button>
             <button className="il-gas" {...press('KeyW')}>
-              Gas
+              {hud?.p.gear === -1 ? 'Brake' : 'Gas'}
             </button>
           </div>
         </>
@@ -467,6 +489,9 @@ export default function Home() {
         <div className="il-osm">
           <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
           <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+          {microsoft && <a href="https://cdla.dev/permissive-2-0/">Microsoft · CDLA 2.0</a>}
+          {satellite && <a href={base + '/world/NOTICE.txt'}>Google Open Buildings · ESA WorldCover</a>}
+          {buildingProvider === 'overture' && <a href={base + '/world/NOTICE.txt'}>Overture Maps · Sources</a>}
           {!estimated && (
             <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
               DEM · Mapzen Terrain Tiles · USGS · NOAA
@@ -534,11 +559,26 @@ export default function Home() {
                         buildings are estimates.</>}
                       {synthetic && ' The selected course is fictional.'}
                     </p>
-                    {!synthetic && !estimated && (roam ? world : worlds.find(w => w.id === 'cuttack'))?.footprints && (
+                    {microsoft && (
                       <p>
-                        Additional outlines from <a href="https://sites.research.google/gr/open-buildings/">Google Open Buildings v3</a> (ODbL).
-                        Ground cover adapted from <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021</a> (CC BY 4.0).
-                        Satellite detections can be incomplete. Building heights and façades are modelled where details are unavailable.
+                        <a href="https://github.com/microsoft/GlobalMLBuildingFootprints">
+                          Microsoft Global ML Building Footprints
+                        </a>{' '}under{' '}
+                        <a href={base + '/world/CDLA-Permissive-2.0.txt'}>CDLA Permissive 2.0</a>.
+                        Imagery-derived roofs supplement mapped OSM footprints.
+                      </p>
+                    )}
+                    {satellite && (
+                      <p>
+                        <a href="https://sites.research.google/gr/open-buildings/">Google Open Buildings v3</a> (ODbL).
+                        {' '}© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021),
+                        {' '}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+                        Shop signs use mapped names where available. Extra signs are fictional. Most heights and tree positions are estimated.
+                      </p>
+                    )}
+                    {buildingProvider === 'overture' && (
+                      <p>Additional building footprints from Overture Maps.{' '}
+                        <a href={base + '/world/NOTICE.txt'}>Contributors and licenses</a>
                       </p>
                     )}
                       {!synthetic && !estimated && !packed() && (

@@ -2,6 +2,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { EngineAudio } from "../src/lib/world/engine-audio";
+import { rollingMix } from "../src/lib/world/tyre-audio";
+
+test("rolling sound is silent at rest and bounded at speed", () => {
+  for (const speed of [NaN, -1, 0]) assert.equal(rollingMix(speed).gain, 0);
+  assert(rollingMix(40).gain < rollingMix(90).gain);
+  assert(rollingMix(40).cutoff < rollingMix(90).cutoff);
+  assert.deepEqual(rollingMix(145), rollingMix(300));
+});
 
 test("bank paths, RPM and throttle crossfades, mute and cleanup", async () => {
   const original = globalThis.fetch;

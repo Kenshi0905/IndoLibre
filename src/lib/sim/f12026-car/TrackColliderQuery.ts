@@ -945,6 +945,10 @@ export class TrackColliderQuery implements GroundQuery {
   /** Per grid cell: -1, or its first finer cell, and how many across (`splitDenseCells`) */
   private readonly cellSplit: Int32Array;
   private readonly cellSplitK: Uint8Array;
+  /** On UV-free city meshes an outer tyre probe needs only four maxima.
+   * Keep the general resolver for fitted circuits, textured ripples, overrides,
+   * unusual surfaces and every probe that needs a normal or material. */
+  private readonly heightSlots?: Uint8Array;
   public readonly triangleCount: number;
 
   /**
@@ -1288,6 +1292,11 @@ export class TrackColliderQuery implements GroundQuery {
     this.cellTris = split.items;
     this.cellSplit = split.cellSplit;
     this.cellSplitK = split.cellSplitK;
+    if (!fitted && !this.triUV.length && this.layers.every(l =>
+      !l.override && (l.fallback || l.isRoadCollider || l.drivable || RAISED_SURFACES.has(l.surface)))) {
+      this.heightSlots = Uint8Array.from(this.layers, l =>
+        l.fallback ? CAND_FALLBACK : l.isRoadCollider ? CAND_ROAD : l.drivable ? CAND_DRIVE : CAND_RAISED);
+    }
   }
 
   /**
@@ -1357,6 +1366,8 @@ export class TrackColliderQuery implements GroundQuery {
     const gz = this.groupZ;
     const slots = this.groupSlots;
     const tris = this.tris;
+    const heightSlots = fullCount < n ? this.heightSlots : undefined;
+    const heights = this.candH;
     let found = 0;
     while (pending !== 0) {
       // The points sharing the lowest pending point's cell, scanned together
@@ -1377,7 +1388,11 @@ export class TrackColliderQuery implements GroundQuery {
           z1 = Math.max(z1, zs[i]);
           m++;
           pending &= ~(1 << i);
-          this.clearCandidates(i);
+          if (heightSlots && i >= fullCount) {
+            const c = i * CAND_SLOTS;
+            heights[c+CAND_ROAD] = heights[c+CAND_DRIVE] =
+              heights[c+CAND_RAISED] = heights[c+CAND_FALLBACK] = -Infinity;
+          } else this.clearCandidates(i);
         }
       }
       x0 -= TRI_BOX_MARGIN_M;
@@ -1408,6 +1423,7 @@ export class TrackColliderQuery implements GroundQuery {
         const v1z = cz - az;
         const den = v0x * v1z - v1x * v0z;
         if (Math.abs(den) < 1e-12) continue;
+        const slot = heightSlots ? heightSlots[this.triLayer[t]] : -1;
         for (let j = 0; j < m; j++) {
           const px = gx[j] - ax;
           const pz = gz[j] - az;
@@ -1417,12 +1433,34 @@ export class TrackColliderQuery implements GroundQuery {
           const ay = tris[o + 1];
           const h = ay + u * (tris[o + 4] - ay) + v * (tris[o + 7] - ay);
           if (h > probeY) continue;
-          this.addCandidate(slots[j], t, u, v, h);
+          const p = slots[j];
+          if (slot >= 0 && p >= fullCount) {
+            const c = p * CAND_SLOTS + slot;
+            if (h > heights[c]) {
+              heights[c] = h;
+              // Only the winning kerb needs an ID, for its maximum rise.
+              if (slot === CAND_RAISED) this.candT[c] = t;
+            }
+          } else this.addCandidate(p, t, u, v, h, p < fullCount);
         }
       }
       for (let j = 0; j < m; j++) {
         const p = slots[j];
-        if (this.resolve(p, outs[p], p < fullCount)) found |= 1 << p;
+        if (heightSlots && p >= fullCount) {
+          const c = p * CAND_SLOTS;
+          const road = heights[c+CAND_ROAD], drive = heights[c+CAND_DRIVE];
+          const fallback = heights[c+CAND_FALLBACK], kerb = heights[c+CAND_RAISED];
+          let h = drive >= road - .5 ? drive : road;
+          if (fallback > h + FALLBACK_OVER_M) h = fallback;
+          if (h === -Infinity) h = kerb;
+          else if (kerb >= h && kerb <= h + .6) {
+            const t = this.candT[c+CAND_RAISED];
+            h = Math.min(kerb, h + this.layers[this.triLayer[t]].props.maxRiseM);
+          }
+          if (h === -Infinity) continue;
+          outs[p].height = h + 0; // Same signed zero as adding a zero ripple.
+          found |= 1 << p;
+        } else if (this.resolve(p, outs[p], p < fullCount)) found |= 1 << p;
       }
     }
     return found;
@@ -1447,8 +1485,8 @@ export class TrackColliderQuery implements GroundQuery {
     for (let c = p * CAND_SLOTS, e = c + CAND_SLOTS; c < e; c++) {
       this.candH[c] = -Infinity;
       this.candT[c] = -1;
-      this.candU[c] = 0;
-      this.candV[c] = 0;
+      // A negative triangle id makes the barycentrics inaccessible.
+      // setCandidate writes both before this slot can be used again.
     }
     this.tagCount[p] = 0;
   }
@@ -1457,7 +1495,7 @@ export class TrackColliderQuery implements GroundQuery {
    * Point `p` lies over triangle `t` (barycentric u, v) at height `h`: it keeps its highest road-collider, raised, any
    * and drivable surface, and its tagged surfaces (in the cell's order, so ties keep the first)
    */
-  private addCandidate(p: number, t: number, u: number, v: number, h: number): void {
+  private addCandidate(p: number, t: number, u: number, v: number, h: number, full = true): void {
     const cH = this.candH;
     const c = p * CAND_SLOTS;
     const layer = this.layers[this.triLayer[t]];
@@ -1473,7 +1511,9 @@ export class TrackColliderQuery implements GroundQuery {
     if (RAISED_SURFACES.has(layer.surface) && h > cH[c + CAND_RAISED]) this.setCandidate(c + CAND_RAISED, t, u, v, h);
     if (h > cH[c + CAND_ANY]) this.setCandidate(c + CAND_ANY, t, u, v, h);
     if (layer.drivable && h > cH[c + CAND_DRIVE]) this.setCandidate(c + CAND_DRIVE, t, u, v, h);
-    if (layer.tagged && this.tagCount[p] < MAX_TAGS) {
+    // Outer tread probes need only height. Their surface tags never
+    // participate in selecting the winning triangle or contact height.
+    if (full && layer.tagged && this.tagCount[p] < MAX_TAGS) {
       const ti = p * MAX_TAGS + this.tagCount[p]++;
       this.scratchH[ti] = h;
       this.scratchT[ti] = t;

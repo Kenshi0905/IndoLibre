@@ -33,7 +33,7 @@ const USED = "librecorsa-files-v1-used";
 const LEGACY_PREFIX = "librecorsa-assets-";
 /** Folders (under the site's base path) of hosted files: models, textures, sounds, track data */
 // IndoLibre, 2026-12-14. Same-origin world tiles share the circuit asset LRU.
-const ASSET_PATH = /\/(world|tracks|cars|lc26|gt3|audio)\/[^?#]+\.(glb|gltf|bin|webp|png|jpg|jpeg|ktx2|ogg|wav|mp3|json)$/i;
+const ASSET_PATH = /\/(world|tracks|cars|lc26|gt3|audio|surface|sky)\/[^?#]+\.(glb|gltf|bin|webp|png|jpg|jpeg|ktx2|ogg|wav|mp3|json)$/i;
 /**
  * Content-hashed circuit GLBs (ktx2-models.ts, model-builds.ts, venue-models.ts): their 8+ hex build hash in the
  * filename changes whenever the file is rebuilt, so a kept copy is served cache-first with zero network round-trip.
@@ -56,6 +56,10 @@ const SHELL_PREFIX = "librecorsa-shell-";
 const SHELL_MANIFEST = `${self.location.origin}${BASE}offline-manifest.json`;
 /** The record in a shell cache that says every file of its build is in it */
 const SHELL_COMPLETE = "__librecorsa-shell-complete";
+// Unlike Next's hashed chunks these esbuild names span many releases.
+const PORTABLE_SCRIPT = /\/_next\/static\/(?:sim\.(?:js|css)|drive\.js|tile-worker\.js)$/;
+const CITY_SURFACE = /\/surface\/cuttack\/[^/]+\.webp$/i;
+let validatedShell = null;
 /** How long a page waits for the server before the shell's copy is served */
 const PAGE_TIMEOUT_MS = 8000;
 
@@ -120,11 +124,34 @@ self.addEventListener("fetch", (event) => {
   if (url.search || !(ASSET_PATH.test(url.pathname) || TRANSCODER_PATH.test(url.pathname))) return;
   // The work after the answer (keeping a download, noting a use, the clean-up) is collected while serving it
   const later = [];
-  const answer = serve(event, url.origin + url.pathname, later);
+  const key = url.origin + url.pathname;
+  const answer = CITY_SURFACE.test(url.pathname) ? serveSurface(event, key, later) : serve(event, key, later);
   event.respondWith(answer);
   const settle = () => Promise.all(later).catch(() => {});
   event.waitUntil(answer.then(settle, settle));
 });
+
+// Both exports hash the surface bytes into their build IDs. Reuse the
+// verified shell instead of downloading textures twice alongside tiles.
+async function serveSurface(event, key, later) {
+  const cached = async (name) => {
+    if (!name) return null;
+    try { return await (await caches.open(name)).match(key); }
+    catch { return null; }
+  };
+  const hit = await cached(validatedShell);
+  if (hit) return hit;
+  try { return await serve(event, key, later); }
+  catch (error) {
+    if (event.request.signal.aborted) throw error;
+    const offline = await cached(await completeShell());
+    if (offline) return offline;
+    // Retry a transient connection failure once during initial sync.
+    // HTTP errors and cancellations are passed through.
+    await new Promise(resolve => setTimeout(resolve, 80));
+    return fetch(event.request, { cache: "no-store" });
+  }
+}
 
 async function serveMod(req, url) {
   try {
@@ -522,7 +549,8 @@ const anonymous = (res) => {
 
 async function serveStatic(req) {
   const worker = req.destination === "worker" || req.destination === "sharedworker";
-  let staleWorkerHit = null;
+  const portable = PORTABLE_SCRIPT.test(new URL(req.url).pathname);
+  let fallback = null;
   try {
     const name = await completeShell();
     if (name) {
@@ -533,7 +561,7 @@ async function serveStatic(req) {
       if (hit) {
         // Under cross-origin isolation (/play), a worker chunk kept from before COEP was enabled would be blocked if
         // served without COEP; fetch a fresh copy when online and fall back to the kept copy offline.
-        if (worker && !hit.headers.get("cross-origin-embedder-policy")) staleWorkerHit = hit;
+        if (portable || (worker && !hit.headers.get("cross-origin-embedder-policy"))) fallback = hit;
         else return worker || url.search ? anonymous(hit) : hit;
       }
     }
@@ -541,10 +569,10 @@ async function serveStatic(req) {
     // No Cache Storage to read: the server's copy
   }
   try {
-    const res = await (staleWorkerHit ? fetch(req.url, { cache: "reload", credentials: "same-origin" }) : fetch(req));
+    const res = await (fallback || portable ? fetch(req.url, { cache: "reload", credentials: "same-origin" }) : fetch(req));
     return worker && res.ok ? anonymous(res) : res;
   } catch (err) {
-    if (staleWorkerHit) return anonymous(staleWorkerHit);
+    if (fallback) return anonymous(fallback);
     throw err;
   }
 }
@@ -570,11 +598,15 @@ async function listedShell() {
 }
 
 async function runSync() {
+  validatedShell = null;
   const manifest = await listedShell();
   if (!manifest) return;
   const name = SHELL_PREFIX + manifest.build;
   const current = await completeShell();
-  if (current === name) return;
+  if (current === name) {
+    validatedShell = name;
+    return;
+  }
   // A build that never finished downloading (the player went offline, a deploy came first) is of no use now
   for (const other of await caches.keys()) {
     if (other.startsWith(SHELL_PREFIX) && other !== name && other !== current) await caches.delete(other);
@@ -597,13 +629,14 @@ async function fillShell(name, current, manifest) {
   for (const file of manifest.files) {
     if (typeof file !== "string" || !file.startsWith("/")) continue;
     const url = self.location.origin + BASE + file.slice(1);
-    const existing = await cache.match(url);
+    const portable = PORTABLE_SCRIPT.test(file);
+    const existing = !portable && await cache.match(url);
     if (existing) {
       if (!file.startsWith("/_next/static/") && existing.headers.get("cross-origin-embedder-policy")) isolatedShell = true;
       continue;
     }
     // Hashed files are the same file under the same name; pages change with every build
-    const reuse = previous && file.startsWith("/_next/static/") ? await previous.match(url) : null;
+    const reuse = previous && !portable && file.startsWith("/_next/static/") ? await previous.match(url) : null;
     if (reuse && (!isolatedShell || reuse.headers.get("cross-origin-embedder-policy"))) {
       await cache.put(url, reuse);
       continue;
@@ -611,7 +644,7 @@ async function fillShell(name, current, manifest) {
     // A script may come from the browser's own cache (the page just loaded it); a page is checked with the server,
     // and a cached chunk skipped because it lacked COEP bypasses the browser's immutable cache too
     const got = await fetch(url, {
-      cache: file.startsWith("/_next/static/") ? (reuse ? "reload" : "default") : "no-cache",
+      cache: file.startsWith("/_next/static/") ? (portable || reuse ? "reload" : "default") : "no-cache",
       credentials: "same-origin",
     });
     if (!got.ok || got.type !== "basic") throw new Error(`${file}: HTTP ${got.status}`);
@@ -628,6 +661,7 @@ async function fillShell(name, current, manifest) {
   }
   await cache.put(`${self.location.origin}/${SHELL_COMPLETE}`, new Response(JSON.stringify({ at: Date.now() }), { headers: { "Content-Type": "application/json" } }));
   shellName = Promise.resolve(name);
+  validatedShell = name;
   for (const other of await caches.keys()) {
     if (other.startsWith(SHELL_PREFIX) && other !== name) await caches.delete(other);
   }

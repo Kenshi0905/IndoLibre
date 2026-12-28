@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import * as T from 'three';
+import { hdSurface, isHDMap, webSurfacesAvailable } from './hd-material';
+import { facadeRanges } from './building-spans';
 
 // All maps use linear channels and hardware mip filtering. A single grain map
 // doubles as a roughness map, so rubber-polished tracks also reflect more sky.
@@ -8,7 +10,7 @@ type Pixel = (u: number, v: number) => [number, number, number];
 const shared = new Map<Detail, { texture: T.DataTexture; references: number }>();
 const owned = new WeakSet<T.Texture>();
 const decorated = new WeakSet<T.Material>();
-export const isSurfaceTexture = (tx: T.Texture) => owned.has(tx);
+export const isSurfaceTexture = (tx: T.Texture) => owned.has(tx) || isHDMap(tx);
 
 /** Periodic value noise. Coordinates at either end of a repeat are identical. */
 function field(cols: number, rows: number, rand: () => number) {
@@ -136,9 +138,141 @@ const vegetationColors: Record<string, number> = {
   grassland: 0xa7ad61, stadium: 0x628e48, recreation_ground: 0x9b9c65,
 };
 
-export function detailSurface(mesh: T.Mesh, material: T.Material) {
-  if (!(material instanceof T.MeshStandardMaterial) || material.map || mesh.userData.collider ||
-      decorated.has(material)) return;
+// A far tile has a single position buffer shared by all five facade styles.
+// Project it once, keeping indexed geometry and a single GPU UV buffer.
+const wallUVs = new WeakMap<T.BufferAttribute | T.InterleavedBufferAttribute, T.BufferAttribute>();
+const wallSeeds = new WeakMap<T.BufferAttribute | T.InterleavedBufferAttribute, T.BufferAttribute>();
+
+/** One byte per corner. An outline clipped into several tiles must retain
+ * the same paint, window layout and lighting across the entire outline.
+ * LOD1 shares positions across facade batches, so share their seeds too. */
+export function styleFacades(mesh: T.Mesh): boolean {
+  const geometry = mesh.geometry, p = geometry.getAttribute('position');
+  if (!p || !(mesh.userData.buildingSpanData || mesh.userData.buildingRanges)) return false;
+  let seeds = wallSeeds.get(p);
+  if (!seeds) {
+    seeds = new T.BufferAttribute(new Uint8Array(p.count), 1);
+    wallSeeds.set(p, seeds);
+  }
+  const index = geometry.index?.array;
+  for (const { id, start, end } of facadeRanges(mesh.userData, (index?.length ?? p.count) / 3)) {
+    let h = typeof id === 'number' ? id : 0;
+    if (typeof id === 'string') {
+      for (let i = 0; i < id.length; i++) h = Math.imul(h, 31) + id.charCodeAt(i);
+    }
+    h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
+    h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
+    const seed = ((h ^ (h >>> 16)) & 255) || 1;
+    for (let i = start; i < end; i++) {
+      const vertex = index ? index[i] : i;
+      // LOD1 welds coincident corners, including a few adjoining properties.
+      // Keep the shared owner intact and split only a conflicting batch.
+      if (index && seeds.array[vertex] && seeds.array[vertex] !== seed) {
+        mesh.geometry = geometry.toNonIndexed();
+        return styleFacades(mesh);
+      }
+      seeds.array[vertex] = seed;
+    }
+  }
+  geometry.setAttribute('ilFacadeSeed', seeds);
+  return true;
+}
+
+function distantWindows(geometry: T.BufferGeometry) {
+  const p = geometry.getAttribute('position');
+  if (!p) return;
+  let attribute = wallUVs.get(p);
+  if (!attribute) {
+    const uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      uv[2*i] = (p.getX(i)*37 + p.getZ(i)*29)/500;
+      uv[2*i+1] = -p.getY(i)/12.6;
+    }
+    attribute = new T.BufferAttribute(uv, 2);
+    wallUVs.set(p, attribute);
+  }
+  geometry.setAttribute('uv', attribute);
+}
+
+function decorateHD(mesh: T.Mesh, material: T.MeshStandardMaterial, far: boolean) {
+  const name = mesh.name, geometry = mesh.geometry;
+  const set = (kind: Parameters<typeof hdSurface>[1], tint?: number) => {
+    if (tint !== undefined) material.color.setHex(tint);
+    hdSurface(material,kind,far);
+  };
+  if (/^Facade_/.test(name)) {
+    if (!geometry.getAttribute('uv')) distantWindows(geometry);
+    // The GLB's tiny embedded fallback is replaced before upload. Near and
+    // distant walls use the same full four-bay atlas and illumination mask.
+    const style = Number(name.slice('Facade_'.length));
+    if (style===2) material.color.setHex(0xfff9f4);
+    hdSurface(material,style===2 ? 'brick' : style===1 || style===3 ? 'balcony' : 'plaster',far,true,styleFacades(mesh));
+  } else if (/^Track_Surface_(Road|Pitlane)(_|$)|^City_Roads$/.test(name)) {
+    const lanes = /^Track_Surface_Road_\d{2,3}$/.test(name) && geometry.getAttribute('uv');
+    // The compiler groups like surfaces using road_graph.SURFACES and
+    // round(grip * 100). Keep tyre paths off slab and block paving.
+    if (/^Track_Surface_Road_(96|93)$/.test(name)) {
+      planar(geometry, 5);
+      set('concrete', 0xd8dada);
+    } else if (/^Track_Surface_Road_(87|85|83|81)$/.test(name)) {
+      planar(geometry, .5);
+      set('concrete', name.endsWith('_85') ? 0xe29877 : 0xc2b4a6);
+    } else if (!lanes) {
+      planar(geometry,5);
+      // A fallback circuit without lane coordinates uses plain aggregate.
+      set('gravel',0x8996a8);
+    } else set('asphalt',0xffffff);
+  } else if (/^(Terrain|City_Ground|Verge|Park|Green_\w+|Track_Surface_Grass(_\d+)?)$/.test(name)) {
+    planar(geometry,12.5);
+    const cover = name.replace(/^Green_/, '').toLowerCase();
+    const tint = new T.Color(vegetationColors[cover] ?? 0x939453);
+    material.color.setRGB(tint.r/.22, tint.g/.29, tint.b/.061);
+    set('grass');
+  } else if (name === 'Water') {
+    planar(geometry,12.5);
+    set('water',0x275760);
+  } else if (/^Land_(sand|beach|wetland)$/.test(name)) {
+    planar(geometry,10);
+    set('sand',name==='Land_wetland' ? 0x939d72 : 0xffffff);
+  } else if (/^Land_/.test(name)) {
+    planar(geometry,10);
+    set('concrete', name==='Land_residential' ? 0xf3debf : name==='Land_industrial' ? 0xbbb9be : 0xd7cebf);
+  } else if (/^Track_Surface_Gravel_(67|65|57|55)$/.test(name)) {
+    planar(geometry, 5);
+    set('sand', name.endsWith('_57') ? 0xffffff : name.endsWith('_55') ? 0x866f56 : 0xbc947a);
+  } else if (/^Track_Surface_Gravel|^Road(shoulder|bed|_Shoulder)|^Embankment_Riprap/.test(name)) {
+    planar(geometry,5,true);
+    set('gravel',0xe4d7c7);
+  } else if (name === 'Building_Shutter_Glass' || name === 'Building_Balcony_Rail' ||
+             name.startsWith('Building_Awning_') || name === 'Building_Tank') {
+    // Preserve the authored gloss of glazing, steel and canvas.
+    return false;
+  } else if (name === 'Building_Shutter') {
+    set('shutter');
+  } else if (/^Landmark_/.test(name) && material.userData.nightEmissive) {
+    // Floodlight lenses are luminaires, not concrete panels.
+    return false;
+  } else if (/^(Track_Surface_Kerb|Sidewalk|Kerb_Face|Embankment|Bridge_|Roof_|Building_|Landmark_|Prop_MappedBarrier)/.test(name)) {
+    planar(geometry,2.5,true);
+    material.color.multiplyScalar(1.57);
+    set('concrete');
+  } else if (/^(Lane_Dashes|Edge_Stripe|Centre_Line|Zebra_Crossing)/.test(name)) {
+    planar(geometry,5);
+    material.color.multiplyScalar(1.52);
+    set('concrete');
+  } else return false;
+  return true;
+}
+
+export function detailSurface(mesh: T.Mesh, material: T.Material, far = false) {
+  if (!(material instanceof T.MeshStandardMaterial) || mesh.userData.collider || decorated.has(material) ||
+      (material.map && !mesh.name.startsWith('Facade_'))) return;
+  if (webSurfacesAvailable() && decorateHD(mesh,material,far)) {
+    decorated.add(material);
+    return;
+  }
+  // Non-browser workers and hosts without ImageBitmap keep lightweight
+  // procedural maps and the embedded fallback windows.
   const name = mesh.name, geometry = mesh.geometry;
   if (/^Track_Surface_(Road|Pitlane)(_|$)|^City_Roads$/.test(name)) {
     const lanes = /^Track_Surface_Road_\d{2,3}$/.test(name) && !!geometry.getAttribute('uv');
@@ -148,8 +282,7 @@ export function detailSurface(mesh: T.Mesh, material: T.Material) {
     material.roughness = 0.99;
   } else if (/^(Terrain|City_Ground|Verge|Park|Green_\w+|Track_Surface_Grass(_\d+)?)$/.test(name)) {
     planar(geometry, 50);
-    if (name === 'Terrain' && geometry.hasAttribute('color')) material.color.setRGB(1, 1, 1);
-    else material.color.set(vegetationColors[name.replace(/^Green_/, '').toLowerCase()] ?? 0x9da563);
+    material.color.set(vegetationColors[name.replace(/^Green_/, '').toLowerCase()] ?? 0x9da563);
     material.map = detail('ground', material);
     material.roughness = 0.98;
   } else if (name === 'Water') {

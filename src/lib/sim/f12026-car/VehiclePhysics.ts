@@ -3823,6 +3823,21 @@ export class VehiclePhysics {
     return t.pressureSpring.evaluate(w.pressurePsi) * geo.verticalRateScale * thermal;
   }
 
+  // updateThermal runs after the last substep. The three temperature lookups,
+  // pressure grip and vertical rate therefore hold for exactly one outer step.
+  // Refresh even airborne wheels so touchdown partway through a step is valid.
+  private readonly stepTyreGrip = new Float64Array(4 * 4);
+  private refreshTyreCoefficients(w: WheelState, offset: number): void {
+    const tyre = this.tyres[w.isFront ? 0 : 1];
+    w.verticalRate = this.tyreVerticalRate(w);
+    const k = tyre.brush ? GRIP_TEMP_SURFACE_SHARE : 1;
+    for (let b = 0; b < 3; b++) {
+      const bulk = w.bandCarcassTempsC[b];
+      this.stepTyreGrip[offset + b] = tyre.thermal.evaluate(bulk + k * (w.bandTempsC[b] - bulk));
+    }
+    this.stepTyreGrip[offset + 3] = tyrePressureGrip(tyre.data.pressureData, w.pressurePsi);
+  }
+
   private totalRatio(): number {
     const gb = this.config.gearbox;
     if (this.gear > 0) return gb.ratios[this.gear - 1] * gb.finalDrive;
@@ -4629,7 +4644,8 @@ export class VehiclePhysics {
       const flatDropM = flat ? flat.radiusDropM : 0;
       w.flatSpotRadiusDropM = flatDropM;
       const rEff = R0 - flatDropM;
-      w.verticalRate = this.tyreVerticalRate(w);
+      const gripOffset = i * 4;
+      if (firstOfStep) this.refreshTyreCoefficients(w, gripOffset);
 
       const kin = w.isFront
         ? (w.isLeft ? frontKin.left : frontKin.right)
@@ -4750,10 +4766,9 @@ export class VehiclePhysics {
           td.thermalData.stripCamberShift,
           (inward * w.fy) / Math.max(500, fz)
         );
-        const k = tyre.brush ? GRIP_TEMP_SURFACE_SHARE : 1;
-        const g0 = tyre.thermal.evaluate(w.bandCarcassTempsC[0] + k * (w.bandTempsC[0] - w.bandCarcassTempsC[0]));
-        const g1 = tyre.thermal.evaluate(w.bandCarcassTempsC[1] + k * (w.bandTempsC[1] - w.bandCarcassTempsC[1]));
-        const g2 = tyre.thermal.evaluate(w.bandCarcassTempsC[2] + k * (w.bandTempsC[2] - w.bandCarcassTempsC[2]));
+        const g0 = this.stepTyreGrip[gripOffset];
+        const g1 = this.stepTyreGrip[gripOffset + 1];
+        const g2 = this.stepTyreGrip[gripOffset + 2];
         const thermalRaw = sh[0] * g0 + sh[1] * g1 + sh[2] * g2;
         const dryOverheatRaw = evaluateDryOverheatGrip(
           w.bandTempsC,
@@ -4764,7 +4779,7 @@ export class VehiclePhysics {
           tyre.dryOverheatSensitivity
         );
         const thermal = realismThermalGrip(thermalRaw * dryOverheatRaw, this.realism);
-        const pressureGrip = tyrePressureGrip(td.pressureData, w.pressurePsi);
+        const pressureGrip = this.stepTyreGrip[gripOffset + 3];
         w.thermalGrip = thermal;
         // Wear, graining, blistering, dirt and flat-spots, as the LC26's tyre model (ac-tyre computeTyreForces)
         // A brush tyre's graining softens it (below, at the peak slip) rather than costing grip; its blisters cost up to

@@ -53,6 +53,7 @@ export class SpatialChunkColliderRegistry implements GroundQuery, WallQuery {
   readonly stateless = false; // Never memoize a settle across tile replacements.
   segments = new Float32Array(0);
   private readonly chunks: Chunk[] = [];
+  private active?: Chunk;
   private readonly hit = createGroundHit();
   private readonly lx = new Float64Array(GROUND_QUERY_MANY_MAX);
   private readonly lz = new Float64Array(GROUND_QUERY_MANY_MAX);
@@ -74,6 +75,7 @@ export class SpatialChunkColliderRegistry implements GroundQuery, WallQuery {
     else this.chunks.push(chunk);
     // Equal-height seam hits must not depend on network completion order.
     this.chunks.sort((a, b) => b.x - a.x || b.z - a.z);
+    this.active = undefined;
     this.indexWalls();
   }
 
@@ -81,13 +83,19 @@ export class SpatialChunkColliderRegistry implements GroundQuery, WallQuery {
     const i = this.chunks.findIndex(t => t.id === id);
     if (i < 0) return;
     this.chunks.splice(i, 1);
+    this.active = undefined;
     this.indexWalls();
   }
 
   private at(x: number, z: number): Chunk | undefined {
+    // All probes in a contact patch and typically the following axles
+    // share a chunk. The strict half-open test still handles every seam.
+    const current = this.active;
+    if (current && x >= current.x && x < current.x + SIZE && z >= current.z && z < current.z + SIZE)
+      return current;
     for (let i = 0; i < this.chunks.length; i++) {
       const t = this.chunks[i];
-      if (x >= t.x && x < t.x + SIZE && z >= t.z && z < t.z + SIZE) return t;
+      if (x >= t.x && x < t.x + SIZE && z >= t.z && z < t.z + SIZE) return this.active = t;
     }
   }
 

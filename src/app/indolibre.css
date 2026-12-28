@@ -213,6 +213,9 @@ body {
   background: #122324;
   color: white;
 }
+.il-menu-label + .il-menu-label {
+  margin-top: clamp(7px, 1.5vh, 16px);
+}
 .il-menu-label select {
   display: block;
   width: 100%;
@@ -421,6 +424,8 @@ body {
   margin: 0;
 }
 .il-prefs select {
+  min-width: 0;
+  max-width: 62%;
   padding: 8px 12px;
 }
 .il-daylight {
@@ -508,10 +513,9 @@ body {
 .il-timer,
 .il-help {
   position: absolute;
-  background: #061719d9;
+  background: #061719e8;
   box-shadow: 0 3px 18px #0816181a;
   border-radius: 8px;
-  backdrop-filter: blur(6px);
 }
 .il-top {
   top: 3vh;
@@ -662,6 +666,10 @@ body {
     background: linear-gradient(#061819aa, transparent 31%, transparent 46%, #061519fa 67%);
     padding-top: 16px;
     padding-bottom: 20px;
+    justify-content: flex-start;
+  }
+  .il-garage:has(~ .il-osm) {
+    padding-bottom: max(6vh, 54px);
   }
   .il header {
     flex-wrap: wrap;
@@ -675,12 +683,8 @@ body {
     padding: 6px;
   }
   .il-selection {
-    width: 100%;
-    position: absolute;
-    left: var(--pad);
-    right: var(--pad);
+    order: 2;
     width: auto;
-    bottom: 7vh;
   }
   .il-kicker,
   .il h1 {
@@ -705,12 +709,15 @@ body {
     padding: 12px 16px;
   }
   .il-cars {
-    left: 50%;
-    bottom: calc(7vh + 231px);
+    position: static;
+    transform: none;
+    margin: auto 0 8px;
+    order: 1;
+    min-width: 0;
     gap: 4vw;
   }
   .il footer {
-    font-size: 9px;
+    display: none;
   }
   .il footer a {
     font-size: 11px;
@@ -726,6 +733,19 @@ body {
   }
   .il-timer {
     top: 100px;
+  }
+}
+@media (max-aspect-ratio: 1.12) and (max-height: 770px) {
+  .il-menu-label select {
+    padding: 7px 10px;
+    margin-top: 3px;
+  }
+  .il .il-fine {
+    margin: 5px 0 8px;
+  }
+  .il-cars small,
+  .il-cars span {
+    display: none;
   }
 }
 @media (max-height: 580px) and (min-aspect-ratio: 1.12) {

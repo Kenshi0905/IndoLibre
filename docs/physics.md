@@ -2,7 +2,7 @@
 
 ## What runs in the worker
 
-The road car uses LibreCorsa’s `createSuzukiLianaSim`. The V8 uses `createLcGt3Sim`. Both are native `F12026CarSim` adapters around `VehiclePhysics`. The sources listed in [the physics inventory](librecorsa-physics-files.json) come from [LibreCorsa at 0bdfa57](https://github.com/librecorsa/librecorsa/tree/0bdfa57556955762ab7c17e377fd7f44c5199a3a). The inventory covers the worker’s runtime dependencies. Hydrate the complete upstream tree before type checking the full application.
+The road car uses LibreCorsa’s `SUZUKI_LIANA_SIM_PROFILE`. The V8 uses `LC_GT3_SIM_PROFILE`. Both run through the native `F12026CarSim` adapter around `VehiclePhysics`. The sources listed in [the physics inventory](librecorsa-physics-files.json) come from [LibreCorsa at 0bdfa57](https://github.com/librecorsa/librecorsa/tree/0bdfa57556955762ab7c17e377fd7f44c5199a3a). The inventory covers the worker’s runtime dependencies. Hydrate the complete upstream tree before type checking the full application.
 
 `DriveSession` advances one 2 ms control tick at a time. Each tick integrates four 0.5 ms physics substeps. A dedicated worker supplies elapsed time from its own monotonic clock. Camera updates, quality settings, throttled displays and render FPS caps never change the integration step. A stall exceeding 100 ms drops excess backlog. Pausing or waiting for coverage does not accrue simulation time.
 
@@ -19,9 +19,13 @@ The car adapter expects a circuit reference for lap timing, grid placement and e
 
 ## Driving
 
-The input protocol accepts a steering value from −1 to 1, positive right, plus throttle, brake and optional handbrake in the range 0 to 1. Keyboard, pad and wheel sources use the matching upstream steering paths. Holding brake for 350 ms at rest selects reverse. Pressing the accelerator while backing brakes the vehicle, then selects drive near rest. The worker maps Casual, Standard and Full simulation to the upstream assisted, semi-pro and pro presets. Standard is the default.
+The input protocol accepts a steering value from −1 to 1, positive right, plus throttle, brake and optional handbrake in the range 0 to 1. Keyboard, pad and wheel sources use the matching upstream steering paths. The client forwards keyboard and touch changes immediately and suppresses duplicate control messages. Pausing stops the worker timer and clears the pedals and any incomplete request for reverse.
 
-Snapshots provide the wheelbase midpoint, a quaternion for a model facing local −Z, clockwise heading from north in radians, rack command, wheel rotation, absolute speed, engine rpm, gear and the simulation tick. The supplied GLBs face +Z and receive a half-turn when loaded.
+Hold brake at rest for 200 ms in free roam or 350 ms in a trial to select reverse. Pressing the accelerator while backing brakes the vehicle, then selects drive near rest. Reverse lights, brake lights and engine sound follow the selected gear. The worker maps Casual, Standard and Full simulation to the upstream assisted, semi-pro and pro presets. The garage starts on Casual. The worker defaults to Standard if no preset is supplied.
+
+Free roam uses a faster keyboard ramp. For easier launches, **Casual free roam** adds up to 42% low-speed torque on the Liana and 16% on the LC-GT3, tapering to zero extra torque at 5,000 rpm. This is a gameplay assist. Select Standard or Full simulation for the original engine tables. All time trials keep their original engines and steering settings.
+
+Snapshots provide the wheelbase midpoint, a quaternion for a model facing local −Z, clockwise heading from north in radians, rack command, wheel rotation, absolute speed, engine rpm, gear and the simulation tick. Live snapshots also include individual wheel spins, steering angles and tyre contact heights in RF, LF, RR, LR order. The supplied GLBs face +Z and receive a half-turn when loaded.
 
 ## Local time trials
 

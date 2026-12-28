@@ -18,16 +18,31 @@ function encode(bytes) {
   const compressed = [];
   let size = 0;
   const byView = new Map(doc.accessors.map((a) => [a.bufferView, a]));
+  const triangleViews = new Set(doc.meshes.flatMap((mesh) => mesh.primitives)
+    .filter((p) => (p.mode ?? 4) === 4)
+    .map((p) => doc.accessors[p.indices].bufferView));
   for (const [i, view] of doc.bufferViews.entries()) {
     const payload = raw.subarray(view.byteOffset, view.byteOffset + view.byteLength);
     let encoded = payload;
     if (byView.has(i)) {
       // INDICES preserves even the first vertex of each triangle and supports LINES.
-      const mode = view.target === 34963 ? "INDICES" : "ATTRIBUTES";
+      let mode = view.target === 34963 ? "INDICES" : "ATTRIBUTES";
       const { count } = byView.get(i);
       const byteStride = payload.length / count;
       encoded = MeshoptEncoder.encodeGltfBuffer(payload, count, byteStride, mode);
       const decoded = Buffer.alloc(payload.length);
+      // Extruded unshared quads often compress to one byte per triangle.
+      // Reject the optional codec when it rotates even one triangle.
+      if (triangleViews.has(i)) {
+        const tris = MeshoptEncoder.encodeGltfBuffer(payload, count, byteStride, "TRIANGLES");
+        if (tris.length < encoded.length) {
+          MeshoptDecoder.decodeGltfBuffer(decoded, count, byteStride, tris, "TRIANGLES", "NONE");
+          if (decoded.equals(payload)) {
+            encoded = tris;
+            mode = "TRIANGLES";
+          }
+        }
+      }
       MeshoptDecoder.decodeGltfBuffer(decoded, count, byteStride, encoded, mode, "NONE");
       if (!decoded.equals(payload)) throw new Error("meshopt round-trip changed view " + i);
       view.buffer = 1;

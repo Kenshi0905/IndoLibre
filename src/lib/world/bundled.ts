@@ -22,8 +22,8 @@ export async function asset(path: string, signal?: AbortSignal) {
   const stream = new Blob([bytes(files[path])]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream);
 }
-export function embeddedDriver() {
-  const src = packed()?.['@worker'];
+export function embeddedDriver(name: '@worker' | '@tiles' = '@worker') {
+  const src = packed()?.[name];
   if (!src) return;
   const url = URL.createObjectURL(new Blob([bytes(src)], { type: 'text/javascript' }));
   const worker = new Worker(url, { type: 'module' });

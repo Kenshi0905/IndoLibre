@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def paths():
     for name in ("README.md", "CREDITS.md", "ADDITIONAL-TERMS.md", "LICENSE", "TRADEMARK.md",
                  "THIRD_PARTY_NOTICES.md", "package.json", "package-lock.json", "tsconfig.json", "next.config.ts",
-                 ".gitignore", ".python-version", "pyproject.toml", "uv.lock", "postcss.config.mjs", "public/sw.js"):
+                 ".gitignore", ".python-version", "pyproject.toml", "uv.lock", "postcss.config.mjs", "public/sw.js",
+                 "Build-Cuttack.cmd", "Play-Cuttack.cmd"):
         if (ROOT/name).is_file():
             yield ROOT/name
     for directory in ("src", "scripts", "docs", "tests"):
@@ -19,7 +20,7 @@ def paths():
                     and path.suffix not in {".pyc",".log",".tsbuildinfo"}):
                 yield path
     # Needed when building the optional Next client.
-    for folder in ("basis", "fonts", "branding", "sky"):
+    for folder in ("basis", "fonts", "branding", "sky", "surface/cuttack"):
         for path in sorted((ROOT/"public"/folder).rglob("*")):
             if path.is_file() and not path.is_symlink():
                 yield path

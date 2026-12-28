@@ -1,6 +1,8 @@
 /** Free roam uses the car's existing LibreCorsa exterior loop bank. The native
  * circuit client continues to use the complete CarAudio mixer. */
 import { asset } from './bundled';
+import { restoreEngineLoop } from './engine-loop';
+import { tyreAudio } from './tyre-audio';
 interface Clip {
   file: string;
   rpm: number;
@@ -14,6 +16,7 @@ interface Voice extends Clip {
 export class EngineAudio {
   private ctx?: AudioContext;
   private master?: GainNode;
+  private rolling?: ReturnType<typeof tyreAudio>;
   private abort?: AbortController;
   private muted = false;
   private layers: Voice[][] = [[], []];
@@ -36,6 +39,7 @@ export class EngineAudio {
       this.master = master;
       master.gain.value = this.muted ? 0 : 0.55;
       master.connect(ctx.destination);
+      this.rolling = tyreAudio(ctx, master);
       const unlock = () => {
         if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
       };
@@ -54,7 +58,8 @@ export class EngineAudio {
       const ready = await Promise.all(
         clips.map(async (clip) => {
           const bytes = await (await get(clip.file)).arrayBuffer();
-          const buffer = await ctx.decodeAudioData(bytes);
+          const decoded = await ctx.decodeAudioData(bytes);
+          const buffer = restoreEngineLoop(ctx, decoded, clip.rpm, bank.loopSeconds);
           return { clip, buffer };
         }),
       );
@@ -79,8 +84,9 @@ export class EngineAudio {
     }
   }
 
-  update(rpm: number, throttle: number): void {
+  update(rpm: number, throttle: number, speedKmh = 0): void {
     if (!this.ctx || !Number.isFinite(rpm) || !Number.isFinite(throttle)) return;
+    this.rolling?.update(speedKmh);
     this.speed = Math.max(0, rpm);
     this.pedal = Math.max(0, Math.min(1, throttle));
     const t = this.ctx.currentTime;
@@ -120,6 +126,8 @@ export class EngineAudio {
       }
       layer.length = 0;
     }
+    this.rolling?.dispose();
+    this.rolling = undefined;
     this.master?.disconnect();
     this.master = undefined;
     if (this.ctx && this.ctx.state !== 'closed') void this.ctx.close().catch(() => {});

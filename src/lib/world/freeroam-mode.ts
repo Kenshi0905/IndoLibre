@@ -1,15 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { Frustum, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
+import { Frustum, InstancedMesh, Matrix4, Mesh, Sphere, Vector3 } from 'three';
 import type { DriveCommand, DriveEvent, DriveState, Assist, Spawn } from './drive-protocol';
+import { DriveInput } from './drive-input';
 import { base, json, glb, surfaces, loadTile, sendTile, dispose } from './scene-assets';
 import { TileStreamer, type Manifest } from './tile-streamer';
 import { circuitChunks } from './circuit-chunks';
 import { showCircuitColliders } from './collider-debug';
 import { WorldQuality } from './quality';
+import { createWebGLGpuTimer, type GpuFrameTime } from '../render/gpu-layer';
+import { unproject } from './geo-projection';
+import type { GraphicsQuality } from '../render/adaptive-quality';
 import { WorldRenderer } from './renderer';
 import type { TimeOfDay } from './city-sky';
 import { TimeTrial, type TrialState } from './time-trial';
 import { NavigatorMap, type Graph } from './navigation';
+import { loadRoadIndex } from './road-index';
+import { facadeRanges } from './building-spans';
 import { createTraffic } from './traffic';
 import { createGoogleBackdrop, type GoogleBackdrop } from './google-3d-tiles';
 import { EngineAudio } from './engine-audio';
@@ -23,10 +29,12 @@ export interface Options {
   mode: Mode;
   assist: Assist;
   cap: number;
+  graphics?: GraphicsQuality;
   traffic: boolean;
   google: boolean;
   region: string;
   startAt?: string;
+  startPose?: Spawn;
   track: string;
   tilt: boolean;
   muted: boolean;
@@ -56,8 +64,13 @@ function inspectCity(view: WorldRenderer) {
   const frustum = new Frustum().setFromProjectionMatrix(matrix);
   const point = new Vector3();
   const inView = () => point.distanceToSquared(camera.position) < 180 ** 2 && frustum.containsPoint(point);
-  const result = { trees: 0, shrubs: 0, facades: 0, greenSurfaces: 0, lamps: 0 };
-  const greenKinds = new Set<string>();
+  const result = {
+    trees: 0, shrubs: 0, facades: 0, greenSurfaces: 0, lamps: 0, roads: 0, water: 0, landUse: 0,
+    bridgeParts: 0, markingBatches: 0, landmarks: 0, marketFronts: 0, marketProps: 0,
+  };
+  const greenKinds = new Set<string>(), landmarkKinds = new Set<string>();
+  const nearby = new Set<number | string>(), visible = new Set<number | string>();
+  const bounds = new Sphere(), radius = new Sphere(camera.position, 180);
   view.world.traverseVisible((obj) => {
     if (!(obj instanceof Mesh)) return;
     if (obj instanceof InstancedMesh && obj.userData.vegetationKind) {
@@ -69,22 +82,64 @@ function inspectCity(view: WorldRenderer) {
       }
       return;
     }
-    const key = /^Facade_/.test(obj.name) ? 'facades'
-      : /^Prop_\d+_Light/.test(obj.name) ? 'lamps'
-      : /^(Green_|Park)/.test(obj.name) ? 'greenSurfaces'
-      : null;
-    if (!key || !frustum.intersectsObject(obj)) return;
+    if (!obj.geometry.boundingSphere) obj.geometry.computeBoundingSphere();
+    if (!bounds.copy(obj.geometry.boundingSphere!).applyMatrix4(obj.matrixWorld).intersectsSphere(radius)) return;
     const vertices = obj.geometry.getAttribute('position');
-    for (let i = 0; i < vertices.count; ++i) {
-      point.fromBufferAttribute(vertices, i).applyMatrix4(obj.matrixWorld);
-      if (inView()) {
-        result[key]++;
-        if (key === 'greenSurfaces') greenKinds.add(obj.name);
-        break;
+    if (obj.name==='Bazaar_Fronts') {
+      const split = obj.userData.propStart;
+      for (const key of ['marketFronts','marketProps'] as const) {
+        const begin = key==='marketFronts' ? 0 : split;
+        const end = key==='marketFronts' ? split : vertices.count;
+        for (let i=begin;i<end;i+=4) {
+          point.fromBufferAttribute(vertices,i).applyMatrix4(obj.matrixWorld);
+          if (inView()) { result[key]++; break; }
+        }
+      }
+    }
+    // Distinct graph features, not material batches. One footprint can cross
+    // a tile boundary and be present in two or more loaded GLBs.
+    if (/^Facade_/.test(obj.name)) {
+      const index = obj.geometry.index;
+      for (const { id, start, end } of facadeRanges(obj.userData, (index?.count ?? vertices.count) / 3)) {
+        if (visible.has(id)) continue;
+        for (let j = start; j < end; ++j) {
+          point.fromBufferAttribute(vertices, index ? index.getX(j) : j).applyMatrix4(obj.matrixWorld);
+          if (!radius.containsPoint(point)) continue;
+          nearby.add(id);
+          if (frustum.containsPoint(point)) {
+            visible.add(id);
+            break;
+          }
+        }
+      }
+    }
+    if (!frustum.intersectsSphere(bounds)) return;
+    const ranges: [string, number, number][] = obj.userData.sourceRanges ?? [[obj.name, 0, vertices.count]];
+    for (const [name, start, end] of ranges) {
+      const key = /^Facade_/.test(name) ? 'facades'
+        : /^Prop_\d+_Light/.test(name) ? 'lamps'
+        : /^(Green_|Park)/.test(name) ? 'greenSurfaces'
+        : /^Track_Surface_(Road|Gravel|Grass)/.test(name) ? 'roads'
+        : /^Water/.test(name) ? 'water'
+        : /^Land_/.test(name) ? 'landUse'
+        : /^Bridge_/.test(name) ? 'bridgeParts'
+        : /^Landmark_/.test(name) ? 'landmarks'
+        : /^(Lane_Dashes|Edge_Stripe|Zebra)/.test(name) ? 'markingBatches'
+        : null;
+      if (!key) continue;
+      for (let i = start; i < end; ++i) {
+        point.fromBufferAttribute(vertices, i).applyMatrix4(obj.matrixWorld);
+        if (inView()) {
+          result[key]++;
+          if (key === 'greenSurfaces') greenKinds.add(name);
+          if (key === 'landmarks') landmarkKinds.add(name);
+          break;
+        }
       }
     }
   });
-  return { ...result, greenKinds: [...greenKinds] };
+  return { ...result, greenKinds: [...greenKinds], landmarkKinds: [...landmarkKinds],
+    buildings: visible.size, nearbyBuildings: nearby.size };
 }
 
 function newWorker() {
@@ -105,23 +160,30 @@ export function createDrive(
   const landmark = diagnostics && query.get('landmark');
   let overlay: ReturnType<typeof showCircuitColliders> | undefined;
   const view = new WorldRenderer(canvas, touch);
+  let gpu = diagnostics ? createWebGLGpuTimer(view.renderer) : null;
   const audio = new EngineAudio();
-  const quality = new WorldQuality({ touch, gl: view.renderer.getContext(), capFps: 60, effects: ['shadows'] });
+  let compactSkyline = false;
+  const makeQuality = (quality?: GraphicsQuality, capFps = 60) => new WorldQuality({
+    touch, gl: view.renderer.getContext(), sharedMemory:view.sharedMemory, compactSkyline,
+    quality, capFps, effects: ['shadows', 'reflections', 'msaa'],
+  });
+  let quality = makeQuality();
   const lifetime = new AbortController(),
     listen = { signal: lifetime.signal };
-  const keys = new Set<string>(),
-    buttons = new Set<string>();
+  const input = new DriveInput(send);
   let status: Status = 'garage',
     options: Options,
     worker: Worker | undefined;
   let cityStream: TileStreamer | undefined, navigation: NavigatorMap | undefined, trial: TimeTrial | undefined;
+  // One decoded road index per renderer. Reuse it and the raster atlas
+  // between starts in the same release. Never cache tiles or the spawn.
+  let roads: { key: string; graph: Graph; atlas?: NavigatorMap } | undefined;
   let traffic: ReturnType<typeof createTraffic> | undefined,
     backdrop: GoogleBackdrop | null = null;
   let rival: Rival | undefined;
   let pending: AbortController | undefined, pose: DriveState | undefined, lap: TrialState | undefined;
   let anim = 0,
     angle = 0,
-    steering = 0,
     camera = 0,
     previous = -1,
     lastHud = -Infinity,
@@ -129,6 +191,7 @@ export function createDrive(
     unavailable = false;
   let currentModel: Promise<void> | undefined, selected: Car | undefined;
   let log: string[] = [];
+  let warmup: { draws: number; triangles: number; cpuMs: number } | undefined;
   const transition = (s: Status) => {
     status = s;
     ui.status(s);
@@ -138,9 +201,8 @@ export function createDrive(
     worker?.postMessage(command);
   }
   function clearKeys() {
-    keys.clear();
-    buttons.clear();
-    steering = 0;
+    input.clear();
+    view.brake = 0;
   }
   function pause(yes: boolean) {
     if (status !== 'drive' && status !== 'pause') return;
@@ -150,14 +212,31 @@ export function createDrive(
     audio.mute(yes || options.muted);
     transition(yes ? 'pause' : 'drive');
   }
-  function stop() {
+  let parked: Worker | undefined;
+  let recycled = false;
+  function stop(reuse = true) {
     pending?.abort();
     pending = undefined;
     rival?.dispose();
     rival = undefined;
     cityStream?.dispose();
     cityStream = undefined;
-    worker?.terminate();
+    parked?.terminate();
+    parked = undefined;
+    recycled = false;
+    if (reuse && worker && !lifetime.signal.aborted && (status === 'drive' || status === 'pause')) {
+      const idle = parked = worker;
+      // Acknowledge only after all messages from the old session have
+      // drained. Rapid restarts fall back to an independent worker.
+      idle.onmessage = event => {
+        if (parked === idle && event.data.type === 'retired') recycled = true;
+      };
+      idle.onerror = () => {
+        idle.terminate();
+        if (parked === idle) parked = undefined;
+      };
+      idle.postMessage({ type: 'retire' });
+    } else worker?.terminate();
     worker = undefined;
     audio.dispose();
     clearKeys();
@@ -175,13 +254,15 @@ export function createDrive(
     trial = undefined;
     overlay = undefined;
     lap = undefined;
+    navigation?.clearTarget();
     navigation = undefined;
+    if (!reuse || lifetime.signal.aborted) roads = undefined;
     ui.notice('');
     transition('garage');
   }
   function fail(e: unknown) {
     if (abort(e) || lifetime.signal.aborted) return;
-    stop();
+    stop(false);
     ui.error(message(e));
   }
   function reset() {
@@ -209,9 +290,10 @@ export function createDrive(
     const token = (pending = new AbortController()),
       signal = token.signal;
     options = { ...config };
+    compactSkyline = false;
     view.setTimeOfDay(options.timeOfDay);
     camera = 0;
-    quality.setCap(options.cap);
+    quality = makeQuality(options.graphics, options.cap);
     ui.error('');
     transition('loading');
     clearKeys();
@@ -231,7 +313,15 @@ export function createDrive(
     try {
       await choose(options.car);
       signal.throwIfAborted();
-      const w = (worker = newWorker());
+      const sky = view.prepareSky(quality.plan, signal);
+      // Launch may be cancelled while the map is loading.
+      void sky.catch(() => {});
+      let warming = false;
+      warmup = undefined;
+      if (!recycled) parked?.terminate();
+      const w = worker = recycled && parked ? parked : newWorker();
+      parked = undefined;
+      recycled = false;
       w.onerror = (event) => {
         if (!signal.aborted) fail(event.message || 'Unable to start the physics worker.');
       };
@@ -243,24 +333,44 @@ export function createDrive(
         }
         pose = data;
         lap = trial?.update(data);
-        if (!pose.waiting && status === 'loading') {
-          ui.notice('');
-          view.mode(true);
-          transition('drive');
-          if (document.hidden) pause(true);
+        if (!pose.waiting && status === 'loading' && !warming) {
+          // Build the reflection probe, first cloud volume and shaders
+          // during loading. Report the warm-up pass separately from driving.
+          warming = true;
+          // A cold shader cache can take seconds. Keep both cars still,
+          // without wasting simulation ticks or starting the trial clock.
+          send({ type: 'pause', paused: true });
+          try {
+            const start = performance.now();
+            view.mode(true);
+            view.rebase(pose);
+            view.frame(start, quality.plan, pose, camera);
+            const { calls: draws, triangles } = view.renderer.info.render;
+            warmup = { draws, triangles, cpuMs: performance.now() - start };
+            void view.compileCity().then(() => requestAnimationFrame(() => {
+              if (signal.aborted) return;
+              ui.notice('');
+              send({ type: 'pause', paused: false });
+              transition('drive');
+              if (document.hidden) pause(true);
+            }), e => { if (!signal.aborted) fail(e); });
+          } catch (e) { fail(e); }
         }
       };
       let spawn: Spawn;
       if (config.mode === 'roam') {
         const folder = base + '/world/' + config.region + '/';
-        const [manifest, graph] = await Promise.all([
-          json<Manifest & { landmarks?: Record<string, Spawn> }>(folder + 'world_manifest.json', signal),
-          json<Graph>(folder + 'road_graph.json', signal),
-        ]);
+        const manifest = await json<Manifest & { landmarks?: Record<string, Spawn> }>(
+          folder + 'world_manifest.json', signal);
         signal.throwIfAborted();
         spawn = manifest.spawn;
+        if (Object.values(manifest.tiles).some(tile => tile.lod2 && tile.lod2 !== tile.lod1)) {
+          compactSkyline = true;
+          quality = makeQuality(options.graphics, options.cap);
+        }
         const startAt = landmark || config.startAt;
-        if (startAt) {
+        if (!landmark && config.startPose) spawn = config.startPose;
+        else if (startAt) {
           if (!manifest.landmarks || !Object.hasOwn(manifest.landmarks, startAt))
             throw Error('Unknown starting point: ' + startAt);
           spawn = manifest.landmarks[startAt];
@@ -281,22 +391,43 @@ export function createDrive(
           backdrop = layer;
           ui.hideMap(!!backdrop);
         }
-        if (!backdrop) navigation = new NavigatorMap(map, graph);
-        traffic = createTraffic(view.scene, graph);
         cityStream = new TileStreamer(
           manifest,
-          loadTile(w, view.world, view.props, folder),
+          loadTile(w, view.world, view.props, folder, manifest.synthetic ? undefined : signal, manifest.roadGraphSha256),
           (e, j) => {
-            if (j.kind === 'collider' && status === 'loading')
+            if (j.priority <= 3 && status === 'loading')
               queueMicrotask(() => {
                 if (!signal.aborted) fail(e);
               });
             else ui.notice('Retrying ' + j.id + ' …');
           },
           touch ? 3 : 6,
+          diagnostics,
         );
         cityStream.update(spawn, quality.plan.tileRadius, quality.plan.lodBias);
+        const timeout = setTimeout(() => {
+          if (!signal.aborted) fail('Timed out loading the starting streets and navigation data.');
+        }, 60000);
+        try {
+          const key = manifest.navigation?.sha256 && folder + manifest.navigation.sha256;
+          if (!key || roads?.key !== key) roads = undefined;
+          const [graph] = await Promise.all([
+            roads ? roads.graph : manifest.navigation ? loadRoadIndex(folder, manifest.navigation, signal)
+              : json<Graph>(folder + 'road_graph.json', signal),
+            cityStream.waitForSpawn(signal),
+          ]);
+          signal.throwIfAborted();
+          if (key) roads ??= { key, graph };
+          if (!backdrop) {
+            navigation = roads?.atlas ?? new NavigatorMap(map, graph);
+            if (roads) roads.atlas = navigation;
+          }
+          traffic = createTraffic(view.scene, graph);
+        } finally {
+          clearTimeout(timeout);
+        }
       } else {
+        roads = undefined;
         const folder = base + '/tracks/' + config.track + '/';
         const data = await json<Track>(folder + 'track_data.json', signal);
         trial = new TimeTrial(data);
@@ -327,11 +458,13 @@ export function createDrive(
         });
         navigation = new NavigatorMap(map, graph);
       }
+      await sky;
+      signal.throwIfAborted();
       log = ['tick,x_m,y_m,z_m,speed_kmh,rpm,gear,steer,throttle,brake'];
       lastLog = -Infinity;
-      send({ type: 'init', spawn, car: options.car, assist: options.assist, mode: options.mode });
+      send({ type: 'init', spawn, car: options.car, mode: options.mode, assist: options.assist, diagnostics });
       setTimeout(() => {
-        if (!signal.aborted && status === 'loading')
+        if (!signal.aborted && status === 'loading' && !warming)
           fail('No collider coverage at this spawn. Check the world build.');
       }, 18000);
     } catch (e) {
@@ -339,28 +472,18 @@ export function createDrive(
     }
   }
   function controls() {
-    const held = (...codes: string[]) => Number(codes.some((k) => keys.has(k) || buttons.has(k)));
     let pad: Gamepad | null | undefined;
     try {
       pad = navigator.getGamepads?.()?.find(Boolean);
     } catch {
       /* Some embedded pages deny gamepad access. */
     }
-    const axis = pad?.axes[0] ?? 0;
-    const key = held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft');
-    const analog = steering || (options.tilt ? angle : 0) || (Math.abs(axis) > 0.09 ? axis : 0);
-    const throttle = Math.max(held('KeyW', 'ArrowUp'), pad?.buttons[7]?.value ?? 0);
-    const brake = (view.brake = Math.max(held('KeyS', 'ArrowDown'), pad?.buttons[6]?.value ?? 0));
-    send({
-      type: 'controls',
-      source: key || !analog ? 'keyboard' : 'pad',
-      steer: key || analog,
-      throttle,
-      brake,
-      handbrake: held('Space'),
-    });
+    const command = input.update(options.tilt ? angle : 0, pad);
     if (pose) {
-      audio.update(pose.rpm, throttle);
+      // S is the accelerator in reverse, W is the service brake.
+      const throttle = pose.gear < 0 ? command.brake : command.throttle;
+      const brake = view.brake = pose.gear < 0 ? command.throttle : command.brake;
+      audio.update(pose.rpm, throttle, pose.speedKmh);
       if (!pose.waiting && pose.tick - lastLog >= 25 && log.length < 72001) {
         lastLog = pose.tick;
         log.push(
@@ -373,7 +496,7 @@ export function createDrive(
   }
   function frame(t: number) {
     anim = requestAnimationFrame(frame);
-    if (unavailable || document.hidden) return;
+    if (unavailable || document.hidden || status === 'loading') return;
     if (status === 'drive') controls();
     const { tileRadius, lodBias, trafficDensity } = quality.plan;
     if (pose) cityStream?.update(pose, tileRadius, lodBias);
@@ -392,17 +515,29 @@ export function createDrive(
         ui.hud(pose, lap, rival?.lapMs);
       }
     }
+    const measuring = diagnostics && status === 'drive' && pose;
+    if (measuring) gpu?.beginFrame();
     view.frame(t, quality.plan, pose, camera);
-    quality.reportWork(t, performance.now() - startMs);
+    if (measuring) gpu?.endFrame(true);
+    const cpuMs = performance.now() - startMs;
+    quality.reportWork(t, cpuMs);
     // Synchronous readback is possible before WebGL discards its back buffer.
     // The verifier observes rendered frames, never controls or advances physics.
     if (diagnostics && status === 'drive' && pose) {
+      const gpuFrames: GpuFrameTime[] = [];
+      gpu?.drain(frame => gpuFrames.push(frame));
       canvas.dispatchEvent(new CustomEvent('indolibre:frame', { detail: {
         pose: { ...pose }, car: keyCar(options.car),
+        geo: unproject(pose), atMs: performance.now(), cpuMs, camera,
+        gpuSource: gpu?.source ?? null, gpuFrames, tileLoads: cityStream?.takeTimings(),
         area: options.mode === 'roam' ? options.region : options.track,
-        inspectCity: landmark && options.mode === 'roam' ? () => inspectCity(view) : undefined,
-        quality: { ...quality.plan }, draws: view.renderer.info.render.calls, origin: view.placement(pose),
+        inspectCity: options.mode === 'roam' ? () => inspectCity(view) : undefined,
+        inspectMaterials: () => view.inspectMaterials(),
+        quality: { ...quality.plan, pixelRatio: view.renderer.getPixelRatio() },
+        draws: view.renderer.info.render.calls, origin: view.placement(pose), warmup,
         lighting: view.lightingReport(),
+        stream: cityStream?.progress(),
+        memory: { ...view.renderer.info.memory, triangles: view.renderer.info.render.triangles },
         tiles: cityStream?.mounted(), overlay: overlay && {
           road: { ...overlay.road }, wall: { ...overlay.wall },
         },
@@ -425,10 +560,7 @@ export function createDrive(
         )
       ) {
         e.preventDefault();
-        if (!keys.has(e.code)) {
-          keys.add(e.code);
-          controls();
-        }
+        if (!e.repeat && input.press(e.code, true)) controls();
       }
       if (e.repeat) return;
       if (e.code === 'KeyR') reset();
@@ -436,8 +568,10 @@ export function createDrive(
     },
     listen,
   );
+  // A GPU upload can delay the next draw. Release the pedal in the fixed-step
+  // worker as soon as the keyboard event arrives, even between frames.
   window.addEventListener('keyup', (e) => {
-    if (keys.delete(e.code) && status === 'drive') controls();
+    if (input.press(e.code, false) && status === 'drive') controls();
   }, listen);
   window.addEventListener(
     'deviceorientation',
@@ -460,6 +594,8 @@ export function createDrive(
     'webglcontextlost',
     (e) => {
       e.preventDefault();
+      gpu?.dispose();
+      gpu = null;
       quality.contextLost();
       unavailable = true;
       pause(true);
@@ -471,6 +607,7 @@ export function createDrive(
     'webglcontextrestored',
     () => {
       unavailable = false;
+      if (diagnostics) gpu = createWebGLGpuTimer(view.renderer);
       quality.interrupt();
       ui.notice('');
     },
@@ -500,18 +637,25 @@ export function createDrive(
       camera = (camera + 1) % 3;
     },
     steer(value: number) {
-      steering = value;
+      if (status !== 'drive') return;
+      input.steer(value);
+      controls();
     },
     press(key: string, down: boolean) {
-      if (down) buttons.add(key);
-      else buttons.delete(key);
-      if (status === 'drive') controls();
+      if (status === 'drive' && input.press(key, down, true)) controls();
     },
     setTraffic(on: boolean) {
       if (options) options.traffic = on;
     },
     setCap(n: number) {
+      if (options) options.cap = n;
       quality.setCap(n);
+    },
+    setGraphics(graphics?: GraphicsQuality) {
+      if (status !== 'pause') return;
+      options.graphics = graphics;
+      quality = makeQuality(graphics, options.cap);
+      if (!unavailable && pose) view.frame(performance.now(), quality.plan, pose, camera);
     },
     setTimeOfDay(time: TimeOfDay) {
       if (options) options.timeOfDay = time;
@@ -534,6 +678,7 @@ export function createDrive(
     dispose() {
       lifetime.abort();
       cancelAnimationFrame(anim);
+      gpu?.dispose();
       stop();
       view.dispose();
     },

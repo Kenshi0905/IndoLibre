@@ -3,16 +3,19 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import shutil
+from scripts.site.node_deps import has_package
 import struct
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.world.build_city_tiles import (Batch, Corner, ROAD, WALL, add_scenery, build, cross,
+from scripts.world.build_city_tiles import (Batch, Corner, ROAD, WALL, add_scenery, build, building, cross,
                                             prepare_features, road_index, terrain, triangles)
 from scripts.world.glb import GLB
+from scripts.world import city_details
+from scripts.world.landmarks import LANDMARKS, landmark_starts
+from scripts.world.projection import project
 from scripts.world.road_graph import fixture, terrain_grid
 from scripts.world.placement import Clearance, contains_disk, disk_relation, smart_blocks
 
@@ -47,6 +50,145 @@ def crossing():
 
 
 class TileTests(unittest.TestCase):
+    def test_shoulder_caps_deduplicate_after_welding_and_junction_fan_has_area(self):
+        batch = Batch()
+        cap = ((1, 2, 3), (2, 1, 3), (1, 0, 3))
+        for poly in (cap, cap, cap[::-1], cap[1:]+cap[:1]):
+            batch.face("Road_Shoulder", poly)
+        batch.face("Road_Shoulder", (cap[0], cap[1], (3, 1, 4)))
+        road = "Track_Surface_Road_100"
+        batch.face(road, [(0, 0, 0, 0, 15), (0, 0, 2, 1, 15),
+                          (4, 0, 2, 2, 15), (4, 0, 0, 1, 15)])
+        batch.face(road, [(4, 0, 0, 1, 15), (4, 0, 2, 2, 15), (9, 0, 0, 1, 20)])
+        g = GLB()
+        batch.flush(g)
+        shoulder, surface = [mesh["primitives"][0] for mesh in g.doc["meshes"]]
+        self.assertEqual(g.doc["accessors"][shoulder["indices"]]["count"], 6)
+        acc = g.doc["accessors"][surface["attributes"]["TEXCOORD_0"]]
+        offset = g.doc["bufferViews"][acc["bufferView"]]["byteOffset"]
+        self.assertEqual(struct.unpack_from("<14f", g.data, offset),
+                         (0, 0, 0, 2, 1, 2, 1, 0, 1, 15, 2, 15, 1, 20))
+
+    def test_frontage_barriers_and_fort_gate_clear_both_tiles_and_shoulder(self):
+        # A commercial facade ends 0.5 m before x=0 but its awning crosses
+        # that boundary. A surveyed fence crosses a road without sharing a
+        # node. No element can move independently on the neighbouring tile.
+        graph = crossing()
+        graph["nodes"] = {"a":dict(x=8,y=0,z=0), "b":dict(x=8,y=0,z=100)}
+        graph["edges"][0].update(width=6,bridge=False,layer=0,surface="road")
+        graph["terrain"] = terrain_grid((-30,0,32,105),lambda x,z:0)
+        graph["features"] = [dict(kind="building",id="1",height=6.4,
+                                points=[(-12,0,40),(-12,0,48),(-.5,0,48),(-.5,0,40)])]
+        graph["pointsOfInterest"] = [
+            dict(id="n1",tags={"shop":"yes"},point=(-6,0,42)),
+            dict(id="n2",name="Barabati Fort Gate",tags={"historic":"fort"},point=(8,0,80))]
+        graph["barriers"] = [
+            dict(id="w1",tags={"barrier":"wall"},points=[(-20,0,16),(30,0,16)]),
+            dict(id="n3",tags={"barrier":"bollard"},points=[(-4,0,60)]),
+            dict(id="n4",tags={"barrier":"bollard"},points=[(8,0,60)])]
+        with tempfile.TemporaryDirectory() as out:
+            manifest = build(graph,out,compress=False)
+            info = manifest["geometry"]
+            self.assertEqual(info["architecture"]["shopfronts"],1)
+            self.assertEqual(info["architecture"]["balconies"],1)
+            self.assertEqual(info["architecture"]["classificationBasis"],{"containedPoi":1})
+            self.assertEqual(info["mappedBarriers"]["bollards"],1)
+            self.assertGreater(info["mappedBarriers"]["omitted"],1)
+            self.assertEqual(len(info["venueDetails"]),2)
+            seen, seams = set(), []
+            for i in (-1,0):
+                entry = manifest["tiles"][f"tile_{i}_0"]
+                near = glb(Path(out)/entry["lod0"])
+                names = [n["name"] for n in near[0]["nodes"]]
+                seam = set()
+                for name in names:
+                    if not name.startswith(("Prop_","Landmark_Fort","Building_Awning",
+                                            "Building_Balcony","Building_Shutter","Building_Sign")):
+                        continue
+                    seen.add(name)
+                    for u,y,z in coords(near,name):
+                        self.assertTrue(0 <= u <= 500 and 0 <= z <= 500)
+                        x = u+500*i
+                        self.assertGreater(abs(x-8),4.6, (name,x,z))  # 3 m asphalt + 1.6 m collider
+                        if name.startswith("Building_Awning") and x == 0:
+                            seam.add((y,z))
+                self.assertTrue(seam)
+                seams.append(seam)
+                collider = glb(Path(out)/entry["collider"])
+                self.assertFalse(any(n["name"] in seen for n in collider[0]["nodes"]))
+            self.assertEqual(seams[0],seams[1])
+            self.assertTrue({"Prop_MappedBarrier","Prop_Bollard","Landmark_Fort_Gate",
+                             "Building_Shutter","Building_Balcony"} <= seen)
+
+    def test_architecture_uses_poi_positions_without_filling_courtyards(self):
+        plate = dict(kind="building",id="b",height=6.4,
+                     points=[(0,0,0),(0,0,10),(10,0,10),(10,0,0)],
+                     holes=[[(3,0,3),(3,0,7),(7,0,7),(7,0,3)]])
+        poi = dict(id="n1",locationType="node",tags={"shop":"yes"},point=(1,0,1))
+        for p, expected in ((poi,"commercial"),(dict(poi,point=(4,0,4)),"residential"),
+                            (dict(poi,locationType="boundsCenter"),"residential")):
+            lookup = city_details.Architecture({"pointsOfInterest":[p]},Clearance({},[]))
+            lookup.style(dict(plate,_triangles=[((0,0,0),(0,0,10),(10,0,0))]))
+            self.assertEqual(lookup.stats["appearance"],{expected:1})
+        for name,hero in (("Srirama Chandra Bhanja Medical College and Hospital","SCB"),
+                          ("Orissa High Court","HighCourt"),("Ravenshaw University","Ravenshaw")):
+            lookup = city_details.Architecture(dict(exclusionZones=[
+                dict(plate,kind="exclusion",name=name,holes=[])]),Clearance({},[]))
+            f = dict(plate,holes=[],_triangles=list(triangles(plate["points"])))
+            lookup.style(f)
+            self.assertEqual(f["_hero"],hero)
+
+    def test_stadium_seating_and_floodlights_require_supporting_roof(self):
+        pitch = dict(kind="park",id="pitch",greenType="pitch",name="BARABATI STADIUM",
+                     points=[(-50,0,-50),(-50,0,50),(50,0,50),(50,0,-50)])
+        stand = dict(kind="building",id="stand",height=11,buildingType="stadium",
+                     points=[(61,0,61),(61,0,83),(83,0,83),(83,0,61)])
+        features = prepare_features([pitch,stand],dict(invalidPolygons=0,rejectedIds=[]))
+        self.assertFalse(list(city_details.venue_details({},Clearance({},[]),features[:1])))
+        venues = list(city_details.venue_details({},Clearance({},features),features))
+        self.assertEqual([f["id"] for f in venues],["stand"])
+        x,y,z = venues[0]["point"]
+        self.assertTrue(contains_disk(stand,x,z,3.5))
+        self.assertEqual(y,11)
+        for lod in (0,1):
+            batch = Batch()
+            add_scenery(batch,features[1:]+venues,lod)
+            self.assertEqual("Landmark_Stadium_Seats" in batch.groups,not lod)
+            self.assertGreater(batch.groups["Landmark_Stadium_Flood"][4]["material_extras"]["nightEmissive"]["night"],0)
+            for key,(points,*_) in batch.groups.items():
+                if key.startswith("Landmark_Stadium"):
+                    self.assertTrue(all(61 <= x <= 83 and 61 <= z <= 83 for x,_,z in points))
+
+    def test_mahanadi_start_requires_a_real_northbound_nh16_bridge(self):
+        _, lat,lon = LANDMARKS["mahanadi_bridge"]
+        x,_,z = project(lat,lon)
+        graph = dict(synthetic=False,bounds=[lat-.003,lon-.003,lat+.003,lon+.003],features=[],
+                     nodes={"a":dict(x=x,y=1,z=z+100),"b":dict(x=x,y=1,z=z-100)},
+                     edges=[dict(a="a",b="b",way="1",bridge=True,highway="trunk",name="NH16",
+                                 ref="NH16;NH55",width=10,oneway=True,surface="road")])
+        launch = landmark_starts(graph)["mahanadi_bridge"]
+        self.assertAlmostEqual(launch["straightM"],100)
+        self.assertAlmostEqual(launch["heading"],0)
+        for overrides in ({"bridge":False},{"ref":"NH55"},{"a":"b","b":"a"}):
+            altered = dict(graph,edges=[dict(graph["edges"][0],**overrides)])
+            self.assertNotIn("mahanadi_bridge",landmark_starts(altered))
+
+    def test_service_road_passes_under_open_roof(self):
+        # Mapped canopy 292438268 spans a driveable service lane.
+        feature = dict(id="292438268", buildingType="roof", height=3,
+                       points=[(0,0,0),(0,0,10),(10,0,10),(10,0,0)])
+        feature["_triangles"] = list(triangles(feature["points"]))
+        for lod, physics in ((0, False), (1, False), (0, True)):
+            batch = Batch(physics=physics)
+            building(batch, feature, lod, 1)
+            if physics:
+                self.assertIn(WALL, batch.groups)
+            else:
+                self.assertIn("Roof_Slab", batch.groups)
+            vertices = [p for group in batch.groups.values() for p in group[0]]
+            self.assertAlmostEqual(min(p[1] for p in vertices), 2.82, places=5)
+            self.assertAlmostEqual(max(p[1] for p in vertices), 3, places=5)
+
     def test_prop_vertices_and_canopies_clear_every_decoded_road_at_a_split(self):
         # A lamp at station 84 on the horizontal way would sit inside the
         # crossing road. It has no shared node to trigger the old endpoint test.
@@ -145,7 +287,7 @@ class TileTests(unittest.TestCase):
         valid = dict(bad,points=[[0,0,0], [5,0,0], [5,0,0], [5,0,6], [0,0,6], [0,0,0]])
         self.assertEqual(len(prepare_features([valid], audit)[0]["_triangles"]), 2)
 
-    @unittest.skipUnless(shutil.which("node") and Path("node_modules/three").is_dir(),
+    @unittest.skipUnless(has_package("three"),
                          "Install Three and Node to triangulate multipolygon holes")
     def test_open_courtyard_and_river_island(self):
         outer = [[-12,0,5],[-12,0,35],[12,0,35],[12,0,5]]
@@ -244,7 +386,7 @@ class TileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             g.mesh("bad",[(0,0,math.inf)],[0],mode=0)
 
-    @unittest.skipUnless(shutil.which("node") and Path("node_modules/meshoptimizer").is_dir(),
+    @unittest.skipUnless(has_package("meshoptimizer"),
                          "Install meshoptimizer and Node before testing EXT_meshopt_compression")
     def test_checked_compression_and_repeatable_preview(self):
         graph = crossing()
@@ -261,7 +403,7 @@ class TileTests(unittest.TestCase):
             build(graph, out, estimated_scenery=True)
             self.assertEqual(first, [p.read_bytes() for p in files])
 
-    @unittest.skipUnless(shutil.which("node") and Path("node_modules/meshoptimizer").is_dir(),
+    @unittest.skipUnless(has_package("meshoptimizer"),
                          "Install meshoptimizer and Node for the geometry readback")
     def test_meshopt_audit_rejects_preview_as_real_and_checks_wheels(self):
         graph = crossing()

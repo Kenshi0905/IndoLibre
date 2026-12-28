@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -15,10 +16,10 @@ from pathlib import Path
 
 if __package__:
     from .glb import GLB
-    from . import placement
+    from . import placement, city_details, terrain_grading, skyline, poi_frontage
 else:
     from glb import GLB
-    import placement
+    import placement, city_details, terrain_grading, skyline, poi_frontage
 
 SIZE = 500
 DEFAULT = Path("public/world/cuttack")
@@ -29,6 +30,39 @@ ROAD_COLORS = {"road": (.097, .104, .119), "gravel": (.36, .28, .21), "grass": (
 FACADES = ((.93, .80, .62), (.94, .90, .87), (.87, .62, .49), (.64, .82, .80), (.77, .76, .68))
 GLB_BUDGET = {"lod0": 2 << 20, "lod1": 256 << 10, "collider": 1 << 20}
 FLOAT3 = struct.Struct("<fff")
+FLOAT2 = struct.Struct("<ff")
+
+
+def unique_shoulder_indices(indices):
+    """Adjacent graded strips can emit the same double-sided end cap."""
+    seen, out = set(), []
+    for j in range(0, len(indices), 3):
+        face = indices[j:j+3]
+        key = tuple(sorted(face))
+        if key not in seen:
+            seen.add(key)
+            out.extend(face)
+    return out
+
+
+def repair_road_uv(points, indices, uv):
+    """Use a planar projection for junction fans that share one road station."""
+    uv = [FLOAT2.unpack(FLOAT2.pack(*pair)) for pair in uv]
+    # Batch.face emits a private vertex block and common anchor per clipped
+    # polygon. Reproject the whole polygon, preserving lane UVs on other strips.
+    anchors = set()
+    for j in range(0, len(indices), 3):
+        a, b, c = indices[j:j+3]
+        (x, y), (u, v), (s, t) = uv[a], uv[b], uv[c]
+        if abs((u-x)*(t-y) - (v-y)*(s-x)) < 1e-12:
+            anchors.add(a)
+    if anchors:
+        for j in range(0, len(indices), 3):
+            if indices[j] in anchors:
+                for k in indices[j:j+3]:
+                    # 4 m across and 1 m along. Both repeat exactly every 500 m.
+                    uv[k] = (points[k][0]*.25, points[k][2])
+    return uv
 
 
 def cut(poly, axis, limit, sign):
@@ -140,7 +174,7 @@ def prepare_features(features, audit):
         ready.append(dict(f, points=rings[0], holes=rings[1:], _triangles=faces))
 
     for f in features:
-        if f["kind"] not in ("building", "water", "park"):
+        if f["kind"] not in ("building", "water", "park", "land"):
             ready.append(f)
             continue
         rings = [ring(p) for p in (f["points"], *f.get("holes", []))]
@@ -171,43 +205,27 @@ def prepare_features(features, audit):
 
 @lru_cache(maxsize=2)
 def facade_png(emissive):
-    """Generate a Four bays per floor, with recessed entries and shutters on the bottom row."""
+    """Generate a 4 x 4 bay plaster, sill & window atlas and lit-window mask."""
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
 
     pixels = bytearray()
-    for y in range(256):
+    for y in range(128):
         pixels.append(0)
         for x in range(128):
             u, v = x % 32, y % 32
-            bay, floor = x//32, y//32
-            entrance = floor == 7 and bay in (0, 2)
-            shutter = floor == 7 and bay == 3
-            balcony = floor != 7 and (floor + bay) % 3 == 0
-            left = (9, 5, 7, 4)[bay]
-            bottom = 28 if entrance or balcony else 20
-            glass = left <= u < 32-left and 7 <= v <= bottom and u not in (15, 16) and v != 11
-            lit = (bay*13 + floor*7) % 5 < 2
+            glass = 7 <= u <= 24 and 6 <= v <= 21 and u not in (15, 16)
+            lit = (x//32*13 + y//32*7) % 5 < 2
             if emissive:
-                color = (255, 195, 123) if glass and lit and not shutter else (0, 0, 0)
-            elif v < 3 or v >= 30:
-                color = (175, 165, 149) if v != 2 else (120, 112, 101)
-            elif shutter and 3 <= u <= 28 and v >= 6:
-                color = (101, 118, 119) if v % 3 else (69, 78, 87)
-            elif balcony and 2 <= u <= 29 and (v in (18, 19, 27, 28) or (19 < v < 27 and u % 3 == 0)):
-                color = (76, 73, 66)
-            elif left-3 <= u <= 34-left and v in (4, 5, 6):
-                color = (236, 225, 205) if v == 4 else (133, 124, 110)
+                color = (255, 195, 123) if glass and lit else (0, 0, 0)
             elif glass:
                 color = (64+v, 79+v, 92+v) if lit else (42+v, 58+v, 78+v)
-            elif left-1 <= u <= 32-left and 7 <= v <= bottom+1:
-                color = (96, 86, 76)
-            elif v == bottom+2 and left-2 <= u <= 33-left:
-                color = (251, 241, 217)
+            elif v >= 29 or (5 <= u <= 26 and 4 <= v <= 23):
+                color = (147, 145, 144) if v < 22 else (210, 210, 205)
             else:
                 color = (226, 225, 219)
             pixels.extend(color)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 256, 8, 2, 0, 0, 0))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 128, 8, 2, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
 
 
@@ -221,6 +239,28 @@ def valid_face(a, b, c, horizontal):
     return max(abs((b[1]-a[1])*(c[i]-a[i]) - (b[i]-a[i])*(c[1]-a[1])) for i in (0, 2)) > 1e-8
 
 
+def building_span_data(spans):
+    """Pack source index, triangle gap and count as ULEB128 triples.
+
+    Feature index deltas may be negative (complex rings triangulated last).
+    Offsets are per mesh, so the first wall can follow bridge or bank walls.
+    """
+    index = end = 0
+    raw = bytearray()
+    for i in range(0, len(spans), 3):
+        source, first, count = spans[i:i+3]
+        delta = source-index
+        for n in (2*delta if delta >= 0 else -1-2*delta, first-end, count):
+            if n < 0:
+                raise ValueError("Overlapping triangle ranges")
+            while n >= 128:
+                raw.append(128 | (n & 127))
+                n >>= 7
+            raw.append(n)
+        index, end = source, first+count
+    return base64.b64encode(raw).decode("ascii")
+
+
 class Batch:
     """One mesh per material/surface, independent of the number of buildings."""
     def __init__(self, origin=(0, 0, 0), bounds=None, physics=False):
@@ -228,7 +268,19 @@ class Batch:
         self.groups = {}
         self.clearance = None
         self.vegetation = []
+        self.street_studies = []
         self.terrain_indices = {}
+        self.contained = False
+        self.far = False
+        self.pack_roofs = False
+        self.inventory = defaultdict(list)
+
+    def count(self, name):
+        return len(self.groups[name][1])//3 if name in self.groups else 0
+
+    def record(self, kind, key, name, first):
+        if not self.physics and not self.far and (count := self.count(name)-first):
+            self.inventory[kind].append([key,name,first,count])
 
     def face(self, name, poly, color=(.3, .3, .3), **opts):
         if name == GROUND:
@@ -244,12 +296,12 @@ class Batch:
             for j in range(1, len(face)-1):
                 indices.extend((face[0], face[j], face[j+1]))
             return
-        if self.bounds:
+        if self.bounds and not self.contained:
             poly = clip(poly, self.bounds)
         if len(poly) < 3:
             return
         # Boundary-only vertical faces belong to the tile on their positive side.
-        if self.bounds and any(all(p[axis] == edge for p in poly)
+        if self.bounds and not self.contained and any(all(p[axis] == edge for p in poly)
                                for axis, edge in ((0, self.bounds[2]), (2, self.bounds[3]))):
             return
         x, y, z = self.origin
@@ -274,6 +326,8 @@ class Batch:
         self.face(WALL, poly, extras={"collider": "wall", "hidden": True})
 
     def flush(self, g):
+        if self.street_studies:
+            g.doc["scenes"][0].setdefault("extras", {})["streetStudies"] = self.street_studies
         if self.vegetation:
             g.doc["scenes"][0].setdefault("extras", {})["vegetation"] = self.vegetation
         if self.physics and ROAD not in self.groups and GROUND in self.groups:
@@ -281,13 +335,66 @@ class Batch:
             v, i, uv, c, _ = self.groups[GROUND]
             self.groups[ROAD] = v, i, uv, c, dict(extras={"collider": "road", "surface": "grass", "grip": .58})
         tex = None
+        # At a distance, roof and wall primitives share the same indexed
+        # position buffer. This preserves every float32 footprint and courtyard
+        # vertex, even on tiles with thousands of buildings.
+        building_parts = {}
+        if self.far:
+            corners = {}
+            for prefix in ("Facade_", "Roof_"):
+                for name, (v, i, _, _, opts) in self.groups.items():
+                    if not name.startswith(prefix):
+                        continue
+                    if prefix == "Facade_":
+                        # Place one wall course at a time into the shared
+                        # stream. Adjacent heights then delta-code to zero
+                        # without quantising metre coordinates or changing
+                        # any of the source triangle ranges.
+                        spans = opts.get("extras", {}).get("buildingSpans", ())
+                        for j in range(0, len(spans), 3):
+                            _, start, n = spans[j:j+3]
+                            order = dict.fromkeys(v[k] for k in i[3*start:3*(start+n)])
+                            for p in sorted(order, key=lambda p:p[1]):
+                                corners.setdefault(p, len(corners))
+                    building_parts[name] = [corners.setdefault(v[k], len(corners)) for k in i]
+            if corners:
+                points = list(corners)
+                shared = g._attribute(points, 3, bounds=True)
         for name, (v, i, uv, c, opts) in self.groups.items():
+            extras = opts.get("extras", {})
+            if "buildingSpans" in extras:
+                data = building_span_data(extras.pop("buildingSpans"))
+                if self.pack_roofs and name.startswith("Roof_") and len(data) >= 256:
+                    # Roof provenance is read only by the offline audit.
+                    # Keep browser-facing wall references directly readable.
+                    extras["roofSpanZlib"] = base64.b64encode(zlib.compress(base64.b64decode(data))).decode("ascii")
+                else:
+                    extras["buildingSpanData"] = data
             if name.startswith("Facade_") and uv:
                 if tex is None:
                     tex = (g.texture(facade_png(False)), g.texture(facade_png(True)))
                 opts.update(texture=tex[0], emissive_texture=tex[1], emissive=(1, .85, .65),
                             material_extras={"nightEmissive": {"day": 0, "night": 1.6}})
-            g.mesh(name, v, i, c, uvs=uv or None, normals=False if self.physics else None,
+            # Untextured, flat-shaded surfaces need neither per-face position
+            # duplicates nor a normal stream. The glTF loader uses face normals
+            # when NORMAL is omitted. Positions and index order stay exact.
+            flat = not uv and name.startswith(("Roof_", "Land_", "Building_", "Kerb_Face", "Sidewalk",
+                       "Roadbed", "Road_Shoulder", "Track_Surface_Kerb", "Lane_Dashes", "Centre_Line",
+                       "Edge_Stripe", "Zebra_Crossing"))
+            if name in building_parts:
+                v, i = points, building_parts[name]
+                opts["position_accessor"] = shared
+            elif flat or name == WALL:
+                unique = {}
+                remap = [unique.setdefault(p, len(unique)) for p in v]
+                v = list(unique)
+                i = [remap[j] for j in i]
+            if name == "Road_Shoulder":
+                i = unique_shoulder_indices(i)
+            elif name.startswith("Track_Surface_Road_") and uv and not self.far:
+                uv = repair_road_uv(v, i, uv)
+            g.mesh(name, v, i, c, uvs=None if self.far else uv or None,
+                   normals=False if self.physics or flat or self.far else None,
                    double_sided=True, **opts)
 
 
@@ -332,15 +439,24 @@ def building(batch, feature, lod, seed):
     outline = feature["points"]
     holes = feature.get("holes", [])
     base = min(p[1] for p in outline)
-    y0 = base-.8
+    y0 = feature.get("_footing", base-.8)
     height = feature["height"]
     shape = feature.get("roofShape") or feature.get("tags", {}).get("roof:shape", "flat")
     pitch = min(2.8, height*.22) if (not holes and
             shape in ("pyramidal", "hipped", "gabled", "dome") and
             all(cross(outline[i-2], outline[i-1], p) <= 0 for i, p in enumerate(outline))) else 0
     top = base + height - pitch
-    style = {"hospital": 1, "school": 0, "temple": 2, "mosque": 3, "warehouse": 4,
-             "apartments": 1}.get(feature.get("buildingType"), seed % len(FACADES))
+    # OSM building=roof describes a freestanding canopy. Keep its fascia and
+    # collision band overhead so a mapped service lane can pass underneath.
+    canopy = feature.get("buildingType") == "roof"
+    if canopy:
+        y0 = top - min(.18, height * .1)
+    style = feature.get("_style", {"hospital": 1, "school": 0, "temple": 2, "mosque": 3, "warehouse": 4,
+             "apartments": 3, "commercial": 4}.get(feature.get("buildingType"), seed % len(FACADES)))
+    if lod >= 3 and not feature.get("_hero"):
+        # Only for over-budget distant tiles. Batch ordinary buildings into
+        # fewer materials, preserving their exact walls, roofs and heights.
+        style = 2 if lod == 3 and style == 2 else 0
     if lod > 1 and feature.get("estimated") and height < (0, 5, 10, 20, math.inf)[lod]:
         return
     # Face ranges describe the triangles that survived tile clipping. A large
@@ -349,7 +465,8 @@ def building(batch, feature, lod, seed):
     facade = f"Facade_{style}"
     parts = (WALL,) if batch.physics else (facade, "Roof_Tile" if pitch else "Roof_Slab")
     starts = {key: len(batch.groups[key][1])//3 if key in batch.groups else 0 for key in parts}
-    for boundary in [outline, *holes]:
+    batch.contained = feature.get("_insideTile", False)
+    for boundary in [outline, *(h[::-1] for h in holes)]:
         for i, (x, _, z) in enumerate(boundary):
             u, _, w = boundary[i-1]
             quad = [(u, y0, w), (x, y0, z), (x, top, z), (u, top, w)]
@@ -357,17 +474,13 @@ def building(batch, feature, lod, seed):
                 batch.wall(quad)
             else:
                 if not lod:
-                    # Anchor the entry row to the base, including the buried foundation.
-                    bays = max(1, round(math.hypot(x-u, z-w)/3.5))
-                    floors = max(1, round((top-base)/3.2))
-                    left = ((seed+i) % 4)/4
-                    right = left + bays/4
-                    upper = 1 - floors/8
-                    lower = 1 + (base-y0)*floors/(8*(top-base))
-                    uv = ((left, lower), (right, lower), (right, upper), (left, upper))
-                    quad = [(*p, *coord) for p, coord in zip(quad, uv)]
+                    a, b = max(1, round(math.hypot(x-u, z-w)/3.5))/4, max(1, round(height/3.15))/4
+                    # Only the above-ground storeys should determine window
+                    # spacing. A deeper road cut must not stretch the glass.
+                    b *= (top-y0)/max(.01,top-base)
+                    quad = [(*p, *uv) for p, uv in zip(quad, ((0,b), (a,b), (a,0), (0,0)))]
                 batch.face(facade, quad, FACADES[style])
-                if not lod and height >= 2.5:
+                if not lod and not canopy and height >= 2.5:
                     for key, low, high, color in (
                         ("Building_Plinth", y0, base+.35, (.23,.21,.19)),
                         ("Building_Cornice", top-.18, top, (.76,.70,.59)),
@@ -376,6 +489,19 @@ def building(batch, feature, lod, seed):
                                    color, material_extras={"depthOffset": -2})
     if not batch.physics:
         _roof(batch, feature, top, pitch, shape)
+        if not lod and not canopy and not pitch and not feature.get("estimated"):
+            if not feature.get('_civic'):
+                city_details.rooftop(batch, feature, top, seed)
+            if study := feature.get("streetStudy"):
+                (x,z),(u,w) = study["edge"]
+                mx,mz = (x+u)/2,(z+w)/2
+                if not batch.bounds or (batch.bounds[0]<=mx<batch.bounds[2] and batch.bounds[1]<=mz<batch.bounds[3]):
+                    batch.street_studies.append(dict(study,base=base,top=top,id=feature["id"]))
+            elif feature.get("_front"):
+                city_details.frontage(batch, feature, base, seed)
+            if feature.get("_pitch"):
+                city_details.stand_rows(batch, feature, top, cut)
+    batch.contained = False
     if not feature.get("estimated"):
         for key, first in starts.items():
             if key not in batch.groups:
@@ -383,9 +509,16 @@ def building(batch, feature, lod, seed):
             group = batch.groups[key]
             count = len(group[1])//3-first
             if count:
-                group[4].setdefault("extras", {}).setdefault("buildingRanges", []).append(
-                    dict(id=feature["id"], name=feature.get("name", ""), roofShape=shape,
-                         height=height, firstTriangle=first, triangleCount=count))
+                extras = group[4].setdefault("extras", {})
+                # A surveyed city's graph is SHA-256 bound to the manifest.
+                # Span triples reference its original feature index, avoiding
+                # several copies of every name and roof tag in every GLB.
+                if "_featureIndex" in feature:
+                    extras.setdefault("buildingSpans", []).extend((feature["_featureIndex"], first, count))
+                else:
+                    extras.setdefault("buildingRanges", []).append(
+                        dict(id=feature["id"], name=feature.get("name", ""), roofShape=shape,
+                             height=height, firstTriangle=first, triangleCount=count))
 
 
 def tree(batch, p, height, seed):
@@ -468,6 +601,12 @@ def add_scenery(batch, features, lod):
         seed = zlib.crc32(str(f["id"]).encode())
         if kind == "building":
             building(batch, f, lod, seed)
+        elif kind == "monument" and not batch.physics:
+            city_details.fort_monument(batch, f)
+        elif kind in ("gate","floodlight") and not batch.physics:
+            city_details.venue_mesh(batch, f, lod)
+        elif kind in ("barrier","bollard") and not batch.physics and not lod:
+            city_details.barrier_mesh(batch, f)
         elif kind == "embankment":
             for a, b in zip(pts, pts[1:]):
                 h = f["height"]
@@ -479,15 +618,33 @@ def add_scenery(batch, features, lod):
         elif not batch.physics:
             if kind == "tree" and not lod and batch.clearance is None:
                 tree(batch, pts[0], f["height"], seed)
+            if kind == "land":
+                offset, tint = city_details.LAND[f["cover"]]
+                layer = "Land_"+f["cover"]
+                first = batch.count(layer)
+                if f.get("elevated"):
+                    for tri in f["_triangles"]:
+                        batch.face(layer,[(x,y+4.5,z) for x,y,z in tri],tint,roughness=.91,
+                                   material_extras={"depthOffset":-1})
+                    batch.record("roads",f["way"],layer,first)
+                    continue
+                for tri in f["_triangles"]:
+                    for patch in drape(batch, tri):
+                        batch.face("Land_"+f["cover"], [(x,y-.035+offset,z) for x,y,z in patch],
+                                   tint, roughness=.91, material_extras={"depthOffset": -1})
+                if "way" in f:
+                    batch.record("roads",f["way"],layer,first)
             if kind in ("water", "park"):
                 water = kind == "water"
                 green = f.get("greenType")
                 layer = "Green_"+green if green and not water else kind.title()
+                first = batch.count(layer)
                 color = (.033, .121, .148) if water else GREEN.get(green, (.13,.33,.10))
                 for tri in f["_triangles"]:
                     for patch in drape(batch, tri):
                         batch.face(layer, patch, color, roughness=.19 if water else .95,
                                    material_extras={"depthOffset": -2 if water else -1})
+                batch.record("water" if water else "green",f["id"].split(":")[0],layer,first)
 
 
 def scenery(g, features, origin=(0,0,0), lod=0):
@@ -513,20 +670,6 @@ def dem(grid, x, z):
             + (h[k+cols]*(1-a)+h[k+cols+1]*a)*b)
 
 
-# ESA WorldCover v200 classes. Linear RGB, interpolated on the shared terrain lattice.
-LAND_COLORS = {
-    10: (.073, .17, .057), 20: (.163, .235, .093), 30: (.228, .303, .135),
-    40: (.313, .344, .12), 50: (.36, .315, .259), 60: (.53, .425, .287),
-    80: (.034, .115, .132), 90: (.105, .192, .126), 95: (.068, .155, .093),
-}
-
-
-def land_color(cover, x, z):
-    i = round((x-cover["x"])/cover["step"])
-    j = round((z-cover["z"])/cover["step"])
-    return LAND_COLORS.get(cover["classes"][j*cover["cols"]+i], LAND_COLORS[30])
-
-
 def terrain(batch, grid, cuts, lod):
     x0, _, z0 = batch.origin
 
@@ -535,26 +678,53 @@ def terrain(batch, grid, cuts, lod):
         y = min(dem(grid, x, z), cuts.get((x, z), math.inf))
         return x, y-.14, z
 
+    def ground_height(x, z):
+        # Exact Y on the detailed terrain mesh, including the opposite
+        # side of a tile boundary. The quad splits along the NW/SE line.
+        i, j = math.floor(x/STEP)*STEP, math.floor(z/STEP)*STEP
+        u, v = (x-i)/STEP, (z-j)/STEP
+        mid = point(i+STEP,j) if u>v else point(i,j+STEP)
+        return ((1-max(u,v))*point(i,j)[1] + min(u,v)*point(i+STEP,j+STEP)[1]
+                + abs(u-v)*mid[1])
+
+    if not lod and not batch.physics:
+        batch.ground_height = ground_height
+
     def paint(poly):
         batch.face(GROUND, poly, (.228, .303, .135), extras={"surface": "grass", "grip": .58})
 
     step = STEP * (3 if lod else 1)
     batch.terrain_step = step
+    # Coarse interpolation across a riverbank or cutting can bury an entire
+    # road even when the asphalt mesh itself is present. Preserve the exact
+    # graded triangles under ribbons and stitch only their neighbours.
+    protected = set()
+    if lod and batch.clearance:
+        for x in range(x0,x0+SIZE,step):
+            for z in range(z0,z0+SIZE,step):
+                box = (x,z,min(x+step,x0+SIZE),min(z+step,z0+SIZE))
+                if any(batch.clearance.ribbons.query(box)):
+                    protected.add((x,z))
     for x in range(x0, x0+SIZE, step):
         u = min(x0+SIZE, x+step)
         for z in range(z0, z0+SIZE, step):
             v = min(z0+SIZE, z+step)
             poly = [point(x,z), point(x,v), point(u,v), point(u,z)]
-            if not lod or (x > x0 and u < x0+SIZE and z > z0 and v < z0+SIZE):
+            if (x,z) in protected:
+                for i in range(x,u,STEP):
+                    for j in range(z,v,STEP):
+                        paint([point(i,j),point(i,j+STEP),point(i+STEP,j+STEP),point(i+STEP,j)])
+                continue
+            splits = (z==z0 or (x,z-step) in protected, x==x0 or (x-step,z) in protected,
+                      v==z0+SIZE or (x,v) in protected, u==x0+SIZE or (u,z) in protected)
+            if not lod or not any(splits):
                 paint(poly)
                 continue
             # Stitch the coarse distant mesh to every near-LOD boundary point.
             center = point((x+u)//2, (z+v)//2)
             for i, b in enumerate(poly):
                 a = poly[i-1]
-                split = (a[0] == b[0] and a[0] in (x0,x0+SIZE)) or (
-                    a[2] == b[2] and a[2] in (z0,z0+SIZE))
-                n = int(math.dist(a[::2], b[::2])/STEP) if split else 1
+                n = int(math.dist(a[::2], b[::2])/STEP) if splits[i] else 1
                 prev = a
                 for k in range(1, n+1):
                     nxt = point(a[0]+(b[0]-a[0])*k//n, a[2]+(b[2]-a[2])*k//n)
@@ -628,6 +798,10 @@ class Segment:
 
     def __init__(self, edge, nodes, start_m):
         self.edge = edge
+        self.crossings = [(t, nodes[edge[key]]["crossingTags"]) for t,key in ((0,"a"),(1,"b"))
+                          if "crossingTags" in nodes[edge[key]]]
+        self.signals = [t for t,key in ((0,"a"),(1,"b"))
+                        if "trafficSignalTags" in nodes[edge[key]]]
         self.a, self.b = (tuple(nodes[edge[k]][s] for s in "xyz") for k in ("a", "b"))
         dx, dz = self.b[0]-self.a[0], self.b[2]-self.a[2]
         self.length = math.hypot(dx, dz)
@@ -636,21 +810,6 @@ class Segment:
         if self.length:
             self.norm = (-dz/self.length, dx/self.length)
             self.a_normal = self.b_normal = self.norm
-
-    def adjust_terrain(self, cuts):
-        """Lower coarse DEM vertices under asphalt without flattening overpasses."""
-        if self.edge["bridge"] or self.edge["layer"] > 0:
-            return
-        border = self.r + 1.45*STEP
-        nx, nz = self.norm
-        x0, y0, z0 = self.a
-        x1, y1, z1 = self.b
-        for x in range(math.ceil((min(x0,x1)-border)/STEP)*STEP, int(max(x0,x1)+border)+1, STEP):
-            for z in range(math.ceil((min(z0,z1)-border)/STEP)*STEP, int(max(z0,z1)+border)+1, STEP):
-                d = max(0, min(self.length, (x-x0)*nz-(z-z0)*nx))
-                if (x-x0-nz*d)**2+(z-z0+nx*d)**2 <= border**2:
-                    y = y0 + (y1-y0)*d/self.length
-                    cuts[x,z] = min(cuts.get((x,z), math.inf), y)
 
     def point(self, t, side, dy=0):
         x, y, z = self.a
@@ -672,24 +831,35 @@ class Segment:
         for sign, side in ((-1, "left"), (1, "right")):
             walk = sidewalk in ("yes", "both", side)
             bank = self.river_side == sign or (not self.river_side and e.get("embankment"))
-            if not (walk or bank or urban):
+            shoulder = not (walk or bank) and e.get("highway") in ("primary","secondary","trunk","motorway")
+            if not (walk or bank or urban or shoulder):
                 continue
             # The visible kerb is 22 cm wide. Narrow the footway if another
             # road or slip lane consumes the space at this junction.
-            width = 1.6 if walk else .22
-            def clear(w):
+            width = 1.6 if walk else .68 if shoulder else .22
+            def clear(w, start=s, stop=t):
+                if stop <= start:
+                    return False
                 if clearance is None:
                     return True
                 inside, outer = sign*self.r, sign*(self.r+w)
-                return clearance.clear_road([self.point(s, inside), self.point(s, outer),
-                                             self.point(t, outer), self.point(t, inside)], ignore=self)
+                return clearance.clear_road([self.point(start, inside), self.point(start, outer),
+                                             self.point(stop, outer), self.point(stop, inside)], ignore=self)
+            # At a T the mouth usually interrupts just one sidewalk. Preserve
+            # the opposite side through the junction, including short links.
+            if (s or t < 1) and clearance and clear(width+(2.6 if bank else 0), 0, 1):
+                yield sign, width, bank, 0., 1.
+                continue
             if bank and not clear(width+2.6):
                 bank = False
             if not bank and not clear(width):
                 if not walk or not clear(.22):
                     continue
                 width = .22
-            yield sign, width, bank
+            span = width + (2.6 if bank else 0)
+            start = 0. if s and clearance and clear(span,0,t) else s
+            end = 1. if t<1 and clearance and clear(span,start,1) else t
+            yield sign, width, bank, start, end
 
     def emit(self, batch, lod):
         r, e, length, p = self.r, self.edge, self.length, self.point
@@ -708,7 +878,9 @@ class Segment:
             # OSM way. The clipper interpolates both at tile boundaries.
             road = [(*v, lane, self.start_m+d) for v, lane, d in
                     zip(road, (0,e["lanes"],e["lanes"],0), (0,0,length,length))]
+        first = batch.count(band)
         batch.face(band, road, ROAD_COLORS[surface], extras=tag, roughness=.84)
+        batch.record("roads", e["way"], band, first)
         if e["bridge"] or e["layer"] > 0:
             for dx in (-r-.1,r+.1):
                 rail = [p(0,dx,-.65), p(1,dx,-.65), p(1,dx,1.), p(0,dx,1.)]
@@ -718,8 +890,12 @@ class Segment:
                     batch.face("Bridge_Parapet", rail, (.57,.53,.45))
             if not batch.physics:
                 batch.face("Bridge_Deck", strip(-r-.1, r+.1, -.65), (.32,.30,.27))
+                if not lod:
+                    city_details.bridge(batch, self)
         if lod or surface != "road":
             return
+        if self.crossings and not batch.physics:
+            city_details.zebra(batch, self)
         if not batch.physics and e["layer"] == 0 and not e["bridge"]:
             # DEM cuts follow the lowest adjacent road. The roadbed must still
             # reach that ground on the uphill side of a split or a driveway.
@@ -728,36 +904,54 @@ class Segment:
         # Suppress kerbs and lane paint around junctions and side-street openings.
         s = min(1, self.clear_a/length)
         t = max(0, 1-self.clear_b/length)
-        if t <= s:
-            return
+        paint_start, paint_end = s, t
         if not hasattr(self, "verges"):
             self.verges = tuple(self._verges(batch, s, t))
-        for sign, width, bank in self.verges:
+        for sign, width, bank, s, t in self.verges:
             inside, lip, outside = sign*r, sign*(r+.22), sign*(r+width)
-            batch.face("Track_Surface_Kerb", strip(inside, lip, .105, s, t), (.54,.51,.45),
-                       extras={"surface": "kerb", "grip": .89})
-            if batch.physics:
+            if width == .68:
+                if not batch.physics:
+                    batch.face("Road_Shoulder", strip(inside, outside, -.01, s, t), (.307,.269,.207))
                 continue
-
             def panel(name, left, h0, right, h1, color):
                 batch.face(name, (p(s,left,h0),p(s,right,h1),p(t,right,h1),p(t,left,h0)), color)
 
-            panel("Kerb_Face", inside, -.035, inside, .105, (.42,.39,.35))
-            if width > .22:
-                panel("Sidewalk", lip, .105, outside, .10, (.44,.39,.33))
+            # Drop kerbs gradually at the mouths of side roads. The painted
+            # lip and its contact mesh use the exact same ramp vertices.
+            ramp = min(1.1/length, (t-s)*.4)
+            sections = [(s,.105)]
+            if s and not bank:
+                sections = [(s,.018), (s+ramp,.105)]
+            sections.extend([(t-ramp,.105),(t,.018)] if t < 1 and not bank else [(t,.105)])
+            for (a,h),(b,k) in zip(sections,sections[1:]):
+                batch.face("Track_Surface_Kerb", (p(a,inside,h),p(a,lip,h),p(b,lip,k),p(b,inside,k)),
+                           (.54,.51,.45), extras={"surface": "kerb", "grip": .89})
+                if batch.physics:
+                    continue
+                batch.face("Kerb_Face", (p(a,inside,-.035),p(a,inside,h),
+                           p(b,inside,k),p(b,inside,-.035)), (.42,.39,.35))
+                if width > .22:
+                    batch.face("Sidewalk", (p(a,lip,h),p(a,outside,h-.005),
+                               p(b,outside,k-.005),p(b,lip,k)), (.44,.39,.33))
+                if not bank:
+                    batch.face("Kerb_Face", (p(a,outside,h-.005),p(a,outside,-3.2),
+                               p(b,outside,-3.2),p(b,outside,k-.005)), (.42,.39,.35))
+            if batch.physics:
+                continue
             # At transitions the top and side alone form an open shell. Close
             # the full cross section wherever the next verge does not continue.
-            for u, neighbour in ((s,getattr(self, "next_a", None)), (t,getattr(self, "next_b", None))):
+            for (u,h), neighbour in ((sections[0],getattr(self, "next_a", None)),
+                                     (sections[-1],getattr(self, "next_b", None))):
                 if neighbour is not None:
                     other,flip = neighbour
                     if not hasattr(other, "verges"):
                         a = min(1,other.clear_a/other.length)
                         b = max(0,1-other.clear_b/other.length)
-                        other.verges = (tuple(other._verges(batch,a,b)) if a<b and
+                        other.verges = (tuple(other._verges(batch,a,b)) if
                                         other.edge["surface"]=="road" else ())
-                    if (sign*flip, width, bank) in other.verges:
+                    if any(v[:3] == (sign*flip,width,bank) for v in other.verges):
                         continue
-                batch.face("Kerb_Face", (p(u,inside,.105),p(u,lip,.105),p(u,outside,.1),
+                batch.face("Kerb_Face", (p(u,inside,h),p(u,lip,h),p(u,outside,h-.005),
                                          p(u,outside,-3.2),p(u,inside,-3.2)), (.42,.39,.35))
                 if bank:
                     batch.face("Embankment_Crown", (p(u,outside,.1),p(u,outside,.48),
@@ -768,9 +962,10 @@ class Segment:
                 panel("Embankment_Crown", outside, .1, outside, .48, (.48,.45,.38))
                 panel("Embankment_Crown", outside, .48, crown, .48, (.48,.45,.38))
                 panel("Embankment_Riprap", crown, .48, outside+sign*2.6, -1.4, (.27,.26,.23))
-            else:
-                panel("Kerb_Face", outside, .10, outside, -3.2, (.42,.39,.35))
-        if batch.physics:
+            elif hasattr(batch, "ground_height"):
+                city_details.graded_shoulder(batch, self, sign, outside, s, t)
+        s, t = paint_start, paint_end
+        if batch.physics or t <= s:
             return
         first = self.start_m
         # Roadside lighting is visual only. Never infer an obstruction from
@@ -781,6 +976,35 @@ class Segment:
                 if s <= u < t:
                     self.lamp(batch, u, station//42)
         if e.get("laneMarkings") is False:
+            return
+        # Clear the whole zebra, including the approaches on short segments.
+        for end, tags in self.crossings:
+            if tags.get("crossing") not in ("no","unmarked") and tags.get("crossing:markings") != "no":
+                if end:
+                    t = min(t,1-1.95/length)
+                else:
+                    s = max(s,1.95/length)
+        if t <= s:
+            return
+        # Traffic runs on the left. Only the approach to a mapped signal
+        # gets a stop bar. Never paint an opposing lane or an outgoing link.
+        for end in self.signals:
+            if (not end and e.get("oneway")) or (t-s)*length < 1.4:
+                continue
+            clearance = .55/length
+            if end:
+                a,b = t-clearance,t-.2/length
+                t -= .85/length
+            else:
+                a,b = s+.2/length,s+clearance
+                s += .85/length
+            left,right = (-r+.16,r-.16) if e.get("oneway") else (
+                (-r+.16,-.07) if end else (.07,r-.16))
+            batch.face("Zebra_Crossing",strip(left,right,.019,a,b),(.93,.91,.81),
+                       material_extras={"depthOffset": -3})
+        # A width-derived lane count is useful for routing and tyre tracks.
+        # It isn't evidence of painted dividers on a residential access lane.
+        if e.get("laneMarkings") is None and e.get("highway") in ("residential","living_street","service"):
             return
         if r > 2.2 and e["lanes"] > 1 and e.get("highway") not in ("residential","service","living_street"):
             for sign in (-1,1):
@@ -875,8 +1099,8 @@ class Corner:
                     batch.face("Bridge_Parapet", rail, (.57,.53,.45))
 
 
-def road_index(graph):
-    indexed, ends, offsets, cuts = defaultdict(list), defaultdict(list), defaultdict(float), {}
+def road_index(graph, *, grade=True):
+    indexed, ends, offsets = defaultdict(list), defaultdict(list), defaultdict(float)
     for edge in graph["edges"]:
         segment = Segment(edge, graph["nodes"], offsets[edge["way"]])
         if segment.length < .01:
@@ -886,7 +1110,6 @@ def road_index(graph):
         ends[edge["b"]].append((segment, -1))
         for key in bins((segment.a, segment.b), 2*(segment.r+4.6)):
             indexed[key].append(segment)
-        segment.adjust_terrain(cuts)
 
     # Use one bisector and one miter length at each ordinary road bend. Strips
     # that meet in a junction instead overlap and share the node's elevation.
@@ -928,6 +1151,7 @@ def road_index(graph):
                 for key in bins([center], max(a.r,b.r)+1.6):
                     indexed[key].append(corner)
     _mark_river_sides(graph, indexed)
+    cuts = terrain_grading.grade_roads(indexed,graph.get("terrain"),dem,STEP) if grade else {}
     return indexed, cuts
 
 
@@ -1030,36 +1254,86 @@ def plant(batch, rows, lod):
             u,v = cross(a,p,c)/area,cross(a,b,p)/area
             if min(u,v,1.-u-v) >= -1e-7:
                 h = a[1]*(1-u-v)+b[1]*u+c[1]*v
-                batch.vegetation.append([p[0], round(h,4), *row[2:]])
+                instance = [p[0], round(h,4), *row[2:8]]
+                if row[5] == "canopy":
+                    # Keep every spreading branch above the highest adjacent
+                    # carriageway, even when a terrain cut lowers the root.
+                    instance[3] = max(row[3], math.ceil((row[9]+5.6-h)*100/.46)/100)
+                elif len(row) > 8:
+                    instance.append(row[8])
+                batch.vegetation.append(instance)
                 break
         else:
             raise ValueError(f"No terrain beneath tree {row[7]} at {p} on tile {batch.origin}")
 
 
-def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None, smart_infill=False):
+def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None, smart_infill=False,
+          status_file=None, repair=None):
+    if __package__:
+        from .coverage_gate import validate_coverage
+        from .navigation import write_navigation
+    else:
+        from coverage_gate import validate_coverage
+        from navigation import write_navigation
+    out = Path(out)
+    # A historical flat preview can only be written to a separate, explicitly
+    # estimated output. Never allow it to replace the surveyed city.
+    legacy = estimated_scenery and graph.get("estimatedElevation") and out.name == "cuttack_legacy"
+    coverage = None if legacy else validate_coverage(graph, require_city=out.name.casefold() == "cuttack")
+    if coverage and (estimated_scenery or smart_infill):
+        raise ValueError("Verified builds cannot include infill")
     if graph["schema"] != 1 or not graph["edges"]:
         raise ValueError("Expected road_graph.json schema 1 with at least one drivable edge")
-    out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     grid = graph["terrain"]
+    expanded = "mappedPois" in graph
     roads, cuts = road_index(graph)
+    print("Indexed road ribbons", flush=True)
     features = defaultdict(list)
     if estimated_scenery and graph["features"]:
         raise ValueError("Procedural infill is for roads-only graphs")
     if smart_infill and (estimated_scenery or graph.get("synthetic") or graph.get("estimatedElevation")):
         raise ValueError("Smart infill requires a real graph with measured terrain")
-    audit = dict(invalidPolygons=0, rejectedIds=[], simplifiedTiles=0)
+    audit = dict(invalidPolygons=0, rejectedIds=[], simplifiedTiles=0, gradedTerrain=True)
     prepared = prepare_features(infill(graph) if estimated_scenery else graph["features"], audit)
+    if coverage and sum(f["kind"] == "building" for f in prepared) != coverage["buildings"]:
+        raise ValueError(f"Building footprint count changed during preparation: {audit['rejectedIds']}")
     site = placement.Clearance(roads, prepared)
-    plants = placement.vegetation(site, prepared, SIZE)
+    patches = prepare_features(city_details.mapped_land(graph), audit)
+    paths = prepare_features(city_details.local_paths(graph, site), audit)
+    if coverage and audit["invalidPolygons"]:
+        raise ValueError(f"Malformed geometry reached the city tiler: {audit['rejectedIds']}")
+    for f in patches:
+        if f["cover"] in ("sand", "beach", "wetland"):
+            site.add_zone(f)
+    monuments = list(city_details.monuments(graph, site))
+    venues = list(city_details.venue_details(graph,site,prepared))
+    audit["venueDetails"] = [dict(kind=f["kind"],source=f["id"],point=f["point"]) for f in venues]
+    audit["mappedBarriers"] = dict(sources=0,unsupported=0,omitted=0,bollards=0,spans=0)
+    barriers = list(city_details.barrier_pieces(graph,site,audit["mappedBarriers"]))
+    print("Prepared terrain and footprints", flush=True)
+    plants = placement.vegetation(site, prepared, SIZE, graph)
     if smart_infill:
         extra = prepare_features(placement.smart_blocks(graph, site), audit)
         site.counts["smartBuildings"] = len(extra)
         prepared.extend(extra)
+    architecture = city_details.Architecture(graph, site)
+    audit["architecture"] = architecture.stats
+    by_id = {f["id"]: i for i,f in enumerate(graph["features"]) if f["kind"] == "building"}
+    prepared.extend(patches)
+    prepared.extend(paths)
+    prepared.extend(monuments)
+    prepared.extend(venues)
+    prepared.extend(barriers)
+    audit["monuments"] = [f["id"] for f in monuments]
+    audit["landcover"] = {key: sum(1 for f in patches if f["cover"] == key)
+                           for key in city_details.LAND if key not in ("path","service")}
+    audit["accessPatches"] = len(paths)
+    audit["landmarkBuildings"] = {}
     for feature in prepared:
         if feature["kind"] in ("tree","tree_row"):
             continue
-        if feature["kind"] in ("water", "park"):
+        if feature["kind"] in ("water", "park", "land"):
             # Long river polygons can cover hundreds of tiles. Index individual
             # triangles instead of repeating the full outline in every tile.
             patch = defaultdict(list)
@@ -1069,19 +1343,62 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
             for key, faces in patch.items():
                 features[key].append(dict(feature, _triangles=faces))
             continue
-        for key in bins(feature["points"]):
+        pad = 0.
+        if feature["kind"] == "building" and not feature.get("estimated"):
+            feature["_featureIndex"] = by_id[feature["id"]]
+            if "streetStudy" in feature:
+                audit.setdefault("streetStudies", {})[feature["id"]] = feature["streetStudy"]["style"]
+                architecture.stats["appearance"]["commercial"] += 1
+                architecture.stats["classificationBasis"]["streetStudy"] += 1
+                feature["_style"] = 1
+            else:
+                architecture.style(feature)
+            if hero := feature.get("_hero"):
+                audit["landmarkBuildings"][hero] = audit["landmarkBuildings"].get(hero, 0)+1
+            a,b,c,d = placement.bounds(feature["points"])
+            # Canopies and balconies protrude past their source walls. Assign
+            # neighbouring tiles and clip them using the same world vertices.
+            pad = 1.1 if feature.get("_front") else 0.
+            feature["_insideTile"] = ((a-pad)//SIZE == (c+pad)//SIZE and
+                                     (b-pad)//SIZE == (d+pad)//SIZE and (c+pad)%SIZE != 0 and (d+pad)%SIZE != 0)
+            # The DEM under an uphill house may have been cut lower to keep
+            # the adjacent road clear. Extend its foundations down to the cut.
+            feature["_footing"] = min(min(p[1] for p in feature["points"])-.8,
+                min(min(cuts.get((i,j), math.inf), dem(grid,i,j)) for i in range(math.floor(a/STEP)*STEP, math.ceil(c/STEP)*STEP+1, STEP)
+                    for j in range(math.floor(b/STEP)*STEP, math.ceil(d/STEP)*STEP+1, STEP))-.18)
+        for key in bins(feature["points"], pad):
             features[key].append(feature)
+    poi_tiles = poi_frontage.prepare(graph,site,prepared,architecture.stats)
+    if expanded:
+        if __package__:
+            from . import civic_landmarks
+        else:
+            import civic_landmarks
+        civic = civic_landmarks.prepare(graph,prepared,site)
+        audit["civicLandmarks"] = sorted({item["name"] for items in civic.values() for item in items})
+        audit["streetStudies"] = {f["id"]:f["streetStudy"]["style"] for f in prepared if f.get("streetStudy")}
+        audit["mappedPois"] = sum(map(len,poi_tiles.values()))
+        print("Prepared POIs",audit["mappedPois"],audit["civicLandmarks"],flush=True)
     manifest = dict(version=1, tileSizeM=SIZE, origin=graph["origin"], synthetic=graph["synthetic"],
                     estimatedScenery=estimated_scenery or bool(site.counts["smartBuildings"]),
                     estimatedElevation=graph.get("estimatedElevation", False), propPlacement=site.counts,
                     attribution=graph["attribution"], spawn=choose_spawn(graph), geometry=audit,
                     glbBudgetBytes=GLB_BUDGET, tiles={})
-    for key in ("satellite", "landmarks", "sha256", "sources", "osmSource", "bounds", "demAudit", "estimatedNodeIds", "osmCounts"):
+    for key in ("landmarks", "sha256", "sources", "osmSource", "bounds", "demAudit", "deckAudit",
+                "estimatedNodeIds", "osmCounts"):
         if key in graph:
             manifest[key] = graph[key]
     if graph_sha256:
         manifest["roadGraphSha256"] = graph_sha256
-    tile_ids = set(roads) | set(features) | set(plants)
+    if coverage:
+        manifest.update(coverage=coverage, buildingMerge=graph.get("buildingMerge"))
+    if not graph.get("synthetic", False) and not graph.get("estimatedElevation", False):
+        manifest["navigation"] = write_navigation(graph, out)
+    tile_ids = set(roads) | set(features) | set(plants) | set(poi_tiles)
+    if expanded:
+        tile_ids.update(civic)
+        manifest["inventoryCounts"] = graph["inventoryCounts"]
+        manifest["glbBudgetBytes"] = dict(GLB_BUDGET,lod2=256<<10)
     for x in range(math.floor(grid["x"]/SIZE), math.ceil((grid["x"]+(grid["cols"]-1)*grid["step"])/SIZE)):
         for z in range(math.floor(grid["z"]/SIZE), math.ceil((grid["z"]+(grid["rows"]-1)*grid["step"])/SIZE)):
             tile_ids.add((x,z))
@@ -1090,17 +1407,23 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
         origin = x*SIZE, 0, z*SIZE
         bounds = x*SIZE, z*SIZE, (x+1)*SIZE, (z+1)*SIZE
         batch = Batch(origin, bounds, name == "collider")
+        batch.far = bool(lod)
+        batch.pack_roofs = lod >= 2
         batch.clearance = site
         terrain(batch, grid, cuts, lod)
-        if not batch.physics and "landCover" in graph:
-            verts, idx, uv, _, opts = batch.groups[GROUND]
-            opts["colors"] = [land_color(graph["landCover"], origin[0]+u, origin[2]+v)
-                              for u, _, v in verts]
-            batch.groups[GROUND] = verts, idx, uv, (1., 1., 1.), opts
         plant(batch, plants.get((x,z)), lod)
         for segment in roads[x,z]:
             segment.emit(batch, lod)
         add_scenery(batch, features[x,z], lod)
+        if expanded:
+            if name == "lod0":
+                items = poi_tiles.get((x,z),())
+                poi_frontage.emit(batch,items,lod)
+                civic_landmarks.emit(batch,civic.get((x,z),()),lod)
+                meta = dict(tile=[x,z],pois=[a["id"] for a in items],**batch.inventory)
+                (out/info["metadata"]).write_text(json.dumps(meta,separators=(",",":")),encoding="utf8")
+            elif name == "lod1":
+                skyline.write(batch,features[x,z],out/info["lod2"])
         g = GLB()
         batch.flush(g)
         g.write(out/info[name])
@@ -1111,13 +1434,20 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
                            input=json.dumps(files), text=True, check=True)
 
     pending = []
+    status = {"tileSizeM":SIZE,"graphSha256":graph_sha256,"tiles":{f"tile_{x}_{z}":"pending" for x,z in sorted(tile_ids)}}
+    def save():
+        if status_file:
+            status_file.parent.mkdir(parents=True,exist_ok=True)
+            tmp=status_file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(status,indent=1))
+            tmp.replace(status_file)
+    save()
     def compress_pending():
-        compress_files([str(out/info[name]) for info in pending for name in GLB_BUDGET])
+        compress_files([str(out/info[name]) for info in pending for name in manifest["glbBudgetBytes"]])
         # Thin only generated scatter and optional proxy geometry at a distance.
         # Surveyed buildings, explicit tree points and rows retain their coverage.
         if compress:
-            dense = [info for info in pending if any((out/info[name]).stat().st_size > limit
-                                                     for name, limit in GLB_BUDGET.items())]
+            dense = [info for info in pending if (out/info["lod1"]).stat().st_size > GLB_BUDGET["lod1"]]
             audit["simplifiedTiles"] += len(dense)
             for level in (2, 3, 4):
                 if not dense:
@@ -1125,8 +1455,20 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
                 for info in dense:
                     emit(info, "lod1", level)
                     info["lod1Detail"] = level
-                compress_files([str(out/info["lod1"]) for info in dense])
+                compress_files([str(out/info[k]) for info in dense for k in ("lod1", "lod2") if k in info])
                 dense = [info for info in dense if (out/info["lod1"]).stat().st_size > GLB_BUDGET["lod1"]]
+            if coverage:
+                for info in pending:
+                    for name, limit in manifest["glbBudgetBytes"].items():
+                        size = (out/info[name]).stat().st_size
+                        if size > limit:
+                            raise ValueError(f"{info[name]} exceeds the GLB budget ({size} > {limit} bytes)")
+        for info in pending:
+            key = f"tile_{info['x']}_{info['z']}"
+            status["tiles"][key] = "compiled"
+        if pending:
+            save()
+            print("Compiled",sum(v=="compiled" for v in status["tiles"].values()),"/",len(tile_ids),flush=True)
         pending.clear()
 
     for x, z in sorted(tile_ids):
@@ -1134,14 +1476,28 @@ def build(graph, out, compress=True, estimated_scenery=False, graph_sha256=None,
         (out/tile_id).mkdir(exist_ok=True)
         info = dict(x=x, z=z, lod0=f"{tile_id}/visual_lod0.glb",
                     lod1=f"{tile_id}/visual_lod1.glb", collider=f"{tile_id}/collider.glb")
-        for name in GLB_BUDGET:
-            emit(info, name, int(name == "lod1"))
-        pending.append(info)
+        if expanded:
+            info.update(lod2=f"{tile_id}/visual_lod2.glb",metadata=f"{tile_id}/features.json")
+        if repair and tile_id not in repair:
+            for key in manifest["glbBudgetBytes"]:
+                if not (out/info[key]).is_file():
+                    raise FileNotFoundError(info[key])
+            status["tiles"][tile_id]="compiled"
+        else:
+            try:
+                for name in GLB_BUDGET:
+                    emit(info, name, int(name == "lod1"))
+                pending.append(info)
+            except Exception as exc:
+                status["tiles"][tile_id] = {"error":str(exc)}
+                save()
+                raise
         manifest["tiles"][tile_id] = info
         # Cap temporary disk use on region-scale builds at 32 uncompressed tiles.
         if len(pending) >= 32:
             compress_pending()
     compress_pending()
+    save()
     (out/"world_manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False)+"\n", encoding="utf8")
     return manifest
 
@@ -1150,6 +1506,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT/"road_graph.json")
     parser.add_argument("--out", type=Path, default=DEFAULT)
+    parser.add_argument("--status", type=Path)
+    parser.add_argument("--repair", nargs="+", help="Regenerate affected tiles of an existing build")
     parser.add_argument("--no-compress", action="store_true", help="Emit ordinary GLB for debugging only")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--infill", action="store_true", help="Visual-only procedural blocks for roads-only extracts")
@@ -1159,10 +1517,12 @@ def main():
         digest = hashlib.file_digest(source, "sha256").hexdigest()
     graph = json.loads(args.graph.read_text(encoding="utf8"))
     print("OSM coverage:", graph.get("osmCounts", "legacy input"), flush=True)
-    manifest = build(graph, args.out, not args.no_compress, args.infill, digest, args.smart_infill)
+    manifest = build(graph, args.out, not args.no_compress, args.infill, digest, args.smart_infill, args.status, set(args.repair or []))
     print(f"{args.out}: {len(manifest['tiles'])} tiles, synthetic={manifest['synthetic']}")
     print("Geometry:", manifest["geometry"])
     print("OSM coverage:", manifest.get("osmCounts", "legacy input"))
+    if "coverage" in manifest:
+        print("Verified coverage:", manifest["coverage"])
     print("Props:", manifest["propPlacement"])
 
 
