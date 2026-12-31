@@ -65,8 +65,8 @@ function inspectCity(view: WorldRenderer) {
   const point = new Vector3();
   const inView = () => point.distanceToSquared(camera.position) < 180 ** 2 && frustum.containsPoint(point);
   const result = {
-    trees: 0, shrubs: 0, facades: 0, greenSurfaces: 0, lamps: 0, roads: 0, water: 0, landUse: 0,
-    bridgeParts: 0, markingBatches: 0, landmarks: 0, marketFronts: 0, marketProps: 0,
+    trees: 0, shrubs: 0, cdaFences: 0, facades: 0, greenSurfaces: 0, lamps: 0, roads: 0, water: 0, landUse: 0,
+    bridgeParts: 0, markingBatches: 0, landmarks: 0, marketFronts: 0, marketProps: 0, cdaHomes: 0, cdaBlocks:0,
   };
   const greenKinds = new Set<string>(), landmarkKinds = new Set<string>();
   const nearby = new Set<number | string>(), visible = new Set<number | string>();
@@ -86,10 +86,11 @@ function inspectCity(view: WorldRenderer) {
     if (!bounds.copy(obj.geometry.boundingSphere!).applyMatrix4(obj.matrixWorld).intersectsSphere(radius)) return;
     const vertices = obj.geometry.getAttribute('position');
     if (obj.name==='Bazaar_Fronts') {
-      const split = obj.userData.propStart;
-      for (const key of ['marketFronts','marketProps'] as const) {
-        const begin = key==='marketFronts' ? 0 : split;
-        const end = key==='marketFronts' ? split : vertices.count;
+      const {frontEnd,fenceStart,homeStart,blockStart,propStart}=obj.userData;
+      for (const [key,begin,end] of [
+        ['marketFronts',0,frontEnd],['cdaFences',fenceStart,homeStart],['cdaHomes',homeStart,blockStart],
+        ['cdaBlocks',blockStart,propStart],['marketProps',propStart,vertices.count],
+      ] as const) {
         for (let i=begin;i<end;i+=4) {
           point.fromBufferAttribute(vertices,i).applyMatrix4(obj.matrixWorld);
           if (inView()) { result[key]++; break; }

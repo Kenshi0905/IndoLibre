@@ -34,10 +34,10 @@ def stable(*args):
 def tile(x,z):
     return f'tile_{math.floor(x/500)}_{math.floor(z/500)}'
 
-def meshes(m):
+def meshes(m,include=relevant):
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         work=[(WORLD/v['lod0'], Path(tmp)/(k+'.glb'),v['x']*500,v['z']*500)
-              for k,v in m['tiles'].items() if relevant(box(v['x']*500,v['z']*500,v['x']*500+500,v['z']*500+500))]
+              for k,v in m['tiles'].items() if include(box(v['x']*500,v['z']*500,v['x']*500+500,v['z']*500+500))]
         subprocess.run(['node',ROOT/'scripts/world/decode_tiles.mjs'],
                        input=json.dumps([[str(f),str(o)] for f,o,_,_ in work]),text=True,check=True)
         for _,out,x,z in work:

@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { control } from './routes.mjs';
+import { cdaStarts } from '../site/cda-starts.mjs';
 
 // Absolute east/south metres in the Cuttack tangent plane. Includes W489208006
 // from Jobra Circle, W459552689 alongside Ravenshaw's gate and W322964367
@@ -31,6 +32,7 @@ export const pins = [
   ['grove', 'Wooded approach', '322931822', -6838, 4347, 39],
   ['buxi_market','Buxi Bazar Road','749341538',-617.22,-1508.74,24],
   ['choudhury_market','Choudhury Bazaar shops','408905341',-1569,-207,21],
+  ...cdaStarts.map(([id,name,way,,x,z,kph])=>[id,name,way,x,z,kph]),
 ];
 export const limits = Object.freeze({
   targetFps: 60, minFps: 59, maxP95Ms: 22, maxDrawsExclusive: 150, maxTriangles: 2_000_000,
@@ -271,6 +273,13 @@ export function assess(run,raw) {
     raw.geometry.marketProps>0,'Missing bazaar fronts or street furnishings');
   if(['jobra','mahanadi'].includes(route.id)) check(raw.geometry?.bridgeParts>0,'No bridge geometry visible');
   if(route.id==='grove') check(raw.geometry?.trees>0,'No woodland visible');
+  if(route.id.startsWith('cda')) {
+    check(raw.geometry?.trees>0,'No trees on CDA route');
+    if(route.id==='cda_tonpe') check(raw.geometry?.trees>=80 && raw.geometry?.cdaFences>0,
+      'Plantation canopy or roadside fence missing');
+    if(route.id.endsWith('_lane')) check(raw.geometry?.cdaHomes>0,'Missing residential frontage');
+    if(route.id==='cda13_west') check(raw.geometry?.cdaBlocks>0,'Missing western blocks');
+  }
   check(materialSamples.every(v=>v?.checked>0 && Array.isArray(v.black) && Array.isArray(v.missing)),
     'Material diagnostics unavailable');
   check(!blackMeshes.length&&!missingTextures.length,'Black meshes or missing textures');

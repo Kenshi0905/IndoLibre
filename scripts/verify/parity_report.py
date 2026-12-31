@@ -16,7 +16,7 @@ def report(root):
     overview = "".join(f'<div><b>{final[k]["matched"]:,}</b><span>{title}</span></div>'
         for k,title in [('road','Highway ways'),('building','OSM buildings'),('poi','Mapped POIs'),('coverage','500 m tiles')])
     cards = []
-    for i,r in enumerate(sorted(runs, key=lambda r: not r['id'].endswith('_market'))):
+    for i,r in enumerate(sorted(runs, key=lambda r: (not r['id'].startswith('cda'),not r['id'].endswith('_market')))):
         car="Liana" if r["car"]=="liana" else "GT3"
         name = escape(r["name"])
         ident=r["id"]

@@ -12,7 +12,9 @@ Drive a compact sedan or a V8 GT3 in Cuttack, Odisha. The portable client runs n
 
 The launcher serves `IndoLibre-Assets\build\dist` by default, using the location in `INDOLIBRE_ASSETS_DIR` if set. If that export has no city manifest, it falls back to the checkout's `dist` folder, which may hold an older build. A prebuilt site requires only Python 3 and a WebGL2 browser. For an installation without a built site, follow [Build from source](#build-from-source).
 
-Choose **Buxi Bazar Rd · Arcades** for multistorey shopfronts or **Choudhury Bazaar · Stalls** for the market lanes. **Tinikonia Bagicha Rd · Shops**, **Woodland road** and **Sector 6 · Park approach** are also available. The expanded map has **1,723.312 km of drivable streets and 63,784 building outlines**. Mapped displays use OpenStreetMap names or categories. Additional generated storefronts have invented names. Most building heights, trees and streetside details are estimates. See [map coverage and verification](docs/cuttack-parity.md).
+Choose **Buxi Bazar Rd · Arcades** for multistorey shopfronts or **Choudhury Bazaar · Stalls** for the market lanes. In CDA, try **Dr Tonpe Road · Plantation** for the wooded road, **CDA 9 · Courtyard homes** for the residential lanes or **CDA 10–11 · Bakery road** for a drive along a shopping street.
+
+The map has **1,723.312 km of drivable streets and 63,784 building outlines**. Mapped displays use OpenStreetMap names or categories. Additional generated storefronts have invented names. Most building heights, trees and streetside details are estimates. See [map coverage and verification](docs/cuttack-parity.md).
 
 ### Earlier Phase 2 recordings
 

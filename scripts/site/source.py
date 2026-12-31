@@ -24,12 +24,29 @@ def paths():
         for path in sorted((ROOT/"public"/folder).rglob("*")):
             if path.is_file() and not path.is_symlink():
                 yield path
+    # The optional browser overlays and their Blender/geometry generators
+    # live outside src. Include build inputs but never generated caches,
+    # captures, linked .blend libraries or compressed release parts.
+    for name in ("tonpe-km", "cda-blender"):
+        project = ROOT/name
+        for folder in (project, project/"src", project/"qa", project/"assets"):
+            for path in sorted(folder.glob("*")):
+                allowed = {".ts", ".mjs", ".py", ".cmd", ".ps1", ".md"}
+                if folder != project/"qa":
+                    allowed.add(".json")
+                if (path.is_file() and not path.is_symlink() and not path.name.startswith(".")
+                        and path.suffix in allowed):
+                    yield path
+
+
+def write_offer(destination):
+    with ZipFile(destination, "w", compression=ZIP_DEFLATED, compresslevel=7) as z:
+        for path in paths():
+            z.write(path, path.relative_to(ROOT).as_posix())
 
 
 if __name__ == "__main__":
     destination = ROOT/"public"/"source.zip"
-    with ZipFile(destination.with_suffix(".tmp"), "w", compression=ZIP_DEFLATED, compresslevel=7) as z:
-        for path in paths():
-            z.write(path, path.relative_to(ROOT).as_posix())
+    write_offer(destination.with_suffix(".tmp"))
     os.replace(destination.with_suffix(".tmp"), destination)
     print("Source offer", destination.stat().st_size, "bytes")

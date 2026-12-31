@@ -1,0 +1,40 @@
+{
+  "file": "IndoLibre-CDA.zip",
+  "bytes": 253926301,
+  "sha256": "f0962c1cf00771c2d0a46588651a78ebb129739f06a51c1f18ad2de261d2075a",
+  "roadGraphSha256": "f480ebf1eb9dc1dfa1936bfe9e70692f95da9685c5c5c487d6ac3d351fc0f201",
+  "files": 8272,
+  "unpackedBytes": 539537241,
+  "parts": [
+    {
+      "file": "IndoLibre-CDA.zip.001",
+      "bytes": 45000000,
+      "sha256": "43634d5467eac790833841624c92009fbe49120f1c8b1086fc48c3685e65a84a"
+    },
+    {
+      "file": "IndoLibre-CDA.zip.002",
+      "bytes": 45000000,
+      "sha256": "1fa444d3bfc79d54cf4c01bc0581cf38b0834f24002e23df5a0d71bc780de20f"
+    },
+    {
+      "file": "IndoLibre-CDA.zip.003",
+      "bytes": 45000000,
+      "sha256": "fd7dc3ec0fa8adfbe39061bb7821d5c99f342d6dba5eac830a9a7b36db524b97"
+    },
+    {
+      "file": "IndoLibre-CDA.zip.004",
+      "bytes": 45000000,
+      "sha256": "5c2185b3a211b5ef5f62e6d07c239f6224989876b4a49f510e2a92fca2c15f40"
+    },
+    {
+      "file": "IndoLibre-CDA.zip.005",
+      "bytes": 45000000,
+      "sha256": "3e7ce83ef6a89632c9b2fd037e52ba51c72d5a7069950b5bd287162c05398047"
+    },
+    {
+      "file": "IndoLibre-CDA.zip.006",
+      "bytes": 28926301,
+      "sha256": "e0e43f1df059f442b9265993a1c1497fe7b146828a7b738f114b6180626355b2"
+    }
+  ]
+}

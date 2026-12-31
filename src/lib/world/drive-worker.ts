@@ -8,8 +8,7 @@ const send = (event: DriveEvent) => self.postMessage(event);
 let last = performance.now();
 let published = -Infinity;
 let failed = false;
-const primed = new Set<string>();
-let car = '';
+let warmStart = false;
 let paused = false;
 let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -34,7 +33,10 @@ self.addEventListener('message', (event: MessageEvent<DriveCommand | {type:"reti
       return;
     }
     session.command(msg);
-    if (msg.type === 'init') car = msg.car;
+    // A new drive inherits compiled code but has a fresh collider index.
+    // Exercise the moving wheel probes against this ground before handing
+    // over the controls. A reset within the same drive stays immediate.
+    if (msg.type === 'init') warmStart = true;
     if (msg.type === 'init' || msg.type === 'reset' || msg.type === 'pause') {
       last = performance.now();
       published = -Infinity;
@@ -61,8 +63,8 @@ function wake() {
     // A cold car factory can take longer than the 100 ms backlog cap. No
     // driver can control the car during construction. Start at rest and keep
     // the normal catch-up budget intact for every subsequent live wake.
-    if (session.prepare(!primed.has(car))) {
-      primed.add(car);
+    if (session.prepare(warmStart)) {
+      warmStart = false;
       last = performance.now();
       published = -Infinity;
       return;

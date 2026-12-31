@@ -1,4 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { cdaStarts } from './cda-starts.mjs';
+const cda=JSON.parse(readFileSync(new URL('../../src/lib/world/cda-plan.json',import.meta.url),'utf8'));
 const list = [];
 const aliases = { green_corridor: 'Sector 6 · Park approach' };
 for (const id of readdirSync('public/world').sort()) {
@@ -24,19 +26,21 @@ for (const id of readdirSync('public/world').sort()) {
     // These are extra camera approaches on the pinned city snapshot. Select
     // the actual segment, including its elevation, at build time only.
     const {nodes,edges} = JSON.parse(readFileSync('public/world/'+id+'/road_graph.json','utf8'));
-    for (const [key,title,node,reverse] of [
+    for (const [key,title,node,reverse,way] of [
       ['market_approach','Tinikonia Bagicha Rd · Shops','sample:77355403:2:4',true],
       ['forest_lane','Woodland road','sample:322931822:57:1',false],
       ['buxi_market','Buxi Bazar Rd · Arcades','910575465',false],
       ['choudhury_market','Choudhury Bazaar · Stalls','sample:408905341:1:1',false],
+      ...m.roadGraphSha256===cda.revision ? cdaStarts.map(([k,t,w,n])=>[k,t,n,false,w]) : [],
     ]) {
-      const edge = edges.find(e => e.a===node && !e.bridge && (!reverse || !e.oneway));
+      const edge = edges.find(e => e.a===node && (!way || way===e.way) && !e.bridge && (!reverse || !e.oneway));
       if (!edge) continue;
       const {x,y,z}=nodes[node], b=nodes[edge.b];
       const direction = reverse ? -1 : 1;
       const heading=Math.atan2((b.x-x)*direction,(z-b.z)*direction);
       const at={market_approach:1,forest_lane:2,buxi_market:1,choudhury_market:2};
-      starts.splice(at[key],0,{key,name:title,pose:{x,y,z,heading}});
+      const index=way ? 3+cdaStarts.findIndex(row=>row[0]===key) : at[key];
+      starts.splice(index,0,{key,name:title,pose:{x,y,z,heading}});
     }
   }
   list.push({ id, name, synthetic: m.synthetic, estimated: !!(m.estimatedElevation || m.estimatedScenery),

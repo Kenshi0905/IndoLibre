@@ -2,16 +2,24 @@
 // Procedural market kit. The worker builds one indexed surface per near tile.
 // Distances and rooflines come from market_layout.py, never the camera.
 import { buildMarketProps, type MarketSite, type MarketBuffers } from './market-props';
+import { appendHomes } from './cda-homes';
+import { appendBlocks } from './cda-blocks';
+import { appendFence } from './cda-fence';
 
 export interface MarketLayout {
   fronts:number[][];
   props?:number[][];
   wires?:number[][];
+  homes?:number[][];
+  blocks?:number[][];
+  fences?:number[][];
   trees?:(number|string)[][];
 }
 export interface MarketGeometry {
+  cellEnds?:Uint32Array;
   positions:Float32Array; colors:Uint8Array; indices:Uint32Array; uv:Float32Array;
-  boards:number[][]; propStart:number; counts:MarketBuffers['counts'];
+  boards:number[][]; frontEnd:number; fenceStart:number; homeStart:number; blockStart:number; propStart:number;
+  counts:MarketBuffers['counts']; far:boolean;
 }
 export const CELL_W=224, CELL_H=64, COLUMNS=8, SIGN_ROW=7;
 const paints=[0x3a8584,0x2f6793,0x497452,0x645343,0x1c6470,0xaa402a,0x418183,0x796760];
@@ -19,7 +27,7 @@ const fabric=[0xce8d28,0x8c2146,0xd44527,0x257778,0x4e8ba0,0xe0b74b,0x885b94,0xc
 const sheet=[0x9f9483,0x647076,0x766e59,0x837665,0x5c7978,0x95422f];
 const dark=0x211f20, metal=0x5b5450, pale=0xcabca2, wood=0x71513a;
 const linear=Uint8Array.from({length:256},(_,i)=>Math.round(255*(i<=10?i/3294.6:((i/255+.055)/1.055)**2.4)));
-export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):MarketGeometry {
+export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number, far=false):MarketGeometry {
   const p:number[]=[], c:number[]=[], uv:number[]=[], ix:number[]=[], boards:number[][]=[];
   const W=CELL_W*COLUMNS, H=CELL_H*(Math.ceil(layout.fronts.length/COLUMNS)+SIGN_ROW);
   const plainX=32/W,plainY=32/H;
@@ -64,7 +72,8 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
     const pick=(a:number[])=>a[Math.floor(a.length*random())];
     const tint=pick(paints), tin=pick(sheet), w=width/2-.014;
     const close=seed%9===0;
-    const formal=!stall && (type===0||type===1||type>=8);
+    const cda=district>=20;
+    const formal=!stall && (type===0||type===1||type>=8||(cda && seed%4!==2));
     const h=Math.min(top-.06,stall? 2.97+random()*.38 : 3.22+random()*.58);
     const fascia=Math.min(formal?.89:.64,h*.227), head=h-fascia;
     const lip=depth*(formal?.76:.98), cover=pick(fabric);
@@ -91,6 +100,13 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
     front(-w,w,-.5,h,.04,metal);
     slab(-w,w,-.54,.14,.025,lip*.49,0x857768);
     slab(-w+.12,w-.12,-.18,.05,.17,lip*.74,0xb7a38a);
+    if(cda && formal && depth>1.2 && seed%3!==2) {
+      // Black-and-cream parking posts at the ends of a shop's forecourt.
+      for(const a of [-w+.17,w-.17]) {
+        slab(a-.048,a+.048,-.23,.71,depth-.158,depth-.06,0x2f3436);
+        slab(a-.05,a+.05,.59,.64,depth-.16,depth-.054,0xe4d8c2);
+      }
+    }
     front(-w+.07,w-.07,.14,head,.084,formal?0x26353a:0x2b2321);
     for (const a of [-w,w-.105]) slab(a,a+.105,.08,head,.03,.237,formal?pale:tint);
     if(close) {
@@ -165,7 +181,7 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
       }
     }
     // Corrugated metal sheets and canvas with a folded contrasting edge.
-    const canvas=!formal&&seed%3===0;
+    const canvas=!formal&&seed%(cda?6:3)===0;
     const fall=formal?.056:.16+random()*.23;
     roof(-w,w,.08,lip,head,fall,canvas?cover:tin);
     if(!formal) {
@@ -216,6 +232,7 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
       }
     }
   }
+  const frontEnd=p.length/3;
   for(const [X,Y,Z,U,V,seed] of layout.wires??[]) {
     x=X-ox;y=Y;z=Z-oz;
     const l=Math.hypot(U-X,V-Z);
@@ -234,8 +251,14 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
       }
     }
   }
+  const fenceStart=p.length/3;
+  appendFence(layout.fences??[],ox,oz,p,c,ix);
+  const homeStart=p.length/3;
+  appendHomes(layout.homes??[],ox,oz,p,c,ix);
+  const blockStart=p.length/3;
+  appendBlocks(layout.blocks??[],ox,oz,p,c,ix,far);
   const sites=(layout.props??[]).map(([x,y,z,nx,nz,width,seed,district]):MarketSite=>
-    ({x,y,z,nx,nz,width,seed,district:district?'choudhury':'buxi'}));
+    ({x,y,z,nx,nz,width,seed,district:district===3?'lane':district===2?'cda':district?'choudhury':'buxi'}));
   // The neutral swatch is shared with the pavement props. Pack these into
   // the same draw, including the shadow pass, while still in the worker.
   const props=buildMarketProps(sites,{x:ox,y:0,z:oz}), propStart=p.length/3;
@@ -248,7 +271,7 @@ export function bazaarGeometry(layout:MarketLayout, ox:number, oz:number):Market
   indices.set(ix); coords.set(uv);
   for(let i=0;i<props.indices.length;i++)indices[ix.length+i]=propStart+props.indices[i];
   for(let i=uv.length;i<coords.length;i+=2){coords[i]=plainX;coords[i+1]=plainY;}
-  return {positions,colors,indices,uv:coords,boards,propStart,counts:props.counts};
+  return {positions,colors,indices,uv:coords,boards,frontEnd,fenceStart,homeStart,blockStart,propStart,counts:props.counts,far};
 }
 function upperLip(width:number,stall:number,seed:number) {
   return width*.5*(stall&&seed%4===0?.76:.99)-.015;

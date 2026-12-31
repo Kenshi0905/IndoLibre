@@ -9,6 +9,7 @@
     "build": "npm run build:portable",
     "start": "python -B scripts/site/ssd.py start",
     "start:local": "python -B -m http.server 4173 --bind 127.0.0.1 --directory dist",
+    "prepare:cda": "python -B scripts/site/prepare_cda.py",
     "typecheck": "tsc --noEmit",
     "upstream": "python scripts/site/upstream.py",
     "fixture": "python scripts/site/assets.py fixture",

@@ -425,6 +425,7 @@ export class WorldRenderer {
         this.tileBox.max.set(x+524,200,z+524);
         const distance=this.tileBox.distanceToPoint(c.position);
         tile.visible=distance<200 || (distance<limit && this.tileFrustum.intersectsBox(this.tileBox));
+        if(tile.visible) tile.userData.streetRange?.(c.position.x-x,c.position.z-z);
       }
     }
     this.sky.position.copy(c.position);

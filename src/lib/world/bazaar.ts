@@ -2,6 +2,7 @@
 import * as T from 'three';
 import { CELL_W, CELL_H, COLUMNS, SIGN_ROW, type MarketGeometry } from './bazaar-geometry';
 import { marketFittings } from './market-textures';
+import { streetRange } from './street-range';
 
 // Fictional supplements. Mapped POIs use their separate original sign atlas.
 const names = ('Aroha|Taru|Nirva|Sarangi|Rituka|Indu|Nila|Bakul|Kesar|Suravi|Basanta|Saheli|Dhara|Banani|Seuli|Kalika|Kuhu|Navika|Praba|Ruma|Rini|Padma|Milan|Udaya|Chitra|Mahua|Koyel|Lipi|Rakhi|Swarna|Shila|Kiran|Gitali|Rupali|Pallab|Ananta|Sathi|Mitra|Rekha|Badal|Pratik|Kusum|Madhur|Nayan|Renu|Sukanti').split('|');
@@ -17,12 +18,12 @@ const inks=['#862628','#1a3562','#104d40','#56253c','#9a231c','#26313b','#aa5228
 function paint(ctx:CanvasRenderingContext2D, boards:number[][]) {
   ctx.drawImage(marketFittings(),0,0);
   ctx.textBaseline='middle';ctx.textAlign='center';
-  for(const [i,[seed,type,,stall]] of boards.entries()){
+  for(const [i,[seed,type,district,stall]] of boards.entries()){
     const a=i%COLUMNS*CELL_W,b=(Math.floor(i/COLUMNS)+SIGN_ROW)*CELL_H;
-    const [trade,local,line]=stores[type];
+    const [trade,local,line]=district>=20 && (seed&4) ? cdaTrades[type] : stores[type];
     const title=names[(seed>>>4)%names.length]+' '+trade;
     const ink=inks[(seed>>>7)%inks.length], ivory='#fff1d0', gold='#ffe08b';
-    const light=seed%5===0, narrow=seed%3===0;
+    const light=seed%(district>=20?3:5)===0, narrow=seed%3===0;
     ctx.fillStyle=light?ivory:ink;ctx.fillRect(a,b,CELL_W,CELL_H);
     ctx.fillStyle=light?ink:gold;
     if(seed%2)ctx.fillRect(a+5,b+4,214,2);
@@ -38,7 +39,19 @@ function paint(ctx:CanvasRenderingContext2D, boards:number[][]) {
     ctx.fillRect(a,b,3,CELL_H);
   }
 }
-function signAtlas(data:MarketGeometry) {
+const cdaTrades=[
+  ['Digital','ଡିଜିଟାଲ','PRINTS  /  REPAIRS'],['Eye Studio','ଚଷମା','SPECTACLES  /  LENSES'],
+  stores[2],['Kitchen','ଜଳଖିଆ','ROLLS  •  CHA  •  SNACKS'],['Bakery','ବେକେରୀ','CAKES  •  BREAD'],
+  ['Home Decor','ସାଜସଜ୍ଜା','CURTAINS  /  LINENS'],['Stationery','ଖାତା','BOOKS  •  GIFTS'],
+  ['Boutique','ପୋଷାକ','DESIGN  /  STITCHING'],['Jewels','ରୂପା','GOLD  /  SILVER'],
+  ['Fresh Mart','ଭଣ୍ଡାର','GROCERIES  •  DAIRY'],['Hardware','ଯନ୍ତ୍ରପାତି','TOOLS  /  FITTINGS'],stores[11]
+];
+function signAtlas(data:MarketGeometry):T.Texture {
+  if (!data.boards.length) {
+    const white = new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+    white.needsUpdate=true;
+    return white;
+  }
   const canvas=document.createElement('canvas');
   canvas.width=CELL_W*COLUMNS;
   canvas.height=CELL_H*(Math.ceil(data.boards.length/COLUMNS)+SIGN_ROW);
@@ -58,6 +71,17 @@ export function mountBazaar(root:T.Group, data:MarketGeometry, atlas:(data:Marke
   geo.setAttribute('color',new T.BufferAttribute(data.colors,3,true));
   geo.setAttribute('uv',new T.BufferAttribute(data.uv,2));
   geo.setIndex(new T.BufferAttribute(data.indices,1));
+  if(data.cellEnds) {
+    const index=geo.getIndex()!.setUsage(T.DynamicDrawUsage);
+    root.userData.streetRange=streetRange(data.indices,data.cellEnds,count=>{
+      geo.setDrawRange(0,count);
+      if(count){
+        index.clearUpdateRanges();
+        index.addUpdateRange(0,count);
+        index.needsUpdate=true;
+      }
+    });
+  }
   const material=new T.MeshStandardMaterial({map,vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.83});
   // Only the sign cells glow. The neutral atlas swatch carries all other
   // geometry and must stay dark at night.
@@ -71,6 +95,11 @@ export function mountBazaar(root:T.Group, data:MarketGeometry, atlas:(data:Marke
   mesh.userData.frontCount=data.boards.length;
   mesh.userData.marketProps=data.counts;
   mesh.userData.propStart=data.propStart;
-  mesh.castShadow=mesh.receiveShadow=true;
+  mesh.userData.frontEnd=data.frontEnd;
+  mesh.userData.fenceStart=data.fenceStart;
+  mesh.userData.homeStart=data.homeStart;
+  mesh.userData.blockStart=data.blockStart;
+  mesh.receiveShadow=true;
+  mesh.castShadow=!data.far;
   root.add(mesh);
 }

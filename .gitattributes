@@ -2,3 +2,6 @@
 *.glb binary
 *.png binary
 *.bin binary
+/releases/cda/*.zip.* binary
+*.blend binary
+*.webp binary

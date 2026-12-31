@@ -5,7 +5,7 @@
 
 export interface MarketSite {
   x: number; z: number; y: number; nx: number; nz: number;
-  width: number; seed: number; district: 'buxi' | 'choudhury';
+  width: number; seed: number; district: 'buxi' | 'choudhury' | 'cda' | 'lane';
 }
 
 const paint = [0x126c72, 0xbe3726, 0x285794, 0x198759, 0xe1a32d, 0x963651];
@@ -354,7 +354,7 @@ class MarketBatch {
     this.state = site.seed | 0;
     const first = this.positions.length;
     const p = this.random();
-    const scooterRate = district === 'buxi' ? .66 : .535;
+    const scooterRate = district === 'lane' ? 1 : district === 'cda' ? .733 : district === 'buxi' ? .66 : .535;
     let kind: Kind;
     if (width < 1.57) {
       kind = 'produce';
