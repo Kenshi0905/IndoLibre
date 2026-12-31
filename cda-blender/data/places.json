@@ -1,0 +1,274 @@
+[
+  {
+    "seed": 14009241,
+    "name": "Blackberrys",
+    "category": "Menswear",
+    "lat": 20.47977066040039,
+    "lon": 85.83847045898438,
+    "evidence": "https://stores.blackberrys.com/blackberrys-cda-sector-6-cuttack-8665/Products",
+    "note": "CDA, plot B1400, ground floor",
+    "overture": {
+      "id": "72f782ae-c9a4-4880-b5ea-353236760910",
+      "confidence": 0.9810266318917275,
+      "sources": {
+        "microsoft": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 10982310,
+    "name": "1 Bake Shop",
+    "category": "Bakery",
+    "lat": 20.478700637817383,
+    "lon": 85.83467864990234,
+    "evidence": "https://www.redheart.in/cake-shop/cuttack/1-bake-shop-3",
+    "note": "Sector 9 Main Road",
+    "overture": {
+      "id": "c9fab4b3-afeb-4d01-a004-041a2a3ae42d",
+      "confidence": 0.7642656564712524,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 1164324,
+    "name": "Easy Bites",
+    "category": "Food & drinks",
+    "lat": 20.473968505859375,
+    "lon": 85.84136199951172,
+    "evidence": "https://darubottle.com/stores/easy-bites-cuttack",
+    "note": "Sector 7 auto stand",
+    "overture": {
+      "id": "4431a07e-5860-4679-a039-06728a918060",
+      "confidence": 0.5836747288703918,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 16475327,
+    "name": "Fresh Signature",
+    "category": "Groceries",
+    "lat": 20.473812103271484,
+    "lon": 85.84526062011719,
+    "evidence": "https://threebestrated.in/fresh-signature-supermarkets-cuttack-or-20zha",
+    "note": "Markat Nagar C/20",
+    "overture": {
+      "id": "f64317a8-98d9-4fd6-8ad4-1c22cd39bcb5",
+      "confidence": 0.85,
+      "sources": {
+        "microsoft": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 11331964,
+    "name": "Hotel Moon Light",
+    "category": "Restaurant",
+    "lat": 20.474740982055664,
+    "lon": 85.84441375732422,
+    "evidence": "https://indiarestros.com/r/hotel-moon-light-cda-sector-vi-nhd6wj3z6j",
+    "note": "CDA restaurant near Eye Hospital Road",
+    "overture": {
+      "id": "e62d062b-7cbd-4545-8300-34414fdda85a",
+      "confidence": 0.9292945480346679,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 1626473,
+    "name": "Nawab's",
+    "category": "Restaurant",
+    "lat": 20.4731502532959,
+    "lon": 85.84569549560547,
+    "evidence": "https://indiarestros.com/r/nawab-s-restaurant-and-caterers-biriyani-and-mughlai-cda-sec-pxxb0kaw1d",
+    "note": "Opposite Rotary Eye Hospital",
+    "overture": {
+      "id": "72c57ec3-4ba2-47a4-a4b6-86f8b1da2ece",
+      "confidence": 0.6894086599349976,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 1939503,
+    "name": "Reliance Digital",
+    "category": "Electronics",
+    "lat": 20.47943878173828,
+    "lon": 85.8395004272461,
+    "evidence": "https://carriermideaindia.com/dealer-locator/?page_no=177",
+    "note": "CDA plot B/1371",
+    "overture": {
+      "id": "bac4bb88-6403-4505-8b5c-008995281769",
+      "confidence": 0.9741570502519608,
+      "sources": {
+        "microsoft": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 16247796,
+    "name": "Domino's Pizza",
+    "category": "Pizza",
+    "lat": 20.48065948486328,
+    "lon": 85.82063293457031,
+    "evidence": "https://www.dominos.co.in/store-location/cuttack/cda-sector-10-cuttack-orissa/menu",
+    "note": "CDA 10-1/B-17 opposite HDFC",
+    "overture": {
+      "id": "2af8dec9-d078-43dc-a668-d21bf8759659",
+      "confidence": 0.98,
+      "sources": {
+        "pinmeto": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 8063944,
+    "name": "Mio Amore",
+    "category": "Bakery",
+    "lat": 20.47922134399414,
+    "lon": 85.8398208618164,
+    "evidence": "https://odisha.mioamoreshop.com/store-locator",
+    "note": "CDA B/1374. Excludes conflicting Mahanadi Vihar pin",
+    "overture": {
+      "id": "bd8040ed-8392-4e6f-a249-9fb0c087943d",
+      "confidence": 0.8,
+      "sources": {
+        "alltheplaces": "CC0-1.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 14745174,
+    "name": "Hotel Sai Continental",
+    "category": "Hotel",
+    "lat": 20.479040145874023,
+    "lon": 85.8399658203125,
+    "evidence": "https://assets.atherenergy.com/grid_charging_stations.pdf#page=26",
+    "note": "Sector VI hotel",
+    "overture": {
+      "id": "9fd682b9-b02f-4e27-bce5-82bb31fd548f",
+      "confidence": 0.8770760297775269,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 5387888,
+    "name": "Creative Salon 71",
+    "category": "Salon",
+    "lat": 20.481300354003906,
+    "lon": 85.83678436279297,
+    "evidence": "https://magicpin.in/Cuttack/Cda-Sector-Vi/Restaurant/Creative-Salon-71/store/22276c4",
+    "note": "CDA Sector VI",
+    "overture": {
+      "id": "260f98d1-5b73-4cc6-ab9d-b6ef21682f14",
+      "confidence": 0.8482733368873596,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 15905337,
+    "name": "Transform Fitness Hub",
+    "category": "Fitness",
+    "lat": 20.479820251464844,
+    "lon": 85.83830261230469,
+    "evidence": "https://magicpin.in/Cuttack/Cda-Sector-Vi/Fitness/Transform-Fitness-Hub/store/1043abc",
+    "note": "1400, CDA Sector 6 Road",
+    "overture": {
+      "id": "ecbe7d42-49d4-46a9-88ba-1ad0013ab21a",
+      "confidence": 0.9153784513473511,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 3750815,
+    "name": "Reba Professional Family Salon",
+    "category": "Salon",
+    "lat": 20.480623245239258,
+    "lon": 85.82159423828125,
+    "evidence": "https://rebaprofessional.com/contact",
+    "note": "CDA Sector 10",
+    "overture": {
+      "id": "f6ee532e-5095-4509-86c1-e5bac0acb062",
+      "confidence": 0.8822194933891296,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 2440703,
+    "name": "Pepper and Salt Catering",
+    "category": "Catering",
+    "lat": 20.48138999938965,
+    "lon": 85.83657836914062,
+    "evidence": "https://www.promanage.biz/shankar-behera1/caterer-in-cda-cuttack-11769814-profile",
+    "note": "CDA, Markat Nagar",
+    "overture": {
+      "id": "b3033c53-90d8-48dc-9dcb-11f74dc6141a",
+      "confidence": 0.85,
+      "sources": {
+        "microsoft": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 3271435,
+    "name": "Sai Krupa Physiotherapy",
+    "category": "Physiotherapy",
+    "lat": 20.477869033813477,
+    "lon": 85.83444213867188,
+    "evidence": "https://sai-krupa-physiotherapy.grexa.site/",
+    "note": "CDA physiotherapy centre by sectors 6–7",
+    "overture": {
+      "id": "c5a29b94-304d-4f9f-909f-4236c758cffd",
+      "confidence": 0.85,
+      "sources": {
+        "microsoft": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  },
+  {
+    "seed": 1433203,
+    "name": "Moonlight Premium",
+    "category": "Restaurant",
+    "lat": 20.480863571166992,
+    "lon": 85.8199234008789,
+    "evidence": "https://freefromfinder.com/in/cuttack/moonlight-premium-cafe-restaurant",
+    "note": "Plot 2B/1097, CDA Sector 11",
+    "overture": {
+      "id": "ead13ae4-298a-4089-8206-61465ca4f2e0",
+      "confidence": 0.7802829146385193,
+      "sources": {
+        "meta": "CDLA-Permissive-2.0",
+        "overture": "CDLA-Permissive-2.0"
+      }
+    }
+  }
+]

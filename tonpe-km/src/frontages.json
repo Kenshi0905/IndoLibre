@@ -1,0 +1,39 @@
+{
+  "2312225": {
+    "name": "JOCKEY",
+    "line": "EXCLUSIVE STORE",
+    "local": "ବସ୍ତ୍ର",
+    "ink": "17212B",
+    "kind": 5,
+    "source": "https://stores.jockey.in/jockey-exclusive-store-bidanasi-cuttack-6109/contact-us",
+    "basis": "Official Dr Tompey Road address, plot 5B/923. Estimated on the nearest north-side frontage using Overture Places."
+  },
+  "11252985": {
+    "name": "Himalaya Optical",
+    "line": "CDA   •   SECTOR 8",
+    "local": "ଚଷମା",
+    "ink": "113C75",
+    "kind": 1,
+    "source": "https://himalayaoptical.com/a/store-locator/himalaya-optical-cuttack-cda.html",
+    "reference": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Z9kbcI_QjI0aHwgGWdorfg&heading=139&pitch=0&fov=85",
+    "basis": "Listing selected from street view, plot 2B/435, on mapped building ob:7MG7FRHG+48XG. The January image predates the shop fit-out."
+  },
+  "44071001": {
+    "name": "Parbati Medical Store",
+    "line": "CDA    •    SECTOR 9",
+    "local": "ଔଷଧ",
+    "ink": "266034",
+    "kind": 9,
+    "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EpZVaAI2CasuZrJ_GCuGBA&heading=20&pitch=0&fov=85",
+    "basis": "Both shutters below a cream and green pharmacy board. January 2025. Also Overture place c0781ada-9984-4bd1-a5c7-9ba690aae298. North side of the road."
+  },
+  "44071002": {
+    "name": "airtel",
+    "line": "RECHARGE    /    XEROX",
+    "local": "ମୋବାଇଲ",
+    "ink": "C42829",
+    "kind": 0,
+    "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EpZVaAI2CasuZrJ_GCuGBA&heading=66&pitch=0&fov=85",
+    "basis": "Brand on a red board to the east of the medical store. Copy and print services displayed in the window. Operator unknown."
+  }
+}

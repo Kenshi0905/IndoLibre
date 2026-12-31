@@ -22,3 +22,16 @@ public/source.zip
 .upstream/
 IndoLibre*.html
 /IndoLibre-Cuttack/
+/cda-blender/cache/
+/cda-blender/bpy/
+/tonpe-km/cache/
+/tonpe-km/bpy/
+*.blend[0-9]*
+!/cda-blender/data/
+/cda-blender/data/*
+!/cda-blender/data/places.json
+!/cda-blender/data/sign-cells.json
+!/cda-blender/data/PLACES.md
+!/cda-blender/data/CDLA-Permissive-2.0.txt
+!/cda-blender/data/highways.json.gz
+!/cda-blender/data/N20E085.hgt.gz
