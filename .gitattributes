@@ -5,3 +5,10 @@
 /releases/cda/*.zip.* binary
 *.blend binary
 *.webp binary
+# Keep fingerprints stable on all platforms, including autocrlf checkouts.
+/cda-blender/**/*.json -text whitespace=cr-at-eol
+/tonpe-km/**/*.json -text whitespace=cr-at-eol
+/cda-blender/overlay/** binary linguist-generated
+/tonpe-km/overlay/** binary linguist-generated
+/cda-blender/CDA.html linguist-generated
+/cda-blender/Street-Index.html linguist-generated

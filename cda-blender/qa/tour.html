@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndoLibre · CDA street atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#14382f;font:16px/1.5 system-ui,sans-serif}
+header{color:#f9faef;background:#113e34}header>div,main{width:min(1376px,94%);margin:auto}
+header>div{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px}header a{color:inherit;font-weight:650}header span{color:#b5d0c5}
+h1,h2,p{margin:0}a{color:inherit;text-underline-offset:4px}header strong{font-size:20px;letter-spacing:-.7px}
+main{padding:26px 0 42px}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px}
+h1{font:normal clamp(2rem,4.1vw,4rem)/1.1 Georgia,serif;letter-spacing:-.046em}
+.intro p{font-size:14px;color:#52665b;text-align:right}
+button{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:25px 0 16px}
+nav button{height:39px;min-width:46px;border:1px solid #acbcb4;font-weight:650;border-radius:3px}
+nav button:hover,button:focus-visible{background:#fbd185;color:#113e34}
+button[aria-current="true"]{background:#163e31;color:#fff;border-color:#163e31}
+section{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);align-items:start;gap:28px;border-top:1px solid #bccac1;padding-top:20px}
+figure{margin:0}figure img{display:block;background:#d2ded2;width:100%;aspect-ratio:16/9;object-fit:contain}
+figcaption,.tabs{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+figcaption{padding:10px 0}.tabs button{padding:3px 0;font-weight:600;color:#51605a}.tabs button.active{color:#113e34;border-bottom:2px solid #d57032}
+h2{font:normal clamp(1.6rem,2.2vw,2.5rem)/1.14 Georgia,serif;letter-spacing:-.03em}
+aside p{margin-top:14px;color:#384e44}.note{color:#5e6c62;font-size:14px;margin:8px 0 18px}
+.tag{font-size:11px;font-weight:720;letter-spacing:.12em;text-transform:uppercase;color:#994718;margin:0 0 10px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #c4cec4;padding:14px 0;margin:20px 0;gap:8px}
+dt{font-size:12px;color:#486456}dd{font-size:clamp(1.25rem,1.9vw,2rem);font-variant-numeric:tabular-nums;margin:0;letter-spacing:-.04em}
+.map{position:relative;background:#e6eadf;overflow:hidden;border:1px solid #c4cec4}
+svg{width:100%;display:block}.pin{cursor:pointer}.pin circle{fill:#164435;stroke:#f5f4ee;stroke-width:4}
+.pin text{font-size:21px;fill:white;text-anchor:middle;font-weight:bold;pointer-events:none}
+.pin.selected circle,.pin:hover circle{fill:#af4a19;stroke:#ffffe9}
+footer{margin-top:18px;font-size:14px;display:flex;gap:35px;border-top:1px solid #c4cec4;padding-top:20px}
+footer p{flex:1}.link{font-weight:620}
+@media(max-width:950px){section{grid-template-columns:1fr;gap:12px}header span{display:none}.intro,footer{display:block}.intro p{text-align:left;margin-top:8px}footer p{margin-bottom:12px}.map{overflow:auto}svg{min-width:800px}nav button{min-width:38px}}
+</style></head>
+<body><header><div><div><strong>IndoLibre</strong> <span>　/　Cuttack　 /　 Odisha</span></div><a href="http://127.0.0.1:4206/" target="_blank">Open driving garage ↗</a></div></header>
+<main><div class="intro"><h1>CDA street atlas</h1><p>13 driving starts · $TOTAL FPS in the short drives<br>Dr Tonpe Road · $KM FPS over 1 km</p></div>
+<nav aria-label="Select sector"></nav>
+<section>
+<figure><a id="full" target="_blank"><img id="picture" alt=""></a><figcaption><div class="tabs"><button id="web" class="active">Browser drive</button><button id="still" hidden>Blender render</button></div><span id="caption"></span><a href="#map">Locate on map ↓</a></figcaption></figure>
+<aside>
+<p class="tag" id="ordinal"></p><h2 id="name"></h2>
+<p class="note" id="inventory"></p>
+<p id="observation"></p><p><a class="link" id="source" target="_blank" rel="noopener"></a></p>
+<dl><div><dt>Average FPS</dt><dd id="fps"></dd></div><div><dt>95th percentile</dt><dd id="p95"></dd></div><div><dt>Peak draws</dt><dd id="draws"></dd></div></dl>
+<p class="note">In Free roam, select Cuttack and the starting point shown above. Choose Medium, noon and the 60 FPS cap to match the test. Drive with WASD and switch cameras with C.</p>
+</aside></section>
+<p class="tag" style="margin-top:22px">Drive locations · north up</p>
+<div id="map" class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 680" aria-label="Starting points on the Cuttack road network"><!--ROAD_NETWORK--><g id="markers"></g></svg></div>
+<p><a class="link" href="Street-Index.html">Find a shop or landmark on the street map →</a></p>
+<p class="note">Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL. Markers show the in-game starts. The dashed outline marks the scenery area and the orange line follows Dr Tonpe Road. Sector labels follow the game’s approximate districts.</p>
+<footer><p>Each Street View link opens one of the visual references for the neighbourhood. The camera locations can differ. Facades, businesses and landscaping are interpretations. The observations describe the references.</p><p>Measured in Chromium on the local AMD Radeon, traffic enabled, 1280 × 720 viewport and adaptive resolution. Each short measurement lasts nine seconds after warm-up. Blender renders use separate camera positions and offline lighting.<br><a href="qa/city/report.json">Drive data</a> · <a href="qa/smooth/report.json">Kilometre data</a> · <a href="README.md">Build notes</a></p></footer>
+</main>
+<script>
+const entries=/*ROUTES*/;
+const el=id=>document.getElementById(id);
+const nav=document.querySelector('nav');
+let active=entries[2];
+for(const e of entries){
+ const button=document.createElement('button');
+ button.innerText=e.sector;button.setAttribute('aria-label',e.name);button.title=e.name;
+ button.onclick=()=>show(e);nav.appendChild(button);e.button=button;
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.setAttribute('transform','translate('+e.point.join(' ')+')');
+ g.setAttribute('class','pin');
+ g.innerHTML='<circle r="22"/><text y="7">'+e.sector+'</text>';
+ g.onclick=()=>{show(e);nav.scrollIntoView({block:'start'})};
+ el('markers').appendChild(g);e.pin=g;
+}
+function imageMode(render){
+ const src=render?active.still:active.img;
+ el('picture').src=el('full').href=src;
+ el('picture').alt=(render?'Cycles view of ':'Road test at ')+active.name;
+ el('caption').textContent=render?'Cycles · offline lighting':'Real-time capture · '+active.metres+' m drive';
+ el('web').classList.toggle('active',!render);el('still').classList.toggle('active',render);
+}
+el('web').onclick=()=>imageMode(false);el('still').onclick=()=>imageMode(true);
+function show(e){
+ active=e;
+ for(const item of entries){
+  item.button.setAttribute('aria-current',String(item===e));
+  item.pin.classList.toggle('selected',item===e);
+ }
+ el('markers').appendChild(e.pin);
+ for(const k of ['name','observation','fps','draws'])el(k).textContent=e[k];
+ el('ordinal').textContent='Start camera in Blender · Frame '+e.sector;
+ el('p95').textContent=e.p95+' ms';
+ el('inventory').textContent=e.homes+' house fronts · '+e.shops+(e.shops===1?' shop front ':' shop fronts ')+(e.sector===18?'on Dr Tonpe Road':'in this area, excluding the Tonpe strip');
+ el('source').href=e.url;el('source').textContent='Street View · '+e.observed+' ↗';
+ el('still').hidden=!e.still;
+ imageMode(false);
+ history.replaceState(null,'','#'+e.key);
+}
+show(entries.find(e=>e.key===location.hash.slice(1))||active);
+document.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+  const i=entries.indexOf(active);show(entries[(i+(event.key==='ArrowLeft'?-1:1)+entries.length)%entries.length]);
+ }
+});
+</script></body></html>

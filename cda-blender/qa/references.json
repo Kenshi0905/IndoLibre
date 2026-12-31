@@ -1,0 +1,106 @@
+[
+  {
+    "sector": 1,
+    "lat": 20.4692143,
+    "lon": 85.8521917,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ir2RvmKiUvMFhVbWo3u-3Q&heading=290&pitch=0&fov=94",
+    "observation": "Red brick and white cement, tall campus windows and a parked yellow school bus."
+  },
+  {
+    "sector": 2,
+    "lat": 20.47608924,
+    "lon": 85.84684667,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=DT-xifKiUHRvDMM4nnsQyg&heading=290&pitch=0&fov=94",
+    "observation": "IPSAR Road has stained white walls, small salmon and yellow tiles, transformers and dusty verges."
+  },
+  {
+    "sector": 6,
+    "lat": 20.47672174,
+    "lon": 85.84036037,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XnNe2-qTnGDD9qv_CmQyrw&heading=290&pitch=0&fov=94",
+    "observation": "Blue pinstripes, wraparound balconies, arched openings, faded boards and painted road edges."
+  },
+  {
+    "sector": 7,
+    "lat": 20.47318962,
+    "lon": 85.83754619,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YFAK6HI_2pWMEUx2uzGpxg&heading=315&pitch=0&fov=94",
+    "observation": "Tight frontages, gold and orange metal gates, window grilles and aqua and yellow paint."
+  },
+  {
+    "sector": 8,
+    "lat": 20.4763732,
+    "lon": 85.8269913,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Anin931enDyLHExJ9xmeMg&heading=110&pitch=0&fov=94",
+    "observation": "Mature trees, low scalloped walls with red posts, yellow and red Odia lettering."
+  },
+  {
+    "sector": 9,
+    "lat": 20.4794499,
+    "lon": 85.8288325,
+    "observed": "January 2025",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LTF2fwY5zrNiYXs74louIQ&heading=240&pitch=0&fov=94",
+    "observation": "Light grey compound walls, rose-coloured vents and damp masonry."
+  },
+  {
+    "sector": 10,
+    "lat": 20.4837239,
+    "lon": 85.819379,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=57ujsCyL0eEfbzUHqJFSwQ&heading=225&pitch=0&fov=94",
+    "observation": "Blue stairwell glass, cream and maroon gates and patterned entrance ramps."
+  },
+  {
+    "sector": 11,
+    "lat": 20.47973546,
+    "lon": 85.81860321,
+    "observed": "January 2025",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LH431A_8Zx1rJ1GHQtwmYQ&heading=310&pitch=0&fov=94",
+    "observation": "Mint, teal and lemon houses, red gates, flowering plants and interwoven power lines."
+  },
+  {
+    "sector": 12,
+    "lat": 20.48338907,
+    "lon": 85.81394074,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ck2Lx6z79t4yGFG5J5TcCQ&heading=280&pitch=0&fov=94",
+    "observation": "A metal shelter, benches, advertising panels and red paving near Biju Patnaik Park."
+  },
+  {
+    "sector": 13,
+    "lat": 20.48572681,
+    "lon": 85.80419556,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=58fWGUb4H9ctYveV-ZUhfQ&heading=90&pitch=0&fov=94",
+    "observation": "A dry split road, unfinished concrete blocks, staked saplings and a blue water tower."
+  },
+  {
+    "sector": 14,
+    "lat": 20.4875475,
+    "lon": 85.7909318,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vs5Uwy75SyVPS5n6E_7ymA&heading=270&pitch=0&fov=94",
+    "observation": "Pink compound walls, rounded decorative sections and potted plants on a quiet road."
+  },
+  {
+    "sector": 15,
+    "lat": 20.48542486,
+    "lon": 85.78351151,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_7dLWcq0EzTUZbmvW4_gsw&heading=120&pitch=0&fov=94",
+    "observation": "Black and white kerbs, checker paving and woody verges along Shelter Road."
+  },
+  {
+    "sector": 18,
+    "lat": 20.47654429,
+    "lon": 85.83211887,
+    "observed": "March 2026",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=DMMchhLnfoHv5KEEoQ9t2A&heading=295&pitch=0&fov=94",
+    "observation": "Tall canopy above the road, old metal fencing and pale blue walls at the plantation edge."
+  }
+]

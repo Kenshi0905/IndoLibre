@@ -1,0 +1,158 @@
+{
+  "scope": "CDA polygon from cda_layout.py. Select drivable graph edges by midpoint. Surface comparison uses full tiles containing selected edges. Marking selection uses face centres.",
+  "source": {
+    "file": "eastern-zone-261213.osm.pbf",
+    "sha256": "a44d8e757222ceffa4304604604974118ac200e03efa010204bd0eb525aaabef",
+    "bounds": [
+      20.35,
+      85.76,
+      20.52,
+      85.955
+    ],
+    "inventory": {
+      "counts": {
+        "node": 668,
+        "way": 10168,
+        "relation": 34
+      },
+      "sha256": "08249e1c23f272f371a6dea38fa1f960468701c3b5a6af877d6ca2c8f540704b"
+    },
+    "generator": "osmium/1.16.0",
+    "timestamp": "2026-12-13T21:20:59Z",
+    "sequence": "1888",
+    "url": "https://download.geofabrik.de/asia/india/eastern-zone/eastern-zone-latest.osm.pbf",
+    "graphSha256": "f480ebf1eb9dc1dfa1936bfe9e70692f95da9685c5c5c487d6ac3d351fc0f201",
+    "demSha256": "17cc70b8982c537443fc6181bd6f3ed0de0e81642c46881dcddd12cafc1f9a59",
+    "attribution": "© OpenStreetMap contributors, ODbL"
+  },
+  "graph": {
+    "ways": 817,
+    "edges": 16430,
+    "lengthKm": 143.277777,
+    "tiles": 50,
+    "modelWidthKm": {
+      "3": 0.594501,
+      "4": 0.157439,
+      "6": 1.849915,
+      "7": 13.99367,
+      "8": 9.525035,
+      "9": 14.386071,
+      "3.25": 0.252832,
+      "6.5": 4.935305,
+      "5.5": 97.075509,
+      "3.5": 0.5075
+    },
+    "mapped": {
+      "lanes": 18,
+      "explicitWidth": 0,
+      "surface": 8,
+      "oneway": 105,
+      "signals": [],
+      "stops": [],
+      "crossings": [
+        "4628044658"
+      ]
+    },
+    "excluded": {
+      "privateOrRestricted": 34,
+      "nonMotor": 11,
+      "unrepresented": []
+    }
+  },
+  "alignment": {
+    "method": "Source WGS84 projected with local DEM. Node checks include shared nodes once per way. Compare each graph edge midpoint against the nearest segment of its own OSM way, in the horizontal plane.",
+    "nodeOffset": {
+      "n": 3652,
+      "medianM": 0.000398,
+      "p95M": 0.000597,
+      "maxM": 0.000702,
+      "meanM": 0.000382
+    },
+    "midpointOffset": {
+      "n": 16430,
+      "medianM": 0.000194,
+      "p95M": 0.000775,
+      "maxM": 0.004486,
+      "meanM": 0.000268
+    }
+  },
+  "deck": {
+    "method": "Graph samples at most 2 m apart on each edge, on the centreline and at ±46% of modelled width. Minimum absolute vertical difference from any overlapping deck triangle at each centre sample.",
+    "visualTriangles": 41654,
+    "colliderTriangles": 41654,
+    "vertexExactTriangleMatches": 41654,
+    "centreSamples": 78877,
+    "uncoveredCentre": 0,
+    "missingOwnWay": 0,
+    "edgeSamples": 157754,
+    "uncoveredEdge": 0,
+    "centreHeightDifference": {
+      "n": 78877,
+      "medianM": 0,
+      "p95M": 0.000232,
+      "maxM": 0.057076,
+      "meanM": 0.000183
+    }
+  },
+  "visualChanges": {
+    "policy": "Remove the superimposed terminal zebra at the mapped crossing and paint fully inside other cross-street decks. Use unmarked local-road styling as a heuristic on unclassified roads of model width ≤6 m without lane, width or marking tags. Use cement tint on explicitly mapped concrete.",
+    "tiles": 10,
+    "paintWays": 14,
+    "removedPaintTriangles": {
+      "intersection": 24,
+      "unsupportedNarrow": 1308,
+      "crossingOverlap": 14
+    },
+    "perName": {
+      "Edge_Stripe": {
+        "originalTriangles": 17884,
+        "removedTriangles": 786
+      },
+      "Lane_Dashes": {
+        "originalTriangles": 15224,
+        "removedTriangles": 546
+      },
+      "Centre_Line": {
+        "originalTriangles": 454,
+        "removedTriangles": 0
+      },
+      "Zebra_Crossing": {
+        "originalTriangles": 42,
+        "removedTriangles": 14
+      }
+    },
+    "removedPerWay": {
+      "90613712": 2,
+      "459570340": 1300,
+      "459719060": 2,
+      "459737747": 2,
+      "459738464": 2,
+      "468260628": 14,
+      "749341551": 2,
+      "1015198265": 8,
+      "1213521373": 2,
+      "1272882231": 2,
+      "1272884100": 4,
+      "1272884183": 2,
+      "1272884267": 2,
+      "1272885313": 2
+    },
+    "crossingFaces": {
+      "removed": 7,
+      "retained": 14
+    },
+    "concrete": [
+      {
+        "id": "tile_-14_-6",
+        "name": "Track_Surface_Road_96",
+        "triangles": 34,
+        "total": 74
+      }
+    ],
+    "verifiedRawTriangleReduction": 1346,
+    "verifiedBrowserTriangleReduction": 1346,
+    "browserTintedVertices": 68,
+    "bytes": 1246
+  },
+  "limitations": "Tests measure internal consistency with the installed OSM snapshot and modelled widths. No independent survey or imagery measurement. Missing tags cannot establish real paint, precise width, grade or unseen roads."
+}

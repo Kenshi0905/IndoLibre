@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IndoLibre · CDA street index</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#19362e;font:15px/1.48 system-ui,sans-serif}
+header,main,footer{max-width:1400px;margin:auto;padding:20px 4vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd3ca}a{color:#026655;font-weight:650;text-underline-offset:4px}header a{text-decoration:none}header strong{font-size:19px}
+main{display:grid;grid-template-columns:minmax(240px,27%) 1fr;gap:28px}h1,h2{font-weight:650;letter-spacing:-.035em;margin:0}h1{font-size:29px}h2{font-size:clamp(23px,2.1vw,32px)}
+input,button{font:inherit;color:inherit;border:1px solid #adbcb4;background:white;padding:10px 13px;cursor:pointer;border-radius:7px}input{width:100%;cursor:text}p{margin:7px 0 15px}
+small,footer{color:#486258;font-size:13px}#list{margin-top:10px;overflow:auto;max-height:65vh}#list button{width:100%;text-align:left;border:none;background:none;font-weight:600;border-radius:5px}
+#list button small{display:block;font-weight:400}#list button[aria-pressed=true]{background:#124d42;color:white}#list button[aria-pressed=true] small{color:#daede7}
+#list button:hover:not([aria-pressed=true]){background:#e9ebe4}.map{position:relative;border:1px solid #b7c2b5;background:#e2eadf;border-radius:10px;overflow:hidden;margin:15px 0}
+canvas#map{display:block;width:100%;height:clamp(320px,48vh,590px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tools{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.tools button{font-size:14px;padding:7px 11px}#kind{color:#995026;text-transform:uppercase;font-size:12px;letter-spacing:1.6px;font-weight:750}#lead{flex:1;min-width:205px}#label{width:min(240px,100%);height:auto}
+#hint{max-width:82ch}footer{border-top:1px solid #cbd3ca}footer a{color:inherit}#route{max-width:60ch}.key{display:flex;gap:20px;font-size:13px;margin-bottom:10px}.key b{display:inline-block;width:10px;height:10px;border-radius:50%;background:#065e50;margin-right:5px}.key span:last-child b{background:#c84820}
+@media(max-width:770px){main{display:block}#list{max-height:151px;margin-bottom:20px}header,main,footer{padding:14px 5vw}.map{margin:10px 0}#label{max-width:180px}.tools button{font-size:13px}}
+</style>
+<header><strong>IndoLibre　/　Cuttack</strong><nav><a href="CDA.html">Driving atlas</a><a href="http://127.0.0.1:4206/">Open garage ↗</a></nav></header>
+<main><aside><h1>CDA street index</h1><p id="count"></p>
+<input id="filter" type="search" placeholder="Find a shop or landmark" aria-label="Search places"><div id="list" aria-label="Destinations"></div></aside>
+<section><div class="row"><div id="lead"><div id="kind"></div><h2 id="title"></h2></div><canvas id="label" hidden aria-label="Modelled sign"></canvas></div>
+<div class="map"><canvas id="map" aria-label="Map of the route. Drag to pan or use zoom controls."></canvas>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit route</button><button id="area">All CDA</button></div></div>
+<div class="key"><span><b></b>Driving start</span><span><b></b>Destination</span></div>
+<div class="row"><strong id="route"></strong><a id="start">View start ↗</a></div>
+<p id="hint"></p><a id="source" target="_blank" rel="noopener">Check source ↗</a></section></main>
+<footer><p>For use in the game. Routes follow connected road edges and one-way flags. A start can face away from the route. The dashed line shows the remaining straight-line distance to a modelled point. Entrances, kerb widths and right of access may differ on the ground.</p>
+Roads and places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL　/　<a href="data/PLACES.md">Overture and branch credits</a>　/　<a href="qa/roads.json">Road audit</a></footer>
+<script>
+const {marks,paths,footprint}=/*STREETS*/;
+const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d');
+const mesh=paths.map(([w,p])=>[w,new Path2D(p)]),outline=new Path2D('M'+footprint.join(' ')+'Z');
+const atlas=new Image();atlas.onload=preview;atlas.src='assets/atlas.webp';
+let active,scale=1,cx,cz,drag;
+const width=()=>map.clientWidth,height=()=>map.clientHeight;
+const pixel=([x,z])=>[(x-cx)*scale+width()/2,(z-cz)*scale+height()/2];
+function draw(){
+ if(!active)return;
+ const dpr=Math.min(devicePixelRatio,2),w=width(),h=height();
+ map.width=Math.round(w*dpr);map.height=Math.round(h*dpr);
+ ctx.scale(dpr,dpr);ctx.save();ctx.translate(w/2,h/2);ctx.scale(scale,scale);ctx.translate(-cx,-cz);
+ ctx.fillStyle='#f3f1e6';ctx.fill(outline);ctx.lineCap=ctx.lineJoin='round';
+ for(const shade of [true,false]){
+  ctx.strokeStyle=shade?'#a0ad9f':'#ffffff';
+  for(const [size,p] of mesh){ctx.lineWidth=Math.max(1/scale,size)+(shade?1.8/scale:0);ctx.stroke(p)}
+ }
+ ctx.restore();
+ function stroke(line,color,thickness){
+  ctx.strokeStyle=color;ctx.lineWidth=thickness;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();
+  line.forEach((p,i)=>i?ctx.lineTo(...pixel(p)):ctx.moveTo(...pixel(p)));ctx.stroke();
+ }
+ const line=active.route;
+ stroke(line,'#ffffff',8);stroke(line,'#065e50',4);
+ ctx.setLineDash([3,5]);stroke([line.at(-1),active.point],'#ba4822',2.5);ctx.setLineDash([]);
+ function dot(p,r,c){
+  ctx.fillStyle=c;ctx.beginPath();ctx.arc(...pixel(p),r,0,2*Math.PI);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();
+ }
+ marks.forEach(m=>dot(m.point,4.3,'#708e82'));dot(line[0],7.6,'#065e50');dot(active.point,9.1,'#c84820');
+ const bar=[1,2,5,10,20,50,100,200,500,1000,2000,5000].findLast(n=>n*scale<95)||1;
+ ctx.fillStyle='#fff';ctx.fillRect(10,h-41,bar*scale+24,30);ctx.fillStyle='#19362e';ctx.font='12px system-ui';ctx.fillText(bar+' m',19,h-23);
+ ctx.fillRect(19,h-20,bar*scale,2);
+}
+function fit(points){
+ const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]);
+ const x=Math.min(...xs),z=Math.min(...zs),u=Math.max(...xs),v=Math.max(...zs);
+ cx=(x+u)/2;cz=(z+v)/2;
+ scale=Math.min((width()-75)/Math.max(125,u-x),(height()-124)/Math.max(95,v-z));draw();
+}
+function preview(){
+ const crop=active?.crop,stamp=$('label');stamp.hidden=!crop;
+ if(crop&&atlas.naturalWidth){
+  stamp.width=crop[2];stamp.height=crop[3];
+  stamp.getContext('2d').drawImage(atlas,...crop,0,0,crop[2],crop[3]);
+ }
+}
+function choose(m){
+ active=m;for(const i of marks)i.button.setAttribute('aria-pressed',String(i===m));
+ $('title').textContent=m.name;$('kind').textContent=m.type;
+ $('route').textContent=m.start.name+'  ·  '+m.distance.toLocaleString('en-IN')+' m by road';
+ $('hint').textContent=m.detail+'  ·  '+m.gap+' m from the nearest reachable road node.';
+ $('source').href=m.source;$('start').href='CDA.html#'+m.start.key;
+ history.replaceState(null,'','#'+marks.indexOf(m));preview();$('fit').click();
+}
+$('fit').onclick=()=>fit([...active.route,active.point]);$('area').onclick=()=>fit(footprint);
+function zoom(k,x=width()/2,y=height()/2){
+ const before=scale;scale=Math.max(.02,Math.min(10,scale*k));
+ cx+=(x-width()/2)*(1/before-1/scale);cz+=(y-height()/2)*(1/before-1/scale);draw();
+}
+$('minus').onclick=()=>zoom(.65);$('plus').onclick=()=>zoom(1.5);
+map.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.offsetX,e.offsetY)};
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cz]};
+map.onpointermove=e=>{if(drag){cx=drag[2]+(drag[0]-e.offsetX)/scale;cz=drag[3]+(drag[1]-e.offsetY)/scale;draw()}};
+map.onpointercancel=()=>drag=null;
+map.onpointerup=e=>{
+ if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5){
+  let sel=null,limit=15;
+  for(const m of marks){
+   const [x,z]=pixel(m.point),d=Math.hypot(x-e.offsetX,z-e.offsetY);
+   if(d<limit){sel=m;limit=d}
+  }
+  if(sel){$('filter').value='';filter();choose(sel);sel.button.scrollIntoView({block:'nearest'})}
+ }
+ drag=null;
+};
+for(const m of [...marks].sort((a,b)=>a.name.localeCompare(b.name))){
+ const btn=document.createElement('button'),sub=document.createElement('small');
+ btn.textContent=m.name;sub.textContent=m.type;btn.append(sub);btn.onclick=()=>choose(m);
+ $('list').append(btn);m.button=btn;
+}
+function filter(){
+ const q=$('filter').value.toLowerCase().trim();
+ const visible=marks.filter(m=>!(m.button.hidden=!m.name.toLowerCase().includes(q)));
+ $('count').textContent=visible.length+' of '+marks.length+' mapped destinations';
+ if(visible.length&&!visible.includes(active))choose(visible[0]);
+}
+$('filter').oninput=filter;
+choose(marks[location.hash.slice(1)]||marks.find(m=>m.name==='Parbati Medical Store'));filter();
+$('list').scrollTop=active.button.offsetTop-$('list').offsetTop;
+window.addEventListener('resize',draw);
+</script></html>

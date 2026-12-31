@@ -4,6 +4,17 @@ Drive a compact sedan or a V8 GT3 in Cuttack, Odisha. The portable client runs n
 
 **[Powered by LibreCorsa](https://librecorsa.org)** · [Pinned upstream source](https://github.com/librecorsa/librecorsa/tree/0bdfa57556955762ab7c17e377fd7f44c5199a3a) · [Architecture](docs/cuttack-architecture.md)
 
+## Drive and contribute to the Blender CDA build
+
+See the **[contributor handoff](HANDOFF.md)**, [Codex skill](.agents/skills/indolibre-cda/SKILL.md) and [CDA coverage notes](cda-blender/README.md). With Python 3.11+ and Node 24+, run these commands from this checkout.
+
+```sh
+python -B scripts/site/prepare_cda.py
+node cda-blender/cda.mjs --prebuilt
+```
+
+Open [the CDA garage](http://127.0.0.1:4206/) and select **Free roam → Cuttack**. Open `cda-blender/Street-Index.html` from disk to locate a shop or landmark. The following city launcher runs the base export without the Blender overlay.
+
 ## Play the expanded Cuttack map
 
 1. On Windows, double-click **[Play-Cuttack.cmd](Play-Cuttack.cmd)**. Keep the console open while driving.

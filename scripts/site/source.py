@@ -10,7 +10,7 @@ def paths():
     for name in ("README.md", "CREDITS.md", "ADDITIONAL-TERMS.md", "LICENSE", "TRADEMARK.md",
                  "THIRD_PARTY_NOTICES.md", "package.json", "package-lock.json", "tsconfig.json", "next.config.ts",
                  ".gitignore", ".python-version", "pyproject.toml", "uv.lock", "postcss.config.mjs", "public/sw.js",
-                 "Build-Cuttack.cmd", "Play-Cuttack.cmd"):
+                 "Build-Cuttack.cmd", "Play-Cuttack.cmd", "HANDOFF.md", ".agents/skills/indolibre-cda/SKILL.md"):
         if (ROOT/name).is_file():
             yield ROOT/name
     for directory in ("src", "scripts", "docs", "tests"):
@@ -29,9 +29,18 @@ def paths():
     # captures, linked .blend libraries or compressed release parts.
     for name in ("tonpe-km", "cda-blender"):
         project = ROOT/name
-        for folder in (project, project/"src", project/"qa", project/"assets"):
+        for folder in (project, project/"src", project/"qa", project/"assets", project/"data"):
             for path in sorted(folder.glob("*")):
                 allowed = {".ts", ".mjs", ".py", ".cmd", ".ps1", ".md"}
+                if folder == project/"data":
+                    if name != "cda-blender" or path.name not in {
+                            "places.json", "sign-cells.json", "PLACES.md", "CDLA-Permissive-2.0.txt",
+                            "highways.json.gz", "N20E085.hgt.gz"}:
+                        continue
+                    allowed.update({".txt", ".gz"})
+                if folder == project/"qa" and path.name in {
+                        "references.json", "tour.html", "directory.html", "places.json", "roads.json"}:
+                    allowed.add(path.suffix)
                 if folder != project/"qa":
                     allowed.add(".json")
                 if (path.is_file() and not path.is_symlink() and not path.name.startswith(".")
