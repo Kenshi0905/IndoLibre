@@ -23,6 +23,10 @@ Open these files from the checkout in a browser. Their content is bundled locall
 - [Driving atlas](cda-blender/CDA.html) compares all 13 actual drives with seven selected offline Cycles renders. The garage uses the real-time renderer.
 - [Contributor skill](.agents/skills/indolibre-cda/SKILL.md) is plain Markdown. In Codex, open the checkout and invoke `$indolibre-cda`. For example, ask it to check the placement of a particular shop and cite its evidence before editing the scene.
 
+![Reconstructed Parbati Medical Store, adjoining red Airtel board and photocopy sign on Dr Tonpe Road](cda-blender/qa/blender-cda18.png)
+
+*Blender study of the [Dr Tonpe Road storefronts](https://www.google.com/maps/@?api=1&map_action=pano&pano=EpZVaAI2CasuZrJ_GCuGBA&heading=20&pitch=0&fov=85). The in-game [plantation capture](cda-blender/qa/city/cda18.png) shows the real-time renderer.*
+
 ## What has been verified
 
 | Layer | Evidence | Gaps to resolve |
